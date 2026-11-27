@@ -5,8 +5,27 @@ import type {
   MetaFunction,
   ShouldRevalidateFunctionArgs,
 } from "react-router";
-import { data, useLoaderData } from "react-router";
+import { data, Link, useLoaderData } from "react-router";
 import { z } from "zod";
+import { Plus } from "lucide-react";
+import {
+  ASSET_STATUS_LABELS,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  SearchForm,
+  StatusPill,
+} from "~/components/pineapple/page-ui";
+import { DateS } from "~/components/shared/date";
+import { Button } from "~/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table";
 import { ArchivedViewMenu } from "~/components/assets/archived-view-menu";
 import { assetsEmptyStateContent } from "~/components/assets/assets-index/assets-empty-state";
 import { AssetsList } from "~/components/assets/assets-index/assets-list";
@@ -375,58 +394,143 @@ function useAssetsEmptyState(canImportAssets: boolean) {
 }
 
 export default function AssetIndexPage() {
-  const roles = useOrganizationRoles();
-  const { canImportAssets } = useLoaderData<typeof loader>();
-  const { modeIsAdvanced } = useAssetIndexViewState();
-  const emptyStateContent = useAssetsEmptyState(canImportAssets);
-  const canViewArchivedAssets = useCanViewArchivedAssets();
+  const data = useLoaderData<typeof loader>() as unknown as {
+    items: Array<{
+      id: string;
+      title: string;
+      status: string;
+      type?: string | null;
+      quantity?: number | null;
+      sequentialId?: string | null;
+      category?: { id: string; name: string } | null;
+      createdAt?: string | Date;
+    }>;
+    page: number;
+    totalPages: number;
+    totalItems: number;
+    search: string;
+  };
+  const [params] = useSearchParams();
+  const status = params.get("status") ?? "";
+  const tabs = [
+    { label: "全部设备", value: "" },
+    { label: "可借出", value: "AVAILABLE" },
+    { label: "已借出", value: "CHECKED_OUT" },
+    { label: "保管中", value: "IN_CUSTODY" },
+  ];
 
   return (
-    <div className="relative">
-      <Header hidePageDescription={modeIsAdvanced}>
-        <When
-          truthy={userHasPermission({
-            roles,
-            entity: PermissionEntity.asset,
-            action: PermissionAction.create,
-          })}
-        >
-          <>
-            {/* Import is its own grant: a member who may create assets one
-                at a time may still not import them. */}
-            <When
-              truthy={userHasPermission({
-                roles,
-                entity: PermissionEntity.asset,
-                action: PermissionAction.import,
-              })}
-            >
-              <ImportButton canImportAssets={canImportAssets} />
-            </When>
-            <NewAssetDropdown
-              canImportAssets={canImportAssets}
-              canBulkCreate={userHasPermission({
-                roles,
-                entity: PermissionEntity.asset,
-                action: PermissionAction.create,
-                // Bulk create from a model answers from the matrix alone, as
-                // its action does: the workspace switches open single
-                // creation only.
-                matrixOnly: true,
-              })}
-            />
-          </>
-        </When>
-      </Header>
-      <AssetsList
-        withListContext
-        customEmptyStateContent={emptyStateContent}
-        titleContent={
-          canViewArchivedAssets ? (
-            <ArchivedViewMenu plural="assets" />
-          ) : undefined
+    <div>
+      <PageHeader
+        title="设备列表"
+        description="查看、搜索并管理当前工作空间的全部设备。"
+        actions={
+          <Button asChild>
+            <Link to="/assets/new">
+              <Plus className="mr-1.5 size-4" />
+              新增设备
+            </Link>
+          </Button>
         }
       />
+
+      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <SearchForm placeholder="搜索设备名称、编号…" defaultValue={data.search} />
+        <div className="flex flex-wrap gap-1 rounded-lg border bg-white p-1">
+          {tabs.map((tab) => {
+            const next = new URLSearchParams(params);
+            if (tab.value) next.set("status", tab.value);
+            else next.delete("status");
+            next.delete("page");
+            const active = status === tab.value;
+            return (
+              <Link
+                key={tab.value || "all"}
+                to={`/assets?${next.toString()}`}
+                className={
+                  active
+                    ? "rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-white"
+                    : "rounded-md px-3 py-1.5 text-xs text-muted-foreground hover:bg-gray-50"
+                }
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="overflow-hidden rounded-xl border bg-white">
+        {data.items.length > 0 ? (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>设备</TableHead>
+                <TableHead>分类</TableHead>
+                <TableHead>数量</TableHead>
+                <TableHead>状态</TableHead>
+                <TableHead>登记时间</TableHead>
+                <TableHead className="text-right">操作</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {data.items.map((asset) => {
+                const st = ASSET_STATUS_LABELS[asset.status] ?? {
+                  label: asset.status,
+                  tone: "neutral" as const,
+                };
+                return (
+                  <TableRow key={asset.id}>
+                    <TableCell>
+                      <Link
+                        to={`/assets/${asset.id}`}
+                        className="font-medium text-gray-900 hover:text-primary"
+                      >
+                        {asset.title}
+                      </Link>
+                      <p className="text-xs text-muted-foreground">
+                        {asset.sequentialId || "—"}
+                      </p>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {asset.category?.name ?? "未分类"}
+                    </TableCell>
+                    <TableCell>
+                      {asset.type === "QUANTITY_TRACKED"
+                        ? `${asset.quantity ?? 0} 件`
+                        : "单件"}
+                    </TableCell>
+                    <TableCell>
+                      <StatusPill tone={st.tone}>{st.label}</StatusPill>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      <DateS date={asset.createdAt ?? null} />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Button asChild variant="ghost" size="sm">
+                        <Link to={`/assets/${asset.id}`}>详情</Link>
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        ) : (
+          <EmptyState
+            title="还没有设备"
+            description="登记第一台设备后，就可以创建预约、借出和归还记录。"
+            actionHref="/assets/new"
+            actionLabel="登记第一台设备"
+          />
+        )}
+        <Pagination
+          page={data.page}
+          totalPages={data.totalPages}
+          totalItems={data.totalItems}
+          basePath="/assets"
+        />
+      </div>
     </div>
   );
 }

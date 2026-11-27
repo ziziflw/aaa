@@ -108,6 +108,7 @@ export default {
         },
         primary: {
           DEFAULT: "#EF6820",
+          foreground: "hsl(var(--primary-foreground))",
           25: "#FEFAF5",
           50: "#FEF6EE",
           100: "#FDEAD7",
@@ -160,7 +161,7 @@ export default {
           900: "#054F31",
         },
         ring: {
-          DEFAULT: "#EAF2FF",
+          DEFAULT: "hsl(var(--ring))",
         },
         tremor: {
           brand: {
@@ -221,6 +222,21 @@ export default {
             inverted: "#000000", // black
           },
         },
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        card: "hsl(var(--card))",
+        "card-foreground": "hsl(var(--card-foreground))",
+        popover: "hsl(var(--popover))",
+        "popover-foreground": "hsl(var(--popover-foreground))",
+        secondary: "hsl(var(--secondary))",
+        "secondary-foreground": "hsl(var(--secondary-foreground))",
+        accent: "hsl(var(--accent))",
+        "accent-foreground": "hsl(var(--accent-foreground))",
+        destructive: "hsl(var(--destructive))",
+        "destructive-foreground": "hsl(var(--destructive-foreground))",
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        "muted-foreground": "hsl(var(--muted-foreground))",
         sidebar: {
           DEFAULT: "var(--sidebar-background)",
           foreground: "hsl(var(--sidebar-foreground))",

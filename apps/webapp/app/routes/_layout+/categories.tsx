@@ -1,25 +1,28 @@
-import type { Category } from "@prisma/client";
-import type {
+﻿import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
 import { data, Link, Outlet, useLoaderData } from "react-router";
 import { z } from "zod";
-import BulkActionsDropdown from "~/components/category/bulk-actions-dropdown";
-import CategoryQuickActions from "~/components/category/category-quick-actions";
+import { Plus } from "lucide-react";
 import { ErrorContent } from "~/components/errors";
-import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
-import LineBreakText from "~/components/layout/line-break-text";
-import { List } from "~/components/list";
-import { ListContentWrapper } from "~/components/list/content-wrapper";
-import { Filters } from "~/components/list/filters";
-import { Badge } from "~/components/shared/badge";
-import { Button } from "~/components/shared/button";
-import { Th, Td } from "~/components/table";
-import { useOrganizationRoles } from "~/hooks/use-organization-roles";
-import { buildAssetIndexFilterHref } from "~/modules/asset-index-settings/filter-href";
+import {
+  EmptyState,
+  PageHeader,
+  Pagination,
+  SearchForm,
+} from "~/components/pineapple/page-ui";
+import { Button } from "~/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table";
 import { getAssetIndexModeForUser } from "~/modules/asset-index-settings/service.server";
 import {
   assertCategoryDeleteConfirmed,
@@ -47,7 +50,6 @@ import {
   PermissionAction,
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
-import { userHasPermission } from "~/utils/permissions/permission.validator.client";
 import { requirePermission } from "~/utils/roles.server";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
@@ -171,102 +173,88 @@ export const handle = {
 export const ErrorBoundary = () => <ErrorContent />;
 
 export default function CategoriesPage() {
-  const roles = useOrganizationRoles();
-  // The bulk menu offers Delete only.
-  const showBulkActions = userHasPermission({
-    roles,
-    entity: PermissionEntity.category,
-    action: PermissionAction.delete,
-  });
+  const { items, page, totalPages, totalItems, search } = useLoaderData<
+    typeof loader
+  >();
 
   return (
-    <>
-      <Header>
-        <Button
-          to="new"
-          role="link"
-          aria-label={`new category`}
-          data-test-id="createNewCategory"
-        >
-          New category
-        </Button>
-      </Header>
-      <ListContentWrapper>
-        <Filters />
-        <Outlet />
-        <List
-          bulkActions={showBulkActions ? <BulkActionsDropdown /> : undefined}
-          customEmptyStateContent={{
-            title: "No categories yet",
-            text: "Categories help you organize assets by type. Create categories to group and filter your inventory.",
-            newButtonRoute: "/categories/new",
-            newButtonContent: "Create your first category",
-          }}
-          ItemComponent={CategoryItem}
-          headerChildren={
-            <>
-              <Th>Description</Th>
-              <Th>Assets</Th>
-              <Th>Actions</Th>
-            </>
-          }
+    <div>
+      <PageHeader
+        title="设备分类"
+        description="用分类组织设备，便于筛选与统计。"
+        actions={
+          <Button asChild>
+            <Link to="/categories/new">
+              <Plus className="mr-1.5 size-4" />
+              新建设备分类
+            </Link>
+          </Button>
+        }
+      />
+
+      <div className="mb-4">
+        <SearchForm placeholder="搜索分类名称或描述" defaultValue={search ?? ""} />
+      </div>
+
+      <div className="overflow-hidden rounded-xl border bg-white">
+        {items.length > 0 ? (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>分类名称</TableHead>
+                <TableHead>描述</TableHead>
+                <TableHead>设备数</TableHead>
+                <TableHead className="text-right">操作</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell>
+                    <span className="flex items-center gap-2 font-medium text-gray-900">
+                      <span
+                        className="size-2.5 rounded-full"
+                        style={{ backgroundColor: item.color ?? "#EF6820" }}
+                      />
+                      {item.name}
+                    </span>
+                  </TableCell>
+                  <TableCell className="max-w-md truncate text-muted-foreground">
+                    {item.description || "无描述"}
+                  </TableCell>
+                  <TableCell>
+                    <Link
+                      to={`/assets?category=${item.id}`}
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {item._count.assets}
+                    </Link>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to={`/categories/${item.id}/edit`}>编辑</Link>
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        ) : (
+          <EmptyState
+            title="还没有设备分类"
+            description="分类能帮助团队按类型管理设备。先创建一个分类，再登记设备。"
+            actionHref="/categories/new"
+            actionLabel="创建第一个分类"
+          />
+        )}
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          basePath="/categories"
         />
-      </ListContentWrapper>
-    </>
+      </div>
+      <Outlet />
+    </div>
   );
 }
-
-/**
- * One row of the categories list. The asset count links to the asset index
- * filtered to this category, in the filter grammar of the viewer's index mode.
- */
-const CategoryItem = ({
-  item,
-}: {
-  item: Pick<Category, "id" | "description" | "name" | "color"> & {
-    _count: {
-      assets: number;
-    };
-  };
-}) => {
-  const { assetIndexMode } = useLoaderData<typeof loader>();
-  const assetCount = item._count.assets;
-
-  return (
-    <>
-      <Td title={`Category: ${item.name}`} className="w-1/4">
-        <Badge color={item.color} withDot={false}>
-          {item.name}
-        </Badge>
-      </Td>
-      <Td className="max-w-62 md:w-3/4">
-        {item.description ? (
-          <LineBreakText
-            className="md:w-3/4"
-            text={item.description}
-            numberOfLines={3}
-            charactersPerLine={60}
-          />
-        ) : null}
-      </Td>
-      <Td>
-        <Button
-          to={buildAssetIndexFilterHref({
-            mode: assetIndexMode,
-            key: "category",
-            value: item.id,
-          })}
-          variant="link-gray"
-          aria-label={`View ${assetCount} ${
-            assetCount === 1 ? "asset" : "assets"
-          } in ${item.name}`}
-        >
-          {assetCount}
-        </Button>
-      </Td>
-      <Td>
-        <CategoryQuickActions category={item} />
-      </Td>
-    </>
-  );
-};

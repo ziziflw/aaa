@@ -1,20 +1,12 @@
 import type { Prisma } from "@prisma/client";
 import { Roles } from "@prisma/client";
 import { useAtom } from "jotai";
-import { ScanBarcodeIcon } from "lucide-react";
 import type {
   LinksFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
-import {
-  data,
-  redirect,
-  Link,
-  NavLink,
-  Outlet,
-  useLoaderData,
-} from "react-router";
+import { data, redirect, Outlet, useLoaderData } from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { AtomsResetHandler } from "~/atoms/atoms-reset-handler";
 import { feedbackModalOpenAtom } from "~/atoms/feedback";
@@ -23,20 +15,11 @@ import { ErrorContent } from "~/components/errors";
 
 import FeedbackModal from "~/components/feedback/feedback-modal";
 import { AssetImportCard } from "~/components/layout/asset-import-card";
-import {
-  CommandPaletteButton,
-  CommandPaletteRoot,
-} from "~/components/layout/command-palette";
 import { NewVersionPrompt } from "~/components/layout/new-version-prompt";
-import AppSidebar from "~/components/layout/sidebar/app-sidebar";
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "~/components/layout/sidebar/sidebar";
+import { SidebarProvider } from "~/components/layout/sidebar/sidebar";
 import { SkipLinks } from "~/components/layout/skip-links";
 import { useCrisp } from "~/components/marketing/crisp";
-import { ShelfMobileLogo } from "~/components/marketing/logos";
+import { PineappleShell } from "~/components/pineapple/app-shell";
 import { SequentialIdMigrationModal } from "~/components/sequential-id-migration-modal";
 import { Spinner } from "~/components/shared/spinner";
 import { Toaster } from "~/components/shared/toast";
@@ -95,7 +78,6 @@ import {
   validateSubscriptionIsActive,
 } from "~/utils/stripe.server";
 import { canUseAudits, canUseBookings } from "~/utils/subscription.server";
-import { tw } from "~/utils/tw";
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];
 
@@ -427,10 +409,14 @@ export default function App() {
     disabledTeamOrg,
     hasUnpaidInvoice,
     warnForNoPaymentMethod,
-    minimizedSidebar,
     needsSequentialIdMigration,
     currentOrganizationId,
     activeAssetImport,
+    user,
+    organizations,
+    currentOrganization,
+    currentOrganizationUserRoles,
+    pendingApprovalCount,
   } = useLoaderData<typeof loader>();
   const isHydrated = useHydrated();
   // Several authenticated routes (assets._index, kits._index, locations.*, …)
@@ -454,74 +440,57 @@ export default function App() {
   );
 
   return (
-    <CommandPaletteRoot>
-      <SidebarProvider defaultOpen={!minimizedSidebar}>
-        <SkipLinks />
-        <AtomsResetHandler />
-        <AppSidebar id="navigation" />
-        <SidebarInset id="main-content" tabIndex={-1}>
-          <NewVersionPrompt />
-          {warnForNoPaymentMethod ? <MissingPaymentMethodBanner /> : null}
-          {hasUnpaidInvoice ? <UnpaidInvoiceBanner /> : null}
-          {disabledTeamOrg ? (
-            <NoSubscription />
-          ) : workspaceSwitching ? (
-            <div className="flex size-full flex-col items-center justify-center text-center">
-              <Spinner />
-              <p className="mt-2">Activating workspace...</p>
-            </div>
-          ) : (
-            <>
-              <header className="flex items-center justify-between border-b bg-white py-4 md:hidden">
-                <Link to="." title="Home" className="block h-8">
-                  <ShelfMobileLogo />
-                </Link>
-                <div className="flex items-center space-x-2">
-                  <CommandPaletteButton variant="icon" />
-                  <NavLink
-                    to="/scanner"
-                    title="Scan QR Code"
-                    className={({ isActive }) =>
-                      tw(
-                        "relative flex items-center justify-center px-2 transition",
-                        isActive ? "text-primary-600" : "text-gray-500"
-                      )
-                    }
-                  >
-                    <ScanBarcodeIcon />
-                  </NavLink>
-                  <SidebarTrigger />
-                </div>
-              </header>
-              <AssetImportNotice activeAssetImport={activeAssetImport} />
-              <Outlet />
-            </>
-          )}
-          <Toaster />
-          {isFullImportPayload(activeAssetImport) ? (
-            <AssetImportCard
-              key={activeAssetImport.id}
-              initial={activeAssetImport}
-            />
-          ) : null}
-
-          {/* Sequential ID Migration Modal */}
-          {needsSequentialIdMigration ? (
-            // `key` remounts the modal when the active organization changes,
-            // resetting its internal state without needing a derived-state effect.
-            <SequentialIdMigrationModal
-              key={currentOrganizationId}
-              organizationId={currentOrganizationId}
-            />
-          ) : null}
-
-          <FeedbackModal
-            open={feedbackModalOpen}
-            onClose={() => setFeedbackModalOpen(false)}
-          />
-        </SidebarInset>
+    <>
+      <SkipLinks />
+      <AtomsResetHandler />
+      <SidebarProvider defaultOpen>
+        <PineappleShell
+          user={user}
+          organizations={organizations}
+          currentOrganization={currentOrganization}
+          currentOrganizationId={currentOrganizationId}
+          roles={currentOrganizationUserRoles}
+          pendingApprovalCount={pendingApprovalCount}
+        >
+        <NewVersionPrompt />
+        {warnForNoPaymentMethod ? <MissingPaymentMethodBanner /> : null}
+        {hasUnpaidInvoice ? <UnpaidInvoiceBanner /> : null}
+        {disabledTeamOrg ? (
+          <NoSubscription />
+        ) : workspaceSwitching ? (
+          <div className="flex size-full min-h-[60vh] flex-col items-center justify-center text-center">
+            <Spinner />
+            <p className="mt-2 text-sm text-muted-foreground">正在切换工作空间…</p>
+          </div>
+        ) : (
+          <>
+            <AssetImportNotice activeAssetImport={activeAssetImport} />
+            <Outlet />
+          </>
+        )}
+      </PineappleShell>
       </SidebarProvider>
-    </CommandPaletteRoot>
+      <Toaster />
+      {isFullImportPayload(activeAssetImport) ? (
+        <AssetImportCard
+          key={activeAssetImport.id}
+          initial={activeAssetImport}
+        />
+      ) : null}
+
+      {/* Sequential ID Migration Modal */}
+      {needsSequentialIdMigration ? (
+        <SequentialIdMigrationModal
+          key={currentOrganizationId}
+          organizationId={currentOrganizationId}
+        />
+      ) : null}
+
+      <FeedbackModal
+        open={feedbackModalOpen}
+        onClose={() => setFeedbackModalOpen(false)}
+      />
+    </>
   );
 }
 

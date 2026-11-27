@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+﻿import { useMemo } from "react";
 import type { Prisma } from "@prisma/client";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, useLoaderData } from "react-router";
@@ -17,6 +17,23 @@ import { LocationDescriptionColumn } from "~/components/location/location-descri
 import LocationQuickActions from "~/components/location/location-quick-actions";
 import { Button } from "~/components/shared/button";
 import { Td, Th } from "~/components/table";
+import { Plus } from "lucide-react";
+import { Link } from "react-router";
+import {
+  EmptyState,
+  PageHeader,
+  Pagination,
+  SearchForm,
+} from "~/components/pineapple/page-ui";
+import { Button as UiButton } from "~/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table";
 import {
   type ListContextLinkState,
   useListContextLinkState,
@@ -106,200 +123,86 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function LocationsIndexPage() {
-  const roles = useOrganizationRoles();
-  const showRowActions = useShowLocationRowActions();
-  const { perPage } = useLoaderData<typeof loader>();
-  const linkState = useListContextLinkState("location", perPage);
-  const listItemProps = useMemo(
-    () => ({ showRowActions, linkState }),
-    [showRowActions, linkState]
-  );
-  // The bulk menu offers Delete and Create audit.
-  const showBulkActions =
-    userHasPermission({
-      roles,
-      entity: PermissionEntity.location,
-      action: PermissionAction.delete,
-    }) ||
-    userHasPermission({
-      roles,
-      entity: PermissionEntity.audit,
-      action: PermissionAction.create,
-    });
-
-  const canCreateLocation = userHasPermission({
-    roles,
-    entity: PermissionEntity.location,
-    action: PermissionAction.create,
-  });
+  const { items, page, totalPages, totalItems, search } = useLoaderData<
+    typeof loader
+  >();
 
   return (
-    <>
-      <Header>
-        {canCreateLocation ? (
-          <Button
-            to="new"
-            role="link"
-            aria-label={`new location`}
-            data-test-id="createNewLocation"
-          >
-            New location
-          </Button>
-        ) : null}
-      </Header>
-      <ListContentWrapper>
-        <Filters
-          slots={{
-            "right-of-search": (
-              <SortBy
-                sortingOptions={LOCATION_SORTING_OPTIONS}
-                defaultSortingBy="createdAt"
-                defaultSortingDirection="desc"
-              />
-            ),
-          }}
-        />
-        <List
-          bulkActions={showBulkActions ? <BulkActionsDropdown /> : undefined}
-          customEmptyStateContent={
-            canCreateLocation
-              ? {
-                  title: "No locations yet",
-                  text: "Locations help you track where your assets are. Create locations to organize assets by room, building, or site.",
-                  newButtonRoute: "/locations/new",
-                  newButtonContent: "Create your first location",
-                }
-              : {
-                  title: "No locations yet",
-                  text: "Locations help you track where your assets are. Locations added to this workspace will appear here.",
-                }
-          }
-          ItemComponent={ListItemContent}
-          extraItemComponentProps={listItemProps}
-          headerChildren={
-            <>
-              <Th>Description</Th>
-              <Th>Parent location</Th>
-              <Th className="whitespace-nowrap">Child locations</Th>
-              <Th>Assets</Th>
-              <Th>Kits</Th>
-              {showRowActions ? <Th>Actions</Th> : null}
-            </>
-          }
-        />
-      </ListContentWrapper>
-    </>
-  );
-}
+    <div>
+      <PageHeader
+        title="存放位置"
+        description="按楼栋、房间或货架组织设备存放位置。"
+        actions={
+          <UiButton asChild>
+            <Link to="/locations/new">
+              <Plus className="mr-1.5 size-4" />
+              新增位置
+            </Link>
+          </UiButton>
+        }
+      />
 
-const ListItemContent = ({
-  item,
-  extraProps,
-}: {
-  item: Prisma.LocationGetPayload<{ include: typeof LOCATION_LIST_INCLUDE }>;
-  /**
-   * `showRowActions` is decided once by the page, so the row cells always
-   * match the header. `linkState` lets the location page step through this list.
-   */
-  extraProps: { showRowActions: boolean; linkState: ListContextLinkState };
-}) => (
-  <>
-    <Td className="w-full p-0 md:p-0">
-      <div className="flex justify-between gap-3 p-4 md:justify-normal md:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex size-12 items-center justify-center">
-            <ImageWithPreview
-              thumbnailUrl={item.thumbnailUrl}
-              alt={`${item.name} main image`}
-              className="size-full"
-            />
-          </div>
-          <div className="flex flex-row items-center gap-2 md:flex-col md:items-start md:gap-0">
-            <Button
-              to={LIST_DETAIL_PATH.location(item.id)}
-              state={extraProps.linkState}
-              variant="link"
-              className="text-left font-medium text-gray-900 hover:text-gray-700"
-            >
-              {item.name}
-            </Button>
-            <div className="hidden text-gray-600 md:block">{item.address}</div>
-          </div>
-        </div>
+      <div className="mb-4">
+        <SearchForm placeholder="搜索位置名称或地址" defaultValue={search ?? ""} />
       </div>
-    </Td>
-    {item.description ? (
-      <LocationDescriptionColumn value={item.description} />
-    ) : (
-      <Td>-</Td>
-    )}
-    <Td>
-      {item.parent ? (
-        <LocationBadge
-          location={{
-            id: item.parent.id,
-            name: item.parent.name,
-            parentId: item.parent.parentId ?? undefined,
-            childCount: item.parent._count?.children ?? 0,
-          }}
-          className="m-0"
-        />
-      ) : (
-        "-"
-      )}
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.children}
-        to={`/locations/${item.id}`}
-        label={`Open ${item.name} and its child locations`}
-      />
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.assetLocations}
-        to={`/locations/${item.id}/assets`}
-        label={`View the assets in ${item.name}`}
-      />
-    </Td>
-    <Td>
-      <CountLink
-        count={item._count.kits}
-        to={`/locations/${item.id}/kits`}
-        label={`View the kits in ${item.name}`}
-      />
-    </Td>
-    {extraProps.showRowActions ? (
-      <Td>
-        <LocationQuickActions
-          location={{
-            id: item.id,
-            name: item.name,
-            childCount: item._count.children,
-          }}
-        />
-      </Td>
-    ) : null}
-  </>
-);
 
-/**
- * Whether the member gets any per-row location action. Every button in
- * `LocationQuickActions` needs `location: update` or `location: delete`, so
- * without either the Actions column would render empty.
- */
-function useShowLocationRowActions() {
-  const roles = useOrganizationRoles();
-  return (
-    userHasPermission({
-      roles,
-      entity: PermissionEntity.location,
-      action: PermissionAction.update,
-    }) ||
-    userHasPermission({
-      roles,
-      entity: PermissionEntity.location,
-      action: PermissionAction.delete,
-    })
+      <div className="overflow-hidden rounded-xl border bg-white">
+        {items.length > 0 ? (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>位置</TableHead>
+                <TableHead>上级位置</TableHead>
+                <TableHead>子位置</TableHead>
+                <TableHead>设备</TableHead>
+                <TableHead>套件</TableHead>
+                <TableHead className="text-right">操作</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell>
+                    <Link
+                      to={`/locations/${item.id}`}
+                      className="font-medium text-gray-900 hover:text-primary"
+                    >
+                      {item.name}
+                    </Link>
+                    <p className="max-w-xs truncate text-xs text-muted-foreground">
+                      {item.address || item.description || "未填写地址"}
+                    </p>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
+                    {item.parent?.name ?? "无"}
+                  </TableCell>
+                  <TableCell>{item._count?.children ?? 0}</TableCell>
+                  <TableCell>{item._count?.assetLocations ?? 0}</TableCell>
+                  <TableCell>{item._count?.kits ?? 0}</TableCell>
+                  <TableCell className="text-right">
+                    <UiButton asChild variant="ghost" size="sm">
+                      <Link to={`/locations/${item.id}/edit`}>编辑</Link>
+                    </UiButton>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        ) : (
+          <EmptyState
+            title="还没有存放位置"
+            description="创建位置后，可以把设备登记到具体房间或货架，方便查找和盘点。"
+            actionHref="/locations/new"
+            actionLabel="创建第一个位置"
+          />
+        )}
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          basePath="/locations"
+        />
+      </div>
+    </div>
   );
 }

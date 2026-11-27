@@ -15,23 +15,48 @@ import type {
   LoaderFunctionArgs,
   LinksFunction,
 } from "react-router";
-import { data, Link, useLoaderData } from "react-router";
-import AnnouncementBar from "~/components/dashboard/announcement-bar";
-import AssetsByStatusChart from "~/components/dashboard/assets-by-status-chart";
-import OnboardingChecklist from "~/components/dashboard/checklist";
-import CustodiansList from "~/components/dashboard/custodians";
-import InventoryValueChart from "~/components/dashboard/inventory-value-chart";
-import NewestAssets from "~/components/dashboard/newest-assets";
+import {
+  data,
+  Link,
+  useLoaderData,
+  useRouteLoaderData,
+} from "react-router";
+import {
+  ArrowRight,
+  CalendarDays,
+  CircleAlert,
+  Package,
+  Plus,
+  ScanLine,
+  Users,
+  Warehouse,
+} from "lucide-react";
 import { ErrorContent } from "~/components/errors";
-import ActiveBookings from "~/components/home/active-bookings";
-import AssetGrowthChart from "~/components/home/asset-growth-chart";
-import KpiCards from "~/components/home/kpi-cards";
-import LocationDistribution from "~/components/home/location-distribution";
-import OverdueBookings from "~/components/home/overdue-bookings";
-import UpcomingBookings from "~/components/home/upcoming-bookings";
-import UpcomingReminders from "~/components/home/upcoming-reminders";
-import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
+import {
+  ROLE_LABELS,
+  getPineappleRole,
+  isAdminLike,
+  isManagerLike,
+} from "~/components/pineapple/role";
+import { DateS } from "~/components/shared/date";
+import { Badge } from "~/components/ui/badge";
+import { Button } from "~/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "~/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table";
 import { db } from "~/database/db.server";
 import { ASSET_MODEL_IMAGE_SELECT } from "~/modules/asset/image-select";
 import { getUpcomingRemindersForHomePage } from "~/modules/asset-reminder/service.server";
@@ -39,6 +64,7 @@ import { getBookings } from "~/modules/booking/service.server";
 
 import styles from "~/styles/layout/skeleton-loading.css?url";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
+import { getBookingCustodianName } from "~/utils/bookings";
 import { getLocale } from "~/utils/client-hints";
 import { userPrefs } from "~/utils/cookies.server";
 import {
@@ -459,50 +485,425 @@ export const handle = {
 };
 
 export default function HomePage() {
-  const { showsChecklist } = useLoaderData<typeof loader>();
+  const {
+    totalAssets,
+    teamMembersCount,
+    locationsCount,
+    categoriesCount,
+    totalValuation,
+    currency,
+    upcomingBookings,
+    overdueBookings,
+    activeBookings,
+    assetsByStatus,
+    newAssets,
+    showsChecklist,
+    checklistOptions,
+  } = useLoaderData<typeof loader>();
+
+  const layoutData = useRouteLoaderData("routes/_layout+/_layout") as
+    | { currentOrganizationUserRoles?: string[]; currentOrganization?: { name: string } }
+    | undefined;
+  const roles = layoutData?.currentOrganizationUserRoles ?? [];
+  const role = getPineappleRole(roles);
+  const isAdmin = isAdminLike(role);
+  const isManager = isManagerLike(role);
+
+  const statusData = assetsByStatus?.chartData ?? [];
+  const statusTotal = statusData.reduce((sum, item) => sum + item.assets, 0);
+  const recentBookings = [...activeBookings, ...upcomingBookings].slice(0, 6);
+
+  const money = new Intl.NumberFormat("zh-CN", {
+    style: "currency",
+    currency: currency || "USD",
+    maximumFractionDigits: 0,
+  }).format(totalValuation ?? 0);
 
   return (
-    <div>
-      <Header> </Header>
-      {!showsChecklist ? (
-        <div className="pb-8">
-          <AnnouncementBar />
-
-          {/* KPI Summary Cards */}
-          <div className="mt-4">
-            <KpiCards />
-          </div>
-
-          {/* Row 1: Trends & Value — wide chart + value card */}
-          <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-            <div className="xl:col-span-2">
-              <AssetGrowthChart />
-            </div>
-            <InventoryValueChart />
-          </div>
-
-          {/* Widget Grid — 3-column rows */}
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {/* Row 2: Bookings pipeline */}
-            <UpcomingBookings />
-            <ActiveBookings />
-            <OverdueBookings />
-
-            {/* Row 3: Reminders, Status & Locations */}
-            <UpcomingReminders />
-            <AssetsByStatusChart />
-            <LocationDistribution />
-          </div>
-
-          {/* Row 4: People & Assets — 2-column */}
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <CustodiansList />
-            <NewestAssets />
-          </div>
+    <div className="space-y-6">
+      <section className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-100 md:flex-row md:items-center md:justify-between md:p-6">
+        <div>
+          <p className="text-xs font-medium text-primary">菠萝 · 工作台</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900">
+            共享设备预约与借还总览
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {layoutData?.currentOrganization?.name ?? "当前工作空间"} ·{" "}
+            {ROLE_LABELS[role]} · 数据来自本地数据库实时统计
+          </p>
         </div>
-      ) : (
-        <OnboardingChecklist />
-      )}
+        <div className="flex flex-wrap gap-2">
+          <Button asChild>
+            <Link to="/assets/new">
+              <Plus className="mr-1.5 size-4" />
+              新增设备
+            </Link>
+          </Button>
+          {isManager ? (
+            <Button asChild variant="outline">
+              <Link to="/bookings">
+                <CalendarDays className="mr-1.5 size-4" />
+                处理预约
+              </Link>
+            </Button>
+          ) : (
+            <Button asChild variant="outline">
+              <Link to="/bookings/new">
+                <CalendarDays className="mr-1.5 size-4" />
+                申请预约
+              </Link>
+            </Button>
+          )}
+          {isManager ? (
+            <Button asChild variant="outline">
+              <Link to="/scanner">
+                <ScanLine className="mr-1.5 size-4" />
+                扫码借还
+              </Link>
+            </Button>
+          ) : null}
+          {isAdmin ? (
+            <Button asChild variant="outline">
+              <Link to="/settings/team">
+                <Users className="mr-1.5 size-4" />
+                邀请成员
+              </Link>
+            </Button>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard
+          title="设备总数"
+          value={totalAssets.toLocaleString("zh-CN")}
+          hint={`${categoriesCount} 个分类`}
+          icon={Package}
+          href="/assets"
+        />
+        <KpiCard
+          title="设备总价值"
+          value={money}
+          hint="不含已归档设备"
+          icon={Warehouse}
+          href="/reports"
+        />
+        <KpiCard
+          title="团队成员"
+          value={teamMembersCount.toLocaleString("zh-CN")}
+          hint="当前工作空间"
+          icon={Users}
+          href={isAdmin ? "/settings/team" : "/assets"}
+        />
+        <KpiCard
+          title="存放位置"
+          value={locationsCount.toLocaleString("zh-CN")}
+          hint={`${categoriesCount} 个设备分类`}
+          icon={CalendarDays}
+          href="/locations"
+        />
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-3">
+        <BookingStat
+          title="进行中的借用"
+          value={activeBookings.length}
+          tone="blue"
+          href="/bookings?status=ONGOING"
+        />
+        <BookingStat
+          title="即将开始的预约"
+          value={upcomingBookings.length}
+          tone="orange"
+          href="/bookings?status=RESERVED"
+        />
+        <BookingStat
+          title="已超期"
+          value={overdueBookings.length}
+          tone="red"
+          href="/bookings?status=OVERDUE"
+          alert={overdueBookings.length > 0}
+        />
+      </section>
+
+      {showsChecklist && checklistOptions ? (
+        <Card className="border-orange-100 bg-orange-50/40">
+          <CardHeader>
+            <CardTitle className="text-base">开始使用菠萝</CardTitle>
+            <CardDescription>
+              完成下面几步，让工作空间具备完整的设备预约与借还能力。
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { done: checklistOptions.hasAssets, label: "登记第一台设备", href: "/assets/new" },
+              { done: checklistOptions.hasCategories, label: "建立设备分类", href: "/categories/new" },
+              { done: checklistOptions.hasTeamMembers, label: "邀请团队成员", href: "/settings/team" },
+              { done: checklistOptions.hasCustodies, label: "分配设备保管人", href: "/assets" },
+            ].map((step) => (
+              <Link
+                key={step.label}
+                to={step.href}
+                className="flex items-center justify-between rounded-lg border bg-white px-3 py-2 text-sm transition hover:border-primary/40"
+              >
+                <span className={step.done ? "text-muted-foreground line-through" : ""}>
+                  {step.label}
+                </span>
+                <span className="text-xs text-primary">{step.done ? "已完成" : "去完成"}</span>
+              </Link>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      <section className="grid gap-4 xl:grid-cols-3">
+        <Card className="xl:col-span-2">
+          <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div>
+              <CardTitle className="text-base">最近预约与借用</CardTitle>
+              <CardDescription>进行中与即将开始的预约</CardDescription>
+            </div>
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/bookings">
+                查看全部 <ArrowRight className="ml-1 size-4" />
+              </Link>
+            </Button>
+          </CardHeader>
+          <CardContent>
+            {recentBookings.length > 0 ? (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>预约名称</TableHead>
+                    <TableHead>保管人</TableHead>
+                    <TableHead>开始时间</TableHead>
+                    <TableHead>状态</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {recentBookings.map((booking) => (
+                    <TableRow key={booking.id}>
+                      <TableCell>
+                        <Link
+                          to={`/bookings/${booking.id}/overview`}
+                          className="font-medium text-gray-900 hover:text-primary"
+                        >
+                          {booking.name}
+                        </Link>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {getBookingCustodianName(booking)}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        <DateS date={booking.from} includeTime />
+                      </TableCell>
+                      <TableCell>
+                        <BookingStatusBadge status={booking.status} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            ) : (
+              <EmptyState
+                title="还没有预约记录"
+                description="从设备详情页或预约管理创建第一条预约。"
+                href="/bookings/new"
+                action="新建预约"
+              />
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">设备状态分布</CardTitle>
+            <CardDescription>共 {statusTotal} 台在库设备</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {statusData.length > 0 ? (
+              statusData.map((item) => {
+                const percent = statusTotal
+                  ? Math.round((item.assets / statusTotal) * 100)
+                  : 0;
+                return (
+                  <div key={item.status}>
+                    <div className="mb-1.5 flex items-center justify-between text-sm">
+                      <span className="text-gray-700">{STATUS_LABELS[item.status] ?? item.status}</span>
+                      <span className="text-muted-foreground">
+                        {item.assets} 台 · {percent}%
+                      </span>
+                    </div>
+                    <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                      <div
+                        className="h-full rounded-full bg-primary"
+                        style={{ width: `${Math.max(percent, item.assets > 0 ? 4 : 0)}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <p className="text-sm text-muted-foreground">暂无设备状态数据。</p>
+            )}
+          </CardContent>
+        </Card>
+      </section>
+
+      <Card>
+        <CardHeader className="flex-row items-center justify-between space-y-0">
+          <div>
+            <CardTitle className="text-base">最新登记设备</CardTitle>
+            <CardDescription>最近加入当前工作空间的设备</CardDescription>
+          </div>
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/assets">
+              设备列表 <ArrowRight className="ml-1 size-4" />
+            </Link>
+          </Button>
+        </CardHeader>
+        <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {newAssets.length > 0 ? (
+            newAssets.slice(0, 6).map((asset) => (
+              <Link
+                key={asset.id}
+                to={`/assets/${asset.id}`}
+                className="flex items-center gap-3 rounded-lg border p-3 transition hover:border-primary/40"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-orange-50 text-primary">
+                  <Package className="size-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-medium text-gray-900">
+                    {asset.title}
+                  </span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {asset.category?.name ?? "未分类"} ·{" "}
+                    <DateS date={asset.createdAt} />
+                  </span>
+                </span>
+              </Link>
+            ))
+          ) : (
+            <p className="text-sm text-muted-foreground">还没有登记设备。</p>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+const STATUS_LABELS: Record<string, string> = {
+  AVAILABLE: "可借出",
+  "Available": "可借出",
+  IN_CUSTODY: "保管中",
+  "In custody": "保管中",
+  CHECKED_OUT: "已借出",
+  "Checked out": "已借出",
+};
+
+function BookingStatusBadge({ status }: { status: string }) {
+  const map: Record<string, { label: string; className: string }> = {
+    DRAFT: { label: "草稿", className: "bg-gray-100 text-gray-700" },
+    RESERVED: { label: "已预约", className: "bg-blue-50 text-blue-700" },
+    ONGOING: { label: "借用中", className: "bg-emerald-50 text-emerald-700" },
+    OVERDUE: { label: "已超期", className: "bg-red-50 text-red-700" },
+    COMPLETE: { label: "已完成", className: "bg-gray-100 text-gray-600" },
+    ARCHIVED: { label: "已归档", className: "bg-gray-100 text-gray-500" },
+    CANCELLED: { label: "已取消", className: "bg-gray-100 text-gray-500" },
+  };
+  const item = map[status] ?? { label: status, className: "bg-gray-100 text-gray-700" };
+  return (
+    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${item.className}`}>
+      {item.label}
+    </span>
+  );
+}
+
+function KpiCard({
+  title,
+  value,
+  hint,
+  icon: Icon,
+  href,
+}: {
+  title: string;
+  value: string;
+  hint: string;
+  icon: typeof Package;
+  href: string;
+}) {
+  return (
+    <Link to={href} className="block">
+      <Card className="transition hover:border-primary/40 hover:shadow-sm">
+        <CardContent className="flex items-start justify-between p-5">
+          <div>
+            <p className="text-xs font-medium text-muted-foreground">{title}</p>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-gray-900">{value}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
+          </div>
+          <span className="grid size-10 place-items-center rounded-xl bg-orange-50 text-primary">
+            <Icon className="size-5" />
+          </span>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
+function BookingStat({
+  title,
+  value,
+  tone,
+  href,
+  alert,
+}: {
+  title: string;
+  value: number;
+  tone: "blue" | "orange" | "red";
+  href: string;
+  alert?: boolean;
+}) {
+  const tones = {
+    blue: "bg-blue-50 text-blue-700",
+    orange: "bg-orange-50 text-primary",
+    red: "bg-red-50 text-red-700",
+  };
+  return (
+    <Link to={href} className="block">
+      <Card className="transition hover:border-primary/40">
+        <CardContent className="flex items-center justify-between p-5">
+          <div>
+            <p className="text-sm text-muted-foreground">{title}</p>
+            <p className="mt-1 text-2xl font-semibold text-gray-900">{value}</p>
+          </div>
+          <span className={`grid size-10 place-items-center rounded-full ${tones[tone]}`}>
+            {alert ? <CircleAlert className="size-5" /> : <CalendarDays className="size-5" />}
+          </span>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
+function EmptyState({
+  title,
+  description,
+  href,
+  action,
+}: {
+  title: string;
+  description: string;
+  href: string;
+  action: string;
+}) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
+      <p className="text-sm font-medium text-gray-900">{title}</p>
+      <p className="text-xs text-muted-foreground">{description}</p>
+      <Button asChild size="sm" className="mt-2">
+        <Link to={href}>{action}</Link>
+      </Button>
     </div>
   );
 }

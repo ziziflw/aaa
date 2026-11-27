@@ -13,6 +13,27 @@ import {
   useLoaderData,
   useMatches,
 } from "react-router";
+import { Plus } from "lucide-react";
+import {
+  BOOKING_STATUS_LABELS,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  SearchForm,
+  StatusPill,
+} from "~/components/pineapple/page-ui";
+import { DateS } from "~/components/shared/date";
+import { Button as PineappleButton } from "~/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table";
+import { useSearchParams } from "~/hooks/search-params";
+import { getBookingCustodianName } from "~/utils/bookings";
 import BookingFilters from "~/components/booking/booking-filters";
 import BulkActionsDropdown from "~/components/booking/bulk-actions-dropdown";
 import CreateBookingDialog from "~/components/booking/create-booking-dialog";
@@ -300,128 +321,152 @@ export const shouldRevalidate: ShouldRevalidateFunction = ({
 
 export default function BookingsIndexPage({
   className,
-  disableBulkActions = false,
 }: {
   className?: string;
   disableBulkActions?: boolean;
-}) {
-  const matches = useMatches();
-  const roleAccess = useRoleAccess();
-
-  const currentRoute: RouteHandleWithName = matches[matches.length - 1];
-
-  /**
-   * We have 4 cases when we should render index:
-   * 1. When we are on the index route
-   * 2. When we are on the .new route - the reason we do this is because we want to have the .new modal overlaying the index.
-   * 3. When we are on the assets.$assetId.bookings page
-   * 4. When we are on the settings.team.users.$userId.bookings
-   */
-
-  const allowedRoutes = [
-    "bookings.index",
-    "bookings.new",
-    "$assetId.bookings",
-    "$userId.bookings",
-    "bookings.update-existing",
-    "me.bookings",
-    "$kitId.bookings",
+} = {}) {
+  const data = useLoaderData<BookingsIndexLoaderData>() as unknown as {
+    items: Array<{
+      id: string;
+      name: string;
+      status: string;
+      description?: string | null;
+      from: string | Date;
+      to: string | Date;
+      tags?: Array<{ id: string; name: string }>;
+      _count?: { bookingAssets?: number };
+      custodianTeamMember?: unknown;
+      custodianUser?: unknown;
+    }>;
+    page: number;
+    totalPages: number;
+    totalItems: number;
+    search: string;
+  };
+  const [params, setParams] = useSearchParams();
+  const status = params.get("status") ?? "";
+  const tabs = [
+    { label: "全部预约", value: "" },
+    { label: "草稿", value: "DRAFT" },
+    { label: "已预约", value: "RESERVED" },
+    { label: "借用中", value: "ONGOING" },
+    { label: "已超期", value: "OVERDUE" },
+    { label: "已完成", value: "COMPLETE" },
   ];
 
-  const shouldRenderIndex = allowedRoutes.includes(currentRoute?.handle?.name);
+  return (
+    <div className={className}>
+      <PageHeader
+        title="预约管理"
+        description="创建、审核与跟踪设备预约，冲突校验由原服务端逻辑负责。"
+        actions={
+          <PineappleButton asChild>
+            <Link to="/bookings/new">
+              <Plus className="mr-1.5 size-4" />
+              新建预约
+            </Link>
+          </PineappleButton>
+        }
+      />
 
-  /** A bookings page that is a child of another nested layout */
-  const isChildBookingsPage = [
-    "$assetId.bookings",
-    "$userId.bookings",
-    "me.bookings",
-    "$kitId.bookings",
-  ].includes(currentRoute?.handle?.name);
-
-  /**
-   * Only the bookings index carries its list context: the neighbours lookup
-   * replays the index's own query, which is not what a child page lists.
-   */
-  // Child bookings pages render this with their own loader; only the index's
-  // page size matters, since only the index carries a list context.
-  const { perPage } = useLoaderData<BookingsIndexLoaderData>();
-  const linkState = useListContextLinkState("booking", perPage);
-  const listItemProps = useMemo(
-    () => (isChildBookingsPage ? undefined : { linkState }),
-    [isChildBookingsPage, linkState]
-  );
-
-  const isBookingUpdateExisting =
-    currentRoute?.handle?.name === "bookings.update-existing";
-
-  return shouldRenderIndex ? (
-    //when we are clicking on book actions dropdown. it is picking styles from global scope. to bypass that adding this wrapper.(dailog styles)
-    <div
-      className={`${
-        isBookingUpdateExisting ? "booking-update-existing-wrapper" : ""
-      }`}
-    >
-      {!isChildBookingsPage ? (
-        <Header>
-          <CreateBookingDialog
-            trigger={
-              <Button
-                type="button"
-                aria-label="new booking"
-                data-test-id="createNewBooking"
-                prefetch="none"
+      <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <SearchForm placeholder="搜索预约名称…" defaultValue={data.search ?? ""} />
+        <div className="flex flex-wrap gap-1 rounded-lg border bg-white p-1">
+          {tabs.map((tab) => {
+            const next = new URLSearchParams(params);
+            if (tab.value) next.set("status", tab.value);
+            else next.delete("status");
+            next.delete("page");
+            const active = status === tab.value;
+            return (
+              <Link
+                key={tab.value || "all"}
+                to={`/bookings?${next.toString()}`}
+                className={
+                  active
+                    ? "rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-white"
+                    : "rounded-md px-3 py-1.5 text-xs text-muted-foreground hover:bg-gray-50"
+                }
               >
-                New booking
-              </Button>
-            }
+                {tab.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="overflow-hidden rounded-xl border bg-white">
+        {data.items.length > 0 ? (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>预约名称</TableHead>
+                <TableHead>设备数</TableHead>
+                <TableHead>保管人</TableHead>
+                <TableHead>开始</TableHead>
+                <TableHead>结束</TableHead>
+                <TableHead>状态</TableHead>
+                <TableHead className="text-right">操作</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {data.items.map((booking) => {
+                const st = BOOKING_STATUS_LABELS[booking.status] ?? {
+                  label: booking.status,
+                  tone: "neutral" as const,
+                };
+                return (
+                  <TableRow key={booking.id}>
+                    <TableCell>
+                      <Link
+                        to={`/bookings/${booking.id}/overview`}
+                        className="font-medium text-gray-900 hover:text-primary"
+                      >
+                        {booking.name}
+                      </Link>
+                      <p className="max-w-xs truncate text-xs text-muted-foreground">
+                        {booking.description || "无备注"}
+                      </p>
+                    </TableCell>
+                    <TableCell>{booking._count?.bookingAssets ?? 0}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {getBookingCustodianName(booking as any)}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-muted-foreground">
+                      <DateS date={booking.from} includeTime />
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-muted-foreground">
+                      <DateS date={booking.to} includeTime />
+                    </TableCell>
+                    <TableCell>
+                      <StatusPill tone={st.tone}>{st.label}</StatusPill>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <PineappleButton asChild variant="ghost" size="sm">
+                        <Link to={`/bookings/${booking.id}/overview`}>详情</Link>
+                      </PineappleButton>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        ) : (
+          <EmptyState
+            title="还没有预约记录"
+            description="预约可以让团队提前锁定设备。创建第一条预约后，审核与借出流程即可开始。"
+            actionHref="/bookings/new"
+            actionLabel="创建第一条预约"
           />
-        </Header>
-      ) : null}
-      <ListContentWrapper className={className}>
-        <BookingFilters />
-
-        <List
-          bulkActions={
-            disableBulkActions ||
-            !roleAccess.policy.bookings.showBulkActions ? undefined : (
-              <BulkActionsDropdown />
-            )
-          }
-          customEmptyStateContent={{
-            title: "No bookings yet",
-            text: "Bookings let your team reserve assets for specific dates. Create a booking to schedule equipment checkouts and returns.",
-            newButtonRoute: "/bookings/new",
-            newButtonContent: "Create your first booking",
-          }}
-          ItemComponent={ListBookingsContent}
-          extraItemComponentProps={listItemProps}
-          headerChildren={
-            <>
-              <Th />
-              <Th>Assets</Th>
-              <Th>Description</Th>
-
-              <Th>From</Th>
-              <Th>To</Th>
-              <Th>Tags</Th>
-              <Th>Custodian</Th>
-              <Th>Created by</Th>
-              {/* Check-in/out icons and the ⋯ menu, see BookingQuickActions */}
-              <Th className="whitespace-nowrap text-right">Quick actions</Th>
-            </>
-          }
-          headerExtraContent={
-            <>
-              <ExportBookingsButton />
-            </>
-          }
+        )}
+        <Pagination
+          page={data.page}
+          totalPages={data.totalPages}
+          totalItems={data.totalItems}
+          basePath="/bookings"
         />
-      </ListContentWrapper>
-      <ContextualModal />
+      </div>
+      <Outlet />
     </div>
-  ) : (
-    <Outlet />
   );
 }
-
-export const ErrorBoundary = () => <ErrorContent />;
