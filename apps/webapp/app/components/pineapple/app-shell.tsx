@@ -36,6 +36,7 @@ import {
   SheetTrigger,
 } from "~/components/ui/sheet";
 import { cn } from "~/utils/cn";
+import { useLegacyI18n } from "./legacy-i18n";
 import {
   NAV_GROUPS,
   filterNavForRole,
@@ -343,6 +344,7 @@ export function PineappleShell({
   children,
 }: PineappleShellProps) {
   const role = useCurrentRole(roles);
+  useLegacyI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
