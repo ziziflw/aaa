@@ -75,7 +75,22 @@ export const SearchForm = ({ className }: { className?: string }) => {
     []
   );
 
-  const label = searchFieldLabel ? searchFieldLabel : `Search by ${singular}`;
+  const fallbackLabel =
+    singular === "booking"
+      ? "搜索预约"
+      : singular === "asset"
+        ? "搜索设备"
+        : singular === "category"
+          ? "搜索分类"
+          : singular === "location"
+            ? "搜索位置"
+            : "搜索";
+  const label = searchFieldLabel
+    ? searchFieldLabel
+        .replace(/^Search your bookings$/i, "搜索预约")
+        .replace(/^Search by booking$/i, "搜索预约")
+        .replace(/^Search by /i, "搜索")
+    : fallbackLabel;
 
   /**
    * Clears the search parameter and page parameter from the URL

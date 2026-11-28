@@ -59,6 +59,26 @@
 - 侧栏品牌改为 Noto `pineapple.svg`；favicon、认证页一致。
 - **仍存**：日历自定义标题“2026 November”仍为英文（月份兜底逻辑未生效，待查）；“Search by booking”占位符未翻译；团队/设置页仍有长英文说明句。
 
+## 遗留专项整改（本轮）
+
+### 预约日历
+
+- 根因：自定义标题 `TitleContainer` 的兜底走了 Shelf 的 locale-free 日期格式化；且 `datesSet` 未刷新标题。
+- 修复：`calendar.tsx` 内用 `Intl.DateTimeFormat("zh-CN", { timeZone })` 直接生成标题，`datesSet` 调用 `updateTitle`；`search-form.tsx` 的 `Search by ${singular}` 兜底改为中文并映射 loader 英文标签。
+- 结果：标题“2026年11月”、星期/按钮中文、搜索占位符“搜索预约”，无英文月份。
+
+### Sidebar
+
+- 直接复制 shadcn-admin v1.1.0 `src/components/ui/sidebar.tsx`（commit `fd9b761`）到 `app/components/ui/sidebar.tsx`，仅改写导入路径、移除 `"use client"`。
+- `_layout.tsx` 改用同一 `SidebarProvider`；`app-shell.tsx` 使用 `Sidebar collapsible="icon"`、`SidebarInset`、`SidebarTrigger`。
+- 实测 1920 视口：展开 main 1664px，折叠 1872px，再次展开 1664px；组标题/导航文字在 icon 模式隐藏。
+
+### 未完成
+
+- 未引入 i18next；英文残留仍靠显示层字典，团队/设置长说明句未全部覆盖。
+- 日历前后月份切换未做自动化验证（标题逻辑已接 `datesSet`）。
+- 四角色真实登录、TS2321、Lefthook 未在本轮解决。
+
 ## 仍未完成（不得标记第一轮完成）
 
 1. 预约详情、新建预约、审核、取消、预约日历仍为 Shelf 英文原页面（功能可用，视觉未统一）。

@@ -262,7 +262,10 @@ export default function Calendar() {
     title?: string;
     subtitle?: string;
   }>({
-    title: "",
+    title: new Intl.DateTimeFormat("zh-CN", {
+      month: "long",
+      year: "numeric",
+    }).format(new Date()),
     subtitle: isMd ? undefined : `${startingDay} - ${endingDay}`,
   });
 
@@ -283,11 +286,22 @@ export default function Calendar() {
 
   function updateTitle(viewType = calendarView) {
     const calendarApi = calendarRef.current?.getApi();
-    if (calendarApi) {
-      setCalendarHeader(
-        getCalendarTitleAndSubtitle({ viewType, calendarApi, prefs })
-      );
+    if (!calendarApi) return;
+    const current = calendarApi.getDate();
+    const timeZone =
+      prefs.timeZone && prefs.timeZone !== "local" ? prefs.timeZone : undefined;
+    const zh = (options: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat("zh-CN", { ...options, timeZone }).format(current);
+
+    let title = zh({ month: "long", year: "numeric" });
+    let subtitle = "";
+    if (viewType.endsWith("Week")) {
+      subtitle = zh({ month: "numeric", day: "numeric" });
+    } else if (viewType.endsWith("Day")) {
+      title = zh({ year: "numeric", month: "long", day: "numeric" });
+      subtitle = zh({ weekday: "long" });
     }
+    setCalendarHeader({ title, subtitle });
   }
 
   const handleWindowResize = () => {
@@ -427,6 +441,7 @@ export default function Calendar() {
                 const viewType = args.view.type;
 
                 updateViewClasses(calendarContainer, viewType);
+                updateTitle(viewType);
 
                 // Only update URL params after initial load
                 if (!isInitialLoad) {

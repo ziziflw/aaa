@@ -29,12 +29,13 @@ import {
 import { Input } from "~/components/ui/input";
 import { Separator } from "~/components/ui/separator";
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "~/components/ui/sheet";
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarInset,
+  SidebarTrigger,
+} from "~/components/ui/sidebar";
 import { cn } from "~/utils/cn";
 import { useLegacyI18n } from "./legacy-i18n";
 import {
@@ -92,7 +93,7 @@ function Brand() {
         height={36}
         className="size-9 shrink-0 object-contain"
       />
-      <span className="flex flex-col leading-tight">
+      <span className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
         <span className="text-base font-semibold tracking-wide text-foreground">
           菠萝
         </span>
@@ -139,7 +140,7 @@ function WorkspaceSwitcher({
             <span className="grid size-8 shrink-0 place-items-center rounded-md bg-orange-50 text-primary">
               <Building2 className="size-4" />
             </span>
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
               <span className="block truncate text-sm font-medium text-foreground">
                 {currentOrganization.name}
               </span>
@@ -192,7 +193,7 @@ function SidebarNav({
     <nav className="flex-1 space-y-5 overflow-y-auto px-2 py-3" id="navigation">
       {groups.map((group) => (
         <div key={group.title}>
-          <p className="px-2 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <p className="px-2 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground group-data-[collapsible=icon]:hidden">
             {group.title}
           </p>
           <ul className="space-y-0.5">
@@ -213,7 +214,7 @@ function SidebarNav({
                     )}
                   >
                     <item.icon className="size-4 shrink-0" />
-                    <span className="flex-1 truncate">{item.title}</span>
+                    <span className="flex-1 truncate group-data-[collapsible=icon]:hidden">{item.title}</span>
                     {showBadge ? (
                       <Badge className="h-5 min-w-5 rounded-full bg-primary px-1.5 text-[10px] text-white">
                         {pendingApprovalCount}
@@ -260,7 +261,7 @@ function UserMenu({
             {initials}
           </span>
           {!compact ? (
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
               <span className="block truncate text-sm font-medium">{name}</span>
               <span className="block truncate text-[11px] text-muted-foreground">
                 {ROLE_LABELS[role]}
@@ -299,7 +300,7 @@ function UserMenu({
   );
 }
 
-function SidebarContent({
+function SidebarBody({
   user,
   organizations,
   currentOrganization,
@@ -315,10 +316,10 @@ function SidebarContent({
   onNavigate?: () => void;
 }) {
   return (
-    <div className="flex h-full flex-col">
-      <div className="px-4 pb-3 pt-5">
+    <>
+      <SidebarHeader className="px-3 pb-2 pt-3">
         <Brand />
-      </div>
+      </SidebarHeader>
       <div className="px-3 pb-2">
         <WorkspaceSwitcher
           organizations={organizations}
@@ -326,16 +327,18 @@ function SidebarContent({
         />
       </div>
       <Separator />
-      <SidebarNav
-        role={role}
-        isPersonalWorkspace={currentOrganization.type === "PERSONAL"}
-        pendingApprovalCount={pendingApprovalCount}
-        onNavigate={onNavigate}
-      />
-      <div className="border-t p-3">
+      <SidebarContent>
+        <SidebarNav
+          role={role}
+          isPersonalWorkspace={currentOrganization.type === "PERSONAL"}
+          pendingApprovalCount={pendingApprovalCount}
+          onNavigate={onNavigate}
+        />
+      </SidebarContent>
+      <SidebarFooter className="border-t p-3">
         <UserMenu user={user} role={role} />
-      </div>
-    </div>
+      </SidebarFooter>
+    </>
   );
 }
 
@@ -349,52 +352,30 @@ export function PineappleShell({
 }: PineappleShellProps) {
   const role = useCurrentRole(roles);
   useLegacyI18n();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const title = pageTitleForPath(pathname);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
   return (
-    <div className="min-h-screen w-full min-w-0 flex-1 bg-gray-50 text-foreground">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r bg-white lg:block">
-        <SidebarContent
+    <>
+      <Sidebar collapsible="icon" className="border-r bg-white">
+        <SidebarBody
           user={user}
           organizations={organizations}
           currentOrganization={currentOrganization}
           role={role}
           pendingApprovalCount={pendingApprovalCount}
         />
-      </aside>
+      </Sidebar>
 
-      <div className="lg:pl-64">
+      <SidebarInset
+        id="main-content"
+        tabIndex={-1}
+        className="min-w-0 bg-gray-50"
+      >
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-white/95 px-4 backdrop-blur md:px-6">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden">
-                <Menu className="size-5" />
-                <span className="sr-only">打开菜单</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-72 p-0">
-              <SheetHeader className="sr-only">
-                <SheetTitle>菠萝导航</SheetTitle>
-              </SheetHeader>
-              <SidebarContent
-                user={user}
-                organizations={organizations}
-                currentOrganization={currentOrganization}
-                role={role}
-                pendingApprovalCount={pendingApprovalCount}
-                onNavigate={() => setMobileOpen(false)}
-              />
-            </SheetContent>
-          </Sheet>
-
+          <SidebarTrigger className="-ml-1" />
           <div className="hidden items-center gap-1.5 text-sm text-muted-foreground md:flex">
             <Link to="/home" className="transition hover:text-foreground">
               菠萝
@@ -434,15 +415,13 @@ export function PineappleShell({
           </div>
         </header>
 
-        <main
-          id="main-content"
-          tabIndex={-1}
+        <div
           className="mx-auto w-full min-w-0 p-4 md:p-6"
           key={pathname + search}
         >
           {children}
-        </main>
-      </div>
-    </div>
+        </div>
+      </SidebarInset>
+    </>
   );
 }

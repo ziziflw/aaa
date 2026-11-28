@@ -16,7 +16,7 @@ import { ErrorContent } from "~/components/errors";
 import FeedbackModal from "~/components/feedback/feedback-modal";
 import { AssetImportCard } from "~/components/layout/asset-import-card";
 import { NewVersionPrompt } from "~/components/layout/new-version-prompt";
-import { SidebarProvider } from "~/components/layout/sidebar/sidebar";
+import { SidebarProvider } from "~/components/ui/sidebar";
 import { SkipLinks } from "~/components/layout/skip-links";
 import { useCrisp } from "~/components/marketing/crisp";
 import { PineappleShell } from "~/components/pineapple/app-shell";

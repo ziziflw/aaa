@@ -374,33 +374,12 @@ export function getCalendarTitleAndSubtitle({
   prefs: ResolvedFormatPrefs;
 }) {
   const currentDate = calendarApi.getDate();
-  const monthYearRaw = formatDate(currentDate, prefs, {
-    month: "long",
-    year: "numeric",
-    localeOnly: true,
-  });
-  const MONTHS: Record<string, string> = {
-    January: "1月",
-    February: "2月",
-    March: "3月",
-    April: "4月",
-    May: "5月",
-    June: "6月",
-    July: "7月",
-    August: "8月",
-    September: "9月",
-    October: "10月",
-    November: "11月",
-    December: "12月",
-  };
-  let monthYear = monthYearRaw;
-  const monthFirst = monthYearRaw.match(/^([A-Za-z]+)\s+(\d{4})$/);
-  const yearFirst = monthYearRaw.match(/^(\d{4})\s+([A-Za-z]+)$/);
-  if (monthFirst && MONTHS[monthFirst[1]]) {
-    monthYear = `${monthFirst[2]}年${MONTHS[monthFirst[1]]}`;
-  } else if (yearFirst && MONTHS[yearFirst[2]]) {
-    monthYear = `${yearFirst[1]}年${MONTHS[yearFirst[2]]}`;
-  }
+  const fmt = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("zh-CN", {
+      ...options,
+      timeZone: prefs.timeZone,
+    }).format(currentDate);
+  const monthYear = fmt({ month: "long", year: "numeric" });
   let title = monthYear;
   let subtitle = "";
 
