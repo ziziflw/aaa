@@ -1,5 +1,6 @@
 import { useState, useRef, useMemo } from "react";
 import dayGridPlugin from "@fullcalendar/daygrid";
+import zhCnLocale from "@fullcalendar/core/locales/zh-cn";
 import listPlugin from "@fullcalendar/list";
 // Named-timezone support for FullCalendar. v6 only understands "local"/"UTC"
 // out of the box; a named IANA `timeZone` (e.g. "Asia/Tokyo") silently falls
@@ -382,6 +383,7 @@ export default function Calendar() {
               plugins={[dayGridPlugin, listPlugin, timeGridPlugin, luxonPlugin]}
               initialView={calendarView}
               initialDate={initialDate}
+              locale={zhCnLocale}
               expandRows={true}
               height="auto"
               // Week start, display timezone, and 12/24h clock all follow the

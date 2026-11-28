@@ -36,6 +36,29 @@
 
 已验证页面：预约详情、新建预约、扫码借还、团队成员、报表、设备详情。
 
+## 布局宽度修复（本轮）
+
+**根因**：`SidebarProvider` 生成 `display:flex` 的 `group/sidebar-wrapper`；PineappleShell 根节点作为 flex item 没有 `flex-1`，被压缩为内容宽度。1920 视口下 `#main-content` 实测仅 582px。
+
+**修复**：
+- `app-shell.tsx` 根节点增加 `w-full min-w-0 flex-1`。
+- 移除 `main` 的 `max-w-[1440px]`，改为全宽 `p-4 md:p-6`。
+
+**实测**（Playwright，无横向滚动）：
+
+| 视口 | main 宽度 | 设备表宽度 |
+| --- | --- | --- |
+| 1280 | 1024 | 974 |
+| 1366 | 1110 | 1060 |
+| 1920 | 1664 | 1614 |
+| 2560 | 2304 | 2254 |
+
+## 日历与品牌
+
+- FullCalendar 注册 `zh-cn` locale，星期/按钮已中文。
+- 侧栏品牌改为 Noto `pineapple.svg`；favicon、认证页一致。
+- **仍存**：日历自定义标题“2026 November”仍为英文（月份兜底逻辑未生效，待查）；“Search by booking”占位符未翻译；团队/设置页仍有长英文说明句。
+
 ## 仍未完成（不得标记第一轮完成）
 
 1. 预约详情、新建预约、审核、取消、预约日历仍为 Shelf 英文原页面（功能可用，视觉未统一）。

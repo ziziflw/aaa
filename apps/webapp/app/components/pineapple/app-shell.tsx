@@ -85,9 +85,13 @@ function isItemActive(pathname: string, href: string) {
 function Brand() {
   return (
     <Link to="/home" className="flex items-center gap-2.5 px-2">
-      <span className="grid size-9 place-items-center rounded-xl bg-primary text-base font-bold text-white shadow-sm">
-        菠
-      </span>
+      <img
+        src="/static/images/pineapple.svg"
+        alt="菠萝"
+        width={36}
+        height={36}
+        className="size-9 shrink-0 object-contain"
+      />
       <span className="flex flex-col leading-tight">
         <span className="text-base font-semibold tracking-wide text-foreground">
           菠萝
@@ -356,7 +360,7 @@ export function PineappleShell({
   }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-foreground">
+    <div className="min-h-screen w-full min-w-0 flex-1 bg-gray-50 text-foreground">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r bg-white lg:block">
         <SidebarContent
           user={user}
@@ -433,7 +437,7 @@ export function PineappleShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1440px] p-4 md:p-6"
+          className="mx-auto w-full min-w-0 p-4 md:p-6"
           key={pathname + search}
         >
           {children}

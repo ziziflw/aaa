@@ -360,7 +360,7 @@ export function handleEventClick(info: EventClickArg) {
  * Build the calendar header title + subtitle for the current view, formatting
  * every visible date through the user's resolved prefs (absolute).
  *
- * @param viewType - FullCalendar view name (…Week / …Day / month)
+ * @param viewType - FullCalendar view name (鈥eek / 鈥ay / month)
  * @param calendarApi - The CalendarApi instance to read the current date from
  * @param prefs - Resolved user format prefs
  */
@@ -374,12 +374,33 @@ export function getCalendarTitleAndSubtitle({
   prefs: ResolvedFormatPrefs;
 }) {
   const currentDate = calendarApi.getDate();
-  const monthYear = formatDate(currentDate, prefs, {
+  const monthYearRaw = formatDate(currentDate, prefs, {
     month: "long",
     year: "numeric",
     localeOnly: true,
   });
-
+  const MONTHS: Record<string, string> = {
+    January: "1月",
+    February: "2月",
+    March: "3月",
+    April: "4月",
+    May: "5月",
+    June: "6月",
+    July: "7月",
+    August: "8月",
+    September: "9月",
+    October: "10月",
+    November: "11月",
+    December: "12月",
+  };
+  let monthYear = monthYearRaw;
+  const monthFirst = monthYearRaw.match(/^([A-Za-z]+)\s+(\d{4})$/);
+  const yearFirst = monthYearRaw.match(/^(\d{4})\s+([A-Za-z]+)$/);
+  if (monthFirst && MONTHS[monthFirst[1]]) {
+    monthYear = `${monthFirst[2]}年${MONTHS[monthFirst[1]]}`;
+  } else if (yearFirst && MONTHS[yearFirst[2]]) {
+    monthYear = `${yearFirst[1]}年${MONTHS[yearFirst[2]]}`;
+  }
   let title = monthYear;
   let subtitle = "";
 
@@ -440,3 +461,4 @@ export const scrollToNow = () => {
     }
   }, 500);
 };
+
