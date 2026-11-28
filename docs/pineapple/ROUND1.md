@@ -79,6 +79,31 @@
 - 日历前后月份切换未做自动化验证（标题逻辑已接 `datesSet`）。
 - 四角色真实登录、TS2321、Lefthook 未在本轮解决。
 
+## 页面巡检修复（本轮）
+
+### /me/assets 运行异常
+
+- **根因**：`asset-index-pagination.tsx` 仍从旧 Shelf `components/layout/sidebar/sidebar` 引入 `useSidebar`；布局切换到 shadcn `ui/sidebar` 的 Provider 后抛 `useSidebar must be used within a SidebarProvider`，导致所有使用资产分页的页面（含 `/me/assets`）进入全局错误边界。
+- **修复**：改为 `~/components/ui/sidebar`。
+- **验证**：`/me/assets` 200、无 pageerror、显示“我的设备”，空状态正常。
+
+### 错误页
+
+- 404 页面 `routes/$.tsx` 改为中文 + 菠萝 SVG：页面不存在 / 返回首页。
+- `ErrorContent` 的标题、默认消息、返回首页、重新加载、报告问题改为中文；`Not allowed` → 没有权限，`Not found` → 页面不存在。
+- 验证：随机不存在 URL 显示“页面不存在 / 你访问的页面可能已移动、删除，或链接地址有误 / 返回首页”。
+
+### 新增设备页
+
+- 显示层词典补充：未命名设备、基本信息、管理方式、单件管理、按数量管理、设备编号、图片上传说明、选择文件、未选择文件、设备型号等。
+- 验证：`/assets/new` 中 `Basic fields / Tracking method / Individually tracked / Untitled Asset` 均为中文。
+
+### 仍未完成
+
+- 尚未完成全量页面清单与四角色自动化巡检；Admin/Manager 账号未建。
+- 团队/设置长说明句、其他深层弹窗仍有英文。
+- 四角色权限、25 项功能闭环、TS2321、Lefthook 仍未解决。
+
 ## 仍未完成（不得标记第一轮完成）
 
 1. 预约详情、新建预约、审核、取消、预约日历仍为 Shelf 英文原页面（功能可用，视觉未统一）。

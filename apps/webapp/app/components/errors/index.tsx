@@ -79,7 +79,7 @@ function TraceIdLine({ traceId }: { traceId?: string }) {
 function BackHomeButton() {
   return (
     <Button to="/" variant="secondary" icon="home">
-      Back to home
+      返回首页
     </Button>
   );
 }
@@ -183,9 +183,9 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
   // fallback is applied — the not-found screen falls back to "Not found",
   // the generic screen falls back to "Oops, something went wrong".
   let rawTitle: string | undefined;
-  let title = "Oops, something went wrong";
+  let title = "出错了";
   let message =
-    "There was an unexpected error. Please refresh to try again. If the issues persists, please contact support.";
+    "发生了意外错误，请刷新重试；如果问题持续出现，请联系管理员。";
   let traceId: string | undefined;
   let errorLabel: string | undefined;
   let errorStatus: string | undefined;
@@ -199,7 +199,12 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
   if (isRouteError(response)) {
     message = response.data.error.message;
     rawTitle = response.data.error.title;
-    title = rawTitle || "Oops, something went wrong";
+    title =
+      rawTitle === "Not allowed"
+        ? "没有权限"
+        : rawTitle === "Not found"
+          ? "页面不存在"
+          : rawTitle || "出错了";
     traceId = response.data.error.traceId;
     errorLabel = response.data.error.label;
   }
@@ -401,7 +406,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
           <>
             <BackHomeButton />
             <Button to={loc.pathname} reloadDocument>
-              Reload page
+              重新加载
             </Button>
             {user && !reportBroken ? (
               <Button
@@ -409,7 +414,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
                 variant="secondary"
                 onClick={() => setReportOpen(true)}
               >
-                Report this issue
+                报告问题
               </Button>
             ) : null}
           </>

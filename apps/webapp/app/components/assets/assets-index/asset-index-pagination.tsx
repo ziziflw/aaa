@@ -1,6 +1,6 @@
 import { useFetcher } from "react-router";
 import { ChevronRight } from "~/components/icons/library";
-import { useSidebar } from "~/components/layout/sidebar/sidebar";
+import { useSidebar } from "~/components/ui/sidebar";
 
 import When from "~/components/when/when";
 import { useAssetIndexViewState } from "~/hooks/use-asset-index-view-state";
