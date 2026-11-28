@@ -475,7 +475,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export const meta: MetaFunction<typeof loader> = () => [
-  { title: appendToMetaTitle("Home") },
+  { title: appendToMetaTitle("总览") },
 ];
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];

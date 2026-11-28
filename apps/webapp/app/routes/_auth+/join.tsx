@@ -57,8 +57,8 @@ import { validateNonSSOSignup } from "~/utils/sso.server";
 import { passwordSchema } from "~/utils/zod";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
-  const title = "Create an account";
-  const subHeading = "Start your journey with Shelf";
+  const title = "创建账户";
+  const subHeading = "开始使用菠萝管理共享设备。";
 
   try {
     assertSignupEnabled();
@@ -210,7 +210,7 @@ export default function Join() {
             <Input
               ref={emailInputRef}
               data-test-id="email"
-              label="Email address"
+              label="邮箱"
               placeholder="zaans@huisje.com"
               required
               name={zo.fields.email()}
@@ -223,7 +223,7 @@ export default function Join() {
           </div>
 
           <PasswordInput
-            label="Password"
+            label="密码"
             placeholder="**********"
             required
             data-test-id="password"
@@ -237,7 +237,7 @@ export default function Join() {
             }
           />
           <PasswordInput
-            label="Confirm Password"
+            label="确认密码"
             placeholder="**********"
             required
             data-test-id="confirmPassword"
@@ -264,7 +264,7 @@ export default function Join() {
             disabled={disabled}
             width="full"
           >
-            Get Started
+            注册
           </Button>
         </Form>
         <div className="mt-6">
@@ -274,7 +274,7 @@ export default function Join() {
             </div>
             <div className="relative flex justify-center text-sm">
               <span className="bg-white px-2 text-gray-500">
-                {"Or use a One Time Password"}
+                {"或使用邮箱验证码"}
               </span>
             </div>
           </div>
@@ -284,7 +284,7 @@ export default function Join() {
         </div>
         <div className="flex items-center justify-center pt-5">
           <div className="text-center text-sm text-gray-500">
-            {"Already have an account? "}
+            {"已有账户？"}
             <Button
               variant="link"
               to={{
@@ -292,7 +292,7 @@ export default function Join() {
                 search: searchParams.toString(),
               }}
             >
-              Log in
+              登录
             </Button>
           </div>
         </div>

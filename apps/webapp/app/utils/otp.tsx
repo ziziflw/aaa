@@ -14,63 +14,51 @@ export type OtpPageData = Record<
   }
 >;
 
-/** The resend notice for modes where a code always goes out. */
-const CODE_RESENT = "Email sent successfully. Please check your inbox.";
-
-/**
- * The resend notice for modes whose send answers the same for every address,
- * so it cannot claim a code went out.
- */
+const CODE_RESENT = "验证码已发送，请查收邮箱。";
 const CODE_MAYBE_RESENT =
-  "If this address can receive a code, a new one is on its way. Please check your inbox.";
+  "如果该邮箱可以接收验证码，新的验证码已发出，请查收邮箱。";
 
 export const OTP_PAGE_MAP: OtpPageData = {
   login: {
-    title: "Fill your code",
-    // The send answers the same for every address, so this cannot claim a
-    // code went out: an address with no account here, or one that must use
-    // SSO, is sent nothing.
+    title: "输入验证码",
     SubHeading: ({ email }) => (
       <SubHeading className="-mt-4 text-center">
-        If <span className="font-bold text-gray-900">{email}</span> can sign in
-        with a code, we have sent one to it. Fill the code below to log in.
+        如果 <span className="font-bold text-gray-900">{email}</span>{" "}
+        可以登录，我们已经发送了验证码。请输入下方验证码完成登录。
       </SubHeading>
     ),
-    buttonTitle: "Log In",
+    buttonTitle: "登录",
     resentMessage: CODE_MAYBE_RESENT,
   },
   signup: {
-    title: "Create an account",
+    title: "创建账户",
     SubHeading: () => (
       <SubHeading className="-mt-4 text-center">
-        Start your journey with Shelf.
+        开始使用菠萝管理共享设备。
       </SubHeading>
     ),
-    buttonTitle: "Create Account",
+    buttonTitle: "创建账户",
     resentMessage: CODE_RESENT,
   },
   confirm_signup: {
-    title: "Confirm your email",
+    title: "验证邮箱",
     SubHeading: ({ email }) => (
       <SubHeading className="-mt-4 text-center">
-        We have sent a code to{" "}
-        <span className="font-bold text-gray-900">{email}</span>. Fill the code
-        below to confirm you email.
+        我们已向 <span className="font-bold text-gray-900">{email}</span>{" "}
+        发送验证码。请输入下方验证码完成邮箱验证。
       </SubHeading>
     ),
-    buttonTitle: "Confirm",
+    buttonTitle: "确认",
     resentMessage: CODE_RESENT,
   },
 };
 
 export const DEFAULT_PAGE_DATA: OtpPageData["login"] = {
-  title: "One Time Password",
-  buttonTitle: "Continue",
+  title: "邮箱验证码",
+  buttonTitle: "继续",
   resentMessage: CODE_MAYBE_RESENT,
   SubHeading: () => (
-    <SubHeading className="-mt-4 text-center">
-      Please confirm your OTP to continue
-    </SubHeading>
+    <SubHeading className="-mt-4 text-center">请输入验证码以继续</SubHeading>
   ),
 };
 

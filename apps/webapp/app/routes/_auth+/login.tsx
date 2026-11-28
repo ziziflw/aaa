@@ -6,10 +6,14 @@ import type {
 import {
   data,
   redirect,
+  Link,
   useActionData,
   useLoaderData,
   useNavigation,
 } from "react-router";
+import { Label } from "~/components/ui/label";
+import { Input as UiInput } from "~/components/ui/input";
+import { Button as UiButton } from "~/components/ui/button";
 
 import { useZorm } from "react-zorm";
 import { z } from "zod";
@@ -53,8 +57,8 @@ import {
 import { validEmail } from "~/utils/misc";
 
 export function loader({ context }: LoaderFunctionArgs) {
-  const title = "Log in";
-  const subHeading = "Welcome back! Enter your details below to log in.";
+  const title = "登录";
+  const subHeading = "欢迎回来，请输入账号信息登录。";
   const { disableSignup, disableSSO } = config;
 
   if (context.isAuthenticated) {
@@ -204,152 +208,142 @@ export default function IndexLoginForm() {
   const redirectTo = searchParams.get("redirectTo") ?? undefined;
   const acceptedInvite = searchParams.get("acceptedInvite");
   const passwordReset = searchParams.get("password_reset");
-  /** Set by the app layout when it ends a session whose address must use SSO. */
   const ssoRequired = searchParams.get("sso_required");
-  /**
-   * Set by the auth middleware when it ends a member's session: an admin
-   * logged them out, or the session expired or was revoked.
-   */
   const loggedOut = searchParams.get("logged_out");
   const data = useActionData<typeof action>();
   const ssoDomainHint = Boolean(
     data && "ssoDomainHint" in data && data.ssoDomainHint
   );
-
   const navigation = useNavigation();
   const disabled = isFormProcessing(navigation.state);
-
-  /** Focus the email field on mount (intentional first-field focus on auth pages). */
   const emailInputRef = useAutoFocus<HTMLInputElement>();
 
+  const feedback = [
+    acceptedInvite
+      ? "已接受工作空间邀请，请登录查看新的工作空间。"
+      : null,
+    passwordReset ? "密码已重置，请使用新密码登录。" : null,
+    ssoRequired ? "该邮箱使用单点登录，请改用 SSO 登录。" : null,
+    loggedOut && !ssoRequired ? "你已退出登录，请重新登录。" : null,
+  ].filter(Boolean) as string[];
+
   return (
-    <div className="w-full max-w-md">
-      {acceptedInvite ? (
-        <div className="mb-8 text-center text-success-600">
-          Successfully accepted workspace invite. Please login to see your new
-          workspace.
-        </div>
-      ) : null}
+    <div className="w-full">
+      {feedback.map((message) => (
+        <p
+          key={message}
+          role="status"
+          className="mb-4 rounded-md bg-orange-50 px-3 py-2 text-sm text-orange-700"
+        >
+          {message}
+        </p>
+      ))}
 
-      {passwordReset ? (
-        <div className="mb-8 text-center text-success-600">
-          You have successfully reset your password. You can now use your new
-          password to login.
-        </div>
-      ) : null}
-
-      {ssoRequired ? (
-        <div role="alert" className="mb-8 text-center text-error-600">
-          This email address signs in with single sign-on. Please use Login with
-          SSO.
-        </div>
-      ) : null}
-
-      {loggedOut && !ssoRequired ? (
-        <div role="status" className="mb-8 text-center text-warning-700">
-          You have been logged out. Please log back in again.
-        </div>
-      ) : null}
-      <Form ref={zo.ref} method="post" replace className="flex flex-col gap-5">
-        <div>
-          <Input
+      <Form ref={zo.ref} method="post" replace className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="login-email">邮箱</Label>
+          <UiInput
             ref={emailInputRef}
+            id="login-email"
             data-test-id="email"
-            label="Email address"
-            placeholder="zaans@huisje.com"
-            required
             name={zo.fields.email()}
             type="email"
             autoComplete="username"
+            placeholder="you@example.com"
+            required
             disabled={disabled}
-            inputClassName="w-full"
-            error={zo.errors.email()?.message || data?.error.message}
           />
+          {zo.errors.email()?.message || data?.error.message ? (
+            <p className="text-xs text-red-600">
+              {zo.errors.email()?.message || data?.error.message}
+            </p>
+          ) : null}
         </div>
-        <PasswordInput
-          label="Password"
-          placeholder="**********"
-          data-test-id="password"
-          name={zo.fields.password()}
-          autoComplete="current-password"
-          disabled={disabled}
-          inputClassName="w-full"
-          error={zo.errors.password()?.message || data?.error.message}
-        />
-        <input type="hidden" name={zo.fields.redirectTo()} value={redirectTo} />
-        {ssoDomainHint ? (
-          <p role="status" className="text-sm text-gray-600">
-            If your organization uses single sign-on, use{" "}
-            <Button variant="link" to="/sso-login">
-              Login with SSO
-            </Button>
-            .
-          </p>
-        ) : null}
-        <Button
-          className="text-center"
-          type="submit"
-          data-test-id="login"
-          disabled={disabled}
-        >
-          Log In
-        </Button>
-        <div className="flex flex-col items-center justify-center">
-          <div className="text-center text-sm text-gray-500">
-            Don't remember your password?{" "}
-            <Button
-              variant="link"
+
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="login-password">密码</Label>
+            <Link
               to={{
                 pathname: "/forgot-password",
                 search: searchParams.toString(),
               }}
+              className="text-xs font-medium text-primary hover:underline"
             >
-              Reset password
-            </Button>
+              忘记密码？
+            </Link>
           </div>
+          <UiInput
+            id="login-password"
+            data-test-id="password"
+            name={zo.fields.password()}
+            type="password"
+            autoComplete="current-password"
+            placeholder="请输入密码"
+            disabled={disabled}
+          />
+          {zo.errors.password()?.message ? (
+            <p className="text-xs text-red-600">
+              {zo.errors.password()?.message}
+            </p>
+          ) : null}
         </div>
-      </Form>
-      {!disableSSO && (
-        <div className="mt-6 text-center">
-          <Button variant="link" to="/sso-login">
-            Login with SSO
-          </Button>
-        </div>
-      )}
 
-      <div className="mt-6">
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="bg-white px-2 text-gray-500">
-              Or use a{" "}
-              <strong title="One Time Password (OTP) is the most secure way to login. We will send you a code to your email.">
-                One Time Password
-              </strong>
-            </span>
-          </div>
+        <input type="hidden" name={zo.fields.redirectTo()} value={redirectTo} />
+
+        {ssoDomainHint ? (
+          <p className="rounded-md bg-gray-50 px-3 py-2 text-xs text-gray-600">
+            若你的组织使用单点登录，请使用{" "}
+            <Link to="/sso-login" className="text-primary underline">
+              SSO 登录
+            </Link>
+            。
+          </p>
+        ) : null}
+
+        <UiButton
+          className="w-full"
+          type="submit"
+          data-test-id="login"
+          disabled={disabled}
+        >
+          {disabled ? "登录中…" : "登录"}
+        </UiButton>
+      </Form>
+
+      <div className="relative my-5">
+        <div className="absolute inset-0 flex items-center">
+          <span className="w-full border-t" />
         </div>
-        <div className="mt-6">
-          <ContinueWithEmailForm mode="login" />
+        <div className="relative flex justify-center text-xs">
+          <span className="bg-card px-2 text-muted-foreground">
+            或使用邮箱验证码
+          </span>
         </div>
-        {disableSignup ? null : (
-          <div className="mt-6 text-center text-sm text-gray-500">
-            Don't have an account?{" "}
-            <Button
-              variant="link"
-              data-test-id="signupButton"
-              to={{
-                pathname: "/join",
-                search: searchParams.toString(),
-              }}
-            >
-              Sign up
-            </Button>
-          </div>
-        )}
       </div>
+
+      <ContinueWithEmailForm mode="login" />
+
+      {!disableSSO ? (
+        <p className="mt-4 text-center text-sm text-muted-foreground">
+          <Link to="/sso-login" className="text-primary hover:underline">
+            使用单点登录（SSO）
+          </Link>
+        </p>
+      ) : null}
+
+      {disableSignup ? null : (
+        <p className="mt-4 text-center text-sm text-muted-foreground">
+          还没有账户？{" "}
+          <Link
+            to={{ pathname: "/join", search: searchParams.toString() }}
+            data-test-id="signupButton"
+            className="font-medium text-primary hover:underline"
+          >
+            注册
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

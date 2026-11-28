@@ -71,7 +71,7 @@ export const handle = {
 export const links: LinksFunction = () => [
   { rel: "manifest", href: "/static/manifest.json" },
   { rel: "apple-touch-icon", href: config.faviconPath },
-  { rel: "icon", href: config.faviconPath },
+  { rel: "icon", href: config.faviconPath, type: "image/svg+xml" },
   ...splashScreenLinks,
   { rel: "stylesheet", href: styles },
   { rel: "stylesheet", href: fontsStylesheetUrl },
@@ -83,7 +83,7 @@ export const links: LinksFunction = () => [
 
 export const meta: MetaFunction = () => [
   {
-    title: "shelf.nu",
+    title: "菠萝 · 共享设备预约与借还",
   },
 ];
 

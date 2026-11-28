@@ -1,3 +1,3 @@
-/** Small helper that appends `shelf.nu` to the current route meta title */
+/** 菠萝：在浏览器标题后统一追加品牌名 */
 export const appendToMetaTitle = (title: string | null | undefined) =>
-  `${title ? title : "Not found"} | shelf.nu`;
+  `${title ? title : "未找到页面"} | 菠萝`;

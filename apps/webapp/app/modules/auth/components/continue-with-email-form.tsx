@@ -30,22 +30,20 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
 
   const isLoading = state === "submitting" || state === "loading";
   const buttontext =
-    mode === "login" ? "Continue with OTP" : "Sign up with OTP";
-  const buttonLabel = isLoading
-    ? "Sending you a one time password..."
-    : buttontext;
+    mode === "login" ? "使用邮箱验证码登录" : "使用邮箱验证码注册";
+  const buttonLabel = isLoading ? "正在发送验证码…" : buttontext;
 
   return (
     <sendOTP.Form method="post" action="/send-otp" ref={zo.ref}>
       <input type="hidden" name="mode" value={mode} />
       <Input
-        label="Email"
+        label="邮箱"
         hideLabel={true}
         type="email"
         name="email"
         id="email"
         inputClassName="w-full"
-        placeholder="zaans@huisje.com"
+        placeholder="you@example.com"
         disabled={isLoading}
         error={zo.errors.email()?.message || ""}
       />
@@ -59,7 +57,7 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
         variant="secondary"
         className="mt-3"
         data-test-id="continueWithOtpButton"
-        title="One Time Password (OTP) is the most secure way to login. We will send you a code to your email."
+        title="验证码将发送到你的邮箱"
       >
         {buttonLabel}
       </Button>

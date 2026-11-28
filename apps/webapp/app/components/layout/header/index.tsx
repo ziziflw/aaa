@@ -70,31 +70,16 @@ export default function Header({
   const header = data?.header;
 
   return header ? (
-    <header className={tw("-mx-4 bg-white", classNames)}>
-      {!hideBreadcrumbs && (
-        <>
-          <div className="flex w-full items-center justify-between border-b border-gray-200 px-4 py-2 md:min-h-[67px] md:py-3">
-            <Breadcrumbs />
-            <div className="hidden items-center gap-3 md:flex">
-              <CommandPaletteButton className="w-auto md:w-auto" />
-              {children ? (
-                <div className="flex shrink-0 items-center gap-3">
-                  {children}
-                </div>
-              ) : null}
-            </div>
+    <header className={tw("bg-white", classNames)}>
+      {children ? (
+        <div className="flex w-full items-center justify-end gap-3 border-b border-gray-100 px-1 py-2">
+          <div className="header-buttons flex flex-wrap items-center gap-2">
+            {children}
           </div>
-          {children && (
-            <div className="flex w-full items-center justify-between border-b border-gray-200 px-4 py-2 md:hidden">
-              <div className="header-buttons flex flex-1 shrink-0 gap-3">
-                {children}
-              </div>
-            </div>
-          )}
-        </>
-      )}
-      {!hidePageDescription && (
-        <div className="relative flex items-center border-b border-gray-200 px-4 py-3">
+        </div>
+      ) : null}
+      {!hidePageDescription && title ? (
+        <div className="relative flex items-center px-1 py-3">
           {slots?.["left-of-title"] ? (
             <div className="relative">{slots["left-of-title"]}</div>
           ) : null}
@@ -103,28 +88,18 @@ export default function Header({
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {preHeading}
               </div>
-            ) : (
-              header?.preHeading && (
-                <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  {header.preHeading}
-                </div>
-              )
-            )}
+            ) : null}
             <div className="flex items-center gap-2">
               <Heading as="h2" className="break-all text-xl font-semibold">
-                {title || translateTitle(header?.title ?? "")}
+                {title}
               </Heading>
               {slots?.["append-to-title"] || null}
             </div>
-            {subHeading ? (
-              <SubHeading>{subHeading}</SubHeading>
-            ) : (
-              header?.subHeading && <SubHeading>{header.subHeading}</SubHeading>
-            )}
+            {subHeading ? <SubHeading>{subHeading}</SubHeading> : null}
           </div>
           {slots?.["right-of-title"] || null}
         </div>
-      )}
+      ) : null}
     </header>
   ) : null;
 }
