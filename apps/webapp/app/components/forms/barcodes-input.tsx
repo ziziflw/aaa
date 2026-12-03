@@ -242,7 +242,7 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
     return (
       <div className={tw("w-full", className)} style={style}>
         <div className=" border-t py-5 md:hidden">
-          <h2 className="mb-1 text-[18px] font-semibold">Barcodes</h2>
+          <h2 className="mb-1 text-[18px] font-semibold">条码</h2>
         </div>
         {barcodes.map((barcode, i) => {
           // Show server errors first (unless cleared), then client-side validation errors
@@ -390,7 +390,7 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
             ]);
           }}
         >
-          {barcodes.length === 0 ? "Add barcode" : "Add another barcode"}
+          {barcodes.length === 0 ? "添加条码" : "再添加一个 barcode"}
         </Button>
       </div>
     );

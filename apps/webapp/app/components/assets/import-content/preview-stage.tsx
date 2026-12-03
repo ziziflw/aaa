@@ -191,32 +191,28 @@ export function PreviewStage({
   return (
     <div className="mt-4 w-full">
       <h4 ref={headingRef} tabIndex={-1} className="mb-2">
-        {preview.fileName ? `Preview of ${preview.fileName}` : "Import preview"}
+        {preview.fileName ? `预览 ${preview.fileName}` : "导入预览"}
       </h4>
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <SummaryPill count={totalRows} label="assets" color="blue" />
-        <SummaryPill
-          count={counts.withImage}
-          label="with images"
-          color="gray"
-        />
+        <SummaryPill count={totalRows} label="台设备" color="blue" />
+        <SummaryPill count={counts.withImage} label="含图片" color="gray" />
         <SummaryPill
           count={counts.withCustodian}
-          label="with custodian"
+          label="含保管人"
           color="gray"
         />
-        <SummaryPill count={counts.inKit} label="in kits" color="gray" />
+        <SummaryPill count={counts.inKit} label="属于套件" color="gray" />
       </div>
 
       <NewEntitiesNotice
         entities={[
-          { label: "New categories", names: newEntities.categories },
-          { label: "New locations", names: newEntities.locations },
-          { label: "New tags", names: newEntities.tags },
-          { label: "New kits", names: newEntities.kits },
-          { label: "New custodians", names: newEntities.custodians },
-          { label: "New custom fields", names: newEntities.customFields },
-          { label: "New asset models", names: newEntities.assetModels },
+          { label: "新分类", names: newEntities.categories },
+          { label: "新位置", names: newEntities.locations },
+          { label: "新标签", names: newEntities.tags },
+          { label: "新套件", names: newEntities.kits },
+          { label: "新保管人", names: newEntities.custodians },
+          { label: "新自定义字段", names: newEntities.customFields },
+          { label: "新设备型号", names: newEntities.assetModels },
         ]}
       />
 
@@ -224,12 +220,10 @@ export function PreviewStage({
         <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 p-4">
           <p className="mb-2 font-medium text-amber-800">
             <AlertIcon className="inline-block size-4" /> {totalValueWarnings}{" "}
-            barcode {totalValueWarnings === 1 ? "value" : "values"} may not
-            match {totalValueWarnings === 1 ? "its label" : "their labels"}
+            个条码值可能与标签不一致
           </p>
           <p className="text-sm text-amber-700">
-            Scanning matches the exact text a QR code encodes. You can import
-            anyway, or fix the file and upload it again.
+            扫码会精确匹配二维码中的文本。你可以继续导入，或修正文件后重新上传。
           </p>
           <ImportRowErrorsTable
             rowErrors={valueWarnings}
@@ -247,21 +241,21 @@ export function PreviewStage({
           dispatchMoreRows({ type: "request", importId, offset: rows.length })
         }
         isLoadingMore={requestedOffset !== null}
-        caption={`${formatAssetCount(totalRows)} will be created`}
+        caption={`将创建 ${formatAssetCount(totalRows)}`}
         legend={[
           ...(hasNewCells
             ? [
                 {
                   tone: "new" as const,
-                  label: "New: will be created on import",
+                  label: "新建：导入时创建",
                 },
               ]
             : []),
           ...(totalValueWarnings > 0
-            ? [{ tone: "warning" as const, label: "Check this value" }]
+            ? [{ tone: "warning" as const, label: "请检查该值" }]
             : []),
         ]}
-        ariaLabel="Import preview"
+        ariaLabel="导入预览"
       />
       {moreRows.error ? (
         <p role="alert" className="-mt-2 mb-4 text-sm text-error-600">
@@ -271,10 +265,10 @@ export function PreviewStage({
 
       <div className="my-4 flex flex-wrap items-center gap-3">
         <ConfirmImportDialog
-          triggerLabel={`Import ${formatAssetCount(totalRows)}`}
-          title="Confirm asset import"
-          description="The import runs in the background. You can leave this page; we will email you when it finishes."
-          confirmLabel={isConfirming ? "Starting..." : "Import"}
+          triggerLabel={`导入 ${formatAssetCount(totalRows)}`}
+          title="确认导入设备"
+          description="导入将在后台运行。你可以离开此页面，完成后我们会发送邮件通知。"
+          confirmLabel={isConfirming ? "正在启动…" : "导入"}
           isSubmitting={isConfirming}
           errorDetails={
             confirmError ? <ImportErrorDetails error={confirmError} /> : null
@@ -290,7 +284,7 @@ export function PreviewStage({
           }}
         />
         <Button type="button" variant="secondary" onClick={onReset}>
-          Choose a different file
+          选择其他文件
         </Button>
       </div>
     </div>

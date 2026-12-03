@@ -132,11 +132,11 @@ export const UserNotes = ({
               alt="Graphic for no notes"
               className="mb-6 w-[172px]"
             />
-            <h4>No Notes</h4>
+            <h4>暂无备注</h4>
             <p>
-              This user has no admin notes
+              该用户在当前工作空间
               <br />
-              in this workspace.
+              没有管理员备注。
             </p>
           </div>
         </div>

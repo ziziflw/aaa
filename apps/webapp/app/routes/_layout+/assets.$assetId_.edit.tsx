@@ -12,8 +12,8 @@ import { z } from "zod";
 import { dynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { AssetForm, NewAssetFormSchema } from "~/components/assets/form";
 
-import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
+import ContentSection from "~/components/pineapple/layout/content-section";
 import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
 import {
@@ -409,15 +409,11 @@ export default function AssetEditPage() {
   );
 
   return (
-    <div className="relative">
-      <Header
-        title={
-          <Button to={`/assets/${asset.id}`} variant={"inherit"}>
-            {title !== "" ? title : asset.title}
-          </Button>
-        }
-      />
-      <div className=" items-top flex justify-between">
+    <ContentSection
+      title="编辑设备"
+      desc="更新设备信息、图片、分类与自定义字段。"
+    >
+      <div className="items-top flex justify-between">
         <AssetForm
           key={asset.id}
           id={asset.id}
@@ -446,6 +442,6 @@ export default function AssetEditPage() {
           referer={referer}
         />
       </div>
-    </div>
+    </ContentSection>
   );
 }

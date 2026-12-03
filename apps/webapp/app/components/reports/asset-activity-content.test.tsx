@@ -49,7 +49,7 @@ describe("AssetActivityContent", () => {
     render(<AssetActivityContent rows={[row]} kpis={[]} totalRows={1} />);
 
     expect(
-      screen.getByRole("columnheader", { name: /Details/ })
+      screen.getByRole("columnheader", { name: /详情/ })
     ).toBeInTheDocument();
     const [, dataRow] = screen.getAllByRole("row");
     expect(

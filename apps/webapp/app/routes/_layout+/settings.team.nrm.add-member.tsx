@@ -20,7 +20,7 @@ import {
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
-export const meta = () => [{ title: appendToMetaTitle("Add team member") }];
+export const meta = () => [{ title: appendToMetaTitle("添加团队成员") }];
 
 /**
  * Opens the add-member modal for callers who may create team members.
@@ -118,20 +118,17 @@ export default function AddMember() {
           <UserIcon />
         </div>
         <div className="mb-5">
-          <h4>Add team member</h4>
-          <p>
-            Team members are added to your environment but do not have an
-            account to log in with.
-          </p>
+          <h4>添加团队成员</h4>
+          <p>团队成员会加入当前工作空间，但没有可登录的账号。</p>
         </div>
         <Form method="post" ref={zo.ref}>
           <Input
             ref={nameInputRef}
             name={zo.fields.name()}
             type="text"
-            label="Name"
+            label="姓名"
             className="mb-8"
-            placeholder="Enter team member’s name"
+            placeholder="输入团队成员姓名"
             required
             error={zo.errors.name()?.message}
             disabled={disabled}
@@ -142,7 +139,7 @@ export default function AddMember() {
             type="submit"
             disabled={disabled}
           >
-            Add team member
+            添加团队成员
           </Button>
         </Form>
         {actionData?.error && (

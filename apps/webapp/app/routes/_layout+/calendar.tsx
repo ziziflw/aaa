@@ -1,6 +1,6 @@
 import { useState, useRef, useMemo } from "react";
-import dayGridPlugin from "@fullcalendar/daygrid";
 import zhCnLocale from "@fullcalendar/core/locales/zh-cn";
+import dayGridPlugin from "@fullcalendar/daygrid";
 import listPlugin from "@fullcalendar/list";
 // Named-timezone support for FullCalendar. v6 only understands "local"/"UTC"
 // out of the box; a named IANA `timeZone` (e.g. "Asia/Tokyo") silently falls
@@ -291,7 +291,9 @@ export default function Calendar() {
     const timeZone =
       prefs.timeZone && prefs.timeZone !== "local" ? prefs.timeZone : undefined;
     const zh = (options: Intl.DateTimeFormatOptions) =>
-      new Intl.DateTimeFormat("zh-CN", { ...options, timeZone }).format(current);
+      new Intl.DateTimeFormat("zh-CN", { ...options, timeZone }).format(
+        current
+      );
 
     let title = zh({ month: "long", year: "numeric" });
     let subtitle = "";
@@ -334,8 +336,8 @@ export default function Calendar() {
       <Header hidePageDescription>
         <CreateBookingDialog
           trigger={
-            <Button type="button" aria-label="new booking">
-              New booking
+            <Button type="button" aria-label="新建预约">
+              新建预约
             </Button>
           }
         />
@@ -367,9 +369,9 @@ export default function Calendar() {
             {isMd ? (
               <ViewButtonGroup
                 views={[
-                  { label: "Month", value: "dayGridMonth" },
-                  { label: "Week", value: "timeGridWeek" },
-                  { label: "Day", value: "timeGridDay" },
+                  { label: "月", value: "dayGridMonth" },
+                  { label: "周", value: "timeGridWeek" },
+                  { label: "日", value: "timeGridDay" },
                 ]}
                 currentView={calendarView}
                 onViewChange={handleViewChange}
@@ -383,7 +385,7 @@ export default function Calendar() {
               className="ml-3"
               onClick={() => setSubscribeOpen(true)}
             >
-              Subscribe
+              订阅
             </Button>
           </div>
         </div>

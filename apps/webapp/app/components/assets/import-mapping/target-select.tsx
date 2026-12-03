@@ -112,7 +112,7 @@ export function describeTarget(target: ColumnTarget): string {
         FIELD_TYPE_NAME[target.type]
       })`;
     case "skip":
-      return "Skip";
+      return "跳过";
   }
 }
 
@@ -166,7 +166,7 @@ export function TargetSelect({
       ...fields,
       {
         key: "customField",
-        label: "Custom field...",
+        label: "自定义字段…",
         hint: "Keep this column as a custom field",
         target: {
           kind: "customField",
@@ -180,7 +180,7 @@ export function TargetSelect({
       },
       {
         key: "skip",
-        label: "Skip",
+        label: "跳过",
         hint: "Do not import this column",
         target: { kind: "skip" },
       },
@@ -225,9 +225,7 @@ export function TargetSelect({
         <Button
           type="button"
           variant="secondary"
-          aria-label={`Shelf field for column ${source}: ${describeTarget(
-            value
-          )}`}
+          aria-label={`列 ${source} 的 Shelf 字段：${describeTarget(value)}`}
           aria-describedby={describedBy}
           className={tw(
             "w-full justify-start whitespace-nowrap font-normal [&_span]:max-w-full [&_span]:truncate",
@@ -244,9 +242,9 @@ export function TargetSelect({
           className="z-[999999] mt-2 max-h-[360px] w-[320px] overflow-auto rounded-md border border-gray-200 bg-white shadow-md"
         >
           <input
-            aria-label="Search Shelf fields"
+            aria-label="搜索 Shelf 字段"
             aria-controls={listId}
-            placeholder="Search fields..."
+            placeholder="搜索字段…"
             className="w-full border-0 border-b border-gray-200 px-4 py-2 text-[14px] focus:ring-0"
             value={query}
             onChange={(event) =>
@@ -254,7 +252,7 @@ export function TargetSelect({
             }
             onKeyDown={handleKeyDown}
           />
-          <div id={listId} role="listbox" aria-label="Shelf fields">
+          <div id={listId} role="listbox" aria-label="Shelf 字段">
             {visible.map((option, index) => {
               const selected =
                 option.target.kind === value.kind &&

@@ -12,7 +12,7 @@ describe("NameField", () => {
   it("focuses the name on mount by default, for the create forms", async () => {
     render(<NameField name={undefined} fieldName="name" onChange={() => {}} />);
 
-    const input = screen.getByRole("textbox", { name: "Name" });
+    const input = screen.getByRole("textbox", { name: "名称" });
     await waitFor(() => expect(input).toHaveFocus());
   });
 
@@ -26,7 +26,7 @@ describe("NameField", () => {
       />
     );
 
-    const input = screen.getByRole("textbox", { name: "Name" });
+    const input = screen.getByRole("textbox", { name: "名称" });
     // Give a deferred focus the same chance the first test waits for.
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(input).not.toHaveFocus();

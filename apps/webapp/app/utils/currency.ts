@@ -470,6 +470,14 @@ export function getCurrencyDefinition(
  * Get the display name for a currency code
  */
 export function getCurrencyName(code: string): string {
+  try {
+    const zhName = new Intl.DisplayNames(["zh-CN"], { type: "currency" }).of(
+      code
+    );
+    if (zhName && zhName !== code) return zhName;
+  } catch {
+    // Intl.DisplayNames unavailable: fall back to the canonical English name.
+  }
   return CURRENCY_MAP.get(code)?.name ?? code;
 }
 

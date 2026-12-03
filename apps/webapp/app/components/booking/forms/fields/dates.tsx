@@ -47,14 +47,14 @@ export function DatesFields({
   return (
     <>
       <FormRow
-        rowLabel="Start Date"
+        rowLabel="开始日期"
         className="mobile-styling-only border-b-0 pb-[10px] pt-0"
         required
       >
         <DateTimePicker
           key="start-date-input"
           mode="datetime"
-          label="Start Date"
+          label="开始日期"
           hideLabel
           name={startDateName}
           disabled={workingHoursDisabled}
@@ -127,14 +127,14 @@ export function DatesFields({
         />
       </FormRow>
       <FormRow
-        rowLabel="End Date"
+        rowLabel="结束日期"
         className="mobile-styling-only mb-2.5 border-b-0 p-0"
         required
       >
         <DateTimePicker
           key={"end-date-input"}
           mode="datetime"
-          label="End Date"
+          label="结束日期"
           hideLabel
           name={endDateName}
           disabled={workingHoursDisabled}

@@ -11,16 +11,16 @@ import type { ScanCodeType, ScanSource } from "@prisma/client";
 
 /** The surface that recorded a scan, as a reader would name it. */
 export const SCAN_SOURCE_LABELS: Record<ScanSource, string> = {
-  QR_LINK: "QR link",
-  WEB_SCANNER: "Web scanner",
-  WEB_DRAWER: "Scanner list",
-  COMPANION: "Companion app",
-  AUDIT: "Audit",
-  GPS_UPDATE: "GPS update",
+  QR_LINK: "二维码链接",
+  WEB_SCANNER: "网页扫码",
+  WEB_DRAWER: "扫码列表",
+  COMPANION: "手机应用",
+  AUDIT: "盘点",
+  GPS_UPDATE: "GPS 更新",
 };
 
 /** Shown for a scan recorded before its source was tracked. */
-export const UNTRACKED_SOURCE_LABEL = "Not recorded";
+export const UNTRACKED_SOURCE_LABEL = "未记录";
 
 /**
  * Names the surface that recorded a scan.
@@ -48,16 +48,16 @@ export function describeScannedCodeLabel(
 ): string {
   switch (codeType) {
     case "BARCODE":
-      return code ? `Barcode: ${code}` : "Barcode";
+      return code ? `条码：${code}` : "条码";
     case "SAM_ID":
-      return code ? `SAM ID: ${code}` : "SAM ID";
+      return code ? `设备编号：${code}` : "设备编号";
     case "QR":
-      return "QR code";
+      return "二维码";
   }
 }
 
 /** Shown for "Update GPS coordinates": a location entered by hand. */
-export const MANUAL_GPS_UPDATE_LABEL = "Manual GPS update";
+export const MANUAL_GPS_UPDATE_LABEL = "手动更新 GPS";
 
 /**
  * Names what a scan was, for its headline. A manual GPS update is recorded

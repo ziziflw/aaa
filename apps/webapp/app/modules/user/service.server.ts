@@ -98,6 +98,9 @@ import {
 
 const label: ErrorLabel = "User";
 
+/** Base-typed delegate: avoids the extended client's recursive include types. */
+const userDb = db.user as unknown as Prisma.TransactionClient["user"];
+
 export function getUserByID<TSelect extends Prisma.UserSelect>(
   id: User["id"],
   options: { select: TSelect; include?: never }
@@ -131,14 +134,14 @@ export async function getUserByID(
       });
     }
 
-    const user = await db.user.findUniqueOrThrow({
+    const user = await userDb.findUniqueOrThrow({
       where: { id },
       ...(select
         ? { select }
         : include
         ? { include }
         : { select: { id: true } }),
-    });
+    } as Prisma.UserFindUniqueOrThrowArgs);
 
     return user;
   } catch (cause) {
@@ -167,7 +170,7 @@ export async function getUserWithContact<T extends Prisma.UserInclude>(
   };
 
   try {
-    const user = await db.user.findUniqueOrThrow({
+    const user = await userDb.findUniqueOrThrow({
       where: { id },
       include: {
         ...include,
@@ -212,7 +215,7 @@ export async function getUserWithContact<T extends Prisma.UserInclude>(
  */
 export async function findUserById(id: User["id"]) {
   try {
-    return await db.user.findUnique({
+    return await userDb.findUnique({
       where: { id },
       select: { id: true, onboarded: true },
     });
@@ -239,7 +242,7 @@ export async function findUserById(id: User["id"]) {
  */
 export async function findUserByEmail(email: User["email"]) {
   try {
-    const users = await db.user.findMany({
+    const users = await userDb.findMany({
       where: { email: caseInsensitiveEmailFilter(email) },
       orderBy: { createdAt: "asc" },
     });
@@ -390,7 +393,7 @@ export async function createUserOrAttachOrg({
      * fallback depends on it, or the same invite could attach to a different
      * account on a later call.
      */
-    const matchingUsers = await db.user.findMany({
+    const matchingUsers = await userDb.findMany({
       where: { email: caseInsensitiveEmailFilter(email) },
       select: USER_WITH_SSO_DETAILS_SELECT,
       orderBy: { createdAt: "asc" },
@@ -883,7 +886,7 @@ export async function updateUserFromSSO(
       lastName &&
       (user.firstName !== firstName || user.lastName !== lastName)
     ) {
-      user = await db.user.update({
+      user = await userDb.update({
         where: { id: userId },
         data: { firstName, lastName },
         select: USER_WITH_SSO_DETAILS_SELECT,
@@ -1215,7 +1218,7 @@ export async function createUser(
      * error is thrown.
      */
     if (isUniqueViolation) {
-      const existingUser = await db.user.findUnique({
+      const existingUser = await userDb.findUnique({
         where: { id: userId },
         select: {
           ...USER_WITH_SSO_DETAILS_SELECT,
@@ -1273,7 +1276,7 @@ export async function updateUser<T extends Prisma.UserInclude>(
   );
 
   try {
-    const updatedUser = await db.user.update({
+    const updatedUser = await userDb.update({
       where: { id: updateUserPayload.id },
       data: {
         ...cleanClone,
@@ -1366,7 +1369,7 @@ export async function updateUserEmail({
     }
 
     /** Update the user in the DB */
-    const updatedUser = await db.user
+    const updatedUser = await userDb
       .update({
         where: { id: userId },
         data: { email: newEmail },
@@ -1513,7 +1516,7 @@ async function getUsers({
 
     const [users, totalUsers] = await Promise.all([
       /** Get the users */
-      db.user.findMany({
+      userDb.findMany({
         skip,
         take,
         where,
@@ -1540,7 +1543,7 @@ async function getUsers({
       }),
 
       /** Count them */
-      db.user.count({ where }),
+      userDb.count({ where }),
     ]);
 
     return { users, totalUsers };
@@ -2639,7 +2642,7 @@ export async function getUserProfileForOrg({
   ];
   const uniqueViewerOrgIds = [...new Set(viewerOrgIds)];
   try {
-    const user = await db.user.findFirstOrThrow({
+    const user = await userDb.findFirstOrThrow({
       where: {
         id,
         userOrganizations: {

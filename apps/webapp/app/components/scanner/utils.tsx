@@ -436,7 +436,7 @@ export const handleDetection = async ({
   // Not a valid QR code or barcode
   await onCodeDetectionSuccess?.({
     value: result,
-    error: "Scanned code is not a valid Shelf QR code or barcode.",
+    error: "扫描内容不是有效的菠萝二维码或条码。",
   });
 };
 

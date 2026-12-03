@@ -57,16 +57,16 @@ export const Pagination = ({ className }: { className?: string }) => {
 
         <div className="flex items-center gap-2 px-2.5 py-[4px] leading-none text-gray-400">
           <span className="whitespace-nowrap text-[14px] font-medium text-gray-500">
-            Page
+            第
           </span>
           <span className="whitespace-nowrap text-[14px] font-semibold text-gray-700">
             {page}
           </span>
           <span className="whitespace-nowrap text-[14px] font-medium text-gray-500">
-            of
+            页 / 共
           </span>
           <span className="whitespace-nowrap text-[14px] font-semibold text-gray-700">
-            {total === 0 ? 1 : total}
+            {total === 0 ? 1 : total} 页
           </span>
         </div>
 
@@ -97,7 +97,7 @@ export const Pagination = ({ className }: { className?: string }) => {
       <div className="flex items-center gap-2">
         <PerPageItemsSelect />
         <p className="hidden whitespace-nowrap text-[14px] font-medium text-gray-500 lg:block">
-          <span className="capitalize">{modelName.plural}</span> per page
+          条/页
         </p>
       </div>
     </div>

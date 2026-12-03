@@ -66,7 +66,7 @@ const DISTRIBUTION_COLORS = [
 export function DistributionDonut({
   title,
   data,
-  emptyMessage = "No data available",
+  emptyMessage = "暂无数据",
   maxLegendItems = 5,
   onItemClick,
   className,
@@ -85,7 +85,7 @@ export function DistributionDonut({
     .slice(10)
     .reduce((sum, item) => sum + item.assetCount, 0);
   if (otherCount > 0) {
-    chartData.push({ name: "Other", value: otherCount });
+    chartData.push({ name: "其他", value: otherCount });
   }
 
   if (data.length === 0 || total === 0) {
@@ -151,7 +151,7 @@ export function DistributionDonut({
           {/* Center total */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-xl font-bold text-gray-900">{total}</span>
-            <span className="text-xs text-gray-500">total</span>
+            <span className="text-xs text-gray-500">合计</span>
           </div>
         </div>
 

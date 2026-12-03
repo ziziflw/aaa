@@ -135,7 +135,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      expect(screen.getByText("Sorted by: Status")).toBeInTheDocument();
+      expect(screen.getByText("排序：状态")).toBeInTheDocument();
     });
   });
 
@@ -226,7 +226,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const triggerButton = screen.getByRole("button", { name: /sorted by/i });
+      const triggerButton = screen.getByRole("button", { name: /排序/ });
       const orderBySelect = screen.getByDisplayValue("Date created");
       const orderDirectionSelect = screen.getByDisplayValue("Descending");
 
@@ -240,7 +240,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const triggerButton = screen.getByRole("button", { name: /sorted by/i });
+      const triggerButton = screen.getByRole("button", { name: /排序/ });
       const orderBySelect = screen.getByDisplayValue("Date created");
       const orderDirectionSelect = screen.getByDisplayValue("Descending");
 
@@ -254,7 +254,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const triggerButton = screen.getByRole("button", { name: /sorted by/i });
+      const triggerButton = screen.getByRole("button", { name: /排序/ });
       const orderBySelect = screen.getByDisplayValue("Date created");
       const orderDirectionSelect = screen.getByDisplayValue("Descending");
 
@@ -288,9 +288,7 @@ describe("SortBy", () => {
       // Verify component renders successfully with className prop
       // (actual className application tested via Playwright as it depends on Radix behavior)
       expect(container.firstChild).toBeTruthy();
-      expect(
-        screen.getByRole("button", { name: /sorted by/i })
-      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /排序/ })).toBeInTheDocument();
     });
   });
 

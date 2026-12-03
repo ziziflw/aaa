@@ -295,31 +295,31 @@ export function ReportContentSwitch({
 function getEmptyStateTitle(reportId: string): string {
   switch (reportId) {
     case "booking-compliance":
-      return "No bookings to analyze";
+      return "没有可分析的预约";
     case "overdue-items":
-      return "No overdue bookings";
+      return "暂无超期预约";
     case "idle-assets":
-      return "No idle assets";
+      return "暂无闲置设备";
     case "custody-snapshot":
-      return "No assets in custody";
+      return "暂无保管中的设备";
     case "top-booked-assets":
-      return "No booking activity";
+      return "暂无预约活动";
     case "top-booked-kits":
-      return "No kit booking activity";
+      return "暂无套件预约活动";
     case "distribution":
-      return "No assets";
+      return "暂无设备";
     case "asset-inventory":
-      return "No assets in inventory";
+      return "库存中没有设备";
     case "monthly-booking-trends":
-      return "No booking data";
+      return "暂无预约数据";
     case "asset-utilization":
-      return "No utilization data";
+      return "暂无使用率数据";
     case "asset-activity":
-      return "No activity recorded";
+      return "暂无活动记录";
     case "audit-completion":
-      return "No audits to analyze";
+      return "没有可分析的盘点";
     default:
-      return "No data in this timeframe";
+      return "所选时间范围内没有数据";
   }
 }
 
@@ -329,33 +329,33 @@ function getEmptyStateDescription(reportId: string): string {
       // This is an analytics report - focus on finding data, not creating it.
       // The report analyzes check-out/check-in compliance for bookings that
       // fall within the selected timeframe.
-      return "This report tracks whether bookings were checked out and returned on time. Try selecting a longer timeframe to see compliance metrics for past bookings.";
+      return "该报表统计预约是否按时借出和归还。可选择更长的时间范围查看历史合规指标。";
     case "overdue-items":
-      return "Great news! All bookings are on track. No items are currently overdue.";
+      return "所有预约均正常，当前没有超期项目。";
     case "idle-assets":
-      return "All your assets have been actively used within the selected timeframe. Consider adjusting the idle threshold to find assets with lower utilization.";
+      return "所选时间范围内设备均有使用。可调整闲置阈值查找利用率较低的设备。";
     case "custody-snapshot":
-      return "No team members currently have assets assigned to them. Assets appear here when custody is assigned.";
+      return "当前没有成员保管设备。分配保管权后设备会显示在这里。";
     case "top-booked-assets":
-      return "No assets have been booked within the selected timeframe. Try selecting a longer period to see booking activity.";
+      return "所选时间范围内没有设备预约。可选择更长的时间范围查看预约活动。";
     case "top-booked-kits":
-      return "No kits have been booked within the selected timeframe. Try selecting a longer period to see booking activity.";
+      return "所选时间范围内没有套件预约。可选择更长的时间范围查看预约活动。";
     case "distribution":
-      return "Add assets to your inventory to see distribution breakdowns by category, location, and status.";
+      return "添加设备后，可按分类、位置和状态查看分布。";
     case "asset-inventory":
-      return "Your inventory is empty. Add assets to see them listed here with filtering and export options.";
+      return "库存为空。添加设备后即可在此筛选和导出。";
     case "monthly-booking-trends":
-      return "No bookings have been created within the selected timeframe. Try selecting a longer period to see trends.";
+      return "所选时间范围内没有预约。可选择更长的时间范围查看趋势。";
     case "asset-utilization":
-      return "No booking activity within the selected timeframe. Assets need bookings to calculate utilization rates.";
+      return "所选时间范围内没有预约活动。设备需要预约才能计算使用率。";
     case "asset-activity":
-      return "No activity has been recorded for your assets in this timeframe. Activity appears when assets are updated, booked, or custody changes.";
+      return "所选时间范围内没有设备活动。设备更新、预约或保管变更后会显示活动。";
     case "audit-completion":
       // Orgs without the audits add-on simply have no sessions, so this
       // doubles as their empty state. Keep it about finding data.
-      return "No audit sessions were created within the selected timeframe. Try selecting a longer period to see completed audits and their findings.";
+      return "所选时间范围内没有盘点。可选择更长的时间范围查看已完成盘点和结果。";
     default:
-      return "Try selecting a different timeframe to find data for this report.";
+      return "请选择其他时间范围查看该报表数据。";
   }
 }
 

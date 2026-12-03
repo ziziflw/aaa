@@ -15,6 +15,17 @@ import { isFormProcessing } from "~/utils/form";
 import { tw } from "~/utils/tw";
 
 type TSort = Record<string, string>;
+
+/** 常见排序字段的中文显示，回退到调用方传入的选项标签。 */
+const SORT_LABEL_ZH: Record<string, string> = {
+  status: "状态",
+  name: "名称",
+  title: "名称",
+  from: "开始时间",
+  to: "结束时间",
+  createdAt: "创建时间",
+  updatedAt: "更新时间",
+};
 export type SortingOptions = keyof TSort;
 export type SortingDirection = "asc" | "desc";
 
@@ -79,7 +90,7 @@ export function SortBy<T extends Record<string, string>>({
           disabled={disabled}
         >
           <span className="truncate whitespace-nowrap text-[14px]">
-            Sorted by: {sortingOptions[orderBy as keyof T]}
+            排序：{SORT_LABEL_ZH[orderBy] ?? sortingOptions[orderBy as keyof T]}
           </span>
           <CaretSortIcon />
         </button>
@@ -91,7 +102,7 @@ export function SortBy<T extends Record<string, string>>({
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <div className="flex items-center gap-1.5">
-            <h5>Sort by:</h5>
+            <h5>排序：</h5>
             {hint ? (
               <InfoTooltip
                 content={hint}

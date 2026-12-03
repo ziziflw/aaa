@@ -1,10 +1,17 @@
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, redirect } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import { ShelfFullLogo } from "~/components/marketing/logos";
+import { QR_FEATURES_ENABLED } from "~/config/features";
 import { usePosition } from "~/hooks/use-position";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 
 export const meta = () => [{ title: appendToMetaTitle("QR codes") }];
+
+/** 二维码功能关闭时，直连 /qr/* 不进入不可用页面。 */
+export function loader() {
+  if (!QR_FEATURES_ENABLED) throw redirect("/assets");
+  return null;
+}
 
 export default function QR() {
   usePosition();

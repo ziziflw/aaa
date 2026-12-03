@@ -74,9 +74,9 @@ export function ReportExportActions({
         variant="secondary"
         onClick={onCsvExport}
         disabled={!hasData || isExporting}
-        title={!hasData ? "No data to export" : "Export report as CSV"}
+        title={!hasData ? "暂无可导出数据" : "导出报表为 CSV"}
       >
-        {isExporting ? "Exporting..." : "Export CSV"}
+        {isExporting ? "导出中…" : "导出 CSV"}
       </Button>
     </div>
   );

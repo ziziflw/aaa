@@ -56,7 +56,7 @@ function AvgDurationHeader() {
 const TOP_BOOKED_KITS_COLUMNS: ColumnDef<TopBookedKitRow>[] = [
   {
     accessorKey: "kitName",
-    header: "Kit",
+    header: "套件",
     cell: ({ row }) => (
       <KitCell
         name={row.original.kitName}
@@ -68,7 +68,7 @@ const TOP_BOOKED_KITS_COLUMNS: ColumnDef<TopBookedKitRow>[] = [
   },
   {
     accessorKey: "bookingCount",
-    header: "Bookings",
+    header: "预约",
     cell: ({ row }) => (
       <Link
         to={`/kits/${row.original.kitId}/bookings`}
@@ -82,7 +82,7 @@ const TOP_BOOKED_KITS_COLUMNS: ColumnDef<TopBookedKitRow>[] = [
   },
   {
     accessorKey: "totalDaysBooked",
-    header: "Total Days",
+    header: "总天数",
     cell: ({ row }) => (
       <span className="text-sm text-gray-700">
         {row.original.totalDaysBooked}
@@ -127,13 +127,13 @@ const TOP_BOOKED_KITS_COLUMNS: ColumnDef<TopBookedKitRow>[] = [
   },
   {
     accessorKey: "category",
-    header: "Category",
+    header: "分类",
     cell: ({ row }) =>
       row.original.category || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "location",
-    header: "Location",
+    header: "位置",
     cell: ({ row }) =>
       row.original.location || <span className="text-gray-400">—</span>,
   },

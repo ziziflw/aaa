@@ -21,15 +21,14 @@ export const ImportUpdateContent = () => {
 
   return (
     <div className="w-full text-left">
-      <h3>Update existing assets</h3>
+      <h3>批量更新设备</h3>
       <p>
-        Edit your assets in Excel or Google Sheets, then upload the CSV here.
-        We'll show you exactly what will change before anything is saved.
+        在 Excel 或 Google Sheets 中编辑设备信息，然后上传
+        CSV。保存前会先展示将要变更的内容。
       </p>
 
       {showInstructions ? (
         <>
-          {/* Step 1: Get the CSV */}
           <div className="my-4 flex items-center gap-3 rounded-md border border-gray-200 bg-gray-50 p-4">
             <Icon
               icon="download"
@@ -38,23 +37,20 @@ export const ImportUpdateContent = () => {
             />
             <div className="flex-1">
               <p className="text-[14px] text-gray-600">
-                <b>Step 1:</b> Go to the{" "}
+                <b>第 1 步：</b>前往{" "}
                 <Button variant="link" to="/assets">
-                  Asset Index
+                  设备列表
                 </Button>
-                , select the assets you want to update, and export them. In the
-                export dialog, choose the <b>Import-ready</b> format — it always
-                includes the asset ID this tool needs to match rows to existing
-                assets.
+                ，选择要更新的设备并导出。导出时选择 <b>可导入</b>{" "}
+                格式，其中包含匹配设备所需的设备 ID。
               </p>
             </div>
             <Button variant="secondary" to="/assets">
-              Go to Asset Index
+              前往设备列表
             </Button>
           </div>
 
           <div className="my-5 flex flex-col gap-4">
-            {/* What you can update */}
             <div className="flex gap-3">
               <Icon
                 icon="pen"
@@ -62,48 +58,36 @@ export const ImportUpdateContent = () => {
                 className="mt-0.5 shrink-0 text-gray-500"
               />
               <div>
-                <h5 className="font-semibold">What you can update</h5>
+                <h5 className="font-semibold">可更新的内容</h5>
                 <p className="text-[14px] text-gray-600">
-                  Name, Description, Category, Location, Tags, Value, Available
-                  to book, <b>Asset model</b>, and your custom fields (Text,
-                  Boolean, Date, Option, Number, Currency).
+                  名称、描述、分类、位置、标签、价值、是否可预约、
+                  <b>设备型号</b>
+                  ，以及自定义字段（文本、布尔、日期、选项、数字、金额）。
                 </p>
                 <p className="mt-1 text-[14px] text-gray-600">
-                  <b>Asset model</b> is matched by name (case-insensitive) and
-                  created automatically if it doesn't exist yet. It applies to{" "}
-                  <b>individually tracked assets only</b> — on a
-                  quantity-tracked asset the cell is skipped with a warning and
-                  the rest of the row still applies.
+                  <b>设备型号</b>
+                  按名称匹配（不区分大小写），不存在时自动创建；仅适用于
+                  <b>单件跟踪的设备</b>
+                  。按数量跟踪的设备会跳过该单元格并给出警告，其余列仍会生效。
                 </p>
                 <p className="mt-1 text-[14px] text-gray-600">
-                  For <b>quantity-tracked</b> assets you can also update
-                  Quantity, Min quantity, Unit of measure, and Consumption type.
-                  These columns are ignored on individually tracked assets.
+                  <b>按数量跟踪</b>
+                  的设备还可更新数量、最低数量、计量单位和消耗类型；这些列在单件跟踪设备上会被忽略。
                 </p>
                 <p className="mt-1 text-[14px] text-gray-600">
-                  <b>Heads up on quantity columns:</b> this depends on the
-                  export format. <b>Import-ready</b> (recommended in Step 1)
-                  already includes Min quantity, Unit of measure, and
-                  Consumption type, and its Quantity cell is already a plain
-                  number — no changes needed before re-uploading.{" "}
-                  <b>Standard</b> writes Quantity as <code>10 boxes</code> when
-                  the asset has a unit of measure — strip the unit before
-                  re-uploading, or the row's quantity update fails — and has no
-                  separate Unit of measure or Consumption type columns at all;
-                  add those columns yourself using exactly those header names if
-                  you need them.
+                  <b>数量列注意：</b>取决于导出格式。<b>可导入</b>
+                  格式已包含最低数量、计量单位和消耗类型，数量也是纯数字，可直接重新上传；
+                  <b>标准</b>格式在有计量单位时会把数量写成{" "}
+                  <code>10 boxes</code>
+                  ，重新上传前需去掉单位，否则该行数量更新会失败。
                 </p>
                 <p className="mt-1 text-[14px] text-gray-600">
-                  <b>Not supported yet:</b> Status, Kit, and Custody can't be
-                  bulk-updated via CSV — they have their own dedicated workflows
-                  elsewhere in Shelf. Tracking method is fixed once an asset is
-                  created. These columns will be safely skipped if present in
-                  your file.
+                  <b>暂不支持：</b>状态、套件和保管关系不能通过 CSV
+                  批量更新；跟踪方式在设备创建后固定。文件中出现这些列会被安全跳过。
                 </p>
               </div>
             </div>
 
-            {/* Empty cells */}
             <div className="flex gap-3">
               <Icon
                 icon="check"
@@ -111,23 +95,17 @@ export const ImportUpdateContent = () => {
                 className="mt-0.5 shrink-0 text-gray-500"
               />
               <div>
-                <h5 className="font-semibold">Empty cells clear values</h5>
+                <h5 className="font-semibold">空单元格会清除值</h5>
                 <p className="text-[14px] text-gray-600">
-                  If a field currently has a value and you leave the cell empty,
-                  that value will be cleared. Fields that are already empty stay
-                  unchanged. Name, Description and boolean fields (Yes/No)
-                  cannot be cleared.
+                  字段已有值时，留空会清除该值；原本为空的字段保持不变。名称、描述和布尔字段（是/否）不能被清除。
                 </p>
                 <p className="mt-1 text-[14px] text-gray-600">
-                  <b>Exceptions:</b> Asset model, Quantity, Min quantity, Unit
-                  of measure, and Consumption type are never cleared by an empty
-                  cell — blanking them leaves the current value in place. Change
-                  these on the asset itself if you need to remove them.
+                  <b>例外：</b>
+                  设备型号、数量、最低数量、计量单位和消耗类型不会因空单元格被清除，需在设备详情中修改。
                 </p>
               </div>
             </div>
 
-            {/* Matching */}
             <div className="flex gap-3">
               <Icon
                 icon="asset"
@@ -135,16 +113,14 @@ export const ImportUpdateContent = () => {
                 className="mt-0.5 shrink-0 text-gray-500"
               />
               <div>
-                <h5 className="font-semibold">How assets are matched</h5>
+                <h5 className="font-semibold">设备匹配方式</h5>
                 <p className="text-[14px] text-gray-600">
-                  By <b>Asset ID</b> or <b>ID</b> — keep these columns as they
-                  are. Categories, locations, tags, and asset models that don't
-                  exist yet will be created for you.
+                  通过 <b>设备 ID</b> 或 <b>ID</b>{" "}
+                  匹配，请保留这些列。不存在的分类、位置、标签和设备型号会自动创建。
                 </p>
               </div>
             </div>
 
-            {/* Limits */}
             <div className="flex gap-3">
               <Icon
                 icon="settings"
@@ -152,28 +128,26 @@ export const ImportUpdateContent = () => {
                 className="mt-0.5 shrink-0 text-gray-500"
               />
               <div>
-                <h5 className="font-semibold">Limits</h5>
+                <h5 className="font-semibold">限制</h5>
                 <p className="text-[14px] text-gray-600">
-                  You can update up to <b>1,000 assets</b> per file. For larger
-                  batches, split your CSV into multiple files.
+                  每个文件最多更新 <b>1,000 台设备</b>；更多请拆分为多个 CSV。
                 </p>
               </div>
             </div>
           </div>
 
           <p className="text-[14px] text-gray-500">
-            <b>Tip:</b> Just need to change one field on many assets? Select
-            them in the{" "}
+            <b>提示：</b>只需批量修改一个字段？在{" "}
             <Button variant="link" to="/assets">
-              Asset Index
+              设备列表
             </Button>{" "}
-            and use <b>Actions</b> — no CSV needed.
+            中选择设备并使用<b>操作</b>，无需 CSV。
           </p>
 
           <p className="mt-1 text-[14px] text-gray-400">
-            Looking to create new assets instead?{" "}
+            想改为创建设备？{" "}
             <Button variant="link" to="/assets/import">
-              Use the standard import
+              使用标准导入
             </Button>
           </p>
         </>
@@ -183,7 +157,7 @@ export const ImportUpdateContent = () => {
           className="my-2 text-sm text-gray-500 underline"
           onClick={() => setShowInstructions(true)}
         >
-          Show instructions
+          显示说明
         </button>
       )}
 

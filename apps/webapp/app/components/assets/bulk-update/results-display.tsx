@@ -48,16 +48,16 @@ export function ResultsDisplay({
     for (const row of result.failed) {
       lines.push(
         `Failed,${row.rowNumber || ""},${escapeCsvValue(
-          row.id || "(unknown)"
+          row.id || "（未知）"
         )},${escapeCsvValue(
-          row.title || row.id || "(unknown)"
+          row.title || row.id || "（未知）"
         )},${escapeCsvValue(row.error)}`
       );
     }
     for (const warning of result.warnings) {
       lines.push(
         `Warning,${warning.rowNumber || ""},${escapeCsvValue(
-          warning.id || "(unknown)"
+          warning.id || "（未知）"
         )},,${escapeCsvValue(warning.message)}`
       );
     }
@@ -76,25 +76,25 @@ export function ResultsDisplay({
 
   return (
     <div className="mt-4 w-full">
-      <h4 className="mb-3">Update complete</h4>
+      <h4 className="mb-3">更新完成</h4>
 
       {/* Summary */}
       <div className="mb-4 flex gap-4 rounded-md border bg-gray-50 p-4 text-sm">
         <SummaryPill
           count={result.summary.updated}
-          label="updated"
+          label="已更新"
           color="green"
         />
         <SummaryPill
           count={result.summary.skipped}
-          label="unchanged"
+          label="无变化"
           color="gray"
         />
-        <SummaryPill count={result.summary.failed} label="failed" color="red" />
+        <SummaryPill count={result.summary.failed} label="失败" color="red" />
         {result.warnings.length > 0 ? (
           <SummaryPill
             count={result.warnings.length}
-            label="warnings"
+            label="警告"
             color="yellow"
           />
         ) : null}
@@ -104,15 +104,14 @@ export function ResultsDisplay({
       {result.updated.length > 0 && (
         <details className="mb-3" open>
           <summary className="cursor-pointer font-medium text-green-600">
-            {result.updated.length} asset
-            {result.updated.length !== 1 ? "s" : ""} updated successfully
+            {result.updated.length} 台设备更新成功
           </summary>
           <div className="mt-2 max-h-[200px] overflow-y-auto rounded-md border">
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-green-50">
                 <Tr>
                   <Th>Asset</Th>
-                  <Th>Fields changed</Th>
+                  <Th>变更字段</Th>
                 </Tr>
               </thead>
               <tbody>
@@ -132,8 +131,7 @@ export function ResultsDisplay({
       {result.skipped.length > 0 && (
         <details className="mb-3">
           <summary className="cursor-pointer text-sm text-gray-500">
-            {result.skipped.length} asset
-            {result.skipped.length !== 1 ? "s" : ""} unchanged
+            {result.skipped.length} 台设备无变化
           </summary>
           <div className="mt-2 max-h-[200px] overflow-y-auto rounded-md border">
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
@@ -164,8 +162,7 @@ export function ResultsDisplay({
       {result.warnings.length > 0 && (
         <details className="mb-3" open>
           <summary className="cursor-pointer font-medium text-yellow-700">
-            {result.warnings.length} warning
-            {result.warnings.length !== 1 ? "s" : ""}
+            {result.warnings.length} 个警告
           </summary>
           <div className="mt-2 max-h-[200px] overflow-y-auto rounded-md border border-yellow-200">
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
@@ -173,14 +170,14 @@ export function ResultsDisplay({
                 <Tr>
                   <Th>Row</Th>
                   <Th>Asset</Th>
-                  <Th>Warning</Th>
+                  <Th>警告</Th>
                 </Tr>
               </thead>
               <tbody>
                 {result.warnings.map((warning) => (
                   <Tr key={`${warning.rowNumber}-${warning.id}`}>
                     <Td>{warning.rowNumber}</Td>
-                    <Td>{warning.id || "(unknown)"}</Td>
+                    <Td>{warning.id || "（未知）"}</Td>
                     <Td className="text-yellow-700">{warning.message}</Td>
                   </Tr>
                 ))}
@@ -194,8 +191,7 @@ export function ResultsDisplay({
       {result.failed.length > 0 && (
         <div className="mb-3">
           <h5 className="mb-1 font-medium text-red-600">
-            {result.failed.length} row
-            {result.failed.length !== 1 ? "s" : ""} failed
+            {result.failed.length} 行失败
           </h5>
           <div className="max-h-[200px] overflow-y-auto rounded-md border border-red-200">
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
@@ -203,14 +199,14 @@ export function ResultsDisplay({
                 <Tr>
                   <Th>Row</Th>
                   <Th>Asset</Th>
-                  <Th>Error</Th>
+                  <Th>错误</Th>
                 </Tr>
               </thead>
               <tbody>
                 {result.failed.map((row) => (
                   <Tr key={`${row.rowNumber}-${row.id}`}>
                     <Td>{row.rowNumber}</Td>
-                    <Td>{row.title || row.id || "(unknown)"}</Td>
+                    <Td>{row.title || row.id || "（未知）"}</Td>
                     <Td className="text-red-600">{row.error}</Td>
                   </Tr>
                 ))}
@@ -223,16 +219,16 @@ export function ResultsDisplay({
       {/* Actions */}
       <div className="mt-4 flex gap-2">
         <Button type="button" variant="secondary" onClick={onReset}>
-          Import another file
+          导入其他文件
         </Button>
         <Button
           type="button"
           variant="secondary"
           onClick={handleDownloadReport}
         >
-          Download report
+          下载报告
         </Button>
-        <Button to="/assets">View assets</Button>
+        <Button to="/assets">查看设备</Button>
       </div>
     </div>
   );

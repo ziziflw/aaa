@@ -93,7 +93,7 @@ export function ComplianceHero({
 
           <div className="flex flex-col">
             <span className="text-sm font-medium text-gray-700">
-              On-Time Return Rate
+              准时归还率
             </span>
 
             {/* Period comparison */}
@@ -121,7 +121,7 @@ export function ComplianceHero({
             {priorPeriod && priorPeriod.delta === 0 && (
               <span className="flex items-center gap-1 text-xs text-gray-500">
                 <Minus className="size-3" />
-                <span>Same as {priorLabel}</span>
+                <span>与{priorLabel}相同</span>
               </span>
             )}
 
@@ -131,13 +131,13 @@ export function ComplianceHero({
 
             {total === 0 && (
               <span className="text-xs text-gray-400">
-                No completed bookings in period
+                该时间范围内没有已完成预约
               </span>
             )}
 
             {total > 0 && late > 0 && (
               <span className="text-xs text-gray-500">
-                {late} of {total} bookings returned late
+                {late} / {total} 个预约超期归还
               </span>
             )}
           </div>
@@ -146,7 +146,7 @@ export function ComplianceHero({
         {/* Supporting stats */}
         <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
           <div className="flex flex-col">
-            <span className="text-xs text-gray-500">On-time</span>
+            <span className="text-xs text-gray-500">准时</span>
             <span className="flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-green-500" />
               <span className="text-lg font-medium text-gray-900">
@@ -156,7 +156,7 @@ export function ComplianceHero({
           </div>
 
           <div className="flex flex-col">
-            <span className="text-xs text-gray-500">Late</span>
+            <span className="text-xs text-gray-500">超期</span>
             <span className="flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-orange-500" />
               <span className="text-lg font-medium text-gray-900">{late}</span>
@@ -164,7 +164,7 @@ export function ComplianceHero({
           </div>
 
           <div className="flex flex-col">
-            <span className="text-xs text-gray-500">Total</span>
+            <span className="text-xs text-gray-500">合计</span>
             <span className="text-lg font-medium text-gray-900">{total}</span>
           </div>
         </div>

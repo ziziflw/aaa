@@ -82,17 +82,15 @@ function renderFlow(result: unknown) {
 /** Picks a CSV file and submits the upload form. */
 async function uploadFile(user: ReturnType<typeof userEvent.setup>) {
   const file = new File(["title\nDrill"], "assets.csv", { type: "text/csv" });
-  await user.upload(screen.getByLabelText(/select a csv file/i), file);
-  await user.click(screen.getByRole("button", { name: "Continue" }));
+  await user.upload(screen.getByLabelText(/选择 csv 文件/i), file);
+  await user.click(screen.getByRole("button", { name: "继续" }));
 }
 
 describe("ContentImportFlow", () => {
   it("keeps the Continue button disabled until a file is chosen", async () => {
     renderFlow({ error: null, intent: "preview", preview: PREVIEW });
 
-    expect(
-      await screen.findByRole("button", { name: "Continue" })
-    ).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "继续" })).toBeDisabled();
   });
 
   it("shows the preview stage when the upload is accepted", async () => {
@@ -102,10 +100,10 @@ describe("ContentImportFlow", () => {
     await uploadFile(user);
 
     expect(
-      await screen.findByRole("button", { name: "Import 2 assets" })
+      await screen.findByRole("button", { name: "导入 2 台设备" })
     ).toBeInTheDocument();
-    expect(screen.getByText("2 assets")).toBeInTheDocument();
-    expect(screen.getByText("1 with images")).toBeInTheDocument();
+    expect(screen.getByText("2 台设备")).toBeInTheDocument();
+    expect(screen.getByText("1 含图片")).toBeInTheDocument();
     expect(
       screen.getByText("Power tools", { selector: "span.font-mono" })
     ).toBeInTheDocument();
@@ -132,18 +130,16 @@ describe("ContentImportFlow", () => {
     await uploadFile(user);
 
     expect(
-      await screen.findByText(/1 barcode value may not match its label/i)
+      await screen.findByText(/1 个条码值可能与标签不一致/)
     ).toBeInTheDocument();
     expect(
       screen.getByText('"example.com/abc" looks like a web address')
     ).toBeInTheDocument();
-    expect(screen.getByText("Check this value")).toBeInTheDocument();
+    expect(screen.getByText("请检查该值")).toBeInTheDocument();
     expect(
       screen.getByRole("columnheader", { name: "Check" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Import 2 assets" })
-    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: "导入 2 台设备" })).toBeEnabled();
   });
 
   it("shows no warning notice when the file has no value warnings", async () => {
@@ -152,9 +148,9 @@ describe("ContentImportFlow", () => {
 
     await uploadFile(user);
 
-    await screen.findByRole("button", { name: "Import 2 assets" });
+    await screen.findByRole("button", { name: "导入 2 台设备" });
     expect(screen.queryByText(/may not match/i)).not.toBeInTheDocument();
-    expect(screen.queryByText("Check this value")).not.toBeInTheDocument();
+    expect(screen.queryByText("请检查该值")).not.toBeInTheDocument();
   });
 
   it("moves focus to the preview heading when the preview loads", async () => {
@@ -164,7 +160,7 @@ describe("ContentImportFlow", () => {
     await uploadFile(user);
 
     const heading = await screen.findByRole("heading", {
-      name: "Preview of assets.csv",
+      name: "预览 assets.csv",
     });
     await waitFor(() => expect(heading).toHaveFocus());
   });
@@ -175,11 +171,11 @@ describe("ContentImportFlow", () => {
 
     await uploadFile(user);
     await user.click(
-      await screen.findByRole("button", { name: /choose a different file/i })
+      await screen.findByRole("button", { name: /选择其他文件/i })
     );
 
     await waitFor(() =>
-      expect(screen.getByLabelText(/select a csv file/i)).toHaveFocus()
+      expect(screen.getByLabelText(/选择 csv 文件/i)).toHaveFocus()
     );
   });
 
@@ -199,7 +195,7 @@ describe("ContentImportFlow", () => {
       await screen.findByText("Duplicate asset titles in the file")
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /^Import \d+ assets$/ })
+      screen.queryByRole("button", { name: /^导入 \d+ 台设备$/ })
     ).not.toBeInTheDocument();
   });
 
@@ -209,15 +205,15 @@ describe("ContentImportFlow", () => {
 
     await uploadFile(user);
     await user.click(
-      await screen.findByRole("button", { name: /choose a different file/i })
+      await screen.findByRole("button", { name: /选择其他文件/i })
     );
 
     await waitFor(() =>
       expect(
-        screen.queryByRole("button", { name: "Import 2 assets" })
+        screen.queryByRole("button", { name: "导入 2 台设备" })
       ).not.toBeInTheDocument()
     );
-    expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "继续" })).toBeDisabled();
   });
 
   describe("confirming", () => {
@@ -249,10 +245,10 @@ describe("ContentImportFlow", () => {
     async function confirm(user: ReturnType<typeof userEvent.setup>) {
       await uploadFile(user);
       await user.click(
-        await screen.findByRole("button", { name: "Import 2 assets" })
+        await screen.findByRole("button", { name: "导入 2 台设备" })
       );
-      await user.type(screen.getByLabelText("Confirmation"), "i agree");
-      await user.click(screen.getByRole("button", { name: "Import" }));
+      await user.type(screen.getByLabelText("确认"), "i agree");
+      await user.click(screen.getByRole("button", { name: "导入" }));
     }
 
     it("submits intent=confirm with the draft import id", async () => {
@@ -299,11 +295,11 @@ describe("ContentImportFlow", () => {
       await within(dialog).findByText("Another import is already running");
 
       // Dismiss the dialog, then open it again without confirming.
-      await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
+      await user.click(within(dialog).getByRole("button", { name: "取消" }));
       await waitFor(() =>
         expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
       );
-      await user.click(screen.getByRole("button", { name: "Import 2 assets" }));
+      await user.click(screen.getByRole("button", { name: "导入 2 台设备" }));
 
       const reopened = await screen.findByRole("alertdialog");
       expect(
@@ -338,7 +334,7 @@ describe("preview grid paging", () => {
 
   /** Body rows of the preview grid (the header row excluded). */
   function bodyRows() {
-    return within(screen.getByRole("table", { name: "Import preview" }))
+    return within(screen.getByRole("table", { name: "导入预览" }))
       .getAllByRole("row")
       .slice(1);
   }
@@ -349,9 +345,9 @@ describe("preview grid paging", () => {
 
     await uploadFile(user);
 
-    await screen.findByRole("button", { name: "Import 250 assets" });
+    await screen.findByRole("button", { name: "导入 250 台设备" });
     expect(bodyRows()).toHaveLength(100);
-    expect(screen.getByText("Showing 100 of 250 rows")).toBeInTheDocument();
+    expect(screen.getByText("显示 100 / 250 行")).toBeInTheDocument();
   });
 
   it("loads the next page from the draft and appends it", async () => {
@@ -385,7 +381,7 @@ describe("preview grid paging", () => {
 
     await uploadFile(user);
     await user.click(
-      await screen.findByRole("button", { name: "Load 100 more" })
+      await screen.findByRole("button", { name: "加载 100 行" })
     );
 
     await waitFor(() => expect(bodyRows()).toHaveLength(200));
@@ -393,14 +389,12 @@ describe("preview grid paging", () => {
       "/api/asset-imports/import-1/preview-rows?offset=100"
     );
     expect(screen.getByText("Asset 199")).toBeInTheDocument();
-    expect(screen.getByText("Showing 200 of 250 rows")).toBeInTheDocument();
+    expect(screen.getByText("显示 200 / 250 行")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Load 50 more" })
+      screen.getByRole("button", { name: "加载 50 行" })
     ).toBeInTheDocument();
     // A loaded page with a new value brings the legend entry with it.
-    expect(
-      screen.getByText("New: will be created on import")
-    ).toBeInTheDocument();
+    expect(screen.getByText("新建：导入时创建")).toBeInTheDocument();
   });
 
   it("shows the endpoint's refusal and keeps the rows it has", async () => {
@@ -422,14 +416,14 @@ describe("preview grid paging", () => {
 
     await uploadFile(user);
     await user.click(
-      await screen.findByRole("button", { name: "Load 100 more" })
+      await screen.findByRole("button", { name: "加载 100 行" })
     );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Import not found. Upload the file again."
     );
     expect(bodyRows()).toHaveLength(100);
-    expect(screen.getByRole("button", { name: "Load 100 more" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "加载 100 行" })).toBeEnabled();
   });
 
   it("leaves the 'new' legend entry out when no loaded cell is new", async () => {
@@ -438,10 +432,8 @@ describe("preview grid paging", () => {
 
     await uploadFile(user);
 
-    await screen.findByRole("button", { name: "Import 250 assets" });
-    expect(
-      screen.queryByText("New: will be created on import")
-    ).not.toBeInTheDocument();
+    await screen.findByRole("button", { name: "导入 250 台设备" });
+    expect(screen.queryByText("新建：导入时创建")).not.toBeInTheDocument();
   });
 
   it("shows the 'new' legend entry when a cell will be created", async () => {
@@ -450,9 +442,7 @@ describe("preview grid paging", () => {
 
     await uploadFile(user);
 
-    expect(
-      await screen.findByText("New: will be created on import")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("新建：导入时创建")).toBeInTheDocument();
   });
 });
 
@@ -550,11 +540,11 @@ describe("ContentImportFlow column mapping", () => {
     name = "export.csv"
   ) {
     await user.upload(
-      screen.getByLabelText(/select a csv file/i),
+      screen.getByLabelText(/选择 csv 文件/i),
       new File(["Item Name\nDell\n"], name, { type: "text/csv" })
     );
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await screen.findByRole("heading", { name: "Check how your columns map" });
+    await user.click(screen.getByRole("button", { name: "继续" }));
+    await screen.findByRole("heading", { name: "确认列映射" });
   }
 
   afterEach(() => vi.clearAllMocks());
@@ -567,7 +557,7 @@ describe("ContentImportFlow column mapping", () => {
     expect(posts).toEqual([expect.objectContaining({ intent: "analyze" })]);
     expect(
       screen.getByRole("button", {
-        name: "Shelf field for column Item Name: Title",
+        name: "列 Item Name 的 Shelf 字段：标题",
       })
     ).toBeInTheDocument();
   });
@@ -577,7 +567,7 @@ describe("ContentImportFlow column mapping", () => {
     const { posts } = renderMappingFlow();
     await reachReview(user);
 
-    const name = screen.getByRole("textbox", { name: "Custom field name" });
+    const name = screen.getByRole("textbox", { name: "自定义字段名称" });
     await user.clear(name);
     await user.type(name, "Serial code{Enter}");
 
@@ -585,7 +575,7 @@ describe("ContentImportFlow column mapping", () => {
     expect(posts).toHaveLength(1);
     expect(
       screen.getByRole<HTMLInputElement>("textbox", {
-        name: "Custom field name",
+        name: "自定义字段名称",
       }).value
     ).toBe("Serial code");
   });
@@ -595,9 +585,9 @@ describe("ContentImportFlow column mapping", () => {
     const { posts, container } = renderMappingFlow();
     await reachReview(user);
 
-    await user.click(screen.getByRole("button", { name: "Back" }));
+    await user.click(screen.getByRole("button", { name: "返回" }));
     expect(
-      screen.queryByRole("heading", { name: "Check how your columns map" })
+      screen.queryByRole("heading", { name: "确认列映射" })
     ).not.toBeInTheDocument();
 
     await reachReview(user, "second.csv");
@@ -613,11 +603,11 @@ describe("ContentImportFlow column mapping", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Shelf field for column Legacy ID: Skip",
+        name: "列 Legacy ID 的 Shelf 字段：跳过",
       })
     );
-    await user.click(screen.getByRole("option", { name: /^Location/ }));
-    await user.click(screen.getByRole("button", { name: "Preview import" }));
+    await user.click(screen.getByRole("option", { name: /^位置/ }));
+    await user.click(screen.getByRole("button", { name: "预览导入" }));
 
     await waitFor(() => expect(posts).toHaveLength(2));
     // Serial number is not in the workspace yet, so it counts as new.
@@ -635,7 +625,7 @@ describe("ContentImportFlow column mapping", () => {
     expect(mapping.every((column) => column.sample.length === 0)).toBe(true);
     expect(fileInput(container).files?.[0]?.name).toBe("export.csv");
     expect(
-      await screen.findByRole("button", { name: "Import 2 assets" })
+      await screen.findByRole("button", { name: "导入 2 台设备" })
     ).toBeInTheDocument();
   });
 
@@ -643,15 +633,11 @@ describe("ContentImportFlow column mapping", () => {
     const user = userEvent.setup();
     const { setUploadBlocked } = renderMappingFlow();
     await reachReview(user);
-    expect(
-      screen.getByRole("button", { name: "Preview import" })
-    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: "预览导入" })).toBeEnabled();
 
     setUploadBlocked(true);
 
-    expect(
-      screen.getByRole("button", { name: "Preview import" })
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "预览导入" })).toBeDisabled();
   });
 
   describe("a quantity column without a type column", () => {
@@ -677,12 +663,10 @@ describe("ContentImportFlow column mapping", () => {
       const { posts } = renderMappingFlow(withQuantity(["10", "20"]));
       await reachReview(user);
 
-      const preview = screen.getByRole("button", { name: "Preview import" });
+      const preview = screen.getByRole("button", { name: "预览导入" });
       expect(preview).toBeDisabled();
 
-      await user.click(
-        screen.getByRole("radio", { name: /Stock, returned after use/ })
-      );
+      await user.click(screen.getByRole("radio", { name: /库存，用后归还/ }));
       expect(preview).toBeEnabled();
       await user.click(preview);
 
@@ -698,12 +682,8 @@ describe("ContentImportFlow column mapping", () => {
       renderMappingFlow(withQuantity(["1", "1"]));
       await reachReview(user);
 
-      expect(
-        screen.getByRole("radio", { name: /Individual assets/ })
-      ).toBeChecked();
-      expect(
-        screen.getByRole("button", { name: "Preview import" })
-      ).toBeEnabled();
+      expect(screen.getByRole("radio", { name: /单件设备/ })).toBeChecked();
+      expect(screen.getByRole("button", { name: "预览导入" })).toBeEnabled();
     });
 
     it("does not ask when no column goes to quantity", async () => {
@@ -712,7 +692,7 @@ describe("ContentImportFlow column mapping", () => {
       await reachReview(user);
 
       expect(screen.queryByRole("radio")).not.toBeInTheDocument();
-      await user.click(screen.getByRole("button", { name: "Preview import" }));
+      await user.click(screen.getByRole("button", { name: "预览导入" }));
       await waitFor(() => expect(posts).toHaveLength(2));
       expect(posts[1]).not.toHaveProperty("quantityTracking");
     });
@@ -725,14 +705,12 @@ describe("ContentImportFlow column mapping", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Shelf field for column Legacy ID: Skip",
+        name: "列 Legacy ID 的 Shelf 字段：跳过",
       })
     );
-    await user.click(screen.getByRole("option", { name: /^Title/ }));
+    await user.click(screen.getByRole("option", { name: /^标题/ }));
 
-    expect(
-      screen.getByRole("button", { name: "Preview import" })
-    ).toBeDisabled();
-    expect(screen.getAllByText(/Another column already goes/)).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "预览导入" })).toBeDisabled();
+    expect(screen.getAllByText(/另一列已映射/)).toHaveLength(2);
   });
 });

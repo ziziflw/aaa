@@ -5,7 +5,7 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
-import { data, Link, useNavigate } from "react-router";
+import { data, Link, redirect, useNavigate } from "react-router";
 import { addScannedItemAtom } from "~/atoms/qr-scanner";
 import { ErrorContent } from "~/components/errors";
 import Header from "~/components/layout/header";
@@ -21,6 +21,7 @@ import {
   scannerActionToRestore,
   VIEW_ASSET_ACTION,
 } from "~/components/scanner/drawer/restore-scanner-action";
+import { QR_FEATURES_ENABLED } from "~/config/features";
 import { db } from "~/database/db.server";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useFillViewportHeight } from "~/hooks/use-fill-viewport-height";
@@ -60,6 +61,7 @@ export type ScannerLoader = typeof loader;
 
 // @TODO - to improve this we should place the action in the URL params and only fetch certain data depending on the action
 export async function loader({ request, context }: LoaderFunctionArgs) {
+  if (!QR_FEATURES_ENABLED) throw redirect("/bookings");
   const authSession = context.getSession();
   const { userId } = authSession;
 

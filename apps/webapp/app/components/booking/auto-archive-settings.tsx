@@ -96,7 +96,7 @@ export function AutoArchiveSettings({
           }}
         >
           <FormRow
-            rowLabel="Auto-archive completed bookings"
+            rowLabel="自动归档已完成的预约"
             subHeading={
               <div>
                 Automatically move completed bookings to Archived after they've
@@ -110,8 +110,8 @@ export function AutoArchiveSettings({
                 name={toggleZo.fields.autoArchiveBookings()}
                 disabled={toggleDisabled}
                 defaultChecked={defaultAutoArchiveBookings}
-                aria-label="Auto-archive completed bookings"
-                title="Auto-archive completed bookings"
+                aria-label="自动归档已完成的预约"
+                title="自动归档已完成的预约"
               />
             </div>
           </FormRow>
@@ -134,7 +134,7 @@ export function AutoArchiveSettings({
           }}
         >
           <FormRow
-            rowLabel="Auto-archive reserved bookings after their end date"
+            rowLabel="预约结束后自动归档已预留的预约"
             subHeading={
               <div>
                 Automatically move reserved bookings to Archived once their end
@@ -149,8 +149,8 @@ export function AutoArchiveSettings({
                 name={expiredToggleZo.fields.autoArchiveExpiredReservations()}
                 disabled={expiredToggleDisabled}
                 defaultChecked={defaultAutoArchiveExpiredReservations}
-                aria-label="Auto-archive reserved bookings after their end date"
-                title="Auto-archive reserved bookings after their end date"
+                aria-label="预约结束后自动归档已预留的预约"
+                title="预约结束后自动归档已预留的预约"
               />
             </div>
           </FormRow>
@@ -203,7 +203,7 @@ export function AutoArchiveSettings({
                 value="updateAutoArchiveDays"
                 name="intent"
               >
-                {daysDisabled ? <Spinner /> : "Save settings"}
+                {daysDisabled ? <Spinner /> : "保存设置"}
               </Button>
             </div>
           </Form>

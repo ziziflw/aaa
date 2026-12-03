@@ -21,18 +21,18 @@ const OPTIONS: Array<{
 }> = [
   {
     value: "INDIVIDUAL",
-    label: "Individual assets",
-    hint: "One asset per row. Every quantity must be 1.",
+    label: "单件设备",
+    hint: "每行一台设备，数量必须为 1。",
   },
   {
     value: "TWO_WAY",
-    label: "Stock, returned after use",
-    hint: "Each row is tracked by quantity and checked back in after use.",
+    label: "库存，用后归还",
+    hint: "每行按数量跟踪，使用后归还。",
   },
   {
     value: "ONE_WAY",
-    label: "Stock, used up",
-    hint: "Each row is tracked by quantity and consumed when checked out.",
+    label: "库存，消耗品",
+    hint: "每行按数量跟踪，借出后消耗。",
   },
 ];
 
@@ -52,11 +52,10 @@ export function QuantityTrackingChoice({
   return (
     <fieldset className="mt-4 rounded border border-gray-200 p-4">
       <legend className="px-1 text-[14px] font-medium text-gray-900">
-        How should these rows be tracked?
+        这些行应如何跟踪？
       </legend>
       <p className="mb-3 text-[14px] text-gray-600">
-        Your file has a quantity column but no type column. Pick how its rows
-        come into Shelf.
+        文件包含数量列但没有类型列。请选择这些行的入库方式。
       </p>
       <div className="flex flex-col gap-2">
         {OPTIONS.map((option) => {

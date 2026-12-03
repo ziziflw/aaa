@@ -9,6 +9,15 @@ import {
   SelectValue,
 } from "../forms/select";
 
+/** 状态筛选的显示文案；未知值回退到原枚举。 */
+const STATUS_FILTER_LABELS_ZH: Record<string, string> = {
+  ALL: "全部",
+  AVAILABLE: "可借出",
+  CHECKED_OUT: "已借出",
+  IN_CUSTODY: "保管中",
+  ARCHIVED: "已归档",
+};
+
 // Base props that are always available
 type BaseStatusFilterProps = {
   statusItems: Record<string, string>;
@@ -90,7 +99,7 @@ export function StatusFilter(props: StatusFilterProps) {
                 className="rounded-none border-b border-gray-200 px-6 py-4 pr-[5px]"
               >
                 <span className="mr-4 block text-[14px] lowercase text-gray-700 first-letter:uppercase">
-                  {value.split("_").join(" ")}
+                  {STATUS_FILTER_LABELS_ZH[value] ?? value.split("_").join(" ")}
                 </span>
               </SelectItem>
             ))}

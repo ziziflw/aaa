@@ -227,17 +227,17 @@ function TrendIndicator({ trend }: { trend: "up" | "down" | "stable" }) {
   const config = {
     up: {
       icon: TrendingUp,
-      label: "Improving",
+      label: "上升",
       className: "bg-green-50 text-green-700",
     },
     down: {
       icon: TrendingDown,
-      label: "Declining",
+      label: "下降",
       className: "bg-red-50 text-red-700",
     },
     stable: {
       icon: Minus,
-      label: "Stable",
+      label: "稳定",
       className: "bg-gray-50 text-gray-600",
     },
   };

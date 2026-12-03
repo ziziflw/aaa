@@ -134,7 +134,7 @@ const DICT: Record<string, string> = {
   Invite: "邀请",
   "Invite a user": "邀请成员",
   "Send invite": "发送邀请",
-  "Workspace": "工作空间",
+  Workspace: "工作空间",
   Personal: "个人",
   General: "常规",
   Emails: "邮件",
@@ -157,7 +157,7 @@ const DICT: Record<string, string> = {
   "Who will be notified": "通知对象",
   "Check-in progress": "归还进度",
   "Checkout progress": "借出进度",
-  "Booked": "已预约",
+  Booked: "已预约",
   "Booked units": "已预约数量",
   "This creates a draft. You can reserve it from the booking page.":
     "将创建草稿，可在预约详情页提交预约。",
@@ -183,7 +183,6 @@ const DICT: Record<string, string> = {
     "使用扫码枪扫描，或输入编码后按回车。",
   "Action: view asset": "操作：查看设备",
   Camera: "摄像头",
-  Scanner: "扫码",
   "Only owners, administrators and managers can be added.":
     "只能添加所有者、管理员和设备管理员。",
   "These users will receive all email notifications for this booking.":
@@ -191,8 +190,6 @@ const DICT: Record<string, string> = {
   "You — creator — workspace setting": "你（创建人）— 工作空间设置",
   "+ Workspace owners, administrators and managers will be notified on reservation":
     "+ 预约时通知工作空间所有者、管理员和设备管理员",
-  "This creates a draft. You can reserve it from the booking page.":
-    "将创建草稿，可在预约详情页提交预约。",
   "Choose a name for your booking, select a start and end time and choose the custodian. Based on the selected information, asset availability will be determined.":
     "填写预约名称、起止时间并选择保管人，系统将根据这些信息计算设备可用性。",
   "Add another": "继续添加",
@@ -205,7 +202,7 @@ const DICT: Record<string, string> = {
   Week: "周",
   Month: "月",
   Day: "日",
-  "All": "全部",
+  All: "全部",
   "All assets": "全部设备",
   "All bookings": "全部预约",
   "All categories": "全部分类",
@@ -215,21 +212,21 @@ const DICT: Record<string, string> = {
   "Search by name": "按名称搜索",
   "Booking name": "预约名称",
   "Asset name": "设备名称",
-  "Select": "选择",
+  Select: "选择",
   "Select all": "全选",
-  "Selected": "已选择",
+  Selected: "已选择",
   "Not found": "未找到",
   "Try again": "重试",
   "Something went wrong": "出现问题",
   "Please try again": "请重试",
-  "Required": "必填",
+  Required: "必填",
   Optional: "可选",
   Notes: "备注",
   Note: "备注",
   History: "历史",
   "Recent activity": "最近动态",
   "View details": "查看详情",
-  "Download": "下载",
+  Download: "下载",
   Print: "打印",
   Duplicate: "复制",
   Extend: "延期",
@@ -240,8 +237,8 @@ const DICT: Record<string, string> = {
   "Approve booking": "通过预约",
   "Decline booking": "拒绝预约",
   "Pending approval": "待审批",
-  "Approved": "已通过",
-  "Rejected": "已拒绝",
+  Approved: "已通过",
+  Rejected: "已拒绝",
   "Manage assets": "管理设备",
   "Scan assets": "扫码设备",
   "Time remaining": "剩余时间",
@@ -255,8 +252,7 @@ const DICT: Record<string, string> = {
   Subscribe: "订阅",
   "Search by booking": "搜索预约",
   "Search your bookings": "搜索预约",
-  "Manage your existing team and their roles.":
-    "管理现有团队成员及其角色。",
+  "Manage your existing team and their roles.": "管理现有团队成员及其角色。",
   "Non-registered members": "未注册成员",
   "Search by name or email": "按姓名或邮箱搜索",
   Custodies: "保管数量",
@@ -271,8 +267,7 @@ const DICT: Record<string, string> = {
   "Reload page": "重新加载",
   "Report this issue": "报告问题",
   "Page not found": "页面不存在",
-  "Not found": "未找到",
-  "Unauthorized": "没有权限",
+  Unauthorized: "没有权限",
   "Untitled Asset": "未命名设备",
   "Basic fields": "基本信息",
   "Basic information about your asset.": "填写设备的基本信息。",
@@ -291,12 +286,35 @@ const DICT: Record<string, string> = {
   "Create asset models": "创建设备型号",
   "Select asset model": "选择设备型号",
   "Create tags": "创建标签",
-  "Valuation": "价值",
+  Valuation: "价值",
   "Min quantity": "最小数量",
   "Unit of measure": "计量单位",
   "Consumption type": "消耗类型",
   "Available to book": "允许预约",
   "This asset is not available to book": "该设备不可预约",
+  "Choose how this asset is tracked. This cannot be changed later.":
+    "选择设备的管理方式，创建后不可更改。",
+  "Each item gets its own QR code, custody record, and booking entry. Best for unique or high-value items.":
+    "每件设备都有独立二维码、保管记录和预约条目，适合唯一或高价值设备。",
+  "A single record represents a pool of identical items. Custody and bookings are managed by numeric quantity.":
+    "一条记录代表一组相同设备，保管和预约按数量管理。",
+  "This is the initial object description. It will be shown on the asset's overview page. You can always change it. Maximum 5,000 characters.":
+    "设备初始描述，将显示在设备详情页；随时可以修改，最多 5,000 个字符。",
+  "Assign a model to group similar assets together. When an asset joins a model, the model's defaults fill its empty fields.":
+    "将同类设备归入一个型号；加入型号后，空字段会使用型号默认值填充。",
+  "Add a description for your asset.": "填写设备描述。",
+  "Select category": "选择分类",
+  "Select tags": "选择标签",
+  "Select location": "选择位置",
+  "Select a model": "选择型号",
+  Barcodes: "条码",
+  "Alternative Barcodes": "备用条码",
+  "Use barcodes other than Shelf QR codes: Code128, Code39, EAN-13, DataMatrix, or QR codes from another system already on your gear. Shelf QR codes are included in every plan.":
+    "可使用 Shelf 二维码之外的条码：Code128、Code39、EAN-13、DataMatrix，或设备上已有的其他系统二维码。所有方案均包含 Shelf 二维码。",
+  "Learn more": "了解更多",
+  "Manage custom fields": "管理自定义字段",
+  "No active custom fields": "暂无启用的自定义字段",
+  "Create custom fields": "创建自定义字段",
   "Manage general workspace settings": "管理工作空间常规设置",
   "Main image": "主图",
   Currency: "货币",
@@ -307,14 +325,13 @@ const DICT: Record<string, string> = {
   "Save notification settings": "保存通知设置",
   "Booking approval": "预约审批",
   "Base users request bookings": "普通用户预约需审批",
-  "Search by name": "按名称搜索",
   "Export selection": "导出所选",
   "Bookings per page": "每页预约数",
   "Assets per page": "每页设备数",
-  "Language": "语言",
-  "Theme": "主题",
-  "Profile": "个人资料",
-  "Account": "账户",
+  Language: "语言",
+  Theme: "主题",
+  Profile: "个人资料",
+  Account: "账户",
   "Account settings": "账户设置",
   "Sign out": "退出登录",
 };
@@ -336,10 +353,10 @@ function translateValue(raw: string): string | null {
     const unit = /hour/i.test(duration[2])
       ? "小时"
       : /day/i.test(duration[2])
-        ? "天"
-        : /week/i.test(duration[2])
-          ? "周"
-          : "分钟";
+      ? "天"
+      : /week/i.test(duration[2])
+      ? "周"
+      : "分钟";
     return raw.replace(trimmed, `${duration[1]} ${unit}`);
   }
   const assets = trimmed.match(/^(\d+)\s+assets?$/i);
@@ -393,8 +410,9 @@ function translateNode(root: Node) {
 }
 
 /** 监听 DOM 变化，持续把旧组件的英文可见文案替换为中文。 */
-export function useLegacyI18n() {
+export function useLegacyI18n(enabled = true) {
   useEffect(() => {
+    if (!enabled) return;
     let scheduled = false;
     const run = () => {
       scheduled = false;
@@ -415,5 +433,5 @@ export function useLegacyI18n() {
       attributeFilter: ["placeholder", "title", "aria-label"],
     });
     return () => observer.disconnect();
-  }, []);
+  }, [enabled]);
 }

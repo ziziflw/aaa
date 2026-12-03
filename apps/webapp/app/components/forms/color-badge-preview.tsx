@@ -43,13 +43,12 @@ export function ColorBadgePreview({
   return (
     <div className={tw("mt-3 flex flex-col gap-1", className)}>
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-700">Preview</span>
-        <Tag color={color ?? undefined}>{name.trim() || "Untitled"}</Tag>
+        <span className="text-sm font-medium text-gray-700">预览</span>
+        <Tag color={color ?? undefined}>{name.trim() || "未命名"}</Tag>
       </div>
       {color ? (
         <p className="text-sm text-gray-600">
-          Badges use a light tint of your color with darker text, so the name
-          stays readable. Your exact color is still saved.
+          标签会使用所选颜色的浅色底和深色文字，保证名称可读；实际颜色仍会原样保存。
         </p>
       ) : null}
     </div>

@@ -97,6 +97,24 @@ type TimezoneSelectProps = {
  * @returns the display label with underscores replaced by spaces
  */
 function formatTimeZoneLabel(tz: string): string {
+  try {
+    // TS lib's DisplayNamesType omits "timeZone" even though browsers support it.
+    const DisplayNames = Intl.DisplayNames as unknown as new (
+      locales: string[],
+      options: { type: "timeZone" }
+    ) => { of(code: string): string | undefined };
+    const display = new DisplayNames(["zh-CN"], { type: "timeZone" });
+    const name = display.of(tz);
+    const offset = new Intl.DateTimeFormat("zh-CN", {
+      timeZone: tz,
+      timeZoneName: "shortOffset",
+    })
+      .formatToParts(new Date())
+      .find((part) => part.type === "timeZoneName")?.value;
+    if (name) return offset ? `${name}（${offset}）` : name;
+  } catch {
+    // Fall through to the raw IANA name.
+  }
   return tz.replace(/_/g, " ");
 }
 

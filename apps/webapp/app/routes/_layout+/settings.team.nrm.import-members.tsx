@@ -31,7 +31,7 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 import { assertUserCanImportNRM } from "~/utils/subscription.server";
 
-export const meta = () => [{ title: appendToMetaTitle("Import team members") }];
+export const meta = () => [{ title: appendToMetaTitle("导入团队成员") }];
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -112,19 +112,17 @@ export default function ImportNRMs() {
           <UserIcon />
         </div>
         <div className="mb-5">
-          <h4>Import team members</h4>
+          <h4>导入团队成员</h4>
           <p>
-            Team members just have 1 field and that is a name field. Importing
-            team members just requires you to upload a txt file with member
-            names separated by comas.
+            团队成员只有一个姓名字段。导入时只需上传一个 txt
+            文件，成员姓名用逗号分隔。
             <br />
             <ul className="list-inside list-disc pl-4">
-              <li>Names which are already in the system will be ignored.</li>
-              <li>Duplicates will be skipped.</li>
+              <li>系统中已存在的姓名会被忽略。</li>
+              <li>重复项会被跳过。</li>
             </ul>
             <WarningBox className="my-2">
-              Import is final and cannot be reverted. If you want to later edit
-              team members, you can do so from the Team settings page.
+              导入不可撤销。之后可在团队设置页编辑团队成员。
             </WarningBox>
           </p>
         </div>
@@ -163,7 +161,7 @@ function ImportForm() {
       <Input
         type="file"
         name="file"
-        label="Select a txt file"
+        label="选择 txt 文件"
         required
         onChange={handleFileSelect}
         accept=".txt"
@@ -173,29 +171,25 @@ function ImportForm() {
         <AlertDialogTrigger asChild>
           <Button
             type="button"
-            title={"Confirm NRM import"}
+            title={"确认导入非注册成员"}
             disabled={!selectedFile}
             className="mt-4 w-full"
           >
-            Confirm Non-registered members import
+            确认导入非注册成员
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Confirm Non-registered members import
-            </AlertDialogTitle>
+            <AlertDialogTitle>确认导入非注册成员</AlertDialogTitle>
             {!isSuccessful ? (
               <>
                 <AlertDialogDescription>
-                  You need to type: <b>"I AGREE"</b> in the field below to
-                  accept the import. By doing this you agree that you have read
-                  the requirements and you understand the limitations and
-                  consequences of using this feature.
+                  请在下方输入 <b>"I AGREE"</b>{" "}
+                  以确认导入。输入即表示你已阅读要求，并了解使用该功能的限制与后果。
                 </AlertDialogDescription>
                 <Input
                   type="text"
-                  label={"Confirmation"}
+                  label={"确认"}
                   name="agree"
                   value={agreed}
                   onChange={(e) => setAgreed(e.target.value as any)}
@@ -209,30 +203,27 @@ function ImportForm() {
           {data?.error ? (
             <div>
               <b className="text-red-500">{data.error.message}</b>
-              <p>
-                Please fix your txt file and try again. If the issue persists,
-                don't hesitate to get in touch with us.
-              </p>
+              <p>请修正 txt 文件后重试。如问题仍存在，请联系我们。</p>
             </div>
           ) : null}
 
           {isSuccessful ? (
             <div>
-              <b className="text-green-500">Success!</b>
-              <p>Your Non-registered members have been imported.</p>
+              <b className="text-green-500">导入成功！</b>
+              <p>非注册成员已导入。</p>
             </div>
           ) : null}
 
           <AlertDialogFooter>
             {isSuccessful ? (
               <Button to="/settings/team/nrm" variant="secondary">
-                Close
+                关闭
               </Button>
             ) : (
               <>
                 <AlertDialogCancel asChild>
                   <Button type="button" variant="secondary">
-                    Cancel
+                    取消
                   </Button>
                 </AlertDialogCancel>
                 <Button
@@ -243,7 +234,7 @@ function ImportForm() {
                   }}
                   disabled={disabled}
                 >
-                  {isFormProcessing(fetcher.state) ? "Importing..." : "Import"}
+                  {isFormProcessing(fetcher.state) ? "导入中…" : "导入"}
                 </Button>
               </>
             )}

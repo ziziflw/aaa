@@ -96,7 +96,7 @@ export const LocationSelect = ({
           defaultValue={locationId ?? undefined}
           model={{ name: "location", queryKey: "name" }}
           contentLabel="Locations"
-          placeholder={placeholder || "Without location"}
+          placeholder={placeholder || "未设置位置"}
           initialDataKey="locations"
           countKey="totalLocations"
           closeOnSelect

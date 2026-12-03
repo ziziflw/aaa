@@ -41,9 +41,9 @@ export function CalendarNavigation({
           variant="secondary"
           className="border-r px-3 py-2 text-sm font-semibold text-gray-700"
           onClick={() => handleCalendarNavigation("today")}
-          tooltip={"Go to today"}
+          tooltip={"回到今天"}
         >
-          Today
+          今天
         </Button>
         <Button
           type="button"

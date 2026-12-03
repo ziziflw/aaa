@@ -337,6 +337,11 @@ import { getUserByID } from "../user/service.server";
 
 const label: ErrorLabel = "Booking";
 
+/** Base-typed delegate: avoids the extended client's recursive include types. */
+const bookingDb = db.booking as unknown as Prisma.TransactionClient["booking"];
+const assetDb = db.asset as unknown as Prisma.TransactionClient["asset"];
+const userDb = db.user as unknown as Prisma.TransactionClient["user"];
+
 /** The interactive-transaction client `db.$transaction` hands its callback. */
 type BookingTx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
 
@@ -803,7 +808,7 @@ export async function scheduleNextBookingJob({
       when
     );
     if (expected) {
-      const { count } = await db.booking.updateMany({
+      const { count } = await bookingDb.updateMany({
         // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: internal scheduler bookkeeping; data.id always comes from a booking already org-validated by the caller and SchedulerData carries no organizationId; this only writes activeSchedulerReference, not a data read
         where: {
           id: data.id,
@@ -817,7 +822,7 @@ export async function scheduleNextBookingJob({
       }
       return;
     }
-    await db.booking.update({
+    await bookingDb.update({
       // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: internal scheduler bookkeeping; data.id always comes from a booking already org-validated by every caller (e.g. checkoutBooking L1265, reserveBooking L1020) and SchedulerData carries no organizationId; this only writes activeSchedulerReference, not a data read
       where: { id: data.id },
       data: { activeSchedulerReference: id },
@@ -906,7 +911,7 @@ export async function scheduleExpiryArchiveForExistingReservations({
   autoArchiveDays: number;
   hints: ClientHint;
 }) {
-  const reserved = await db.booking.findMany({
+  const reserved = await bookingDb.findMany({
     where: { organizationId, status: BookingStatus.RESERVED },
     select: { id: true, to: true },
   });
@@ -1365,7 +1370,7 @@ export async function createBooking({
     );
     let individualOverlapAssetIds = new Set<string>();
     if (overlapAssetIds.length > 0) {
-      const overlapTypes = await db.asset.findMany({
+      const overlapTypes = await assetDb.findMany({
         // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: type lookup runs before the archive guard below, which must be the one to refuse archived ids
         where: {
           id: { in: overlapAssetIds },
@@ -1434,6 +1439,7 @@ export async function createBooking({
      */
     const createdBooking = await db.$transaction(
       async (tx) => {
+        const baseTx = tx as unknown as Prisma.TransactionClient;
         /**
          * Archived assets can't be booked (issue #382). Both the lock and the
          * check live INSIDE the transaction: a check before it could pass and
@@ -1564,7 +1570,7 @@ export async function createBooking({
           };
         }
 
-        const created = await tx.booking.create({
+        const created = await baseTx.booking.create({
           data: dataToCreate,
           include: { ...BOOKING_COMMON_INCLUDE, organization: true },
         });
@@ -1765,7 +1771,7 @@ export async function updateBasicBooking({
     hints?: ClientHint;
   }) {
   try {
-    const booking = await db.booking
+    const booking = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         select: {
@@ -2399,7 +2405,7 @@ export async function reserveBooking({
     seesAllBookings?: boolean;
   }) {
   try {
-    const bookingFound = await db.booking
+    const bookingFound = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         include: {
@@ -2958,7 +2964,7 @@ export async function reserveBooking({
     // the custodian and the dates, and `bookingFound` still holds the draft's.
     // Read after the commit so the transaction stays short, and kept apart
     // from the return value, which callers may send to the browser.
-    const reservedBooking = await db.booking.findUniqueOrThrow({
+    const reservedBooking = await bookingDb.findUniqueOrThrow({
       where: { id: updatedBooking.id, organizationId },
       include: BOOKING_INCLUDE_FOR_RESERVATION_EMAIL,
     });
@@ -3118,7 +3124,7 @@ async function scheduleCheckinReminderForBooking(
   if (lessThanOneHourToCheckin) {
     // Re-hydrate the email-shaped booking only when we actually need to email.
     // BOOKING_INCLUDE_FOR_EMAIL carries `_count.bookingAssets` used for the email body.
-    const bookingForEmail = await db.booking.findUniqueOrThrow({
+    const bookingForEmail = await bookingDb.findUniqueOrThrow({
       // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: caller already org-checked this booking id before invoking the helper
       where: { id: booking.id },
       include: BOOKING_INCLUDE_FOR_EMAIL,
@@ -4137,7 +4143,7 @@ async function runCheckoutSideEffects({
    * so we can cancel everything and don't schedule any more events
    */
   if (isExpired) {
-    return db.booking.findUniqueOrThrow({
+    return bookingDb.findUniqueOrThrow({
       // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: `bookingFound.id` already org-checked via findUniqueOrThrow({where:{id,organizationId}}); this re-fetches the same proven id for the return payload
       where: { id: bookingFound.id },
       include: { ...BOOKING_INCLUDE_FOR_EMAIL, bookingAssets: true },
@@ -4154,7 +4160,7 @@ async function runCheckoutSideEffects({
   );
 
   /** Hydrate the full booking with relations for the return payload only. */
-  return db.booking.findUniqueOrThrow({
+  return bookingDb.findUniqueOrThrow({
     // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: `bookingFound.id` already org-checked via findUniqueOrThrow({where:{id,organizationId}}); this re-fetches the same proven id for the return payload
     where: { id: bookingFound.id },
     include: { ...BOOKING_INCLUDE_FOR_EMAIL, bookingAssets: true },
@@ -4439,7 +4445,7 @@ export async function checkoutBooking({
     const conflictFrom = previewWindow?.from ?? from;
     const conflictTo = previewWindow?.to ?? to;
 
-    const bookingFound = await db.booking
+    const bookingFound = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         include: {
@@ -5099,7 +5105,7 @@ export async function fulfilModelRequestsAndCheckout({
      * validated inside the tx via the availability + outstanding-request
      * guards (TOCTOU-safe).
      */
-    const bookingFound = await db.booking
+    const bookingFound = await bookingDb
       .findUniqueOrThrow({
         where: { id: bookingId, organizationId },
         include: {
@@ -6918,7 +6924,7 @@ export async function checkinBooking({
   checkins?: CheckinDispositionInput[];
 }) {
   try {
-    const bookingFound = await db.booking
+    const bookingFound = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         include: {
@@ -7838,7 +7844,7 @@ export async function checkinBooking({
       if (specificAssetIds && specificAssetIds.length > 0) {
         // Create enhanced completion message with asset details
         // Get asset and kit data for consistent formatting
-        const assetsWithKitInfo = await db.asset.findMany({
+        const assetsWithKitInfo = await assetDb.findMany({
           // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: check-in note names assets already on the booking, archived ones included
           where: { id: { in: specificAssetIds }, organizationId },
           select: {
@@ -8574,7 +8580,7 @@ export async function partialCheckinBooking({
       } satisfies Prisma.UserSelect,
     });
     // First, validate the booking exists and get its current assets
-    const bookingFound = await db.booking
+    const bookingFound = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         include: {
@@ -8767,7 +8773,7 @@ export async function partialCheckinBooking({
       dispositions.filter((d) => d.bookingAssetId).map((d) => d.assetId)
     );
 
-    const scannedAssets = await db.asset.findMany({
+    const scannedAssets = await assetDb.findMany({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: check-in must reach assets already on the booking, archived ones included
       where: { id: { in: effectiveAssetIds }, organizationId },
       select: { id: true, title: true },
@@ -10123,7 +10129,7 @@ export async function partialCheckinBooking({
         .map((d) => d.bookingAssetId);
       const assetsWithKitInfo =
         assetIdsTouched.length > 0
-          ? await db.asset.findMany({
+          ? await assetDb.findMany({
               // eslint-disable-next-line local-rules/require-org-scope-on-id-queries, local-rules/require-archived-at-check-on-asset-queries -- idor-safe: `assetIdsTouched` derive from the org-scoped booking assets/qty summaries in partialCheckinBooking; why: check-in note names assets already on the booking, archived ones included
               where: { id: { in: assetIdsTouched } },
               select: {
@@ -10453,7 +10459,7 @@ export async function partialCheckoutBooking({
     // guards below; `assetKits` carries kit membership in the pivot world.
     // Wave B: `id` + `quantity` on the pivot row + `type`/`title`/`unitOfMeasure`
     // on the asset feed the per-slice qty-tracked checkout loop below.
-    const bookingFound = await db.booking
+    const bookingFound = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         include: {
@@ -10853,7 +10859,7 @@ export async function partialCheckoutBooking({
     // checkoutBooking's guards, scoped to this scan batch. Post-pivot we
     // look at conflicting BookingAsset rows (the `asset.bookings[]`
     // implicit relation no longer exists).
-    const scannedAssetsWithConflicts = await db.asset.findMany({
+    const scannedAssetsWithConflicts = await assetDb.findMany({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: conflict read for scanned assets already on the booking; dropping archived ids here would skip their checks silently
       where: { id: { in: assetIds }, organizationId },
       include: {
@@ -13267,7 +13273,7 @@ export async function updateBookingAssets({
         // branch can prefix a unit count ("added 50 units of Pens to
         // the booking"). The multi-asset summary uses
         // `wrapAssetsWithDataForNote`'s popover unchanged.
-        const assets = await db.asset.findMany({
+        const assets = await assetDb.findMany({
           where: {
             id: { in: addedAssetIds },
             organizationId,
@@ -13414,7 +13420,7 @@ export async function archiveBooking({
   discardDraft?: boolean;
 }) {
   try {
-    const booking = await db.booking
+    const booking = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         select: {
@@ -13479,7 +13485,7 @@ export async function archiveBooking({
      * this write, the update matches no row and we abort — otherwise we'd
      * archive a booking whose assets are now physically checked out (TOCTOU).
      */
-    const updatedBooking = await db.booking
+    const updatedBooking = await bookingDb
       .update({
         // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: booking id already org-checked via findUniqueOrThrow({where:{id,organizationId}}) above; this is the write on that same proven id
         where: { id: booking.id, status: booking.status },
@@ -13549,7 +13555,7 @@ export async function cancelBooking({
   cancellationReason?: string;
 }) {
   try {
-    const bookingFound = await db.booking
+    const bookingFound = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         select: {
@@ -13799,7 +13805,7 @@ export async function getPendingApprovalCount({
       action: PermissionAction.approve,
     });
     if (!mayApprove) return 0;
-    return await db.booking.count({
+    return await bookingDb.count({
       where: {
         organizationId,
         status: BookingStatus.RESERVED,
@@ -13864,7 +13870,7 @@ export async function approveBooking({
         where: { organizationId },
         select: BOOKING_APPROVAL_SWITCHES_SELECT,
       }),
-      db.booking
+      bookingDb
         .findUniqueOrThrow({
           where: { id, organizationId },
           select: {
@@ -14120,7 +14126,7 @@ export async function revertBookingToDraft({
   reason?: string;
 }) {
   try {
-    const booking = await db.booking
+    const booking = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         select: { id: true, status: true, approvedAt: true },
@@ -14153,7 +14159,7 @@ export async function revertBookingToDraft({
      * booking back to DRAFT (where its `archivedWithoutCheckin` flag would
      * linger on a booking that later goes out).
      */
-    const draftBooking = await db.booking
+    const draftBooking = await bookingDb
       .update({
         // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: booking id already org-checked via findUniqueOrThrow({where:{id,organizationId}}) above; this is the write on that same proven id
         where: { id: booking.id, status: BookingStatus.RESERVED },
@@ -14357,7 +14363,7 @@ export async function extendBooking({
   roles: OrganizationRoles[];
 }) {
   try {
-    const booking = await db.booking
+    const booking = await bookingDb
       .findUniqueOrThrow({
         where: { id, organizationId },
         select: {
@@ -14817,7 +14823,7 @@ export async function extendBooking({
       // Another end-date change can commit after this one. The reminder
       // belongs to the change whose end is stored now: it cancels the job
       // stored now, and stores its own only if neither has moved on since.
-      const live = await db.booking.findUnique({
+      const live = await bookingDb.findUnique({
         where: { id: booking.id, organizationId },
         select: { to: true, activeSchedulerReference: true },
       });
@@ -15250,7 +15256,7 @@ export async function getMinimalBookings(params: {
       };
     }
 
-    const bookings = await db.booking.findMany({
+    const bookings = await bookingDb.findMany({
       where,
       select: {
         id: true,
@@ -15716,7 +15722,7 @@ export async function getBookings(
     orderBy?: string;
     orderDirection?: SortingDirection;
     /**
-     * Skip the `db.booking.count` companion query and return `bookingCount: 0`.
+     * Skip the `bookingDb.count` companion query and return `bookingCount: 0`.
      * For callers that only need the rows and never read the total (e.g. the
      * iCal feed), this avoids a wasted aggregate on every call. Defaults to
      * `false`, so paginated callers are unaffected.
@@ -15757,7 +15763,7 @@ export async function getBookings(
     const where = buildBookingsWhere(params);
 
     const [bookings, bookingCount] = await Promise.all([
-      db.booking.findMany({
+      bookingDb.findMany({
         ...(!takeAll && {
           skip,
           take: takeCap ?? take,
@@ -15804,7 +15810,7 @@ export async function getBookings(
       }),
       // Callers that never read the total (skipCount) avoid the aggregate
       // while the row fetch above still runs; the normal path is unchanged.
-      skipCount ? Promise.resolve(0) : db.booking.count({ where }),
+      skipCount ? Promise.resolve(0) : bookingDb.count({ where }),
     ]);
 
     return { bookings, bookingCount };
@@ -16495,7 +16501,7 @@ export async function assertBookingDeleteConfirmed({
   await assertDeleteConfirmedFor({
     confirmation,
     findName: () =>
-      db.booking
+      bookingDb
         .findFirst({ where: { id, organizationId }, select: { name: true } })
         .then((booking) => booking?.name ?? null),
     label,
@@ -16551,7 +16557,7 @@ export async function deleteBooking(
   userId?: string
 ) {
   const { id, organizationId } = booking;
-  const currentBooking = await db.booking.findUnique({
+  const currentBooking = await bookingDb.findUnique({
     where: { id, organizationId },
     include: {
       bookingAssets: {
@@ -16613,7 +16619,8 @@ export async function deleteBooking(
      * atomicity rationale.
      */
     const b = await db.$transaction(async (tx) => {
-      const deleted = await tx.booking.delete({
+      const baseTx = tx as unknown as Prisma.TransactionClient;
+      const deleted = await baseTx.booking.delete({
         where: { id, organizationId },
         include: {
           ...BOOKING_COMMON_INCLUDE,
@@ -16832,7 +16839,7 @@ export async function getBooking<T extends Prisma.BookingInclude | undefined>(
       ...extraInclude,
     } as MergeInclude<typeof BOOKING_WITH_ASSETS_INCLUDE, T>;
 
-    const bookingFound = (await db.booking.findFirstOrThrow({
+    const bookingFound = (await bookingDb.findFirstOrThrow({
       where: bookingOrgScopeWhere({ id, organizationId, userOrganizations }),
       include: mergedInclude,
     })) as BookingWithExtraInclude<T>;
@@ -16897,7 +16904,7 @@ export async function getBookingHeaderData({
   request?: Request;
 }) {
   try {
-    const bookingFound = await db.booking.findFirstOrThrow({
+    const bookingFound = await bookingDb.findFirstOrThrow({
       // Same org-scoping as getBooking (shared helper), but a minimal select.
       where: bookingOrgScopeWhere({ id, organizationId, userOrganizations }),
       select: {
@@ -17596,7 +17603,7 @@ export async function getBookingFlags(
     organizationId: string;
   }
 ) {
-  const assets = await db.asset.findMany({
+  const assets = await assetDb.findMany({
     // why: organizationId scoping prevents flag computation from reading
     // assets that belong to another tenant.
     // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: flags are computed over assets already on the booking, archived ones included
@@ -17961,7 +17968,7 @@ export async function assertSelectAllWithinOwnership({
     return;
   }
 
-  const listCount = await db.booking.count({
+  const listCount = await bookingDb.count({
     where: await getBookingsListWhere({
       list,
       currentSearchParams,
@@ -18044,7 +18051,7 @@ export async function bulkDeleteBookings({
     });
 
     const [bookings, user] = await Promise.all([
-      db.booking.findMany({
+      bookingDb.findMany({
         where,
         include: {
           ...BOOKING_INCLUDE_FOR_EMAIL,
@@ -18285,7 +18292,7 @@ export async function bulkArchiveBookings({
       userId,
     });
 
-    const selectedBookings = await db.booking.findMany({
+    const selectedBookings = await bookingDb.findMany({
       where,
       select: {
         id: true,
@@ -18359,7 +18366,7 @@ export async function bulkArchiveBookings({
      * atomic on its own, no interactive transaction) so the flag lands only on
      * the never-returned rows.
      *
-     * These are plain `db.booking.updateMany` calls, NOT wrapped in an
+     * These are plain `bookingDb.updateMany` calls, NOT wrapped in an
      * interactive `$transaction` — a prior `$transaction` wrapper here added no
      * atomicity (the per-booking notes below write via the global `db`, not a
      * passed `tx`) and on large selections held the interactive connection open
@@ -18373,7 +18380,7 @@ export async function bulkArchiveBookings({
 
     let archivedCompleteCount = 0;
     if (completeIds.length > 0) {
-      const { count } = await db.booking.updateMany({
+      const { count } = await bookingDb.updateMany({
         // status guard: only rows still COMPLETE are archived, in case one was
         // transitioned between the findMany above and this write.
         where: {
@@ -18388,7 +18395,7 @@ export async function bulkArchiveBookings({
 
     let archivedReservedCount = 0;
     if (reservedIds.length > 0) {
-      const { count } = await db.booking.updateMany({
+      const { count } = await bookingDb.updateMany({
         // status guard: a reservation checked out between the findMany above and
         // this write is no longer RESERVED, so it is skipped — its now
         // checked-out assets keep their active booking (no orphaned custody).
@@ -18418,7 +18425,7 @@ export async function bulkArchiveBookings({
     const archivedCount = archivedCompleteCount + archivedReservedCount;
     let archivedBookings = bookings;
     if (archivedCount !== completeIds.length + reservedIds.length) {
-      const archivedRows = await db.booking.findMany({
+      const archivedRows = await bookingDb.findMany({
         where: {
           id: { in: bookings.map((b) => b.id) },
           organizationId,
@@ -18529,7 +18536,7 @@ export async function bulkCancelBookings({
     });
 
     const [bookings, user] = await Promise.all([
-      db.booking.findMany({
+      bookingDb.findMany({
         where,
         include: {
           ...BOOKING_INCLUDE_FOR_EMAIL,
@@ -18803,7 +18810,7 @@ async function createNotesForScannedAssetsAndKits({
   // type+unitOfMeasure widen the select so per-asset notes can prefix
   // a qty-tracked unit count via wrapAssetWithCountForNote.
   const [assets, scannedKits, bookedRows] = await Promise.all([
-    db.asset.findMany({
+    assetDb.findMany({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: note title lookup for assets already scanned onto the booking
       where: { id: { in: assetIds }, organizationId },
       select: {
@@ -20123,7 +20130,7 @@ export async function getExistingBookingDetails(
     // filter) prevents cross-org booking disclosure. We null-check explicitly
     // instead of findFirstOrThrow so a cross-org/missing id returns a clean
     // 404 "Booking not found." rather than leaking a raw Prisma error string.
-    const booking = await db.booking.findFirst({
+    const booking = await bookingDb.findFirst({
       where: { id: bookingId, organizationId },
       select: {
         id: true,
@@ -20221,7 +20228,7 @@ export async function getAvailableAssetsIdsForBooking(
     // a foreign id still reads as missing rather than archived.
     await assertAssetsAreNotArchived({ assetIds, organizationId, actorUserId });
 
-    const selectedAssets = await db.asset.findMany({
+    const selectedAssets = await assetDb.findMany({
       // SECURITY (cross-org IDOR): scope by organizationId so an attacker
       // cannot resolve / attach assets that live in another workspace.
       // Archived assets (archivedAt set) are excluded so they can't be booked,
@@ -20353,7 +20360,7 @@ export async function processBooking(
 
       const checkedOutAssets =
         newAssetIdsToCheck.length > 0
-          ? await db.asset.findMany({
+          ? await assetDb.findMany({
               where: buildAddToActiveBookingBlockerWhere({
                 assetIds: newAssetIdsToCheck,
                 organizationId,
@@ -21842,7 +21849,7 @@ export async function getRemainingCheckoutAssetIds({
   bookingId: string;
   organizationId: string;
 }): Promise<string[]> {
-  const booking = await db.booking
+  const booking = await bookingDb
     .findUniqueOrThrow({
       where: { id: bookingId, organizationId },
       select: {
@@ -21920,7 +21927,7 @@ export async function getRemainingCheckoutPayload({
   bookingId: string;
   organizationId: string;
 }): Promise<{ assetIds: string[]; checkouts: CheckoutDispositionInput[] }> {
-  const booking = await db.booking
+  const booking = await bookingDb
     .findUniqueOrThrow({
       where: { id: bookingId, organizationId },
       select: {
@@ -22106,7 +22113,7 @@ export async function getOngoingBookingForAsset({
   organizationId: Asset["organizationId"];
 }) {
   try {
-    const booking = await db.booking.findFirst({
+    const booking = await bookingDb.findFirst({
       where: {
         status: { in: [BookingStatus.ONGOING, BookingStatus.OVERDUE] },
         organizationId,
@@ -22169,7 +22176,7 @@ export async function updateBookingNotificationRecipients({
     });
     const validTeamMemberIds = validTeamMembers.map((m) => m.id);
 
-    return await db.booking.update({
+    return await bookingDb.update({
       where: { id: bookingId, organizationId },
       data: {
         notificationRecipients: {

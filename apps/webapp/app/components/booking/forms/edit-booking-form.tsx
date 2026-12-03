@@ -463,7 +463,7 @@ function EditBookingFormInner({
    * Saving a draft keeps it a draft, so both Save buttons say so: a plain
    * "Save" reads as done, and the booking is not requested until Reserve.
    */
-  const saveLabel = bookingStatus?.isDraft ? "Save draft" : "Save";
+  const saveLabel = bookingStatus?.isDraft ? "保存草稿" : "保存";
 
   /** The header Save button exists only while the booking can be edited. */
   const isEditable =
@@ -586,7 +586,7 @@ function EditBookingFormInner({
                 {/* When the workspace requires approval, a Self-service
                     user's Reserve is a REQUEST too, so the button must say so,
                     or the pending state that follows reads as a failure. */}
-                {reserveWordedAsRequest ? "Request reservation" : "Reserve"}
+                {reserveWordedAsRequest ? "申请预约" : "预留"}
               </Button>
             ) : null}
 
@@ -672,7 +672,7 @@ function EditBookingFormInner({
                       className="grow"
                       size="sm"
                     >
-                      Check Out
+                      借出
                     </Button>
                   );
                 }
@@ -757,7 +757,7 @@ function EditBookingFormInner({
           {id ? (
             <input type="hidden" name="id" defaultValue={id} key={id} />
           ) : null}
-          <h3>Booking details</h3>
+          <h3>预约信息</h3>
           <div
             className={tw(
               "flex flex-col gap-3 lg:flex-row",

@@ -200,7 +200,7 @@ describe("resolveReportFilters", () => {
     expect(resolved.assetFilter.where).toEqual({});
     expect(resolved.active.map((a) => a.label)).toEqual([
       "Custodian: Sam Stone",
-      "Status: Complete",
+      "Status: 已完成",
     ]);
   });
 
@@ -306,7 +306,7 @@ describe("resolveReportFilters", () => {
     expect(resolved.assetFilter.where).toEqual({
       status: { in: ["AVAILABLE"] },
     });
-    expect(resolved.active[0].label).toBe("Status: Available");
+    expect(resolved.active[0].label).toBe("Status: 可借出");
   });
 });
 

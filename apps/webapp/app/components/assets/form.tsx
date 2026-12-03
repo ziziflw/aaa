@@ -303,7 +303,7 @@ type Props = Partial<
    *   so the shared schema still validates).
    * - Tracking method is forced to INDIVIDUAL (qty-tracked stock pools
    *   are single-create + restock, not bulk).
-   * - Custodian, QR, and Barcodes sections are hidden — they don't
+   * - Custodian, QR, and 条码 sections are hidden — they don't
    *   make sense as shared values across N assets.
    * - AssetModel becomes required (the whole point of bulk-create).
    * - A hidden `bulk=1` field flags the server-side action to route
@@ -482,7 +482,7 @@ const AssetFormInner = ({
    * narrow viewports because FormRow hides its label column there. */
   const trackingMethodHint = isEditMode
     ? "Tracking method cannot be changed after creation."
-    : "Choose how this asset is tracked. This cannot be changed later.";
+    : "选择设备的跟踪方式，创建后不可更改。";
 
   /** Track the selected asset type for conditional field rendering. */
   const [selectedAssetType, setSelectedAssetType] = useState<AssetType>(
@@ -773,7 +773,7 @@ const AssetFormInner = ({
   }));
 
   /**
-   * Asset Model selector — rendered in two positions depending on mode
+   * 设备型号 selector — rendered in two positions depending on mode
    * (see the two render sites in the JSX below). Hidden entirely for
    * QUANTITY_TRACKED — that visibility gate lives here so each render
    * site stays a single `<When>` toggle on `bulkMode`.
@@ -800,7 +800,7 @@ const AssetFormInner = ({
   );
 
   return (
-    <Card className="w-full lg:w-min">
+    <Card className="w-full">
       <BulkCreateSuccessModal
         success={actionData?.bulkSuccess}
         sampleTitles={bulkPreviewTitles}
@@ -873,12 +873,12 @@ const AssetFormInner = ({
         <div className="flex items-start justify-between border-b pb-5">
           <div className=" ">
             <h2 className="mb-1 text-[18px] font-semibold">
-              {bulkMode ? "Bulk create from model" : "Basic fields"}
+              {bulkMode ? "从型号批量创建设备" : "基本信息"}
             </h2>
             <p>
               {bulkMode
-                ? "Create multiple assets from a model in one go. Common fields below apply to every asset created."
-                : "Basic information about your asset."}
+                ? "从型号一次创建多台设备，下方通用字段会应用到每台设备。"
+                : "设备的基本信息。"}
             </p>
           </div>
           <div className="hidden flex-1 justify-end gap-2 md:flex">
@@ -892,13 +892,13 @@ const AssetFormInner = ({
 
         <When truthy={!bulkMode}>
           <FormRow
-            rowLabel={"Name"}
+            rowLabel={"名称"}
             className="border-b-0 pb-[10px]"
             required={true}
           >
             <Input
               ref={titleInputRef}
-              label="Name"
+              label="名称"
               hideLabel
               name="title"
               disabled={disabled}
@@ -913,7 +913,7 @@ const AssetFormInner = ({
           </FormRow>
         </When>
 
-        {/* Bulk mode: Asset Model is the key field — defaults (category,
+        {/* Bulk mode: 设备型号 is the key field — defaults (category,
             valuation) flow from it — so it sits as the very first row
             above Batch. Single mode keeps the historical layout (model
             sits between Description and Category lower in the form). */}
@@ -921,7 +921,7 @@ const AssetFormInner = ({
 
         <When truthy={bulkMode}>
           <FormRow
-            rowLabel="Batch"
+            rowLabel="批量"
             className="border-b-0 pb-[10px]"
             subHeading={
               <p>
@@ -938,7 +938,7 @@ const AssetFormInner = ({
               <div className="flex flex-col gap-3 md:flex-row md:items-end">
                 <div className="flex-1">
                   <Input
-                    label="Name template"
+                    label="名称模板"
                     name="nameTemplate"
                     disabled={disabled}
                     value={bulkNameTemplate}
@@ -958,7 +958,7 @@ const AssetFormInner = ({
                 <div className="w-full md:w-32">
                   <Input
                     type="number"
-                    label="Count"
+                    label="数量"
                     name="count"
                     disabled={disabled}
                     value={bulkCount}
@@ -985,7 +985,7 @@ const AssetFormInner = ({
                 <div className="w-full md:w-32">
                   <Input
                     type="number"
-                    label="Start at"
+                    label="起始编号"
                     name="startNumber"
                     disabled={disabled}
                     value={bulkStartNumber}
@@ -1008,7 +1008,7 @@ const AssetFormInner = ({
 
         <When truthy={!bulkMode}>
           <FormRow
-            rowLabel={"Tracking method"}
+            rowLabel={"跟踪方式"}
             className="border-b-0 pb-[10px]"
             subHeading={
               <p>
@@ -1067,12 +1067,12 @@ const AssetFormInner = ({
             </FormRow>
 
             <FormRow
-              rowLabel="Unit of measure"
+              rowLabel="计量单位"
               className="border-b-0 pb-[10px]"
               subHeading="Label for the unit (e.g. pcs, boxes, liters)."
             >
               <Input
-                label="Unit of measure"
+                label="计量单位"
                 hideLabel
                 name="unitOfMeasure"
                 disabled={disabled}
@@ -1083,13 +1083,13 @@ const AssetFormInner = ({
             </FormRow>
 
             <FormRow
-              rowLabel="Min quantity"
+              rowLabel="最小数量"
               className="border-b-0 pb-[10px]"
               subHeading="Low-stock alert threshold. You will be notified when available quantity falls to or below this number."
             >
               <Input
                 type="number"
-                label="Min quantity"
+                label="最小数量"
                 hideLabel
                 name="minQuantity"
                 disabled={disabled}
@@ -1105,7 +1105,7 @@ const AssetFormInner = ({
             </FormRow>
 
             <FormRow
-              rowLabel="Consumption type"
+              rowLabel="消耗类型"
               className="border-b-0 pb-[10px]"
               subHeading={
                 'Choose "Used up (one-way)" for items that are consumed and not returned, or "Returnable (two-way)" for items that are checked out and returned.'
@@ -1128,18 +1128,18 @@ const AssetFormInner = ({
             from the same sequence. Hide entirely under bulkMode. */}
         <When truthy={!bulkMode}>
           <FormRow
-            rowLabel={"Asset ID"}
+            rowLabel={"设备编号"}
             className="border-b-0 pb-[10px]"
             subHeading={
               id
                 ? "This is the unique identifier for this asset"
-                : "This sequential ID will be assigned when the asset is created"
+                : "创建后将自动分配此设备编号"
             }
           >
             <div className="flex items-center gap-2">
               <div className="shrink-0">
                 <Input
-                  label="Prefix"
+                  label="前缀"
                   hideLabel
                   name="sequentialIdPrefix"
                   disabled={true}
@@ -1151,7 +1151,7 @@ const AssetFormInner = ({
               <span className="font-medium text-gray-400">-</span>
               <div className="grow">
                 <Input
-                  label="Number"
+                  label="编号"
                   hideLabel
                   name="sequentialIdNumber"
                   disabled={true}
@@ -1167,10 +1167,10 @@ const AssetFormInner = ({
           </FormRow>
         </When>
 
-        <FormRow rowLabel={"Main image"} className="pt-[10px]">
+        <FormRow rowLabel={"主图"} className="pt-[10px]">
           <ImageFileField
             name="mainImage"
-            label="Main image"
+            label="主图"
             /*
               One picture for both tiers of the cascade. `clearMainImage` makes
               the row behave as though the asset's own image were already gone,
@@ -1214,8 +1214,8 @@ const AssetFormInner = ({
             validateFileAtom={assetImageValidateFileAtom}
             hint={
               <>
-                Accepts PNG, JPG, JPEG, or WebP (max.8 MB). Resized to 1200px
-                wide on upload.
+                支持 PNG、JPG、JPEG、WebP（最大 8MB）. Resized to 1200px wide on
+                upload.
               </>
             }
             onFileChange={(file) => setHasPickedImage(Boolean(file))}
@@ -1308,12 +1308,11 @@ const AssetFormInner = ({
 
         <div>
           <FormRow
-            rowLabel={"Description"}
+            rowLabel={"描述"}
             subHeading={
               <p>
-                This is the initial object description. It will be shown on the
-                asset’s overview page. You can always change it. Maximum{" "}
-                {ASSET_DESCRIPTION_MAX_LENGTH_LABEL} characters.
+                设备初始描述，显示在设备详情页；可随时修改，最多{" "}
+                {ASSET_DESCRIPTION_MAX_LENGTH_LABEL} 个字符。
               </p>
             }
             className="border-b-0"
@@ -1329,7 +1328,7 @@ const AssetFormInner = ({
                 zo.errors.description()?.message
               }
               hideLabel
-              placeholder="Add a description for your asset."
+              placeholder="填写设备描述。"
               disabled={disabled}
               data-test-id="assetDescription"
               className="w-full"
@@ -1337,7 +1336,7 @@ const AssetFormInner = ({
           </FormRow>
         </div>
 
-        {/* Asset Model — single-create position (between Description and
+        {/* 设备型号 — single-create position (between Description and
             Category). In bulk mode this row is rendered at the top of the
             form instead; see the matching `<When truthy={bulkMode}>` block
             above the Batch row. Always hidden for QUANTITY_TRACKED — models
@@ -1345,11 +1344,10 @@ const AssetFormInner = ({
         <When truthy={!bulkMode}>{assetModelFormRow}</When>
 
         <FormRow
-          rowLabel="Category"
+          rowLabel="分类"
           subHeading={
             <p>
-              Make it unique. Each asset can have 1 category. It will show on
-              your index.{" "}
+              分类用于区分设备，每台设备只能有一个分类，并显示在列表中。{" "}
               {canCreateInline.category ? (
                 <Button
                   to="/categories/new"
@@ -1357,7 +1355,7 @@ const AssetFormInner = ({
                   className="text-gray-600 underline"
                   target="_blank"
                 >
-                  Create categories
+                  创建分类
                 </Button>
               ) : null}
             </p>
@@ -1373,8 +1371,8 @@ const AssetFormInner = ({
             }
             model={{ name: "category", queryKey: "name" }}
             triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
-            contentLabel="Categories"
-            label="Category"
+            contentLabel="分类"
+            label="分类"
             hideLabel
             initialDataKey="categories"
             countKey="totalCategories"
@@ -1385,7 +1383,7 @@ const AssetFormInner = ({
               <InlineEntityCreationDialog
                 title="Create new category"
                 type="category"
-                buttonLabel="Create new category"
+                buttonLabel="创建分类"
                 onCreated={(created) => {
                   if (created?.type !== "category") return;
                   const category = created.entity;
@@ -1403,10 +1401,10 @@ const AssetFormInner = ({
         </FormRow>
 
         <FormRow
-          rowLabel="Tags"
+          rowLabel="标签"
           subHeading={
             <p>
-              Tags can help you organise your database. They can be combined.{" "}
+              标签可帮助你整理设备数据，可组合使用。{" "}
               {canCreateInline.tag ? (
                 <Button
                   to="/tags/new"
@@ -1414,7 +1412,7 @@ const AssetFormInner = ({
                   target="_blank"
                   variant="link-gray"
                 >
-                  Create tags
+                  创建标签
                 </Button>
               ) : null}
             </p>
@@ -1430,11 +1428,10 @@ const AssetFormInner = ({
         </FormRow>
 
         <FormRow
-          rowLabel="Location"
+          rowLabel="位置"
           subHeading={
             <p>
-              A location is a place where an item is supposed to be located.
-              This is different than the last scanned location{" "}
+              存放位置是设备应存放的地点，与最后一次扫码位置不同。{" "}
               {canCreateInline.location ? (
                 <Button
                   to="/locations/new"
@@ -1442,7 +1439,7 @@ const AssetFormInner = ({
                   target="_blank"
                   variant="link-gray"
                 >
-                  Create locations
+                  创建位置
                 </Button>
               ) : null}
             </p>
@@ -1472,8 +1469,8 @@ const AssetFormInner = ({
                 triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
                 defaultValue={locationId || undefined}
                 model={{ name: "location", queryKey: "name" }}
-                contentLabel="Locations"
-                label="Location"
+                contentLabel="位置"
+                label="位置"
                 hideLabel
                 initialDataKey="locations"
                 countKey="totalLocations"
@@ -1489,8 +1486,8 @@ const AssetFormInner = ({
               triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
               defaultValue={locationId || undefined}
               model={{ name: "location", queryKey: "name" }}
-              contentLabel="Locations"
-              label="Location"
+              contentLabel="位置"
+              label="位置"
               hideLabel
               initialDataKey="locations"
               countKey="totalLocations"
@@ -1500,7 +1497,7 @@ const AssetFormInner = ({
                 <InlineEntityCreationDialog
                   type="location"
                   title="Create new location"
-                  buttonLabel="Create new location"
+                  buttonLabel="创建位置"
                   onCreated={(created) => {
                     if (created?.type !== "location") return;
                     const location = created.entity;
@@ -1530,13 +1527,8 @@ const AssetFormInner = ({
         </FormRow>
 
         <FormRow
-          rowLabel={"Value"}
-          subHeading={
-            <p>
-              Specify the value of assets to get an idea of the total value of
-              your inventory.
-            </p>
-          }
+          rowLabel={"价值"}
+          subHeading={<p>填写设备价值，便于统计库存总价值。</p>}
           className="border-b-0 py-[10px]"
         >
           <div className="relative w-full">
@@ -1544,7 +1536,7 @@ const AssetFormInner = ({
               // Remounts when a picked model changes the pre-filled value.
               key={prefillVersion(modelPrefill, VALUATION_PREFILL_KEY)}
               type="number"
-              label="Value"
+              label="价值"
               inputClassName="pl-[70px] valuation-input"
               hideLabel
               name="valuation"
@@ -1573,7 +1565,7 @@ const AssetFormInner = ({
           {canUseBarcodes ? (
             <>
               <FormRow
-                rowLabel={"Barcodes"}
+                rowLabel={"条码"}
                 className="border-b-0"
                 subHeading="Add additional barcodes to this asset (Code 128, Code 39, or Data Matrix). Note: Each asset automatically gets a default Shelf QR code for tracking."
               >
@@ -1603,7 +1595,7 @@ const AssetFormInner = ({
               />
             </>
           ) : (
-            <FormRow rowLabel={"Barcodes"} className="border-b-0">
+            <FormRow rowLabel={"条码"} className="border-b-0">
               <UnlockBarcodesBanner />
             </FormRow>
           )}
@@ -1639,7 +1631,7 @@ const Actions = ({
    * the caller applies the fallback, because `<Button to>` degrades
    * silently (dead button on `undefined`, links to `/` on `null`). */
   cancelTo: string;
-  /** "Add another" submits the form and reloads `/assets/new?` to clear
+  /** "再添加一个" submits the form and reloads `/assets/new?` to clear
    * the fields for a second entry. In bulk-create mode it makes no
    * sense — one submit already creates many assets, and the success
    * modal offers the natural follow-up CTAs — so the caller hides it. */
@@ -1648,12 +1640,12 @@ const Actions = ({
   <>
     {/* Save button is first in DOM order so Enter key triggers it by default */}
     <Button type="submit" disabled={disabled} className="order-last">
-      Save
+      保存
     </Button>
 
     <ButtonGroup>
       <Button to={cancelTo} variant="secondary" disabled={disabled}>
-        Cancel
+        取消
       </Button>
       {showAddAnother ? <AddAnother disabled={disabled} /> : null}
     </ButtonGroup>
@@ -1671,11 +1663,11 @@ const AddAnother = ({ disabled }: { disabled: boolean }) => (
           name="addAnother"
           value="true"
         >
-          Add another
+          再添加一个
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom">
-        <p className="text-sm">Save the asset and add a new one</p>
+        <p className="text-sm">保存设备并再添加一台</p>
       </TooltipContent>
     </Tooltip>
   </TooltipProvider>
@@ -1735,7 +1727,7 @@ function TrackingMethodGuideLink({ isEditMode }: { isEditMode: boolean }) {
       className="text-gray-600 underline"
       target="_blank"
     >
-      {isEditMode ? "Picked the wrong one?" : "Which should I pick?"}
+      {isEditMode ? "选错了？" : "如何选择？"}
     </Button>
   );
 }

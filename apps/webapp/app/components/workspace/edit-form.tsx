@@ -11,6 +11,7 @@ import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { updateDynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { fileErrorAtom } from "~/atoms/file";
+import { QR_FEATURES_ENABLED } from "~/config/features";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useRoleAccess } from "~/hooks/use-role-access";
@@ -184,21 +185,19 @@ const WorkspaceGeneralEditForms = ({
         className={tw("my-0", className)}
       >
         <div className="mb-6">
-          <CardTitle>General</CardTitle>
-          <p className="text-sm text-gray-600">
-            Manage general workspace settings.
-          </p>
+          <CardTitle>常规</CardTitle>
+          <p className="text-sm text-gray-600">管理工作空间的常规设置。</p>
         </div>
         <input type="hidden" value={organization.id} name="id" />
 
         <FormRow
-          rowLabel={"Name"}
+          rowLabel={"名称"}
           className="border-b-0 pb-[10px] pt-0"
           required={zodFieldIsRequired(schema.shape.name)}
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label="名称"
             hideLabel
             name={zo.fields.name()}
             disabled={isPersonalWorkspace || disabled}
@@ -211,7 +210,7 @@ const WorkspaceGeneralEditForms = ({
           />
         </FormRow>
 
-        <FormRow rowLabel={"Main image"} className="border-b-0">
+        <FormRow rowLabel={"主图"} className="border-b-0">
           <WorkspaceLogoField
             imageId={organization.imageId}
             updatedAt={organization.updatedAt}
@@ -221,11 +220,11 @@ const WorkspaceGeneralEditForms = ({
 
         <div>
           <FormRow
-            rowLabel={"Currency"}
+            rowLabel={"货币"}
             className={"border-b-0"}
-            subHeading="Choose the currency for your workspace. All ISO 4217 currencies are supported."
+            subHeading="选择工作空间使用的货币，支持所有 ISO 4217 货币。"
           >
-            <InnerLabel hideLg>Currency</InnerLabel>
+            <InnerLabel hideLg>货币</InnerLabel>
             <CurrencySelector
               defaultValue={currency || "USD"}
               name={zo.fields.currency()}
@@ -235,63 +234,40 @@ const WorkspaceGeneralEditForms = ({
 
         <div>
           <FormRow
-            rowLabel={"Preferred display code"}
+            rowLabel={"首选显示编码"}
             className={"border-b-0"}
             subHeading={
-              <div className="space-y-2 text-gray-600">
-                <p>
-                  Pick which code is shown next to every asset and kit on list
-                  views (assets, kits, bookings, audits, locations) — so a Sony
-                  A7-III can be told apart from 19 others at a glance.
-                </p>
-                <p>
-                  Need an exception for one asset?{" "}
-                  <strong>Override it on the asset's edit page</strong> — pick a
-                  specific barcode to display for that one item.
-                </p>
-                <p className="text-xs text-gray-500">
-                  QR ID and SAM ID are always available.{" "}
-                  {organization.barcodesEnabled
-                    ? "Barcode-type options are unlocked because your workspace has the alternative-barcodes add-on."
-                    : "Barcode-type options unlock with the alternative-barcodes add-on."}{" "}
-                  When an asset doesn't have your preferred type, the chip falls
-                  back to its QR code (rendered with an outlined style so the
-                  missing data stays visible). Printed QR labels continue to
-                  show the QR id today regardless of this setting — barcode-type
-                  label printing is on the v1.1 roadmap.
-                </p>
-              </div>
+              <p>选择列表与文档中显示的编码；单个设备可在编辑页覆盖。</p>
             }
           >
-            <InnerLabel hideLg>Preferred display code</InnerLabel>
-            <QrIdDisplayPreferenceSelector
-              name={zo.fields.qrIdDisplayPreference()}
-              defaultValue={qrIdDisplayPreference || "QR_ID"}
-              canUseBarcodes={organization.barcodesEnabled}
-            />
+            <InnerLabel hideLg>首选显示编码</InnerLabel>
+            {QR_FEATURES_ENABLED ? (
+              <QrIdDisplayPreferenceSelector
+                name={zo.fields.qrIdDisplayPreference()}
+                defaultValue={qrIdDisplayPreference || "QR_ID"}
+                canUseBarcodes={organization.barcodesEnabled}
+              />
+            ) : null}
           </FormRow>
         </div>
 
         <FormRow
-          rowLabel={"Label branding"}
+          rowLabel={"标签品牌"}
           className={"border-b-0"}
           subHeading={
             canHideShelfBranding ? (
-              <p>
-                Control whether the "Powered by Shelf.nu" footer appears on QR
-                and barcode labels.
-              </p>
+              <p>控制二维码与条码标签是否显示“Powered by Shelf.nu”。</p>
             ) : (
               <p>
-                This is a premium feature.{" "}
+                这是高级功能。
                 <Button
                   variant="link"
                   className="inline text-xs"
                   to="/account-details/subscription"
                 >
-                  Upgrade your plan
-                </Button>{" "}
-                to hide Shelf branding on labels.
+                  升级方案
+                </Button>
+                后可隐藏标签上的 Shelf 品牌。
               </p>
             )
           }
@@ -319,27 +295,22 @@ const WorkspaceGeneralEditForms = ({
                   canHideShelfBranding ? "text-gray-700" : "text-gray-400"
                 )}
               >
-                Display Shelf branding on labels
+                在标签上显示 Shelf 品牌
               </label>
               <p
                 id="showShelfBranding-desc"
                 className="text-[14px] text-gray-600"
               >
-                Toggle Shelf branding on downloadable QR and barcode labels.
+                控制下载的二维码和条码标签是否显示 Shelf 品牌。
               </p>
             </div>
           </div>
         </FormRow>
 
         <FormRow
-          rowLabel={"Code images on PDFs"}
+          rowLabel={"PDF 中的编码图片"}
           className={"border-b-0"}
-          subHeading={
-            <p>
-              Control whether each item's code is printed as a picture on
-              booking documents and the audit receipt.
-            </p>
-          }
+          subHeading={<p>控制预约文档与盘点回执是否打印设备编码图片。</p>}
         >
           <div className="flex items-center gap-3">
             <input
@@ -360,15 +331,13 @@ const WorkspaceGeneralEditForms = ({
                 htmlFor="showQrCodesOnPdfs"
                 className="cursor-pointer text-[14px] font-medium text-gray-700"
               >
-                Print code images on PDFs
+                在 PDF 上打印编码图片
               </label>
               <p
                 id="showQrCodesOnPdfs-desc"
                 className="text-[14px] text-gray-600"
               >
-                Prints the same code as the text: a QR code, or the barcode your
-                workspace uses. Turn this off when people should scan the label
-                on the item itself. The code still prints as text either way.
+                打印与文字编码相同的二维码或条码图片。关闭后仍会打印文字编码，适合让用户直接扫描设备上的标签。
               </p>
             </div>
           </div>
@@ -381,7 +350,7 @@ const WorkspaceGeneralEditForms = ({
             value="general"
             name="intent"
           >
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "保存"}
           </Button>
         </div>
       </Card>
@@ -426,19 +395,9 @@ const WorkspacePermissionsEditForm = ({
       className={tw("my-0 w-full", className)}
     >
       <div className="border-b pb-5">
-        <CardTitle>Permissions</CardTitle>
+        <CardTitle>权限</CardTitle>
         <p className="text-sm text-gray-600">
-          {showManagersSwitch ? (
-            <>
-              Adjust specific permissions for <b>Managers</b>,{" "}
-              <b>Self Service</b> and <b>Base</b> users.
-            </>
-          ) : (
-            <>
-              Adjust specific permissions for <b>Self Service</b> and{" "}
-              <b>Base</b> users.
-            </>
-          )}
+          调整设备管理员、自助用户和普通用户的具体权限。
         </p>
       </div>
 
@@ -459,19 +418,17 @@ const WorkspacePermissionsEditForm = ({
             showManagersSwitch ? "border-t pt-5" : "mt-5"
           )}
         >
-          Self service users
+          自助用户
         </h4>
         <p className="text-sm text-gray-600">
-          By default, Self service users book assets and check them out and in
-          for themselves, and see only their own bookings and custody.
+          自助用户默认可自行预约、借出和归还设备，只能看到自己的预约与保管。
         </p>
         <FormRow
-          rowLabel={`View custody`}
+          rowLabel={`查看保管`}
           subHeading={
             <div>
-              Allow <b>self service</b> users to <b>see</b> custody of assets
-              and kits which are not assigned to them. By default they can only
-              see custodian for assets that they are the custodian of.
+              允许<b>自助用户</b>
+              查看未分配给自己的设备和套件保管信息。默认只能查看自己保管的设备。
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -494,12 +451,11 @@ const WorkspacePermissionsEditForm = ({
         </FormRow>
 
         <FormRow
-          rowLabel={`View bookings`}
+          rowLabel={`查看预约`}
           subHeading={
             <div>
-              Allow <b>self service</b> users to <b>see</b> bookings which are
-              not assigned to them. By default they can only see bookings that
-              they are the custodian of.
+              允许<b>自助用户</b>
+              查看未分配给自己的预约。默认只能查看自己作为保管人的预约。
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -521,18 +477,16 @@ const WorkspacePermissionsEditForm = ({
           </div>
         </FormRow>
 
-        <h4 className="border-t pt-5 text-text-md">Base users</h4>
+        <h4 className="border-t pt-5 text-text-md">普通用户</h4>
         <p className="text-sm text-gray-600">
-          By default, Base users request assets through bookings that an
-          Administrator or Manager checks out, and see only their own bookings.
+          普通用户默认通过预约申请设备，由管理员或设备管理员借出，只能看到自己的预约。
         </p>
         <FormRow
-          rowLabel={`View custody`}
+          rowLabel={`查看保管`}
           subHeading={
             <div>
-              Allow <b>base</b> users to <b>see</b> custody of assets and kits
-              which are not assigned to them. By default they can only see
-              custodian for assets that they are the custodian of.
+              允许<b>普通用户</b>
+              查看未分配给自己的设备和套件保管信息。默认只能查看自己保管的设备。
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -555,12 +509,11 @@ const WorkspacePermissionsEditForm = ({
         </FormRow>
 
         <FormRow
-          rowLabel={`View bookings`}
+          rowLabel={`查看预约`}
           subHeading={
             <div>
-              Allow <b>base</b> users to <b>see</b> bookings which are not
-              assigned to them. By default they can only see bookings that they
-              are the custodian of.
+              允许<b>普通用户</b>
+              查看未分配给自己的预约。默认只能查看自己作为保管人的预约。
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -589,7 +542,7 @@ const WorkspacePermissionsEditForm = ({
             name="intent"
             value="permissions"
           >
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "保存"}
           </Button>
         </div>
       </fetcher.Form>
@@ -813,7 +766,7 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
         <div className="text-right">
           <Button type="submit" disabled={disabled} name="intent" value="sso">
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "保存"}
           </Button>
         </div>
       </Card>

@@ -128,12 +128,12 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalAudits / perPage);
 
     const header: HeaderData = {
-      title: "Audits",
+      title: "盘点",
     };
 
     const modelName = {
-      singular: "audit",
-      plural: "audits",
+      singular: "盘点",
+      plural: "盘点",
     };
 
     return data(
@@ -158,7 +158,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
           action: [PermissionAction.archive, PermissionAction.delete],
         }),
         searchFieldTooltip: {
-          title: "Search audits",
+          title: "搜索盘点",
           text: "Search audits by name or description.",
         },
       }),
@@ -212,22 +212,26 @@ export default function AuditsIndexPage() {
           }}
         />
         <List
+          customEmptyStateContent={{
+            title: "还没有盘点",
+            text: "盘点可核对设备是否在指定位置。点击右上角“新建盘点”开始。",
+          }}
           bulkActions={
             canBulkActAudits ? <AuditIndexBulkActionsDropdown /> : undefined
           }
           ItemComponent={ListItemContent}
           headerChildren={
             <>
-              <Th>Status</Th>
-              <Th>Description</Th>
-              <Th>Created by</Th>
-              <Th>Assignee</Th>
-              <Th className="whitespace-nowrap">Due date</Th>
-              <Th>Created</Th>
-              <Th>Started</Th>
-              <Th>Completed</Th>
-              <Th className="text-right">Expected</Th>
-              <Th className="text-right">Found</Th>
+              <Th>状态</Th>
+              <Th>描述</Th>
+              <Th>创建人</Th>
+              <Th>负责人</Th>
+              <Th className="whitespace-nowrap">截止日期</Th>
+              <Th>创建时间</Th>
+              <Th>开始时间</Th>
+              <Th>完成时间</Th>
+              <Th className="text-right">应有</Th>
+              <Th className="text-right">已找到</Th>
               {/* why: one header spans audits in every state, so it uses the
                   word that is true in both — "Not scanned". ("Missing" was
                   not: missingAssetCount is seeded with the full expected count

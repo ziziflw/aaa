@@ -213,7 +213,7 @@ function ConditionalDropdown() {
           disabled={actionsButtonDisabled}
         >
           <Button type="button" variant="secondary">
-            <span className="flex items-center gap-2">Actions</span>
+            <span className="flex items-center gap-2">操作</span>
           </Button>
         </DropdownMenuTrigger>
 
@@ -225,7 +225,7 @@ function ConditionalDropdown() {
           disabled={actionsButtonDisabled}
           type="button"
         >
-          <span className="flex items-center gap-2">Actions</span>
+          <span className="flex items-center gap-2">操作</span>
         </Button>
 
         <MobileDropdownStyles open={open} />

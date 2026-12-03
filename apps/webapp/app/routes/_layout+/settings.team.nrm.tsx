@@ -67,8 +67,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     };
 
     const modelName = {
-      singular: "non-registered member",
-      plural: "non-registered members",
+      singular: "非注册成员",
+      plural: "非注册成员",
     };
 
     return payload({
@@ -183,8 +183,7 @@ export default function NrmSettings() {
   return (
     <div>
       <p className="mb-6 text-xs text-gray-600">
-        Non-registered members can be given custody of an asset. If you want
-        them to get reminders, invite them via email.
+        非注册成员可用于分配设备保管权；如需接收提醒，请通过邮箱邀请他们。
       </p>
 
       <ListContentWrapper>
@@ -201,7 +200,7 @@ export default function NrmSettings() {
                 to="add-member"
                 className="mt-2 w-full md:mt-0 md:w-max"
               >
-                <span className=" whitespace-nowrap">Add NRM</span>
+                <span className=" whitespace-nowrap">添加非注册成员</span>
               </Button>
             ) : null}
           </div>
@@ -215,18 +214,18 @@ export default function NrmSettings() {
           ItemComponent={TeamMemberRow}
           extraItemComponentProps={rowPermissions}
           customEmptyStateContent={{
-            title: "No non-registered members yet",
-            text: "Non-registered members are name-only records for assigning custody. They can't log in.",
+            title: "还没有非注册成员",
+            text: "非注册成员仅有姓名记录，用于分配保管权，不能登录。",
             newButtonRoute: "add-member",
-            newButtonContent: "Add NRM",
+            newButtonContent: "添加非注册成员",
           }}
           hideFirstHeaderColumn
           headerChildren={
             <>
               <Th>ID</Th>
-              <Th>Name</Th>
-              <Th>Custodies</Th>
-              <Th>Actions</Th>
+              <Th>名称</Th>
+              <Th>保管数量</Th>
+              <Th>操作</Th>
             </>
           }
         />

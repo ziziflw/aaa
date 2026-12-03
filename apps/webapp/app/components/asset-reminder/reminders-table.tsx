@@ -63,8 +63,8 @@ export default function RemindersTable({
   }, []);
 
   const emptyStateTitle = isAssetReminderPage
-    ? "No reminders for this asset"
-    : "No reminders created yet.";
+    ? "该设备还没有提醒"
+    : "还没有创建提醒";
 
   return (
     <ListContentWrapper className="mb-4">
@@ -86,7 +86,7 @@ export default function RemindersTable({
           title: emptyStateTitle,
           text: (
             <p>
-              What are you waiting for? Create your first{" "}
+              立即创建第一个{" "}
               {isAssetReminderPage ? (
                 <Button
                   type="button"
@@ -95,12 +95,12 @@ export default function RemindersTable({
                     setIsReminderDialogOpen(true);
                   }}
                 >
-                  reminder
+                  提醒
                 </Button>
               ) : (
-                "reminder"
+                "提醒"
               )}{" "}
-              now!
+              吧！
             </p>
           ),
         }}

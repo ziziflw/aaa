@@ -182,8 +182,8 @@ function BrokenQrCodesTable({
       <Table className="mt-1 [&_td]:p-1 [&_th]:p-1">
         <thead>
           <Tr>
-            <Th>Asset title</Th>
-            <Th>QR ID</Th>
+            <Th>设备名称</Th>
+            <Th>二维码 ID</Th>
           </Tr>
         </thead>
         <tbody>
@@ -209,12 +209,12 @@ function BrokenQrCodesTable({
 function DuplicateBarcodesTable({ data }: { data: DuplicateBarcode[] }) {
   return (
     <div className="mt-3">
-      <h5>Duplicate barcodes</h5>
+      <h5>重复条码</h5>
       <Table className="mt-1 [&_td]:p-1 [&_th]:p-1">
         <thead>
           <Tr>
-            <Th>Barcode</Th>
-            <Th>Used by assets</Th>
+            <Th>条码</Th>
+            <Th>使用设备</Th>
           </Tr>
         </thead>
         <tbody>

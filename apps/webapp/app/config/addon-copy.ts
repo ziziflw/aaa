@@ -13,7 +13,7 @@ const BARCODE_ADDON_DESCRIPTION =
   "Use barcodes other than Shelf QR codes: Code128, Code39, EAN-13, DataMatrix, or QR codes from another system already on your gear. Shelf QR codes are included in every plan.";
 
 export const BARCODE_ADDON = {
-  label: "Alternative Barcodes",
+  label: "备用条码",
 
   /** One-liner used in cards, banners, and onboarding toggles */
   description: BARCODE_ADDON_DESCRIPTION,

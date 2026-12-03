@@ -60,9 +60,7 @@ export function TimeframeRangeIndicator({ timeframe }: Props) {
         <DateS date={to} />
       </span>
       <span className="text-gray-300">·</span>
-      <span className="font-medium text-gray-600">
-        {dayCount} day{dayCount !== 1 ? "s" : ""}
-      </span>
+      <span className="font-medium text-gray-600">{dayCount} 天</span>
     </span>
   );
 }

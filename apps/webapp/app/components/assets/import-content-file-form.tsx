@@ -75,7 +75,7 @@ export const FileForm = ({ intent }: { intent: string }) => {
       <Input
         type="file"
         name="file"
-        label="Select a csv file"
+        label="选择 CSV 文件"
         required
         onChange={handleFileSelect}
         accept=".csv"

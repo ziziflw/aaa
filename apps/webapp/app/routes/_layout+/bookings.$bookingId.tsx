@@ -14,7 +14,6 @@ import { dynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { BookingStatusBadge } from "~/components/booking/booking-status-badge";
 import { TimeRemaining } from "~/components/booking/time-remaining";
 import { ErrorContent } from "~/components/errors";
-import Header from "~/components/layout/header";
 import { RecordNavigation } from "~/components/layout/header/record-navigation";
 import type { HeaderData } from "~/components/layout/header/types";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
@@ -131,13 +130,13 @@ export default function AssetDetailsPage() {
   const roles = useOrganizationRoles();
 
   const items = [
-    { to: "overview", content: "Overview" },
+    { to: "overview", content: "概览" },
     ...(userHasPermission({
       roles,
       entity: PermissionEntity.bookingNote,
       action: PermissionAction.read,
     })
-      ? [{ to: "activity", content: "Activity" }]
+      ? [{ to: "activity", content: "动态" }]
       : []),
   ];
   const matches = useMatches();
@@ -165,9 +164,11 @@ export default function AssetDetailsPage() {
     <div className="relative">
       {!shouldHideHeader && (
         <>
-          <Header
-            title={hasName ? name : booking.name}
-            subHeading={
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="truncate text-xl font-semibold">
+                {hasName ? name : booking.name}
+              </h1>
               <div
                 key={booking.status}
                 className="mt-1 flex flex-col items-start gap-2 md:flex-row md:items-center"
@@ -183,19 +184,11 @@ export default function AssetDetailsPage() {
                   to={booking.to}
                   status={booking.status}
                 />
+                <AddToCalendar booking={booking} />
+                <RecordNavigation navigation={recordNavigation} />
               </div>
-            }
-            slots={{
-              // The overview's action bar sits over the breadcrumb row, so
-              // the record arrows live in the title row with Add to calendar.
-              "right-of-title": (
-                <div className="absolute right-4 top-3 flex items-center gap-2">
-                  <AddToCalendar booking={booking} />
-                  <RecordNavigation navigation={recordNavigation} />
-                </div>
-              ),
-            }}
-          />
+            </div>
+          </div>
           <HorizontalTabs items={items} />
         </>
       )}
@@ -228,16 +221,16 @@ const AddToCalendar = ({
               icon="calendar"
               className={"whitespace-nowrap"}
             >
-              Add to calendar
+              添加到日历
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom">
             <p className="text-xs">
               {isArchived
-                ? "Archived bookings can't be added to a calendar"
+                ? "已归档预约无法添加到日历"
                 : disabled
-                ? "Not possible to add to calendar due to booking status"
-                : "Download this booking as a calendar event"}
+                ? "当前预约状态无法添加到日历"
+                : "将此预约下载为日历事件"}
             </p>
           </TooltipContent>
         </Tooltip>

@@ -39,7 +39,7 @@ import { tw } from "~/utils/tw";
 const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
   {
     accessorKey: "assetName",
-    header: "Asset",
+    header: "设备",
     cell: ({ row }) => (
       <AssetCell
         name={row.original.assetName}
@@ -52,7 +52,7 @@ const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
   },
   {
     accessorKey: "daysSinceLastUse",
-    header: "Unused For",
+    header: "闲置时长",
     cell: ({ row }) => {
       const days = row.original.daysSinceLastUse;
       return (
@@ -73,7 +73,7 @@ const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
   },
   {
     accessorKey: "lastBookedAt",
-    header: "Last Used",
+    header: "最后使用",
     cell: ({ row }) =>
       row.original.lastBookedAt ? (
         <DateCell date={row.original.lastBookedAt} />
@@ -83,19 +83,19 @@ const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
   },
   {
     accessorKey: "category",
-    header: "Category",
+    header: "分类",
     cell: ({ row }) =>
       row.original.category || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "location",
-    header: "Location",
+    header: "位置",
     cell: ({ row }) =>
       row.original.location || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "valuation",
-    header: "Value",
+    header: "价值",
     // Asset-aware: shows TOTAL (valuation × quantity) for QT assets, with
     // a "<unit price> × N <unit>" subtext. A real $0 valuation renders as
     // "$0" (or workspace equivalent), not "—". See {@link CurrencyCell}.
@@ -183,7 +183,7 @@ export function IdleAssetsContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Value</span>
+              <span className="text-xs text-gray-500">总价值</span>
               <span className="text-lg font-medium text-gray-900">
                 {totalIdleValue > 0
                   ? formatCurrency({
@@ -213,7 +213,7 @@ export function IdleAssetsContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No idle assets"
+              title="暂无闲置设备"
               description={`All your assets have been used within the selected threshold${
                 timeframeLabel ? ` (${timeframeLabel.toLowerCase()})` : ""
               }.`}

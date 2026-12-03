@@ -58,11 +58,11 @@ export const ROLE_DESCRIPTIONS: Record<OrganizationRole, string> = {
  * services").
  */
 export const ROLE_PLURAL_LABELS: Record<OrganizationRole, string> = {
-  OWNER: "Owners",
-  ADMIN: "Administrators",
-  MANAGER: "Managers",
-  SELF_SERVICE: "Self service users",
-  BASE: "Base users",
+  OWNER: "所有者",
+  ADMIN: "管理员",
+  MANAGER: "设备管理员",
+  SELF_SERVICE: "自助用户",
+  BASE: "普通用户",
 };
 
 /**

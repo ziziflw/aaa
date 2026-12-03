@@ -1,7 +1,7 @@
 /**
  * What a bookings-list row renders from the rules in `booking-actions.ts`:
- * Check out while RESERVED, Check out remaining plus Check in while underway
- * with items still booked, Check in alone otherwise, nothing for a closed or
+ * 借出 while RESERVED, 借出剩余设备 plus 归还 while underway
+ * with items still booked, 归还 alone otherwise, nothing for a closed or
  * draft booking. The rules themselves are pinned in `booking-actions.test.ts`;
  * here the gates are checked end to end through the real hooks' inputs: the
  * viewer's grant, the workspace's explicit scan requirement per direction,
@@ -11,7 +11,7 @@
  * The dialogs the buttons open are the real `CheckoutDialog` /
  * `CheckinDialog`; only their trigger buttons are asserted on here. The form
  * each row posts is asserted on too: its action, the `origin` the server reads
- * to refuse a from-location case, and the JSON answer "Check out remaining"
+ * to refuse a from-location case, and the JSON answer "借出剩余设备"
  * asks for.
  *
  * @see {@link file://./booking-quick-actions.tsx}
@@ -223,10 +223,10 @@ function menuEntries(): string[] {
 }
 
 describe("BookingQuickActions: what the row renders", () => {
-  it("renders Check out for a RESERVED booking, posting to the booking's overview", () => {
+  it("renders 借出 for a RESERVED booking, posting to the booking's overview", () => {
     renderRow();
 
-    expect(buttonLabels()).toEqual(["Check out"]);
+    expect(buttonLabels()).toEqual(["借出"]);
     const form = document.getElementById(
       "booking-row-check-in-out-booking-1"
     ) as HTMLFormElement;
@@ -234,14 +234,14 @@ describe("BookingQuickActions: what the row renders", () => {
     expect(form).toHaveAttribute("method", "post");
     // The server refuses a list check-out that needs a from-location answer.
     expect(form.elements.namedItem("origin")).toHaveValue("bookings-list");
-    // "Check out remaining" answers with JSON rather than redirecting away.
+    // "借出剩余设备" answers with JSON rather than redirecting away.
     expect(form.elements.namedItem("returnJson")).toHaveValue("true");
   });
 
-  it("renders Check out remaining and Check in for an ONGOING booking with items still booked", () => {
+  it("renders 借出剩余设备 and 归还 for an ONGOING booking with items still booked", () => {
     renderRow({ status: BookingStatus.ONGOING, hasItemsToCheckOut: true });
 
-    expect(buttonLabels()).toEqual(["Check out remaining", "Check in"]);
+    expect(buttonLabels()).toEqual(["借出剩余设备", "归还"]);
     // Icon-only, like the assets index's actions: no visible text in the cell.
     for (const button of screen.getAllByRole("button")) {
       expect(button.textContent?.trim()).toBe("");
@@ -249,10 +249,10 @@ describe("BookingQuickActions: what the row renders", () => {
     }
   });
 
-  it("renders Check in alone for an OVERDUE booking with everything out", () => {
+  it("renders 归还 alone for an OVERDUE booking with everything out", () => {
     renderRow({ status: BookingStatus.OVERDUE, hasItemsToCheckOut: false });
 
-    expect(buttonLabels()).toEqual(["Check in"]);
+    expect(buttonLabels()).toEqual(["归还"]);
   });
 
   it.each([
@@ -266,17 +266,17 @@ describe("BookingQuickActions: what the row renders", () => {
     expect(buttonLabels()).toEqual([]);
   });
 
-  it("disables Check out while reserved model units are unassigned, with the reason", () => {
+  it("disables 借出 while reserved model units are unassigned, with the reason", () => {
     renderRow({
       modelRequests: [{ quantity: 2, fulfilledQuantity: 1, fulfilledAt: null }],
     });
 
-    const button = screen.getByRole("button", { name: /check out/i });
+    const button = screen.getByRole("button", { name: /借出/ });
     expect(button).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByText(ASSIGN_UNITS_FIRST_REASON)).toBeInTheDocument();
   });
 
-  it("keeps Check out enabled once every reserved unit is assigned", () => {
+  it("keeps 借出 enabled once every reserved unit is assigned", () => {
     renderRow({
       modelRequests: [
         {
@@ -287,7 +287,7 @@ describe("BookingQuickActions: what the row renders", () => {
       ],
     });
 
-    expect(screen.getByRole("button", { name: /check out/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /借出/ })).toBeEnabled();
   });
 
   it("asks how to check out an expired reservation instead of posting a bare check-out", () => {
@@ -299,7 +299,7 @@ describe("BookingQuickActions: what the row renders", () => {
       to: new Date("2020-01-02T17:00:00Z"),
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /check out/i }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     expect(
       screen.getByText("Reservation dates have passed")
@@ -317,10 +317,10 @@ describe("BookingQuickActions: what the row renders", () => {
       }
     );
 
-    expect(buttonLabels()).toEqual(["Check in"]);
+    expect(buttonLabels()).toEqual(["归还"]);
   });
 
-  it("hides Check in when the workspace requires explicit check-in for the viewer", () => {
+  it("hides 归还 when the workspace requires explicit check-in for the viewer", () => {
     renderRow(
       { status: BookingStatus.ONGOING, hasItemsToCheckOut: true },
       {
@@ -328,7 +328,7 @@ describe("BookingQuickActions: what the row renders", () => {
       }
     );
 
-    expect(buttonLabels()).toEqual(["Check out remaining"]);
+    expect(buttonLabels()).toEqual(["借出剩余设备"]);
   });
 
   it("reads the self-service switches for a SELF_SERVICE viewer, not the admin ones", () => {
@@ -368,7 +368,7 @@ describe("BookingQuickActions: what the row renders", () => {
       { roles: [OrganizationRoles.SELF_SERVICE] }
     );
 
-    expect(buttonLabels()).toEqual(["Check in"]);
+    expect(buttonLabels()).toEqual(["归还"]);
   });
 
   it("renders the buttons for a SELF_SERVICE viewer who holds the booking through the team-member link", () => {
@@ -382,7 +382,7 @@ describe("BookingQuickActions: what the row renders", () => {
       { roles: [OrganizationRoles.SELF_SERVICE] }
     );
 
-    expect(buttonLabels()).toEqual(["Check in"]);
+    expect(buttonLabels()).toEqual(["归还"]);
   });
 
   it("renders the buttons for an ADMIN on anyone's booking", () => {
@@ -391,7 +391,7 @@ describe("BookingQuickActions: what the row renders", () => {
       custodianUserId: "user-another",
     });
 
-    expect(buttonLabels()).toEqual(["Check out"]);
+    expect(buttonLabels()).toEqual(["借出"]);
   });
 
   it("gives a BASE custodian no check-out or check-in, only Duplicate and the booking document in the menu", () => {

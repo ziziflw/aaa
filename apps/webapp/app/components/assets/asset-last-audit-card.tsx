@@ -54,15 +54,13 @@ export function AssetLastAuditCard({
     <Card className="my-3">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <p className="text-[14px] font-medium text-gray-700">Last audit</p>
+          <p className="text-[14px] font-medium text-gray-700">最近盘点</p>
           {lastAudit ? (
             <ul>
               <AuditRow item={lastAudit} section="recent" />
             </ul>
           ) : (
-            <p className="text-[12px] text-gray-600">
-              This asset has never been audited
-            </p>
+            <p className="text-[12px] text-gray-600">该设备尚未盘点</p>
           )}
         </div>
         {lastAudit || upcoming.length > 0 ? (

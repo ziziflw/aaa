@@ -28,17 +28,18 @@ export default function TagField({
 
   return (
     <FormRow
-      rowLabel="Tags"
+      rowLabel="标签"
       className={tw("mobile-styling-only border-b-0 p-0", className)}
     >
       <MultiSelect
         className="w-full"
-        label="Tags"
+        label="标签"
         items={tagsSuggestions}
         defaultSelected={existingTags.map((tag) => ({
           label: tag.name,
           value: tag.id,
         }))}
+        placeholder="添加标签"
         labelKey="label"
         valueKey="value"
         name="tags"

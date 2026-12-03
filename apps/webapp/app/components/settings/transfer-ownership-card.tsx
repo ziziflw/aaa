@@ -156,11 +156,10 @@ export default function TransferOwnershipCard({
         id={GENERAL_SETTINGS_ANCHORS.transferOwnership}
       >
         <CardTitle as="h4" className="mb-1">
-          Transfer workspace ownership
+          转移工作空间所有权
         </CardTitle>
         <p className="mb-2 text-sm text-gray-600">
-          Personal workspaces cannot be transferred. To hand over this account
-          to someone else, change the email address on your account instead.{" "}
+          个人工作空间不能转移。如需把账户交给他人，请修改账户邮箱。
           <LearnMoreLink />
         </p>
         <Button to="/account-details/general" variant="secondary">
@@ -178,12 +177,12 @@ export default function TransferOwnershipCard({
         id={GENERAL_SETTINGS_ANCHORS.transferOwnership}
       >
         <CardTitle as="h4" className="mb-1">
-          Transfer workspace ownership
+          转移工作空间所有权
         </CardTitle>
         <p className="text-sm text-gray-600">
-          Only the workspace owner
-          {ownerEmail ? ` (${ownerEmail})` : ""} can transfer ownership of this
-          workspace. <LearnMoreLink />
+          只有工作空间所有者
+          {ownerEmail ? ` (${ownerEmail})` : ""} 可以转移此工作空间的所有权。
+          <LearnMoreLink />
         </p>
       </Card>
     );
@@ -195,11 +194,10 @@ export default function TransferOwnershipCard({
       id={GENERAL_SETTINGS_ANCHORS.transferOwnership}
     >
       <CardTitle as="h4" className="mb-1">
-        Transfer workspace ownership
+        转移工作空间所有权
       </CardTitle>
       <p className="mb-2 text-sm text-gray-600">
-        Transfer workspace to another user. To transfer the workspace, the new
-        owner must already be part of the workspace as an admin.{" "}
+        将工作空间转移给其他用户。新所有者必须已是本工作空间的管理员。
         <LearnMoreLink />
       </p>
 
@@ -210,26 +208,25 @@ export default function TransferOwnershipCard({
             type="button"
             disabled={{
               reason:
-                "No admins found in this workspace. Change a team member's role to Administrator first, then transfer ownership.",
+                "此工作空间没有管理员。请先将某位成员设为管理员，再转移所有权。",
             }}
           >
-            Transfer Ownership
+            转移所有权
           </Button>
         }
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button type="button" variant="secondary">
-              Transfer Ownership
+              转移所有权
             </Button>
           </AlertDialogTrigger>
 
-          <AlertDialogContent aria-describedby="Transfer ownership">
+          <AlertDialogContent aria-describedby="转移所有权">
             <AlertDialogHeader>
-              <AlertDialogTitle>Transfer Workspace Ownership</AlertDialogTitle>
+              <AlertDialogTitle>转移工作空间所有权</AlertDialogTitle>
               <AlertDialogDescription>
-                Transfer workspace to another user. To transfer the workspace,
-                the new owner must already be part of the workspace as an admin.
+                将工作空间转移给其他用户。新所有者必须已是本工作空间的管理员。
               </AlertDialogDescription>
             </AlertDialogHeader>
 
@@ -246,7 +243,7 @@ export default function TransferOwnershipCard({
                 <p className="mb-4 text-sm text-error-500">{serverError}</p>
               </When>
 
-              <InnerLabel>New owner</InnerLabel>
+              <InnerLabel>新所有者</InnerLabel>
               <Select
                 name={zo.fields.newOwner()}
                 onValueChange={(value) => {
@@ -257,7 +254,7 @@ export default function TransferOwnershipCard({
                 }}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select new owner" />
+                  <SelectValue placeholder="选择新所有者" />
                 </SelectTrigger>
 
                 <SelectContent>
@@ -289,14 +286,11 @@ export default function TransferOwnershipCard({
                   <div className="mt-4 rounded-md border border-gray-200 bg-gray-50 p-4">
                     <div className="flex items-center gap-2 font-medium">
                       <Icon icon="coins" />
-                      <span>Subscription Information</span>
+                      <span>订阅信息</span>
                     </div>
                     <p className="mt-2 text-sm text-gray-600">
-                      You have the following active{" "}
-                      {subscriptionCount === 1
-                        ? "subscription"
-                        : "subscriptions"}
-                      :
+                      你有以下生效中的
+                      {subscriptionCount === 1 ? "订阅" : "订阅"}：
                     </p>
                     <ul className="mt-1 list-inside list-disc text-sm text-gray-600">
                       {ownerSubscriptionInfo.subscriptions.map((sub) => (
@@ -370,27 +364,24 @@ export default function TransferOwnershipCard({
                 </When>
 
                 <p className="mb-2 mt-4">
-                  You are about to transfer ownership of this workspace to
+                  你即将把此工作空间的所有权转移给
                   <span className="ml-1 font-semibold">
                     {resolveTeamMemberName(
                       { name: "", user: selectedOwner },
                       true
                     )}
                   </span>
-                  . This action cannot be undone.
+                  。此操作不可撤销。
                 </p>
-                <p>Warning - You will:</p>
+                <p>警告——你将：</p>
                 <ul className="mb-2 list-inside list-disc">
-                  <li>Lose owner control of this workspace</li>
-                  <li>No longer be able to manage billing</li>
-                  <li>Become an admin member</li>
+                  <li>失去此工作空间的所有者控制权</li>
+                  <li>无法再管理账单</li>
+                  <li>变为管理员成员</li>
                   <When truthy={transferSubscription}>
                     <li>
-                      Transfer your{" "}
-                      {subscriptionCount === 1
-                        ? "subscription"
-                        : "subscriptions"}{" "}
-                      to{" "}
+                      将你的
+                      {subscriptionCount === 1 ? "订阅" : "订阅"}转移给{" "}
                       {resolveTeamMemberName(
                         { name: "", user: selectedOwner },
                         true
@@ -400,20 +391,17 @@ export default function TransferOwnershipCard({
                 </ul>
 
                 <div className="mb-2">
-                  <p>
-                    To confirm this transfer, type the workspace name exactly as
-                    shown:
-                  </p>
+                  <p>要确认转移，请完整输入下方显示的工作空间名称：</p>
                   <Input
                     label=""
-                    placeholder="Enter workspace name to confirm"
+                    placeholder="输入工作空间名称以确认"
                     value={confirmationInput}
                     onChange={(event) => {
                       setConfirmationInput(event.target.value);
                     }}
                   />
                   <p className="text-sm text-gray-500">
-                    Expected input: {confirmationOrgName}
+                    应输入：{confirmationOrgName}
                   </p>
                 </div>
 
@@ -474,7 +462,7 @@ export default function TransferOwnershipCard({
                       : disabled
                   }
                 >
-                  Transfer ownership
+                  转移所有权
                 </Button>
               </AlertDialogFooter>
             </Form>

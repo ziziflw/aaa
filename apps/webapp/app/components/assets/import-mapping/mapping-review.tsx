@@ -40,7 +40,7 @@ export function existingTypeFor(
 }
 
 /** Green when sure, amber when a guess. Text is for screen readers. */
-function ConfidenceDot({ confidence }: { confidence: "high" | "low" }) {
+function 置信度Dot({ confidence }: { confidence: "high" | "low" }) {
   return (
     <span className="inline-flex items-center">
       <span
@@ -60,7 +60,7 @@ function ConfidenceDot({ confidence }: { confidence: "high" | "low" }) {
 /** Joins names as "a, b and c". */
 function listNames(names: string[]): string {
   if (names.length <= 1) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return `${names.slice(0, -1).join("、")}和${names[names.length - 1]}`;
 }
 
 /**
@@ -72,18 +72,15 @@ function listNames(names: string[]): string {
  * @returns A plain sentence
  */
 export function describeSummary(summary: MappingSummary): string {
-  const assets = `${summary.rows} ${summary.rows === 1 ? "asset" : "assets"}`;
+  const assets = `${summary.rows} 台设备`;
   const parts = summary.rowsMayDrop
-    ? [
-        `Up to ${assets} will be imported.`,
-        "Rows with values only in skipped columns are left out.",
-      ]
-    : [`${assets} will be imported.`];
+    ? [`最多导入 ${assets}。`, "仅在已跳过列中有值的行会被忽略。"]
+    : [`将导入 ${assets}。`];
   if (summary.newCustomFields.length > 0) {
     parts.push(
-      `New: ${
-        summary.newCustomFields.length === 1 ? "custom field" : "custom fields"
-      } ${listNames(summary.newCustomFields.map((name) => `"${name}"`))}.`
+      `新建自定义字段：${listNames(
+        summary.newCustomFields.map((name) => `"${name}"`)
+      )}。`
     );
   }
   return parts.join(" ");
@@ -127,7 +124,7 @@ export function MappingReview({
           role="status"
           className="mb-3 rounded border border-success-200 bg-success-25 px-4 py-2 text-[14px] text-success-700"
         >
-          Your file already matches Shelf's format.
+          文件已符合 Shelf 格式。
         </p>
       ) : null}
 
@@ -136,16 +133,16 @@ export function MappingReview({
           <thead className="bg-gray-50 text-xs text-gray-600">
             <tr>
               <th scope="col" className="w-1/4 px-3 py-2 font-medium">
-                Your column
+                你的列
               </th>
               <th scope="col" className="w-1/5 px-3 py-2 font-medium">
-                Sample
+                示例
               </th>
               <th scope="col" className="px-3 py-2 font-medium">
-                Shelf field
+                Shelf 字段
               </th>
               <th scope="col" className="w-10 px-3 py-2 font-medium">
-                <span className="sr-only">Confidence</span>
+                <span className="sr-only">置信度</span>
               </th>
             </tr>
           </thead>
@@ -171,13 +168,13 @@ export function MappingReview({
                 >
                   <th scope="row" className="break-words px-3 py-2 font-medium">
                     {column.source || (
-                      <span className="italic text-gray-500">No heading</span>
+                      <span className="italic text-gray-500">无标题</span>
                     )}
                   </th>
                   <td className="px-3 py-2 text-gray-600">
                     <span className="block truncate">
                       {column.sample.join(", ") || (
-                        <span className="italic">Empty</span>
+                        <span className="italic">空</span>
                       )}
                     </span>
                   </td>
@@ -198,7 +195,7 @@ export function MappingReview({
                       </div>
                       {isNewField ? (
                         <span className="shrink-0 rounded bg-primary-50 px-1.5 py-0.5 text-xs font-medium text-primary-800">
-                          New
+                          新建
                         </span>
                       ) : null}
                     </div>
@@ -215,13 +212,12 @@ export function MappingReview({
                         id={`${rowId}-duplicate`}
                         className="mt-1 text-xs text-error-600"
                       >
-                        Another column already goes to this field. Pick a
-                        different one or Skip.
+                        另一列已映射到该字段。请选择其他字段或跳过。
                       </p>
                     ) : null}
                   </td>
                   <td className="p-3">
-                    <ConfidenceDot confidence={column.confidence} />
+                    <置信度Dot confidence={column.confidence} />
                   </td>
                 </tr>
               );

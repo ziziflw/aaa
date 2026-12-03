@@ -157,10 +157,10 @@ describe("ImageFileField", () => {
     // One hint element, referenced once: a second copy would be read twice,
     // even while hidden.
     expect(
-      screen.getAllByText("Accepts PNG, JPG, JPEG, or WebP (max.4 MB)")
+      screen.getAllByText("支持 PNG、JPG、JPEG、WebP（最大 4MB）")
     ).toHaveLength(1);
     expect(fileInput()).toHaveAccessibleDescription(
-      "Accepts PNG, JPG, JPEG, or WebP (max.4 MB)"
+      "支持 PNG、JPG、JPEG、WebP（最大 4MB）"
     );
   });
 

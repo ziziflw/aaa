@@ -27,28 +27,28 @@ type Option = {
 const OPTIONS: Option[] = [
   {
     value: "DD_MM_YYYY",
-    label: "Day / Month / Year",
-    description: "e.g. 03/04/2026",
+    label: "日 / 月 / 年",
+    description: "例如 03/04/2026",
   },
   {
     value: "MM_DD_YYYY",
-    label: "Month / Day / Year",
-    description: "e.g. 04/03/2026",
+    label: "月 / 日 / 年",
+    description: "例如 04/03/2026",
   },
   {
     value: "YYYY_MM_DD",
-    label: "Year / Month / Day",
-    description: "e.g. 2026-04-03",
+    label: "年 / 月 / 日",
+    description: "例如 2026-04-03",
   },
   {
     value: "MMM_DD_YYYY",
-    label: "Month name / Day / Year",
-    description: "e.g. Jul 20, 2026",
+    label: "月名 / 日 / 年",
+    description: "例如 2026年7月20日",
   },
   {
     value: "DD_MMM_YYYY",
-    label: "Day / Month name / Year",
-    description: "e.g. 20 Jul 2026",
+    label: "日 / 月名 / 年",
+    description: "例如 2026年7月20日",
   },
 ];
 
@@ -78,7 +78,7 @@ export function DateFormatSelect(props: DateFormatSelectProps) {
     <EnumPreferenceSelect
       {...props}
       options={OPTIONS}
-      ariaLabel="Date format options"
+      ariaLabel="日期格式选项"
     />
   );
 }

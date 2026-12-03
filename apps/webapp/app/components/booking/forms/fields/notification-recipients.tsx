@@ -202,8 +202,8 @@ export function NotificationRecipientsField({
                     (r) => r.reason === "booking_recipient"
                   ).length;
                   return count > 0
-                    ? `${count} user${count !== 1 ? "s" : ""} selected`
-                    : "Add notification recipients...";
+                    ? `${count} 位用户已选择`
+                    : "添加通知接收人…";
                 })()}
               </span>
               <ChevronDownIcon className="size-4 shrink-0 text-gray-400" />
@@ -233,11 +233,11 @@ export function NotificationRecipientsField({
           defaultValues={selectedIds}
           onSelectionChange={handleSelectionChange}
           renderItem={renderItem}
-          label="Notification recipients"
-          placeholder="Search team members..."
+          label="通知接收人"
+          placeholder="搜索团队成员…"
         />
         <p className="mt-1.5 text-[13px] text-gray-500">
-          Only {PICKABLE_RECIPIENT_AUDIENCE} can be added.
+          只有 {PICKABLE_RECIPIENT_AUDIENCE} 可以被添加。
         </p>
 
         {/* Hidden input for form submission — comma-separated team member IDs */}
@@ -248,7 +248,7 @@ export function NotificationRecipientsField({
         />
 
         <p className="mt-2 text-[14px] text-gray-600">
-          These users will receive all email notifications for this booking.
+          这些用户会收到该预约的所有邮件通知。
         </p>
         <NotificationPreview
           recipients={previewRecipients}

@@ -170,20 +170,18 @@ interface Props {
 const EMPTY_CATEGORIES: string[] = [];
 
 const FIELD_TYPE_DESCRIPTION: { [key in CustomFieldType]: string } = {
-  TEXT: "A place to store short information for your asset. For instance: Serial numbers, notes, or a link to a manual.",
-  OPTION: "A dropdown list of predefined options.",
-  BOOLEAN: "A true/false or yes/no value.",
-  DATE: "A date picker for selecting a date.",
-  MULTILINE_TEXT:
-    "A place to store longer, multiline information for your asset. For instance: Descriptions, comments, or detailed notes.",
-  AMOUNT:
-    "Enter numerical values to be formatted in your workspace's currency. Supports decimals.",
-  NUMBER: "Enter numerical values. Supports decimals.",
+  TEXT: "用于保存设备的简短信息，例如序列号、备注或说明书链接。",
+  OPTION: "预定义选项的下拉列表。",
+  BOOLEAN: "是/否或真/假值。",
+  DATE: "用于选择日期的日期选择器。",
+  MULTILINE_TEXT: "用于保存较长的多行信息，例如描述、备注或详细说明。",
+  AMOUNT: "输入按工作空间货币格式化的数值，支持小数。",
+  NUMBER: "输入数值，支持小数。",
 };
 
 const FIELD_FORMAT_NAME: { [key in CustomFieldFormat]: string } = {
-  PLAIN: "Plain text",
-  LINK: "Link",
+  PLAIN: "纯文本",
+  LINK: "链接",
 };
 
 export const CustomFieldForm = ({
@@ -239,13 +237,13 @@ export const CustomFieldForm = ({
         encType="multipart/form-data"
       >
         <FormRow
-          rowLabel={"Name"}
+          rowLabel={"名称"}
           className="border-b-0 pb-[10px] pt-0"
           required={zodFieldIsRequired(NewCustomFieldFormSchema.shape.name)}
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label="名称"
             hideLabel
             name={zo.fields.name()}
             disabled={disabled}
@@ -253,17 +251,17 @@ export const CustomFieldForm = ({
             onChange={updateTitle}
             className="w-full"
             defaultValue={name || ""}
-            placeholder="Choose a field name"
+            placeholder="填写字段名称"
             required={zodFieldIsRequired(NewCustomFieldFormSchema.shape.name)}
           />
         </FormRow>
 
         <div>
           <label className="lg:hidden" htmlFor="custom-field-type">
-            Type
+            类型
           </label>
           <FormRow
-            rowLabel={"Type"}
+            rowLabel={"类型"}
             className="border-b-0 pb-[10px] pt-[6px]"
             required={zodFieldIsRequired(NewCustomFieldFormSchema.shape.type)}
           >
@@ -278,7 +276,7 @@ export const CustomFieldForm = ({
                 className="px-3.5 py-3"
                 id="custom-field-type"
               >
-                <SelectValue placeholder="Choose a field type" />
+                <SelectValue placeholder="选择字段类型" />
               </SelectTrigger>
               <SelectContent
                 position="popper"
@@ -303,10 +301,10 @@ export const CustomFieldForm = ({
           {selectedType === CustomFieldType.TEXT ? (
             <>
               <label className="lg:hidden" htmlFor="custom-field-format">
-                Format
+                格式
               </label>
               <FormRow
-                rowLabel="Format"
+                rowLabel="格式"
                 className="border-b-0 pb-[10px] pt-[6px]"
               >
                 <Select
@@ -340,15 +338,13 @@ export const CustomFieldForm = ({
                 {selectedFormat === CustomFieldFormat.LINK ? (
                   <div className="mt-2 flex-1 grow rounded border px-6 py-4 text-[14px] text-gray-600">
                     <p>
-                      Every value must be a web link, like
-                      https://example.com/manual.pdf. It shows as a short link
-                      with the page title when Shelf can read it.
+                      每个值都必须是网页链接，例如
+                      https://example.com/manual.pdf。Shelf
+                      能读取时会显示为带页面标题的短链接。
                     </p>
                     {isEdit && format !== CustomFieldFormat.LINK ? (
                       <p className="mt-2">
-                        Values already saved that are not links stay as they
-                        are. They have to be changed to a link the next time
-                        someone edits them.
+                        已保存的非链接值会保持不变，下次编辑时需要改为链接。
                       </p>
                     ) : null}
                   </div>
@@ -395,7 +391,7 @@ export const CustomFieldForm = ({
               htmlFor="custom-field-required"
               className="text-base font-medium text-gray-700"
             >
-              Required
+              必填
             </label>
           </div>
         </FormRow>
@@ -409,10 +405,9 @@ export const CustomFieldForm = ({
               defaultChecked={active === undefined || active}
             />
             <label htmlFor="custom-field-active">
-              <div className="text-base font-medium text-gray-700">Active</div>
+              <div className="text-base font-medium text-gray-700">启用</div>
               <p className="text-[14px] text-gray-600">
-                Deactivating a field will no longer show it on the asset form
-                and page
+                停用后，该字段不再显示在设备表单和详情页。
               </p>
             </label>
           </div>
@@ -425,16 +420,15 @@ export const CustomFieldForm = ({
 
         <div>
           <FormRow
-            rowLabel="Category"
+            rowLabel="分类"
             subHeading={
               <p>
-                Select asset categories for which you want to use this custom
-                field.{" "}
+                选择要使用此自定义字段的设备分类。{" "}
                 <Link
                   to="https://www.shelf.nu/knowledge-base/linking-custom-fields-to-categories"
                   target="_blank"
                 >
-                  Read more
+                  了解更多
                 </Link>
               </p>
             }
@@ -448,11 +442,10 @@ export const CustomFieldForm = ({
               />
               <label htmlFor="custom-field-use-categories">
                 <div className="text-base font-medium text-gray-700">
-                  Use for select categories
+                  仅用于指定分类
                 </div>
                 <p className="text-[14px] text-gray-600">
-                  In case you only want to use this custom field for asset with
-                  certain categories.
+                  仅当设备属于指定分类时使用此字段。
                 </p>
               </label>
             </div>
@@ -469,23 +462,18 @@ export const CustomFieldForm = ({
 
         <div>
           <FormRow
-            rowLabel="Help Text"
-            subHeading={
-              <p>
-                This text will function as a help text that is visible when
-                filling the field
-              </p>
-            }
+            rowLabel="帮助文本"
+            subHeading={<p>填写该字段时显示的帮助说明。</p>}
             required={zodFieldIsRequired(
               NewCustomFieldFormSchema.shape.helpText
             )}
           >
             <Input
               inputType="textarea"
-              label="Help Text"
+              label="帮助文本"
               name={zo.fields.helpText()}
               defaultValue={helpText || ""}
-              placeholder="Add a help text for your custom field."
+              placeholder="填写字段帮助说明。"
               disabled={disabled}
               data-test-id="fieldHelpText"
               className="w-full"
@@ -511,10 +499,10 @@ export const CustomFieldForm = ({
             disabled={disabled}
             className={"mr-2"}
           >
-            Cancel
+            取消
           </Button>
           <Button type="submit" disabled={disabled}>
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "保存"}
           </Button>
         </div>
       </Form>

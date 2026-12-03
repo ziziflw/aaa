@@ -34,7 +34,7 @@ export const ManagersCanEditAssetsSchema = z.object({
 });
 
 const SWITCH_ID = "managersCanEditAssets";
-const LABEL = "Add and edit assets and kits";
+const LABEL = "添加和编辑设备与套件";
 const DESCRIPTION_ID = `${SWITCH_ID}-description`;
 
 /**
@@ -66,18 +66,15 @@ export function ManagersCanEditAssetsForm({
         }
       }}
     >
-      <h4 className="mt-5 text-text-md">Managers</h4>
+      <h4 className="mt-5 text-text-md">设备管理员</h4>
       <p className="text-sm text-gray-600">
-        By default, Managers run bookings, custody and audits for everyone, but
-        cannot change the catalogue.
+        设备管理员默认负责预约、保管和盘点，但不能修改设备目录。
       </p>
       <FormRow
         rowLabel={LABEL}
         subHeading={
           <div id={DESCRIPTION_ID}>
-            Switch on to let Managers add and edit assets and kits, update
-            locations and link codes. They still cannot delete, archive, or
-            create categories, locations, tags, custom fields or asset models.
+            开启后，设备管理员可以添加/编辑设备和套件、更新位置和关联编码；仍不能删除、归档或创建分类、位置、标签、自定义字段和设备型号。
           </div>
         }
         className="border-b-0 pb-[10px]"
@@ -104,7 +101,7 @@ export function ManagersCanEditAssetsForm({
       </FormRow>
       {!isOwner && (
         <p className="pb-[10px] text-sm text-gray-500">
-          Only the workspace owner can change this setting.
+          只有工作空间所有者可以修改此设置。
         </p>
       )}
       <input

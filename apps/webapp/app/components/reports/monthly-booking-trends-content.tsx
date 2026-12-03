@@ -41,24 +41,24 @@ import { tw } from "~/utils/tw";
 const MONTHLY_BOOKING_TRENDS_COLUMNS: ColumnDef<MonthlyBookingTrendRow>[] = [
   {
     accessorKey: "month",
-    header: "Month",
+    header: "月份",
     cell: ({ row }) => (
       <span className="font-medium">{row.original.month}</span>
     ),
   },
   {
     accessorKey: "bookingsCreated",
-    header: "Bookings Created",
+    header: "已创建预约",
     cell: ({ row }) => <NumberCell value={row.original.bookingsCreated} />,
   },
   {
     accessorKey: "bookingsCompleted",
-    header: "Bookings Completed",
+    header: "已完成预约",
     cell: ({ row }) => <NumberCell value={row.original.bookingsCompleted} />,
   },
   {
     accessorKey: "momChange",
-    header: "vs Last Month",
+    header: "环比上月",
     cell: ({ row }) => {
       const change = row.original.momChange;
       if (change === null) return <span className="text-gray-400">—</span>;
@@ -80,6 +80,12 @@ const MONTHLY_BOOKING_TRENDS_COLUMNS: ColumnDef<MonthlyBookingTrendRow>[] = [
     },
   },
 ];
+
+const TREND_LABELS: Record<string, string> = {
+  Increasing: "上升",
+  Decreasing: "下降",
+  Stable: "稳定",
+};
 
 /** Props for {@link MonthlyBookingTrendsContent}. */
 type Props = {
@@ -139,7 +145,7 @@ export function MonthlyBookingTrendsContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Bookings
+                预约总数
               </span>
             </div>
           </div>
@@ -147,21 +153,19 @@ export function MonthlyBookingTrendsContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Average per Month</span>
+              <span className="text-xs text-gray-500">月均预约</span>
               <span className="text-lg font-medium text-gray-900">
                 {avgMonthly}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Peak Month</span>
+              <span className="text-xs text-gray-500">高峰月份</span>
               <span className="text-lg font-medium text-gray-900">
                 {peakMonth}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">
-                Trend (Last 2 Months)
-              </span>
+              <span className="text-xs text-gray-500">趋势（近 2 个月）</span>
               {/* Use the shared InfoTooltip so the explanation is reachable
                   via keyboard focus (the previous custom hover-only div was
                   inaccessible to keyboard and touch users). */}
@@ -176,7 +180,7 @@ export function MonthlyBookingTrendsContent({
                       : "text-gray-900"
                   )}
                 >
-                  {trendDirection}
+                  {TREND_LABELS[trendDirection] ?? trendDirection}
                 </span>
                 {trendDelta !== null && (
                   <span
@@ -191,12 +195,7 @@ export function MonthlyBookingTrendsContent({
                 )}
                 <InfoTooltip
                   iconClassName="size-3.5"
-                  content={
-                    <p>
-                      {trendDescription ||
-                        "Compares the most recent month to the previous month"}
-                    </p>
-                  }
+                  content={<p>{trendDescription || "比较最近一个月与上月"}</p>}
                 />
               </div>
             </div>
@@ -206,12 +205,12 @@ export function MonthlyBookingTrendsContent({
 
       {/* Bar chart - proper Recharts visualization */}
       {chartSeries && chartSeries[0]?.data.length > 0 && (
-        <ChartCard title="Booking Volume by Month">
+        <ChartCard title="每月预约量">
           <div className="h-64">
             <BarChart
               series={chartSeries}
               radius={4}
-              tooltipFormatter={(value) => `${value} bookings`}
+              tooltipFormatter={(value) => `${value} 个预约`}
             />
           </div>
         </ChartCard>
@@ -220,9 +219,7 @@ export function MonthlyBookingTrendsContent({
       {/* Data table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">
-            Monthly Breakdown
-          </h3>
+          <h3 className="text-sm font-semibold text-gray-900">月度明细</h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>
@@ -233,8 +230,8 @@ export function MonthlyBookingTrendsContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No trend data"
-              description="No bookings in the selected timeframe."
+              title="暂无趋势数据"
+              description="所选时间范围内没有预约。"
             />
           }
         />

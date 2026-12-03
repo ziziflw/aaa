@@ -23,8 +23,8 @@ type Option = {
 };
 
 const OPTIONS: Option[] = [
-  { value: "H12", label: "12-hour", description: "e.g. 2:30 PM" },
-  { value: "H24", label: "24-hour", description: "e.g. 14:30" },
+  { value: "H12", label: "12 小时制", description: "例如 下午 2:30" },
+  { value: "H24", label: "24 小时制", description: "例如 14:30" },
 ];
 
 /** Props for the controlled time-format selector. */
@@ -53,7 +53,7 @@ export function TimeFormatSelect(props: TimeFormatSelectProps) {
     <EnumPreferenceSelect
       {...props}
       options={OPTIONS}
-      ariaLabel="Time format options"
+      ariaLabel="时间格式选项"
     />
   );
 }

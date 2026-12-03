@@ -32,12 +32,12 @@ import { DateCell, NumberCell, ReportTable } from "./report-table";
 const AUDIT_COMPLETION_COLUMNS: ColumnDef<AuditCompletionRow>[] = [
   {
     accessorKey: "name",
-    header: "Audit",
+    header: "盘点",
     cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: "状态",
     cell: ({ row }) => (
       <AuditStatusBadgeWithOverdue
         status={row.original.status}
@@ -47,17 +47,17 @@ const AUDIT_COMPLETION_COLUMNS: ColumnDef<AuditCompletionRow>[] = [
   },
   {
     accessorKey: "expectedAssetCount",
-    header: "Expected",
+    header: "应有",
     cell: ({ row }) => <NumberCell value={row.original.expectedAssetCount} />,
   },
   {
     accessorKey: "foundAssetCount",
-    header: "Found",
+    header: "实有",
     cell: ({ row }) => <NumberCell value={row.original.foundAssetCount} />,
   },
   {
     accessorKey: "missingAssetCount",
-    header: "Missing",
+    header: "缺失",
     cell: ({ row }) => (
       <MissingCell
         value={row.original.missingAssetCount}
@@ -67,32 +67,32 @@ const AUDIT_COMPLETION_COLUMNS: ColumnDef<AuditCompletionRow>[] = [
   },
   {
     accessorKey: "unexpectedAssetCount",
-    header: "Unexpected",
+    header: "异常",
     cell: ({ row }) => <NumberCell value={row.original.unexpectedAssetCount} />,
   },
   {
     accessorKey: "accuracy",
-    header: "Accuracy",
+    header: "准确率",
     cell: ({ row }) => <AccuracyCell accuracy={row.original.accuracy} />,
   },
   {
     accessorKey: "createdByName",
-    header: "Created by",
+    header: "创建人",
     cell: ({ row }) => row.original.createdByName,
   },
   {
     accessorKey: "startedAt",
-    header: "Started",
+    header: "开始时间",
     cell: ({ row }) => <DateCell date={row.original.startedAt} />,
   },
   {
     accessorKey: "dueDate",
-    header: "Due Date",
+    header: "到期日",
     cell: ({ row }) => <DateCell date={row.original.dueDate} />,
   },
   {
     accessorKey: "completedAt",
-    header: "Completed",
+    header: "已完成",
     cell: ({ row }) => <DateCell date={row.original.completedAt} />,
   },
 ];

@@ -619,13 +619,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Add assets for '${booking?.name}'`,
-        subHeading: "Fill up the booking with the assets of your choice",
+        title: `为“${booking?.name}”添加设备`,
+        subHeading: "选择要加入预约的设备",
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "搜索设备",
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: "搜索设备库",
+        text: "可按键设备名称、描述、分类、标签、位置或保管人搜索。多个关键词用空格分隔，例如“Laptop lenovo 2020”。",
       },
       showSidebar: true,
       noScroll: true,

@@ -137,9 +137,9 @@ export default function UserPage() {
   });
 
   const TABS: Item[] = [
-    { to: "assets", content: "Assets" },
-    { to: "bookings", content: "Bookings" },
-    ...(canReadUserNotes ? [{ to: "notes", content: "Notes" }] : []),
+    { to: "assets", content: "设备" },
+    { to: "bookings", content: "预约" },
+    ...(canReadUserNotes ? [{ to: "notes", content: "备注" }] : []),
   ];
   /**
    * We find the user's role in the current organization

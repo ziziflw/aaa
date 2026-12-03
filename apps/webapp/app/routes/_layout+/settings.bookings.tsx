@@ -127,7 +127,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       });
     }
 
-    // Only a team workspace has PDF templates; any other gets no card and
+    // Only a team workspace has PDF 模板; any other gets no card and
     // none of its templates are read.
     const showPdfTemplates = canUsePdfTemplates(currentOrganization);
 
@@ -808,9 +808,9 @@ export default function GeneralPage() {
       {/* Booking approval settings form */}
       <ApprovalSettings
         header={{
-          title: "Booking approval",
+          title: "预约审批",
           subHeading:
-            "Choose which roles' reservations wait for an administrator or manager to say yes before the gear goes out.",
+            "选择哪些角色的预约需要管理员或设备管理员批准后才能借出。",
         }}
         defaultValues={{
           requireApprovalForBase: bookingSettings.requireApprovalForBase,
@@ -822,9 +822,9 @@ export default function GeneralPage() {
       {/* Explicit check-in settings form */}
       <ExplicitCheckinSettings
         header={{
-          title: EXPLICIT_REQUIREMENT_LABELS.CHECKIN.TITLE,
+          title: "逐项扫码归还",
           subHeading:
-            "Switch on a role to remove its one-click check-in. That role checks items in by scanning them or by selecting them from the list, on the web and on the phone. Only the workspace owner can change this setting.",
+            "开启后，该角色不能一键归还，需在网页或手机上扫码或从列表选择设备。只有工作空间所有者可以修改。",
         }}
         defaultValues={{
           requireExplicitCheckinForAdmin:
@@ -837,9 +837,9 @@ export default function GeneralPage() {
       {/* Explicit check-out settings form */}
       <ExplicitCheckoutSettings
         header={{
-          title: EXPLICIT_REQUIREMENT_LABELS.CHECKOUT.TITLE,
+          title: "逐项扫码借出",
           subHeading:
-            "Switch on a role to remove its one-click check-out. That role checks items out by scanning them or by selecting them from the list, on the web and on the phone. Only the workspace owner can change this setting.",
+            "开启后，该角色不能一键借出，需在网页或手机上扫码或从列表选择设备。只有工作空间所有者可以修改。",
         }}
         defaultValues={{
           requireExplicitCheckoutForAdmin:
@@ -853,9 +853,8 @@ export default function GeneralPage() {
       <div>
         <ProgressiveCheckinSettings
           header={{
-            title: "Counting options",
-            subHeading:
-              "Choose how kits are counted when visualising booking check-in/out progress.",
+            title: "计数选项",
+            subHeading: "选择借还进度中套件的计数方式。",
           }}
           defaultValue={bookingSettings.countKitsAsSingleUnit}
         />
@@ -864,9 +863,8 @@ export default function GeneralPage() {
       {/* Tags required settings form */}
       <TagsRequiredSettings
         header={{
-          title: "Tags requirement",
-          subHeading:
-            "Control whether users must add tags to their bookings. This helps with categorization and organization of bookings.",
+          title: "标签要求",
+          subHeading: "控制用户预约时是否必须添加标签，便于分类整理。",
         }}
         defaultValue={bookingSettings.tagsRequired}
       />
@@ -874,9 +872,8 @@ export default function GeneralPage() {
       {/* Auto-archive settings form */}
       <AutoArchiveSettings
         header={{
-          title: "Automation",
-          subHeading:
-            "Configure automatic actions for completed bookings to keep your workspace clean.",
+          title: "自动化",
+          subHeading: "配置已完成预约的自动操作，保持工作空间整洁。",
         }}
         defaultAutoArchiveBookings={bookingSettings.autoArchiveBookings}
         defaultAutoArchiveExpiredReservations={
@@ -888,9 +885,8 @@ export default function GeneralPage() {
       {/* Time settings form */}
       <TimeSettings
         header={{
-          title: "Booking time restrictions",
-          subHeading:
-            "Control booking timing constraints including minimum advance notice and maximum booking duration.",
+          title: "预约时间限制",
+          subHeading: "控制提前预约时间、最长预约时长等时间约束。",
         }}
         defaultBufferValue={bookingSettings.bufferStartTime}
         defaultMaxLengthValue={bookingSettings.maxBookingLength}
@@ -899,13 +895,12 @@ export default function GeneralPage() {
         }
       />
 
-      {/* Enable working hours form */}
+      {/* 启用工作时间 form */}
       <EnableWorkingHoursForm
         enabled={workingHours.enabled}
         header={{
-          title: "Working hours",
-          subHeading:
-            "Manage your workspace's working hours. This will allow you to limit when bookings' start and end times and dates.",
+          title: "工作时间",
+          subHeading: "管理工作空间的工作时间，用于限制预约的起止时间。",
         }}
       />
       {/* New weekly schedule form - only show if working hours are enabled */}
@@ -919,7 +914,7 @@ export default function GeneralPage() {
       {/* New weekly schedule form - only show if working hours are enabled */}
       {workingHours.enabled && <Overrides overrides={workingHours.overrides} />}
 
-      {/* PDF templates: what a booking's PDF prints */}
+      {/* PDF 模板: what a booking's PDF prints */}
       {showPdfTemplates ? (
         <PdfTemplatesSettings
           templates={pdfTemplates}

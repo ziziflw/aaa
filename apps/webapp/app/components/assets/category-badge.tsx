@@ -29,7 +29,7 @@ export function CategoryBadge({
     </Badge>
   ) : (
     <Badge color="#575757" withDot={false} className={className}>
-      Uncategorized
+      未分类
     </Badge>
   );
 
@@ -40,11 +40,7 @@ export function CategoryBadge({
   return (
     <AssetsFilterLink
       filter={{ category: category?.id ?? "uncategorized" }}
-      title={
-        category
-          ? `View assets in ${category.name}`
-          : "View assets without a category"
-      }
+      title={category ? `查看 ${category.name} 中的设备` : "查看未分类设备"}
     >
       {badge}
     </AssetsFilterLink>

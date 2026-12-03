@@ -60,7 +60,7 @@ export const LocationNotes = ({
           download
           reloadDocument
         >
-          Export activity CSV
+          导出活动 CSV
         </Button>
       ) : null}
       {canCreate ? <NewLocationNote fetcher={fetcher} /> : null}

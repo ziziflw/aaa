@@ -32,7 +32,7 @@ export default function TransferOwnershipButton() {
   if (canTransferOwnership) {
     return (
       <Button to="/settings/general#transfer-ownership" variant="secondary">
-        <span className="whitespace-nowrap">Transfer ownership</span>
+        <span className="whitespace-nowrap">转移所有权</span>
       </Button>
     );
   }

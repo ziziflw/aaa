@@ -11,7 +11,7 @@ export function NewAuditInfoDialog() {
   return (
     <>
       <Button type="button" onClick={() => setOpen(true)}>
-        New Audit
+        新建盘点
       </Button>
       <DialogPortal>
         <Dialog

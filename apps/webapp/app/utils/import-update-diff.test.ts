@@ -1331,9 +1331,7 @@ describe("computeAssetDiffs", () => {
     });
 
     expect(result.failedRows).toHaveLength(1);
-    expect(result.failedRows[0].reason).toBe(
-      "Asset not found in your organization"
-    );
+    expect(result.failedRows[0].reason).toBe("设备不存在于当前工作空间");
   });
 
   it("detects duplicate rows by canonical UUID", () => {

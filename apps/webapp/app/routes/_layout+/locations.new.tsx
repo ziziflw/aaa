@@ -27,7 +27,7 @@ import {
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
-const title = "New Location";
+const title = "新建位置";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -157,7 +157,7 @@ export default function NewLocationPage() {
 
   return (
     <div className="relative">
-      <Header title={title ? title : "Untitled location"} />
+      <Header title={title ? title : "未命名位置"} />
       <div>
         <LocationForm />
       </div>

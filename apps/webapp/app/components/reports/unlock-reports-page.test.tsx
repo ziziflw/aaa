@@ -43,11 +43,9 @@ describe("UnlockReportsPage", () => {
   it("groups the reports under their category", () => {
     renderPage({ isOwner: true });
 
-    const bookings = screen.getByRole("heading", { name: "Bookings" })
+    const bookings = screen.getByRole("heading", { name: "预约" })
       .parentElement as HTMLElement;
-    expect(
-      within(bookings).getByText("Booking Compliance")
-    ).toBeInTheDocument();
+    expect(within(bookings).getByText("预约合规")).toBeInTheDocument();
     expect(within(bookings).queryByText("Custody Snapshot")).toBeNull();
   });
 

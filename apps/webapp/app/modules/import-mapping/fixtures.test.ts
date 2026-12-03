@@ -60,7 +60,7 @@ describe("import mapping fixtures", () => {
       Notes: "description",
       "Legacy ID": "skip",
     });
-    expect(proposal.notes.join(" ")).toContain('"Purchased" has dates like');
+    expect(proposal.notes.join(" ")).toContain('"Purchased" 包含');
     // Every quantity is 1, so the review starts on individual assets.
     expect(suggestQuantityTracking(proposal.columns)).toBe("INDIVIDUAL");
   });

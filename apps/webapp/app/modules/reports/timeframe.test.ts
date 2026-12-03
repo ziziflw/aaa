@@ -44,7 +44,7 @@ describe("resolveTimeframe labels", () => {
   });
 
   it("still resolves preset labels without prefs (server fallback)", () => {
-    expect(resolveTimeframe("last_7d").label).toBe("Last 7 days");
+    expect(resolveTimeframe("last_7d").label).toBe("近 7 天");
   });
 
   // why: preset windows must be wall-clock in the user's pref tz, not machine tz.

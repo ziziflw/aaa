@@ -891,10 +891,10 @@ export default function PartialCheckoutDrawer({
         title={
           <div className="text-right">
             <span className="flex items-center justify-end gap-1 text-gray-600">
-              {submittedAssetIds.length}/{remainingBookedAssets} Assets scanned
+              {submittedAssetIds.length}/{remainingBookedAssets} 台设备已扫描
               <InfoTooltip
                 iconClassName="size-4"
-                content={<p>All assets inside kits are counted individually</p>}
+                content={<p>套件内的设备会逐台统计</p>}
               />
             </span>
             <span className="flex h-5 flex-col justify-center font-medium text-gray-900">
@@ -1524,7 +1524,7 @@ const CustomForm = ({
             }
             className="w-auto"
           >
-            Check out assets
+            借出设备
           </Button>
         )}
       </div>

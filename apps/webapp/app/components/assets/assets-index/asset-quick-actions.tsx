@@ -3,6 +3,7 @@ import { archivedAssetBlockedReason } from "@shelf/labels";
 import { CopyIcon, PencilIcon, QrCodeIcon, Trash2Icon } from "lucide-react";
 import { Button } from "~/components/shared/button";
 import When from "~/components/when/when";
+import { QR_FEATURES_ENABLED } from "~/config/features";
 import { useCanArchiveAssets } from "~/hooks/use-can-archive-assets";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import type { AssetsFromViewItem } from "~/modules/asset/types";
@@ -66,27 +67,29 @@ export default function AssetQuickActions({
         </Button>
       </When>
 
-      <CodePreviewDialog
-        item={{
-          id: asset.id,
-          title: asset.title,
-          qrId: asset.qrId,
-          type: "asset",
-          sequentialId: asset.sequentialId,
-        }}
-        trigger={
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            className={"p-2"}
-            aria-label="Show asset label"
-            tooltip="Show asset label"
-          >
-            <QrCodeIcon className="size-4" />
-          </Button>
-        }
-      />
+      {QR_FEATURES_ENABLED ? (
+        <CodePreviewDialog
+          item={{
+            id: asset.id,
+            title: asset.title,
+            qrId: asset.qrId,
+            type: "asset",
+            sequentialId: asset.sequentialId,
+          }}
+          trigger={
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              className={"p-2"}
+              aria-label="Show asset label"
+              tooltip="Show asset label"
+            >
+              <QrCodeIcon className="size-4" />
+            </Button>
+          }
+        />
+      ) : null}
 
       <When
         truthy={userHasPermission({

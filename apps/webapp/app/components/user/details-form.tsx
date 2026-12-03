@@ -62,10 +62,8 @@ export function UserDetailsForm({
   return (
     <Card className="my-0">
       <div className="mb-6">
-        <h3 className="text-text-lg font-semibold">My details</h3>
-        <p className="text-sm text-gray-600">
-          Update your photo and personal details here.
-        </p>
+        <h3 className="text-text-lg font-semibold">我的资料</h3>
+        <p className="text-sm text-gray-600">在这里更新头像和个人信息。</p>
       </div>
       <Form
         method="post"
@@ -75,13 +73,13 @@ export function UserDetailsForm({
         encType="multipart/form-data"
       >
         <FormRow
-          rowLabel={"Full name"}
+          rowLabel={"姓名"}
           className="border-t"
           required={zodFieldIsRequired(UserDetailsFormSchema.shape.firstName)}
         >
           <div className="flex gap-6">
             <Input
-              label="First name"
+              label="名"
               autoComplete="given-name"
               type="text"
               name={zo.fields.firstName()}
@@ -93,7 +91,7 @@ export function UserDetailsForm({
               disabled={isDisabled}
             />
             <Input
-              label="Last name"
+              label="姓"
               autoComplete="family-name"
               type="text"
               name={zo.fields.lastName()}
@@ -107,7 +105,7 @@ export function UserDetailsForm({
           </div>
         </FormRow>
         <FormRow
-          rowLabel="Email address"
+          rowLabel="邮箱"
           className="relative"
           required={zodFieldIsRequired(
             UserDetailsFormSchema.shape.email._def.schema
@@ -131,7 +129,7 @@ export function UserDetailsForm({
             value={user?.email}
             className="w-full"
             disabled={true}
-            title="To change your email address, please contact support."
+            title="如需修改邮箱，请联系管理员。"
             required={zodFieldIsRequired(
               UserDetailsFormSchema.shape.email._def.schema
             )}
@@ -139,13 +137,12 @@ export function UserDetailsForm({
           <ChangeEmailForm currentEmail={user?.email} />
         </FormRow>
         <FormRow
-          rowLabel="Username"
+          rowLabel="用户名"
           required={zodFieldIsRequired(UserDetailsFormSchema.shape.username)}
         >
           <Input
-            label="Username"
+            label="用户名"
             hideLabel={true}
-            addOn="shelf.nu/"
             type="text"
             name={zo.fields.username()}
             defaultValue={user?.username || undefined}
@@ -156,13 +153,14 @@ export function UserDetailsForm({
             disabled={isDisabled}
           />
         </FormRow>
-        <FormRow rowLabel="Profile picture" className="border-b-0">
+        <FormRow rowLabel="头像" className="border-b-0">
           <ImageFileField
             name="profile-picture"
-            label="Profile picture"
+            label="头像"
             currentImage={<ProfilePicture />}
-            previewAlt="New profile picture"
+            previewAlt="新头像"
             previewClassName="size-16 rounded-[4px] object-cover"
+            hint="支持 PNG、JPG、JPEG、WebP（最大 4MB）"
             error={profilePictureError}
             disabled={disabled}
           />
@@ -175,7 +173,7 @@ export function UserDetailsForm({
             name="intent"
             value="updateUser"
           >
-            Save
+            保存
           </Button>
         </div>
       </Form>

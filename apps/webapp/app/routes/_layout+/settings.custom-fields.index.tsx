@@ -138,35 +138,40 @@ export default function CustomFieldsIndexPage() {
   return (
     <>
       <div className="mb-2.5 flex items-center justify-between bg-white md:rounded md:border md:border-gray-200 md:px-6 md:py-5">
-        <h2 className=" text-lg text-gray-900">Custom Fields</h2>
+        <h2 className=" text-lg text-gray-900">自定义字段</h2>
         <Button
           to="new"
           role="link"
-          aria-label="new custom field"
+          aria-label="新建自定义字段"
           data-test-id="createNewCustomField"
           variant="primary"
           disabled={
             !canCreateMoreCustomFields
               ? {
-                  reason:
-                    "You are not able to create more active custom fields within your current plan.",
+                  reason: "当前方案无法创建更多启用的自定义字段。",
                 }
               : false
           }
         >
-          New custom field
+          新建自定义字段
         </Button>
       </div>
       <List
+        customEmptyStateContent={{
+          title: "暂无自定义字段",
+          text: "创建自定义字段，为设备补充业务信息。",
+          newButtonRoute: "new",
+          newButtonContent: "新建自定义字段",
+        }}
         bulkActions={showBulkActions ? <BulkActionsDropdown /> : undefined}
         ItemComponent={CustomFieldRow}
         headerChildren={
           <>
-            <Th>Categories</Th>
-            <Th>Required</Th>
-            <Th>Status</Th>
-            <Th>Used on</Th>
-            <Th>Actions</Th>
+            <Th>分类</Th>
+            <Th>必填</Th>
+            <Th>状态</Th>
+            <Th>使用于</Th>
+            <Th>操作</Th>
           </>
         }
       />

@@ -1,7 +1,10 @@
 ﻿import { useMemo } from "react";
 import type { Prisma } from "@prisma/client";
+import type { ColumnDef } from "@tanstack/react-table";
+import { Plus } from "lucide-react";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data, useLoaderData } from "react-router";
+import { Link } from "react-router";
 import ImageWithPreview from "~/components/image-with-preview/image-with-preview";
 
 import Header from "~/components/layout/header";
@@ -15,25 +18,17 @@ import BulkActionsDropdown from "~/components/location/bulk-actions-dropdown";
 import { LocationBadge } from "~/components/location/location-badge";
 import { LocationDescriptionColumn } from "~/components/location/location-description-column";
 import LocationQuickActions from "~/components/location/location-quick-actions";
-import { Button } from "~/components/shared/button";
-import { Td, Th } from "~/components/table";
-import { Plus } from "lucide-react";
-import { Link } from "react-router";
+import { DataTable } from "~/components/pineapple/data-table/data-table";
+import { DataTableColumnHeader } from "~/components/pineapple/data-table/data-table-column-header";
 import {
   EmptyState,
   PageHeader,
   Pagination,
   SearchForm,
 } from "~/components/pineapple/page-ui";
+import { Button } from "~/components/shared/button";
+import { Td, Th } from "~/components/table";
 import { Button as UiButton } from "~/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "~/components/ui/table";
 import {
   type ListContextLinkState,
   useListContextLinkState,
@@ -122,10 +117,75 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
   { title: data ? appendToMetaTitle(data.header.title) : "" },
 ];
 
+type LocationRow = {
+  id: string;
+  name: string;
+  address?: string | null;
+  description?: string | null;
+  parent?: { name: string } | null;
+  _count?: { children: number; assetLocations: number; kits: number };
+};
+
+const columns: ColumnDef<LocationRow>[] = [
+  {
+    accessorKey: "name",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="位置" />
+    ),
+    cell: ({ row }) => (
+      <div>
+        <Link
+          to={`/locations/${row.original.id}`}
+          className="font-medium text-gray-900 hover:text-primary"
+        >
+          {row.original.name}
+        </Link>
+        <p className="max-w-xs truncate text-xs text-muted-foreground">
+          {row.original.address || row.original.description || "未填写地址"}
+        </p>
+      </div>
+    ),
+  },
+  {
+    id: "parent",
+    header: "上级位置",
+    cell: ({ row }) => (
+      <span className="text-muted-foreground">
+        {row.original.parent?.name ?? "无"}
+      </span>
+    ),
+  },
+  {
+    id: "children",
+    header: "子位置",
+    cell: ({ row }) => row.original._count?.children ?? 0,
+  },
+  {
+    id: "assets",
+    header: "设备",
+    cell: ({ row }) => row.original._count?.assetLocations ?? 0,
+  },
+  {
+    id: "kits",
+    header: "套件",
+    cell: ({ row }) => row.original._count?.kits ?? 0,
+  },
+  {
+    id: "actions",
+    header: () => <div className="text-right">操作</div>,
+    cell: ({ row }) => (
+      <div className="text-right">
+        <UiButton type="button" asChild variant="ghost" size="sm">
+          <Link to={`/locations/${row.original.id}/edit`}>编辑</Link>
+        </UiButton>
+      </div>
+    ),
+  },
+];
+
 export default function LocationsIndexPage() {
-  const { items, page, totalPages, totalItems, search } = useLoaderData<
-    typeof loader
-  >();
+  const { items, page, totalPages, totalItems, search } =
+    useLoaderData<typeof loader>();
 
   return (
     <div>
@@ -133,7 +193,7 @@ export default function LocationsIndexPage() {
         title="存放位置"
         description="按楼栋、房间或货架组织设备存放位置。"
         actions={
-          <UiButton asChild>
+          <UiButton type="button" asChild>
             <Link to="/locations/new">
               <Plus className="mr-1.5 size-4" />
               新增位置
@@ -143,51 +203,15 @@ export default function LocationsIndexPage() {
       />
 
       <div className="mb-4">
-        <SearchForm placeholder="搜索位置名称或地址" defaultValue={search ?? ""} />
+        <SearchForm
+          placeholder="搜索位置名称或地址"
+          defaultValue={search ?? ""}
+        />
       </div>
 
       <div className="overflow-hidden rounded-xl border bg-white">
         {items.length > 0 ? (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>位置</TableHead>
-                <TableHead>上级位置</TableHead>
-                <TableHead>子位置</TableHead>
-                <TableHead>设备</TableHead>
-                <TableHead>套件</TableHead>
-                <TableHead className="text-right">操作</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <Link
-                      to={`/locations/${item.id}`}
-                      className="font-medium text-gray-900 hover:text-primary"
-                    >
-                      {item.name}
-                    </Link>
-                    <p className="max-w-xs truncate text-xs text-muted-foreground">
-                      {item.address || item.description || "未填写地址"}
-                    </p>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">
-                    {item.parent?.name ?? "无"}
-                  </TableCell>
-                  <TableCell>{item._count?.children ?? 0}</TableCell>
-                  <TableCell>{item._count?.assetLocations ?? 0}</TableCell>
-                  <TableCell>{item._count?.kits ?? 0}</TableCell>
-                  <TableCell className="text-right">
-                    <UiButton asChild variant="ghost" size="sm">
-                      <Link to={`/locations/${item.id}/edit`}>编辑</Link>
-                    </UiButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <DataTable columns={columns} data={items} showPagination={false} />
         ) : (
           <EmptyState
             title="还没有存放位置"

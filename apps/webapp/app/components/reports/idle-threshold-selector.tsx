@@ -36,15 +36,15 @@ export function IdleThresholdSelector({
   disabled = false,
 }: Props) {
   const thresholds = [
-    { days: 30, label: "30 days" },
-    { days: 60, label: "60 days" },
-    { days: 90, label: "90 days" },
+    { days: 30, label: "30 天" },
+    { days: 60, label: "60 天" },
+    { days: 90, label: "90 天" },
   ];
 
   return (
     <div className="flex items-center gap-3">
       <span id="idle-threshold-label" className="text-sm text-gray-600">
-        Unused for:
+        闲置时长：
       </span>
       <div
         role="group"

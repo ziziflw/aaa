@@ -26,6 +26,16 @@ import type { IconType } from "../shared/icons-map";
 import { Spinner } from "../shared/spinner";
 import When from "../when/when";
 
+/** 选择器默认占位符中的模型中文名。 */
+const MODEL_NAME_ZH: Record<string, string> = {
+  category: "分类",
+  tag: "标签",
+  tags: "标签",
+  location: "位置",
+  "asset model": "设备型号",
+  "asset models": "设备型号",
+};
+
 const dedupeItems = (list: ModelFilterItem[]) => {
   const map = new Map<string, ModelFilterItem>();
   list.forEach((item) => {
@@ -142,7 +152,7 @@ export default function DynamicSelect({
   renderItem,
   extraContent,
   disabled,
-  placeholder = `Select ${model.name}`,
+  placeholder = `选择${MODEL_NAME_ZH[model.name] ?? model.name}`,
   closeOnSelect = false,
   resetSearchOnClose = false,
   excludeItems,

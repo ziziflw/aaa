@@ -359,8 +359,8 @@ export default function KitsIndexPage() {
     <>
       <Header>
         {canCreateKit && (
-          <Button to="new" role="link" aria-label="new kit">
-            New kit
+          <Button to="new" role="link" aria-label="新建套件">
+            新建套件
           </Button>
         )}
       </Header>
@@ -383,8 +383,7 @@ export default function KitsIndexPage() {
             <DynamicDropdown
               trigger={
                 <div className="my-2 flex cursor-pointer items-center gap-2 md:my-0">
-                  Custodian{" "}
-                  <ChevronRight className="hidden rotate-90 md:inline" />
+                  保管人 <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{
@@ -463,19 +462,19 @@ export default function KitsIndexPage() {
             extraItemComponentProps={listItemProps}
             bulkActions={canBulkAct ? <BulkActionsDropdown /> : undefined}
             customEmptyStateContent={{
-              title: "No kits yet",
-              text: "Kits let you group related assets together. Create a kit to bundle equipment that's typically used as a set.",
+              title: "还没有套件",
+              text: "套件可把相关设备组合在一起，适合成套借出的设备。",
               newButtonRoute: "/kits/new",
-              newButtonContent: "Create your first kit",
+              newButtonContent: "创建第一个套件",
             }}
             headerChildren={
               <>
-                <Th>Category</Th>
-                <Th>Location</Th>
-                <Th>Description</Th>
-                <Th>Assets</Th>
+                <Th>分类</Th>
+                <Th>位置</Th>
+                <Th>描述</Th>
+                <Th>设备</Th>
                 <Th className="flex items-center gap-1 whitespace-nowrap">
-                  Custodian{" "}
+                  保管人{" "}
                   <InfoTooltip
                     iconClassName="size-4"
                     content={

@@ -1,24 +1,34 @@
 import { useMemo } from "react";
 import type { InviteStatuses } from "@prisma/client";
+import type { ColumnDef } from "@tanstack/react-table";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
-import { data, redirect, Link, Outlet, useMatches } from "react-router";
+import {
+  data,
+  redirect,
+  Link,
+  Outlet,
+  useLoaderData,
+  useMatches,
+} from "react-router";
 import ContextualModal from "~/components/layout/contextual-modal";
 import type { HeaderData } from "~/components/layout/header/types";
-import { List } from "~/components/list";
 import { ListContentWrapper } from "~/components/list/content-wrapper";
 import { Filters } from "~/components/list/filters";
+import { DataTable } from "~/components/pineapple/data-table/data-table";
+import { DataTableColumnHeader } from "~/components/pineapple/data-table/data-table-column-header";
+import { Pagination } from "~/components/pineapple/page-ui";
+import type { PineappleRole } from "~/components/pineapple/role";
+import { ROLE_LABELS } from "~/components/pineapple/role";
 import ImportUsersDialog from "~/components/settings/import-users-dialog/import-users-dialog";
 import InviteUserDialog from "~/components/settings/invite-user-dialog";
 import { ROLES_HELP_URL } from "~/components/settings/roles-help-link";
 import TransferOwnershipButton from "~/components/settings/transfer-ownership-button";
 import { Button } from "~/components/shared/button";
-import { InfoTooltip } from "~/components/shared/info-tooltip";
 
-import { Td, Th } from "~/components/table";
 import { SSOUserBadge } from "~/components/user/sso-user-badge";
 import { TeamUsersActionsDropdown } from "~/components/workspace/users-actions-dropdown";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
@@ -75,7 +85,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       });
 
     const header: HeaderData = {
-      title: `Settings - ${organization.name}`,
+      title: `团队设置 - ${organization.name}`,
     };
 
     const modelName = {
@@ -94,10 +104,10 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       modelName,
       hasActiveFilters,
       organization,
-      searchFieldLabel: "Search by name or email",
+      searchFieldLabel: "按姓名或邮箱搜索",
       searchFieldTooltip: {
-        title: "Search team members",
-        text: "Search team members by first name, last name, or email address.",
+        title: "搜索团队成员",
+        text: "按名、姓或邮箱搜索团队成员。",
       },
     };
   } catch (cause) {
@@ -131,10 +141,12 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
 export const handle = {
   name: "settings.team.users",
-  breadcrumb: () => <Link to="/settings/team">Team</Link>,
+  breadcrumb: () => <Link to="/settings/team">团队</Link>,
 };
 
 export default function UserTeamSetting() {
+  const { items, page, totalPages, totalItems } =
+    useLoaderData<typeof loader>();
   /**
    * We have 4 cases when we should render index:
    * 1. When we are on the index route
@@ -158,18 +170,82 @@ export default function UserTeamSetting() {
     entity: PermissionEntity.teamMember,
     action: PermissionAction.create,
   });
+  const canUpdateTeamMembers = userHasPermission({
+    roles,
+    entity: PermissionEntity.teamMember,
+    action: PermissionAction.update,
+  });
+
+  const columns: ColumnDef<TeamMembersWithUserOrInvite>[] = [
+    {
+      accessorKey: "name",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="成员" />
+      ),
+      cell: ({ row }) => {
+        const item = row.original;
+        return item.status === "ACCEPTED" ? (
+          <Link to={`${item.id}/assets`} className="block">
+            <TeamMemberDetails details={item} />
+          </Link>
+        ) : (
+          <TeamMemberDetails details={item} />
+        );
+      },
+    },
+    {
+      accessorKey: "custodies",
+      header: "保管数量",
+      cell: ({ row }) => row.original.custodies || 0,
+    },
+    {
+      accessorKey: "role",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="角色" />
+      ),
+      cell: ({ row }) =>
+        ROLE_LABELS[row.original.roleEnum as PineappleRole] ??
+        row.original.role,
+    },
+    {
+      accessorKey: "status",
+      header: "状态",
+      cell: ({ row }) => <InviteStatusBadge status={row.original.status} />,
+    },
+    {
+      id: "actions",
+      header: () => <div className="text-right">操作</div>,
+      cell: ({ row }) => {
+        const item = row.original;
+        return canUpdateTeamMembers &&
+          !ROLE_POLICIES[item.roleEnum].membership.ownsWorkspace ? (
+          <div className="text-right">
+            <TeamUsersActionsDropdown
+              inviteStatus={item.status}
+              userId={item.userId}
+              name={item.name}
+              email={item.email}
+              isSSO={item.sso || false}
+              role={item.role}
+              roleEnum={item.roleEnum}
+              roles={item.roles}
+            />
+          </div>
+        ) : null;
+      },
+    },
+  ];
 
   return shouldRenderIndex ? (
     <div>
       <ContextualModal />
 
       <p className="mb-6 text-xs text-gray-600">
-        Users by default have a mail registered in shelf and can get reminders,
-        log in or perform other actions. Read more about our{" "}
+        用户默认使用邮箱登录，可接收提醒并执行权限允许的操作。查看
         <Link to={ROLES_HELP_URL} target="_blank" className="underline">
-          permissions here
+          角色权限说明
         </Link>
-        .
+        。
       </p>
 
       <ListContentWrapper>
@@ -179,7 +255,7 @@ export default function UserTeamSetting() {
         <Filters innerWrapperClassName="md:w-auto">
           {/* Three buttons don't always fit one row: stack them full-width on
           mobile, and let the row wrap on tighter md screens. The container owns
-          the spacing and the stretch — children must NOT add their own `mt-*`
+          the spacing and the stretch - children must NOT add their own `mt-*`
           or `w-full`, or the gaps stop being uniform. */}
           <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-end">
             <TransferOwnershipButton />
@@ -189,7 +265,7 @@ export default function UserTeamSetting() {
                 <InviteUserDialog
                   trigger={
                     <Button type="button" variant="primary">
-                      <span className="whitespace-nowrap">Invite a user</span>
+                      <span className="whitespace-nowrap">邀请成员</span>
                     </Button>
                   }
                 />
@@ -198,75 +274,23 @@ export default function UserTeamSetting() {
           </div>
         </Filters>
 
-        <List
-          className="overflow-x-visible md:overflow-x-auto"
-          customEmptyStateContent={{
-            title: "No team members yet",
-            text: "Invite team members to collaborate on asset management within your workspace.",
-          }}
-          ItemComponent={UserRow}
-          headerChildren={
-            <>
-              <Th>
-                <div className="flex items-center gap-1 [&_svg]:size-[15px]">
-                  Custodies{" "}
-                  <InfoTooltip content="Custodies count includes only direct asset custodies and doesn't count any assets assigned via bookings." />
-                </div>
-              </Th>
-              <Th>Role</Th>
-              <Th>Status</Th>
-              <Th>Actions</Th>
-            </>
-          }
+        {items.length > 0 ? (
+          <DataTable columns={columns} data={items} showPagination={false} />
+        ) : (
+          <div className="p-8 text-center text-sm text-muted-foreground">
+            暂无团队成员。
+          </div>
+        )}
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          basePath="/settings/team/users"
         />
       </ListContentWrapper>
     </div>
   ) : (
     <Outlet />
-  );
-}
-
-function UserRow({ item }: { item: TeamMembersWithUserOrInvite }) {
-  const roles = useOrganizationRoles();
-  /* Row actions (change role, revoke, resend) are team-member updates. */
-  const canUpdateTeamMembers = userHasPermission({
-    roles,
-    entity: PermissionEntity.teamMember,
-    action: PermissionAction.update,
-  });
-
-  return (
-    <>
-      <Td className="w-full whitespace-normal p-0 md:p-0">
-        {item.status === "ACCEPTED" ? (
-          <Link to={`${item.id}/assets`}>
-            <TeamMemberDetails details={item} />
-          </Link>
-        ) : (
-          <TeamMemberDetails details={item} />
-        )}
-      </Td>
-      <Td>{item.custodies || 0}</Td>
-      <Td>{item.role}</Td>
-      <Td>
-        <InviteStatusBadge status={item.status} />
-      </Td>
-      <Td className="text-right">
-        {canUpdateTeamMembers &&
-        !ROLE_POLICIES[item.roleEnum].membership.ownsWorkspace ? (
-          <TeamUsersActionsDropdown
-            inviteStatus={item.status}
-            userId={item.userId}
-            name={item.name}
-            email={item.email} // In this case we can assume that inviteeEmail is defined because we only render this dropdown for existing users
-            isSSO={item.sso || false}
-            role={item.role}
-            roleEnum={item.roleEnum}
-            roles={item.roles}
-          />
-        ) : null}
-      </Td>
-    </>
   );
 }
 
@@ -291,7 +315,15 @@ const InviteStatusBadge = ({ status }: { status: InviteStatuses }) => {
         colorClasses
       )}
     >
-      <span>{status}</span>
+      <span>
+        {status === "ACCEPTED"
+          ? "已接受"
+          : status === "PENDING"
+          ? "已邀请"
+          : status === "REJECTED"
+          ? "已拒绝"
+          : status}
+      </span>
     </span>
   );
 };

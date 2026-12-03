@@ -302,7 +302,7 @@ export function ImportGrid({
       {rows.length < totalRows ? (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <p className="text-xs text-gray-500">
-            Showing {formatCount(rows.length)} of {formatCount(totalRows)} rows
+            显示 {formatCount(rows.length)} / {formatCount(totalRows)} 行
           </p>
           {onLoadMore ? (
             <Button
@@ -313,10 +313,10 @@ export function ImportGrid({
               disabled={isLoadingMore}
             >
               {isLoadingMore
-                ? "Loading..."
-                : `Load ${formatCount(
+                ? "加载中…"
+                : `加载 ${formatCount(
                     Math.min(PREVIEW_DISPLAY_LIMIT, totalRows - rows.length)
-                  )} more`}
+                  )} 行`}
             </Button>
           ) : null}
         </div>

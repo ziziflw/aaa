@@ -18,7 +18,7 @@ import {
 import { requireAnyPermission } from "~/utils/roles.server";
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings">Settings</Link>,
+  breadcrumb: () => <Link to="/settings">工作空间设置</Link>,
 };
 
 /**
@@ -52,8 +52,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       // Emails) admits no one to a personal workspace's settings.
       throw new ShelfError({
         cause: null,
-        title: "Unauthorized",
-        message: "You have no permission to perform this action",
+        title: "没有权限",
+        message: "你没有执行此操作的权限",
         additionalData: { userId },
         status: 403,
         label: "Permission",
@@ -63,8 +63,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: "Settings",
-        subHeading: "Manage your preferences here.",
+        title: "工作空间设置",
+        subHeading: "管理工作空间设置。",
       },
       _isPersonalOrg,
       tabs,

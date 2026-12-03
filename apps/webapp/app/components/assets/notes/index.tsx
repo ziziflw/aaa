@@ -134,7 +134,7 @@ export const Notes = () => {
             download
             reloadDocument
           >
-            Export activity CSV
+            导出活动 CSV
           </Button>
         ) : null}
       </Filters>

@@ -16,9 +16,9 @@ import { ImportGrid } from "../import-preview/import-grid";
 
 /** Legend of the update flow: changed, warning, and unchanged cells. */
 const UPDATE_LEGEND: { tone: ImportGridCell["tone"]; label: string }[] = [
-  { tone: "changed", label: "Changed: will be updated" },
-  { tone: "warning", label: "Warning: value may be invalid" },
-  { tone: "plain", label: "No change" },
+  { tone: "changed", label: "已变更：将被更新" },
+  { tone: "warning", label: "警告：值可能无效" },
+  { tone: "plain", label: "无变化" },
 ];
 
 /**
@@ -78,18 +78,13 @@ export function SpreadsheetPreview({
           be 0 while rows are shown. Say that plainly rather than printing
           a contradictory "0 changes across 2 assets". */}
       {totalChanges === 0 ? (
-        <>
-          No changes to apply: {totalAssets} asset
-          {totalAssets !== 1 ? "s" : ""} need
-          {totalAssets === 1 ? "s" : ""} fixing
-        </>
+        <>没有可应用的变更：{totalAssets} 台设备需要修正</>
       ) : (
         <>
-          {totalChanges} change{totalChanges !== 1 ? "s" : ""} across{" "}
-          {totalAssets} asset{totalAssets !== 1 ? "s" : ""}
+          {totalChanges} 项变更，涉及 {totalAssets} 台设备
         </>
       )}
-      {totalAssets > displayLimit && ` (showing first ${displayLimit})`}
+      {totalAssets > displayLimit && `（显示前 ${displayLimit} 台）`}
     </>
   );
 
@@ -103,8 +98,8 @@ export function SpreadsheetPreview({
       totalRows={rows.length}
       caption={caption}
       legend={UPDATE_LEGEND}
-      labelHeading="Asset"
-      ariaLabel="Asset changes preview"
+      labelHeading="设备"
+      ariaLabel="设备变更预览"
     />
   );
 }

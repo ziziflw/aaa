@@ -116,7 +116,7 @@ export default function MultiSelect<T>({
 
         <ReactTags
           isDisabled={disabled}
-          labelText={`Select ${label}`}
+          labelText={`选择${label}`}
           selected={selected}
           suggestions={suggestions}
           onAdd={onAdd}

@@ -44,37 +44,37 @@ const gate = (entity: PermissionEntity, action: PermissionAction): TabGate => ({
 export const SETTINGS_TABS: readonly SettingsTab[] = [
   {
     to: "general",
-    content: "General",
+    content: "常规",
     gates: [gate(PermissionEntity.generalSettings, PermissionAction.read)],
     teamWorkspaceOnly: false,
   },
   {
     to: "bookings",
-    content: "Bookings",
+    content: "预约",
     gates: [gate(PermissionEntity.workingHours, PermissionAction.update)],
     teamWorkspaceOnly: true,
   },
   {
     to: "emails",
-    content: "Emails",
+    content: "邮件",
     gates: [gate(PermissionEntity.emailSettings, PermissionAction.read)],
     teamWorkspaceOnly: true,
   },
   {
     to: "custom-fields",
-    content: "Custom fields",
+    content: "自定义字段",
     gates: [gate(PermissionEntity.customField, PermissionAction.update)],
     teamWorkspaceOnly: false,
   },
   {
     to: "asset-models",
-    content: "Asset models",
+    content: "设备型号",
     gates: [gate(PermissionEntity.assetModel, PermissionAction.update)],
     teamWorkspaceOnly: false,
   },
   {
     to: "team",
-    content: "Team",
+    content: "团队",
     gates: [
       gate(PermissionEntity.teamMember, PermissionAction.read),
       gate(PermissionEntity.nonRegisteredMember, PermissionAction.read),
@@ -87,19 +87,19 @@ export const SETTINGS_TABS: readonly SettingsTab[] = [
 export const TEAM_TABS: readonly SettingsTab[] = [
   {
     to: "users",
-    content: "Users",
+    content: "用户",
     gates: [gate(PermissionEntity.teamMember, PermissionAction.read)],
     teamWorkspaceOnly: true,
   },
   {
     to: "invites",
-    content: "Invites",
+    content: "邀请",
     gates: [gate(PermissionEntity.teamMember, PermissionAction.create)],
     teamWorkspaceOnly: true,
   },
   {
     to: "nrm",
-    content: "Non-registered members",
+    content: "未注册成员",
     gates: [gate(PermissionEntity.nonRegisteredMember, PermissionAction.read)],
     teamWorkspaceOnly: false,
   },

@@ -85,33 +85,33 @@ describe("ImportGrid", () => {
 
   it("shows the truncation footer only when rows are cut off", () => {
     const { unmount } = renderGrid({ totalRows: 1965 });
-    expect(screen.getByText("Showing 2 of 1,965 rows")).toBeInTheDocument();
+    expect(screen.getByText("显示 2 / 1,965 行")).toBeInTheDocument();
     // Without a loader the footer is a note only.
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     unmount();
 
     renderGrid();
-    expect(screen.queryByText(/Showing/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/显示/)).not.toBeInTheDocument();
   });
 
   it("offers to load the next page, capped at the rows left", () => {
     const onLoadMore = vi.fn();
     const { unmount } = renderGrid({ totalRows: 965, onLoadMore });
 
-    fireEvent.click(screen.getByRole("button", { name: "Load 100 more" }));
+    fireEvent.click(screen.getByRole("button", { name: "加载 100 行" }));
     expect(onLoadMore).toHaveBeenCalledTimes(1);
     unmount();
 
     renderGrid({ totalRows: 30, onLoadMore });
     expect(
-      screen.getByRole("button", { name: "Load 28 more" })
+      screen.getByRole("button", { name: "加载 28 行" })
     ).toBeInTheDocument();
   });
 
   it("disables the load button while the next page loads", () => {
     renderGrid({ totalRows: 965, onLoadMore: vi.fn(), isLoadingMore: true });
 
-    expect(screen.getByRole("button", { name: "Loading..." })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "加载中…" })).toBeDisabled();
   });
 
   it("tints a warning cell and its note with the warning palette", () => {

@@ -51,7 +51,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       throw new ShelfError({
         cause: null,
         title: "Not allowed",
-        message: "Email settings are not available for personal workspaces.",
+        message: "个人空间不支持邮件设置。",
         label: "Settings",
         shouldBeCaptured: false,
         status: 403,
@@ -59,7 +59,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     }
 
     const header: HeaderData = {
-      title: "Email settings",
+      title: "邮件设置",
     };
 
     return payload({
@@ -73,7 +73,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => "Emails",
+  breadcrumb: () => "邮件",
 };
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
@@ -107,7 +107,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         error(
           new ShelfError({
             cause: null,
-            message: result.error || "Invalid email footer",
+            message: result.error || "邮件页脚无效",
             label: "Settings",
             shouldBeCaptured: false,
             additionalData: {
@@ -129,7 +129,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
     sendNotification({
       title: "Settings updated",
-      message: "Email footer has been updated successfully",
+      message: "邮件页脚已更新",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -153,10 +153,8 @@ export default function EmailSettingsPage() {
 
   const currentFooter = organization.customEmailFooter || "";
   const [charCount, setCharCount] = useState(currentFooter.length);
-  const [footerPreview, setFooterPreview] = useState(currentFooter);
-  const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">(
-    "desktop"
-  );
+  const [footer预览, setFooter预览] = useState(currentFooter);
+  const [previewMode, set预览Mode] = useState<"desktop" | "mobile">("desktop");
 
   return (
     <div className="flex flex-col gap-8 xl:flex-row">
@@ -168,43 +166,37 @@ export default function EmailSettingsPage() {
       >
         <div>
           <CardTitle anchorId={EMAIL_SETTINGS_ANCHORS.customEmailFooter}>
-            Custom email footer
+            自定义邮件页脚
           </CardTitle>
           <p className="text-sm text-gray-600">
-            Add a custom message that appears at the bottom of all workspace
-            emails sent to team members.
+            添加一段显示在所有工作空间成员邮件底部的自定义内容。
           </p>
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
           <p className="mb-2 text-sm font-medium text-gray-700">
-            This footer will appear on the following emails:
+            该页脚会显示在以下邮件中：
           </p>
           <ul className="space-y-1 text-sm text-gray-600">
             <li>
-              <span className="font-medium">Bookings:</span> Reserved, checkout
-              reminder, check-in reminder, overdue, completed, extended,
-              cancelled, updated, deleted
+              <span className="font-medium">预约：</span>
+              预留、借出提醒、归还提醒、超期、完成、延长、取消、更新、删除
             </li>
             <li>
-              <span className="font-medium">Asset reminders:</span> Reminder
-              notifications
+              <span className="font-medium">设备提醒：</span>提醒通知
             </li>
             <li>
-              <span className="font-medium">Invitations:</span> Workspace invite
-              emails
+              <span className="font-medium">邀请：</span>工作空间邀请邮件
             </li>
             <li>
-              <span className="font-medium">Access:</span> Access revocation
-              notices
+              <span className="font-medium">权限：</span>权限撤销通知
             </li>
             <li>
-              <span className="font-medium">Audits:</span> Assignment,
-              cancelled, completed, reminder, overdue notifications
+              <span className="font-medium">盘点：</span>
+              分配、取消、完成、提醒、超期通知
             </li>
             <li>
-              <span className="font-medium">Role changes:</span> Role change
-              notifications
+              <span className="font-medium">角色变更：</span>角色变更通知
             </li>
           </ul>
         </div>
@@ -215,7 +207,7 @@ export default function EmailSettingsPage() {
               htmlFor={zo.fields.customEmailFooter()}
               className="mb-1.5 block text-sm font-medium text-gray-700"
             >
-              Footer message
+              页脚内容
             </label>
             <textarea
               id={zo.fields.customEmailFooter()}
@@ -225,10 +217,10 @@ export default function EmailSettingsPage() {
               maxLength={EMAIL_FOOTER_MAX_LENGTH}
               rows={10}
               className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-25 disabled:opacity-50"
-              placeholder="e.g., ACME Corp - support@acme.com - (555) 123-4567"
+              placeholder="例如：ACME 公司 - support@acme.com - 010-12345678"
               onChange={(e) => {
                 setCharCount(e.target.value.length);
-                setFooterPreview(e.target.value);
+                setFooter预览(e.target.value);
               }}
             />
             {(validationErrors?.customEmailFooter?.message ||
@@ -240,23 +232,21 @@ export default function EmailSettingsPage() {
             )}
             <div className="mt-1 flex items-center justify-between">
               <p className="text-xs text-gray-500">
-                Links are not allowed. Email addresses and phone numbers are
-                permitted.
+                不允许链接；可填写邮箱地址和电话号码。
               </p>
               <span className="text-xs text-gray-500">
-                {charCount} / {EMAIL_FOOTER_MAX_LENGTH} characters
+                {charCount} / {EMAIL_FOOTER_MAX_LENGTH} 字符
               </span>
             </div>
           </div>
 
           <p className="text-xs text-gray-500">
-            Note: Custom footers with certain content may affect email
-            deliverability and spam scores.
+            注意：包含特定内容的页脚可能影响邮件送达率和垃圾邮件评分。
           </p>
 
           <div>
             <Button type="submit" disabled={disabled}>
-              {disabled ? "Saving..." : "Save"}
+              {disabled ? "保存中…" : "保存"}
             </Button>
           </div>
         </Form>
@@ -265,19 +255,19 @@ export default function EmailSettingsPage() {
       {/* Right column: Email preview */}
       <div className="flex-1">
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-sm font-medium text-gray-700">Preview</p>
+          <p className="text-sm font-medium text-gray-700">预览</p>
           <ViewButtonGroup
             views={[
-              { label: "Desktop", value: "desktop" },
-              { label: "Mobile", value: "mobile" },
+              { label: "桌面", value: "desktop" },
+              { label: "移动端", value: "mobile" },
             ]}
             currentView={previewMode}
-            onViewChange={(v) => setPreviewMode(v as "desktop" | "mobile")}
+            onViewChange={(v) => set预览Mode(v as "desktop" | "mobile")}
             size="xs"
           />
         </div>
-        <EmailPreview
-          footerText={footerPreview}
+        <Email预览
+          footerText={footer预览}
           organizationName={organization.name}
           previewMode={previewMode}
         />
@@ -306,7 +296,7 @@ const EMAIL_PREVIEW_VIEW_BUTTON_STYLE = {
 } as const;
 
 /** Static email preview mimicking the booking email template */
-function EmailPreview({
+function Email预览({
   footerText,
   organizationName,
   previewMode,
@@ -332,19 +322,19 @@ function EmailPreview({
       {/* Email header — From / To / Subject */}
       <div className="border-b border-gray-200 bg-gray-100 px-5 py-3 text-[13px] leading-relaxed text-gray-600">
         <p>
-          <span className="text-gray-400">From:</span>{" "}
+          <span className="text-gray-400">发件人：</span>{" "}
           <span className="text-gray-700">
             Shelf &lt;notifications@shelf.nu&gt;
           </span>
         </p>
         <p>
-          <span className="text-gray-400">To:</span>{" "}
+          <span className="text-gray-400">收件人：</span>{" "}
           <span className="text-gray-700">jane@example.com</span>
         </p>
         <p>
-          <span className="text-gray-400">Subject:</span>{" "}
+          <span className="text-gray-400">主题：</span>{" "}
           <span className="text-gray-700">
-            ✅ Booking reserved (Office Equipment Booking) - shelf.nu
+            ✅ 预约已预留（办公设备预约）- shelf.nu
           </span>
         </p>
       </div>
@@ -394,13 +384,13 @@ function EmailPreview({
                   marginBottom: "16px",
                 }}
               >
-                Booking reservation for Jane Doe
+                Jane Doe 的预约
               </h1>
               <p style={{ fontSize: "16px", color: "#344054" }}>
                 <span style={{ color: "#101828", fontWeight: "600" }}>
-                  Reserved by:
+                  预约人：
                 </span>{" "}
-                John Smith on 01/14/26, 3:30 PM
+                John Smith，2026-01-14 15:30
               </p>
               <h2
                 style={{
@@ -410,30 +400,28 @@ function EmailPreview({
                   marginBottom: "16px",
                 }}
               >
-                Office Equipment Booking | 3 assets
+                办公设备预约 | 3 台设备
               </h2>
               <p style={{ fontSize: "16px", color: "#344054" }}>
                 <span style={{ color: "#101828", fontWeight: "600" }}>
-                  Custodian:
+                  保管人：
                 </span>{" "}
                 Jane Doe
               </p>
               <p style={{ fontSize: "16px", color: "#344054" }}>
                 <span style={{ color: "#101828", fontWeight: "600" }}>
-                  From:
+                  开始：
                 </span>{" "}
-                01/15/26, 9:00 AM
+                2026-01-15 09:00
               </p>
               <p style={{ fontSize: "16px", color: "#344054" }}>
                 <span style={{ color: "#101828", fontWeight: "600" }}>To:</span>{" "}
-                01/17/26, 5:00 PM
+                2026-01-17 17:00
               </p>
             </div>
 
             {/* View button */}
-            <div style={EMAIL_PREVIEW_VIEW_BUTTON_STYLE}>
-              View booking in app
-            </div>
+            <div style={EMAIL_PREVIEW_VIEW_BUTTON_STYLE}>在应用中查看预约</div>
 
             {/* Custom footer - live preview */}
             {footerText ? (
@@ -459,14 +447,12 @@ function EmailPreview({
                 color: "#344054",
               }}
             >
-              This email was sent to jane@example.com because it is part of the
-              workspace{" "}
+              此邮件发送至 jane@example.com，因为该地址属于工作空间{" "}
               <span style={{ color: "#101828", fontWeight: "600" }}>
                 &quot;{organizationName}&quot;
               </span>
               .
-              <br /> If you think you weren&apos;t supposed to have received
-              this email please contact the owner of the workspace.
+              <br /> 如果你不应收到此邮件，请联系工作空间所有者。
             </p>
             <p
               style={{

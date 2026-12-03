@@ -1,13 +1,16 @@
-﻿import type {
+import type { ColumnDef } from "@tanstack/react-table";
+import { Plus } from "lucide-react";
+import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
 import { data, Link, Outlet, useLoaderData } from "react-router";
 import { z } from "zod";
-import { Plus } from "lucide-react";
 import { ErrorContent } from "~/components/errors";
 import type { HeaderData } from "~/components/layout/header/types";
+import { DataTable } from "~/components/pineapple/data-table/data-table";
+import { DataTableColumnHeader } from "~/components/pineapple/data-table/data-table-column-header";
 import {
   EmptyState,
   PageHeader,
@@ -15,14 +18,6 @@ import {
   SearchForm,
 } from "~/components/pineapple/page-ui";
 import { Button } from "~/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "~/components/ui/table";
 import { getAssetIndexModeForUser } from "~/modules/asset-index-settings/service.server";
 import {
   assertCategoryDeleteConfirmed,
@@ -172,10 +167,67 @@ export const handle = {
 };
 export const ErrorBoundary = () => <ErrorContent />;
 
+type CategoryRow = {
+  id: string;
+  name: string;
+  description?: string | null;
+  color?: string | null;
+  _count: { assets: number };
+};
+
+const columns: ColumnDef<CategoryRow>[] = [
+  {
+    accessorKey: "name",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="分类名称" />
+    ),
+    cell: ({ row }) => (
+      <span className="flex items-center gap-2 font-medium text-gray-900">
+        <span
+          className="size-2.5 rounded-full"
+          style={{ backgroundColor: row.original.color ?? "#EF6820" }}
+        />
+        {row.original.name}
+      </span>
+    ),
+  },
+  {
+    id: "description",
+    header: "描述",
+    cell: ({ row }) => (
+      <span className="block max-w-md truncate text-muted-foreground">
+        {row.original.description || "无描述"}
+      </span>
+    ),
+  },
+  {
+    id: "assets",
+    header: "设备数",
+    cell: ({ row }) => (
+      <Link
+        to={`/assets?category=${row.original.id}`}
+        className="font-medium text-primary hover:underline"
+      >
+        {row.original._count.assets}
+      </Link>
+    ),
+  },
+  {
+    id: "actions",
+    header: () => <div className="text-right">操作</div>,
+    cell: ({ row }) => (
+      <div className="text-right">
+        <Button type="button" asChild variant="ghost" size="sm">
+          <Link to={`/categories/${row.original.id}/edit`}>编辑</Link>
+        </Button>
+      </div>
+    ),
+  },
+];
+
 export default function CategoriesPage() {
-  const { items, page, totalPages, totalItems, search } = useLoaderData<
-    typeof loader
-  >();
+  const { items, page, totalPages, totalItems, search } =
+    useLoaderData<typeof loader>();
 
   return (
     <div>
@@ -183,7 +235,7 @@ export default function CategoriesPage() {
         title="设备分类"
         description="用分类组织设备，便于筛选与统计。"
         actions={
-          <Button asChild>
+          <Button type="button" asChild>
             <Link to="/categories/new">
               <Plus className="mr-1.5 size-4" />
               新建设备分类
@@ -193,52 +245,15 @@ export default function CategoriesPage() {
       />
 
       <div className="mb-4">
-        <SearchForm placeholder="搜索分类名称或描述" defaultValue={search ?? ""} />
+        <SearchForm
+          placeholder="搜索分类名称或描述"
+          defaultValue={search ?? ""}
+        />
       </div>
 
       <div className="overflow-hidden rounded-xl border bg-white">
         {items.length > 0 ? (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>分类名称</TableHead>
-                <TableHead>描述</TableHead>
-                <TableHead>设备数</TableHead>
-                <TableHead className="text-right">操作</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <span className="flex items-center gap-2 font-medium text-gray-900">
-                      <span
-                        className="size-2.5 rounded-full"
-                        style={{ backgroundColor: item.color ?? "#EF6820" }}
-                      />
-                      {item.name}
-                    </span>
-                  </TableCell>
-                  <TableCell className="max-w-md truncate text-muted-foreground">
-                    {item.description || "无描述"}
-                  </TableCell>
-                  <TableCell>
-                    <Link
-                      to={`/assets?category=${item.id}`}
-                      className="font-medium text-primary hover:underline"
-                    >
-                      {item._count.assets}
-                    </Link>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Button asChild variant="ghost" size="sm">
-                      <Link to={`/categories/${item.id}/edit`}>编辑</Link>
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <DataTable columns={columns} data={items} showPagination={false} />
         ) : (
           <EmptyState
             title="还没有设备分类"

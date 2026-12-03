@@ -117,8 +117,8 @@ export default function NewCategoryForm({
         <div className={tw("gap-4 md:flex md:items-center", className)}>
           <Input
             ref={nameInputRef}
-            label="Name"
-            placeholder="Category name"
+            label="名称"
+            placeholder="分类名称"
             className={tw("mb-4 lg:mb-0 lg:max-w-[180px]", inputClassName)}
             name={zo.fields.name()}
             onChange={(e) => setPreviewName(e.target.value)}
@@ -129,8 +129,8 @@ export default function NewCategoryForm({
             required={zodFieldIsRequired(NewCategoryFormSchema.shape.name)}
           />
           <Input
-            label="Description"
-            placeholder="Description (optional)"
+            label="描述"
+            placeholder="描述（可选）"
             name={zo.fields.description()}
             disabled={disabled}
             data-test-id="categoryDescription"
@@ -170,7 +170,7 @@ export default function NewCategoryForm({
               className="flex-1"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
           ) : (
             <Button
@@ -180,7 +180,7 @@ export default function NewCategoryForm({
               className="flex-1"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
           )}
           <Button
@@ -189,7 +189,7 @@ export default function NewCategoryForm({
             className="flex-1"
             disabled={disabled}
           >
-            {disabled ? "Creating..." : "Create"}
+            {disabled ? "创建中…" : "创建"}
           </Button>
         </div>
 

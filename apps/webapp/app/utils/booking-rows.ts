@@ -37,11 +37,11 @@ export function describeBookingRows(items: BookingRow[]): string {
   const parts: string[] = [];
   // An all-kits booking should read "2 kits", not "0 assets and 2 kits".
   if (assets > 0 || kits === 0) {
-    parts.push(`${assets} ${assets === 1 ? "asset" : "assets"}`);
+    parts.push(`${assets} 台设备`);
   }
   if (kits > 0) {
-    parts.push(`${kits} ${kits === 1 ? "kit" : "kits"}`);
+    parts.push(`${kits} 个套件`);
   }
 
-  return parts.join(" and ");
+  return parts.join("、");
 }

@@ -17,21 +17,21 @@ export function formatCount(count: number): string {
 }
 
 /**
- * Formats a count followed by "asset" or "assets".
+ * Formats a count followed by "台设备".
  *
  * @param count - Number of assets
- * @returns "1 asset" or "5,000 assets"
+ * @returns "1 台设备" or "5,000 台设备"
  */
 export function formatAssetCount(count: number): string {
-  return `${formatCount(count)} ${count === 1 ? "asset" : "assets"}`;
+  return `${formatCount(count)} 台设备`;
 }
 
 /**
- * Formats a count followed by "row" or "rows".
+ * Formats a count followed by "行".
  *
  * @param count - Number of rows
- * @returns "1 row" or "12 rows"
+ * @returns "1 行" or "12 行"
  */
 export function formatRowCount(count: number): string {
-  return `${formatCount(count)} ${count === 1 ? "row" : "rows"}`;
+  return `${formatCount(count)} 行`;
 }

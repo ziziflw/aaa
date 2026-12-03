@@ -104,7 +104,7 @@ export function ConfirmImportDialog({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
           <AlertDialogDescription>
-            Type <b>"{CONFIRMATION_PHRASE}"</b> below to confirm.
+            请在下方输入 <b>"{CONFIRMATION_PHRASE}"</b> 以确认。
           </AlertDialogDescription>
           {errorDetails ? (
             <div className="max-h-64 overflow-y-auto rounded-md border border-red-200 bg-red-50 p-3 text-sm">
@@ -112,7 +112,7 @@ export function ConfirmImportDialog({
             </div>
           ) : error ? (
             <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-600">
-              {error.message || "Something went wrong. Please try again."}
+              {error.message || "出现问题，请重试。"}
             </div>
           ) : null}
           <ConfirmationInput
@@ -125,7 +125,7 @@ export function ConfirmImportDialog({
         <AlertDialogFooter>
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary">
-              Cancel
+              取消
             </Button>
           </AlertDialogCancel>
           <Button
@@ -163,7 +163,7 @@ function ConfirmationInput({
     <Input
       ref={inputRef}
       type="text"
-      label="Confirmation"
+      label="确认"
       name="agree"
       value={agreed}
       onChange={(e) => setAgreed(e.target.value.toUpperCase())}

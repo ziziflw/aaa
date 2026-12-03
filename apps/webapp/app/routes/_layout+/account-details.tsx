@@ -14,7 +14,7 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 
 export const handle = {
-  breadcrumb: () => <Link to="/account-details">Account Details</Link>,
+  breadcrumb: () => <Link to="/account-details">账户设置</Link>,
 };
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
@@ -28,8 +28,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.read,
     });
 
-    const title = "Account Details";
-    const subHeading = "Manage your preferences here.";
+    const title = "账户设置";
+    const subHeading = "管理你的账户偏好。";
     const header = {
       title,
       subHeading,
@@ -50,10 +50,10 @@ export const shouldRevalidate = () => false;
 
 export default function AccountDetailsPage() {
   const items = [
-    { to: "general", content: "General" },
-    { to: "workspace", content: "Workspaces" },
-    { to: "calendars", content: "Calendars" },
-    { to: "notifications", content: "Notifications" },
+    { to: "general", content: "常规" },
+    { to: "workspace", content: "工作空间" },
+    { to: "calendars", content: "日历" },
+    { to: "notifications", content: "通知" },
   ];
 
   const enablePremium = useRouteLoaderData<typeof layoutLoader>(
@@ -61,7 +61,7 @@ export default function AccountDetailsPage() {
   )?.enablePremium;
 
   if (enablePremium) {
-    items.push({ to: "subscription", content: "Subscription" });
+    items.push({ to: "subscription", content: "订阅" });
   }
 
   return (

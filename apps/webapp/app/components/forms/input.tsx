@@ -1,5 +1,5 @@
 import type { ChangeEvent, RefObject, InputHTMLAttributes } from "react";
-import { forwardRef, useState } from "react";
+import { forwardRef, useId, useState } from "react";
 
 import { countCharacters } from "~/utils/count-characters";
 
@@ -105,6 +105,8 @@ const Input = forwardRef(function Input(
   const [typedLength, setTypedLength] = useState(() =>
     countCharacters(String(rest.defaultValue ?? ""))
   );
+  const generatedId = useId();
+  const fieldId = rest.id ?? rest.name ?? generatedId;
   const characterCount =
     rest.value !== undefined
       ? countCharacters(String(rest.value))
@@ -150,6 +152,8 @@ const Input = forwardRef(function Input(
     // `aria-invalid` from the caller in `rest` still wins.
     "aria-invalid": error ? true : undefined,
     ...rest,
+    // Every control needs an id for its label and for browser form tooling.
+    id: fieldId,
   };
 
   // why: a React onWheel cannot cancel the browser's wheel step (React attaches
@@ -172,7 +176,7 @@ const Input = forwardRef(function Input(
    */
   const characterCountId =
     inputType === "textarea" && characterLimit
-      ? `${inputProps.name ?? "textarea"}-character-count`
+      ? `${fieldId}-character-count`
       : undefined;
 
   if (inputType === "textarea") {
@@ -203,7 +207,7 @@ const Input = forwardRef(function Input(
   return (
     <label
       className={tw("relative flex flex-col", className)}
-      htmlFor={inputProps.name}
+      htmlFor={fieldId}
     >
       {/* Label */}
       <InnerLabel hideLg={hideLabel} hideMd={hideMd} required={required}>

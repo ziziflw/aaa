@@ -226,7 +226,7 @@ const LocationFormInner = ({
           truthy={hasOnSuccessFunc}
           fallback={
             <FormRow
-              rowLabel={"Name"}
+              rowLabel={"名称"}
               className="border-b-0 pb-[10px] pt-0"
               required={zodFieldIsRequired(NewLocationFormSchema.shape.name)}
             >
@@ -241,7 +241,7 @@ const LocationFormInner = ({
                 onChange={hasOnSuccessFunc ? undefined : updateName}
                 className="w-full"
                 defaultValue={name || undefined}
-                placeholder="Storage room"
+                placeholder="库房"
                 required={zodFieldIsRequired(NewLocationFormSchema.shape.name)}
               />
             </FormRow>
@@ -258,27 +258,19 @@ const LocationFormInner = ({
             onChange={hasOnSuccessFunc ? undefined : updateName}
             className="w-full"
             defaultValue={name || undefined}
-            placeholder="Storage room"
+            placeholder="库房"
             required={zodFieldIsRequired(NewLocationFormSchema.shape.name)}
           />
         </When>
 
         <FormRow
-          rowLabel={"Parent location"}
-          subHeading={
-            <p>
-              Optional. Nest this location under an existing one to build
-              breadcrumbs.
-            </p>
-          }
+          rowLabel={"父级位置"}
+          subHeading={<p>可选。将该位置嵌套在现有位置下，以形成层级路径。</p>}
         >
           <div className="mb-2 block lg:hidden">
-            <div className="text-sm font-medium text-gray-700">
-              Parent location
-            </div>
+            <div className="text-sm font-medium text-gray-700">父级位置</div>
             <p className="text-xs text-gray-600">
-              Optional. Nest this location under an existing one to build
-              breadcrumbs.
+              可选。将该位置嵌套在现有位置下，以形成层级路径。
             </p>
           </div>
           <LocationSelect
@@ -287,7 +279,7 @@ const LocationFormInner = ({
             popoverZIndexClassName={hasOnSuccessFunc ? "z-[10000]" : undefined}
             hideExtraContent={hasOnSuccessFunc}
             fieldName={zo.fields.parentId()}
-            placeholder="No parent"
+            placeholder="无父级"
             defaultValue={parentId ?? undefined}
             hideCurrentLocationInput
             excludeIds={excludeLocationId ? [excludeLocationId] : undefined}
@@ -297,7 +289,7 @@ const LocationFormInner = ({
         <When
           truthy={hasOnSuccessFunc}
           fallback={
-            <FormRow rowLabel={"Main image"}>
+            <FormRow rowLabel={"主图"}>
               <LocationImageField
                 imageUrl={imageUrl}
                 thumbnailUrl={thumbnailUrl}
@@ -313,13 +305,13 @@ const LocationFormInner = ({
             name="image"
             type="file"
             onChange={validateFile}
-            label={"Main image"}
+            label={"主图"}
             error={imageError}
             className="mt-2"
             inputClassName="border-0 shadow-none p-0 rounded-none"
           />
           <p className="hidden lg:block">
-            Accepts PNG, JPG, JPEG, or WebP (max.4 MB)
+            支持 PNG、JPG、JPEG、WebP（最大 4MB）
           </p>
         </When>
 
@@ -327,19 +319,17 @@ const LocationFormInner = ({
           truthy={hasOnSuccessFunc}
           fallback={
             <FormRow
-              rowLabel={"Address"}
+              rowLabel={"地址"}
               subHeading={
                 <p>
-                  Will set location’s geo position to address. Make sure to add
-                  an accurate address, to ensure the map location is as accurate
-                  as possible
+                  会根据地址设置位置坐标。请填写准确地址，以便地图定位尽量精确。
                 </p>
               }
               className="pt-[10px]"
               required={zodFieldIsRequired(NewLocationFormSchema.shape.address)}
             >
               <Input
-                label="Address"
+                label="地址"
                 hideLabel
                 name={zo.fields.address()}
                 disabled={disabled}
@@ -354,7 +344,7 @@ const LocationFormInner = ({
           }
         >
           <Input
-            label="Address"
+            label="地址"
             name={zo.fields.address()}
             disabled={disabled}
             error={zo.errors.address()?.message}
@@ -368,7 +358,7 @@ const LocationFormInner = ({
           truthy={hasOnSuccessFunc}
           fallback={
             <FormRow
-              rowLabel="Description"
+              rowLabel="描述"
               subHeading={
                 <p>
                   This is the initial object description. It will be shown on
@@ -381,11 +371,11 @@ const LocationFormInner = ({
             >
               <Input
                 inputType="textarea"
-                label="Description"
+                label="描述"
                 hideLabel
                 name={zo.fields.description()}
                 defaultValue={description || ""}
-                placeholder="Add a description for your location."
+                placeholder="填写该位置的描述。"
                 disabled={disabled}
                 data-test-id="locationDescription"
                 className="w-full"
@@ -398,10 +388,10 @@ const LocationFormInner = ({
         >
           <Input
             inputType="textarea"
-            label="Description"
+            label="描述"
             name={zo.fields.description()}
             defaultValue={description || ""}
-            placeholder="Add a description for your location."
+            placeholder="填写该位置的描述。"
             disabled={disabled}
             data-test-id="locationDescription"
             className="w-full"
@@ -418,7 +408,7 @@ const LocationFormInner = ({
         <FormRow className="border-y-0 py-2" rowLabel="">
           <div className="ml-auto">
             <Button type="submit" disabled={disabled}>
-              {disabled ? <Spinner /> : "Save"}
+              {disabled ? <Spinner /> : "保存"}
             </Button>
           </div>
         </FormRow>
@@ -446,18 +436,18 @@ const Actions = ({
           variant="secondary"
           disabled={disabled}
         >
-          Cancel
+          取消
         </Button>
       ) : (
         <Button to={referer ?? ".."} variant="secondary" disabled={disabled}>
-          Cancel
+          取消
         </Button>
       )}
       <AddAnother disabled={disabled} />
     </ButtonGroup>
 
     <Button type="submit" disabled={disabled}>
-      Save
+      保存
     </Button>
   </>
 );
@@ -473,11 +463,11 @@ const AddAnother = ({ disabled }: { disabled: boolean }) => (
           name="addAnother"
           value="true"
         >
-          Add another
+          再添加一个
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom">
-        <p className="text-sm">Save the location and add a new one</p>
+        <p className="text-sm">保存该位置并继续添加</p>
       </TooltipContent>
     </Tooltip>
   </TooltipProvider>

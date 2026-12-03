@@ -40,9 +40,9 @@ type ArchivedFilter = "active" | "archived" | "all";
 
 /** The views in menu order, with the word each adds to the title. */
 const ARCHIVED_VIEWS: { value: ArchivedFilter; label: string }[] = [
-  { value: "active", label: "Active" },
-  { value: "archived", label: "Archived" },
-  { value: "all", label: "All" },
+  { value: "active", label: "在用" },
+  { value: "archived", label: "已归档" },
+  { value: "all", label: "全部" },
 ];
 
 /**

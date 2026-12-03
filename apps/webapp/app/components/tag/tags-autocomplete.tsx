@@ -29,7 +29,7 @@ export const TagsAutocomplete = ({
 }) => (
   <MultiSelect
     className="w-full"
-    label="Tags"
+    label="标签"
     items={suggestions}
     defaultSelected={existingTags}
     labelKey="label"

@@ -845,13 +845,13 @@ export function customFieldCsvHeader(
 
 // order of the keys control the UI form dorpdown order, so dont change unless u know what you are doing
 export const FIELD_TYPE_NAME: { [key in CustomFieldType]: string } = {
-  TEXT: "Single-line text",
-  MULTILINE_TEXT: "Multi-line text",
-  OPTION: "Option",
-  BOOLEAN: "Boolean",
-  DATE: "Date",
-  AMOUNT: "Amount",
-  NUMBER: "Number",
+  TEXT: "单行文本",
+  MULTILINE_TEXT: "多行文本",
+  OPTION: "选项",
+  BOOLEAN: "布尔值",
+  DATE: "日期",
+  AMOUNT: "金额",
+  NUMBER: "数字",
 };
 
 /**

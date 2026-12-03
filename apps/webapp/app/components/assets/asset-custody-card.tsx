@@ -86,7 +86,7 @@ export function CustodyCard({
           />
           <div>
             <p className="">
-              In custody of{" "}
+              保管人{" "}
               {canViewTeamMemberUsers && primaryCustody?.custodian?.userId ? (
                 <Button
                   to={`/settings/team/users/${primaryCustody.custodian.userId}/assets`}
@@ -105,7 +105,7 @@ export function CustodyCard({
               <span className="font-semibold">{}</span>
             </p>
             <span>
-              Since <DateS date={primaryCustody.createdAt} includeTime />
+              自 <DateS date={primaryCustody.createdAt} includeTime />
             </span>
           </div>
         </div>
@@ -131,16 +131,15 @@ export function CustodyCard({
           />
           <div>
             <p className="">
-              In custody of{" "}
-              <span className="font-semibold">{teamMemberName} </span>
-              via
+              保管人 <span className="font-semibold">{teamMemberName} </span>
+              通过
             </p>
             <Link to={`/bookings/${booking.id}`} className="underline">
               {booking.name}
             </Link>
             <span>
               {" "}
-              Since <DateS date={booking.from} includeTime />
+              自 <DateS date={booking.from} includeTime />
             </span>
           </div>
         </div>

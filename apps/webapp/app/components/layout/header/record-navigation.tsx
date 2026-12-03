@@ -10,7 +10,7 @@ import type { RecordNavigationState } from "~/hooks/use-list-context";
 import type { NeighbourRef } from "~/modules/list-navigation/list-context";
 
 /** Why both arrows are off on a page that was not opened from a list. */
-export const NO_LIST_CONTEXT_REASON = "Open from a list to step through it";
+export const NO_LIST_CONTEXT_REASON = "从列表进入后可使用上一条/下一条";
 
 /**
  * Previous/next arrows for a detail page header, like Shopify's order arrows.

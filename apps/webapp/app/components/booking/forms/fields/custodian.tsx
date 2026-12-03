@@ -24,15 +24,12 @@ export function CustodianField({
   error?: string;
 }) {
   return (
-    <FormRow
-      rowLabel="Description"
-      className="mobile-styling-only border-b-0 p-0"
-    >
+    <FormRow rowLabel="保管人" className="mobile-styling-only border-b-0 p-0">
       <label
         className="mb-2.5 block font-medium text-gray-700"
         htmlFor="custodian"
       >
-        <span className="required-input-label">Custodian</span>
+        <span className="required-input-label">保管人</span>
       </label>
       <DynamicSelect
         defaultValue={
@@ -60,7 +57,7 @@ export function CustodianField({
         contentLabel="Team members"
         initialDataKey="teamMembersForForm"
         countKey="totalTeamMembers"
-        placeholder="Select a team member"
+        placeholder="选择团队成员"
         allowClear
         closeOnSelect
         transformItem={(item: ModelFilterItem & { userId?: string }) => ({

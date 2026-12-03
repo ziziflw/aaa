@@ -116,17 +116,17 @@ export function PreviewDisplay({
     <div className="mt-4 w-full">
       {/* Summary section — always first */}
       <div className="mb-4 rounded-md border bg-gray-50 p-4">
-        <h4 className="mb-3 text-base font-semibold">Analysis Summary</h4>
+        <h4 className="mb-3 text-base font-semibold">分析汇总</h4>
         <div className="flex flex-wrap gap-3">
-          <SummaryPill count={totalAssets} label="to update" color="blue" />
+          <SummaryPill count={totalAssets} label="待更新" color="blue" />
           <SummaryPill
             count={preview.skippedAssets.length}
-            label="unchanged"
+            label="无变化"
             color="gray"
           />
           <SummaryPill
             count={preview.failedRows.length}
-            label="failed"
+            label="失败"
             color="red"
           />
         </div>
@@ -134,13 +134,9 @@ export function PreviewDisplay({
         {/* Reassurance message */}
         {preview.totalUnchangedFields > 0 && (
           <p className="mt-3 text-sm text-gray-500">
-            {preview.totalUnchangedFields} field
-            {preview.totalUnchangedFields !== 1 ? "s" : ""} across{" "}
-            {preview.assetsToUpdate.length + preview.skippedAssets.length} asset
-            {preview.assetsToUpdate.length + preview.skippedAssets.length !== 1
-              ? "s"
-              : ""}{" "}
-            will remain unchanged.
+            {preview.totalUnchangedFields} 个字段、共{" "}
+            {preview.assetsToUpdate.length + preview.skippedAssets.length}{" "}
+            台设备保持不变。
           </p>
         )}
       </div>
@@ -149,17 +145,15 @@ export function PreviewDisplay({
       {hasWarnings && (
         <div className="mb-4 rounded-md border border-red-200 bg-red-50 p-4">
           <p className="mb-2 font-medium text-red-800">
-            {allWarnings.length} value
-            {allWarnings.length !== 1 ? "s" : ""} need
-            {allWarnings.length === 1 ? "s" : ""} fixing before you apply
+            {allWarnings.length} 个值需要在应用前修正
           </p>
           <div className="max-h-[200px] overflow-y-auto">
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-red-50">
                 <Tr>
-                  <Th>Asset</Th>
-                  <Th>Field</Th>
-                  <Th>Problem</Th>
+                  <Th>设备</Th>
+                  <Th>字段</Th>
+                  <Th>问题</Th>
                 </Tr>
               </thead>
               <tbody>
@@ -177,9 +171,8 @@ export function PreviewDisplay({
             </Table>
           </div>
           <p className="mt-2 text-sm text-red-700">
-            Fix these values in your CSV and re-upload, or apply anyway — rows
-            with invalid values will be partially updated (valid fields will
-            still be saved, invalid ones will be skipped).
+            请在 CSV
+            中修正这些值后重新上传，或仍然应用；无效值所在行会部分更新，有效字段仍会保存。
           </p>
         </div>
       )}
@@ -193,11 +186,8 @@ export function PreviewDisplay({
       {preview.unrecognizedColumns.length > 0 && (
         <div className="mb-4 rounded-md border border-blue-200 bg-blue-50 p-4">
           <p className="mb-1 font-medium text-blue-800">
-            We skipped{" "}
-            {preview.unrecognizedColumns.length === 1
-              ? "a column"
-              : `${preview.unrecognizedColumns.length} columns`}{" "}
-            that don't match a field in your workspace
+            已跳过 {preview.unrecognizedColumns.length}{" "}
+            个无法匹配工作空间字段的列
           </p>
           <div className="mb-2 flex flex-wrap gap-1.5">
             {preview.unrecognizedColumns.map((col) => (
@@ -214,12 +204,11 @@ export function PreviewDisplay({
             ))}
           </div>
           <p className="text-sm text-blue-700">
-            Double-check these for typos against your column headers. If they're
-            meant to hold custom data, create matching{" "}
+            请检查列标题是否拼写错误。如果这些列用于保存自定义数据，请先创建对应的
             <Button variant="link" to="/settings/custom-fields" target="_blank">
-              Custom Fields
-            </Button>{" "}
-            first, then come back and re-analyze.
+              自定义字段
+            </Button>
+            ，再返回重新分析。
           </p>
           <Button
             type="button"
@@ -228,7 +217,7 @@ export function PreviewDisplay({
             onClick={onReanalyze}
             disabled={isReanalyzing}
           >
-            {isReanalyzing ? "Re-analyzing..." : "Re-analyze file"}
+            {isReanalyzing ? "重新分析中…" : "重新分析文件"}
           </Button>
         </div>
       )}
@@ -244,18 +233,13 @@ export function PreviewDisplay({
       {preview.ignoredColumns.length > 0 && (
         <details className="mb-4">
           <summary className="cursor-pointer text-sm text-gray-500">
-            Your file also has {preview.ignoredColumns.length} column
-            {preview.ignoredColumns.length !== 1 ? "s" : ""} Shelf recognizes
-            but doesn't update through bulk import (click to see which)
+            文件中还有 {preview.ignoredColumns.length} 列可被 Shelf
+            识别，但不会通过批量导入更新（点击查看）
           </summary>
           <p className="mt-1 text-xs text-gray-500">
-            {preview.ignoredColumns.join(", ")} — Shelf recognizes each of
-            these, but doesn't write to them here: some (e.g. Status, Kit,
-            Custody) have their own dedicated workflows elsewhere in Shelf, some
-            (e.g. Tracking method, QR ID, barcodes, or long-text custom fields)
-            aren't supported for bulk update yet, and a duplicate identifier
-            column is simply unused. Any edits you made to them in this file are
-            kept in the file but won't be applied.
+            {preview.ignoredColumns.join("、")}：Shelf
+            能识别这些列，但不会在此写入——状态、套件、保管关系等有独立流程；跟踪方式、二维码
+            ID、条码和长文本自定义字段尚不支持批量更新；重复的标识列不会使用。文件中的修改会保留，但不会应用。
           </p>
         </details>
       )}
@@ -263,9 +247,9 @@ export function PreviewDisplay({
       {/* New entity creation warning */}
       <NewEntitiesNotice
         entities={[
-          { label: "New categories", names: preview.newEntities.categories },
-          { label: "New locations", names: preview.newEntities.locations },
-          { label: "New tags", names: preview.newEntities.tags },
+          { label: "新分类", names: preview.newEntities.categories },
+          { label: "新位置", names: preview.newEntities.locations },
+          { label: "新标签", names: preview.newEntities.tags },
         ]}
       />
 
@@ -273,15 +257,15 @@ export function PreviewDisplay({
       {preview.failedRows.length > 0 && (
         <div className="mb-4">
           <h4 className="mb-2 text-red-600">
-            Failed rows ({preview.failedRows.length})
+            失败行（{preview.failedRows.length}）
           </h4>
           <div className="max-h-[200px] overflow-y-auto rounded-md border border-red-200">
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-red-50">
                 <Tr>
-                  <Th>Row</Th>
+                  <Th>行</Th>
                   <Th>ID</Th>
-                  <Th>Reason</Th>
+                  <Th>原因</Th>
                 </Tr>
               </thead>
               <tbody>
@@ -316,16 +300,14 @@ export function PreviewDisplay({
       {preview.skippedAssets.length > 0 && (
         <details className="mb-4">
           <summary className="cursor-pointer text-sm text-gray-500">
-            {preview.skippedAssets.length} asset
-            {preview.skippedAssets.length !== 1 ? "s" : ""} with no changes
-            (click to expand)
+            {preview.skippedAssets.length} 台设备无变化（点击展开）
           </summary>
           <div className="mt-2 max-h-[200px] overflow-y-auto rounded-md border">
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-gray-50">
                 <Tr>
-                  <Th>Asset</Th>
-                  <Th>Reason</Th>
+                  <Th>设备</Th>
+                  <Th>原因</Th>
                 </Tr>
               </thead>
               <tbody>
@@ -345,7 +327,7 @@ export function PreviewDisplay({
 
       {/* Apply confirmation. The Apply button is hidden when every proposed
           change is warning-marked (the apply layer would write nothing), but
-          "Start over" stays reachable in that case. */}
+          "重新开始" stays reachable in that case. */}
       <div className="mt-2 flex items-center gap-3">
         {totalAssets > 0 && (
           <ConfirmImportDialog
@@ -365,15 +347,13 @@ export function PreviewDisplay({
                 Empty cells will clear existing values where applicable.
                 {hasNewEntities && (
                   <span className="mt-2 block text-amber-600">
-                    This will also create {newEntitiesSummary}.
+                    这还会创建 {newEntitiesSummary}。
                   </span>
                 )}
               </>
             }
             confirmLabel={
-              isApplyLoading
-                ? "Applying..."
-                : `Apply ${totalChanges} change${totalChanges !== 1 ? "s" : ""}`
+              isApplyLoading ? "正在应用…" : `应用 ${totalChanges} 项变更`
             }
             isSubmitting={isApplyLoading}
             onConfirm={submitApply}
@@ -381,23 +361,22 @@ export function PreviewDisplay({
               applyFetcher.data?.error
                 ? {
                     message:
-                      applyFetcher.data.error.message ||
-                      "An error occurred while applying changes.",
+                      applyFetcher.data.error.message || "应用变更时出错。",
                   }
                 : null
             }
           />
         )}
         <Button type="button" variant="secondary" onClick={onReset}>
-          Start over
+          重新开始
         </Button>
       </div>
 
       {totalAssets === 0 && (
         <p className="mt-4 text-gray-500">
           {preview.assetsToUpdate.length > 0
-            ? "Nothing to apply — every proposed change needs fixing first. Correct the flagged values in your CSV and re-upload."
-            : "No changes detected. All assets are already up to date, or all rows failed validation."}
+            ? "没有可应用的内容——所有变更都需要先修正。请修正 CSV 中标记的值后重新上传。"
+            : "未检测到变化。所有设备均为最新，或所有行都未通过校验。"}
         </p>
       )}
     </div>

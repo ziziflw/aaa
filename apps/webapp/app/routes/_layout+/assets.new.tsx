@@ -9,7 +9,7 @@ import {
   NewAssetBulkFormSchema,
   NewAssetFormSchema,
 } from "~/components/assets/form";
-import Header from "~/components/layout/header";
+import ContentSection from "~/components/pineapple/layout/content-section";
 import { useSearchParams } from "~/hooks/search-params";
 import { estimateNextSequentialId } from "~/modules/asset/sequential-id.server";
 import {
@@ -409,12 +409,10 @@ export default function NewAssetPage() {
   const bulkMode = isBulkCreate(searchParams.get("bulk"));
 
   return (
-    <div className="relative">
-      <Header
-        title={
-          title ? title : bulkMode ? "Bulk create assets" : "Untitled Asset"
-        }
-      />
+    <ContentSection
+      title={bulkMode ? "批量新增设备" : "新增设备"}
+      desc="登记设备信息、图片、分类与自定义字段。"
+    >
       <div>
         <AssetForm
           qrId={qrId}
@@ -424,6 +422,6 @@ export default function NewAssetPage() {
           referer={referer}
         />
       </div>
-    </div>
+    </ContentSection>
   );
 }

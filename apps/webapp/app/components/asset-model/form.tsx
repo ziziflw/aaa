@@ -116,7 +116,7 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
       : undefined) ?? fileError;
 
   return (
-    <Card className="w-full lg:w-min">
+    <Card className="w-full">
       <Form
         ref={zo.ref}
         method="post"
@@ -126,11 +126,11 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
         {/* -- Top action bar (visible on md+) -- */}
         <div className="flex items-start justify-between border-b pb-5">
           <div>
-            <h2 className="mb-1 text-[18px] font-semibold">Asset model</h2>
+            <h2 className="mb-1 text-[18px] font-semibold">设备型号</h2>
             <p>
               {assetModel
-                ? "Edit the details of your asset model."
-                : "Define a reusable template for your assets."}
+                ? "编辑设备型号信息。"
+                : "为同类设备定义可复用的模板。"}
             </p>
           </div>
           <div className="hidden flex-1 justify-end gap-2 md:flex">
@@ -140,19 +140,19 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 
         {/* -- Name -- */}
         <FormRow
-          rowLabel="Name"
+          rowLabel="名称"
           className="border-b-0 pb-[10px]"
           required={true}
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label="名称"
             hideLabel
             name={zo.fields.name()}
             disabled={disabled}
             error={validationErrors?.name?.message || zo.errors.name()?.message}
             className="w-full"
-            placeholder="e.g. MacBook Pro 16-inch"
+            placeholder="例如：MacBook Pro 16 英寸"
             defaultValue={assetModel?.name || ""}
             required={true}
           />
@@ -160,8 +160,8 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 
         {/* -- Description -- */}
         <FormRow
-          rowLabel="Description"
-          subHeading="A short description of this asset model. Maximum 1000 characters."
+          rowLabel="描述"
+          subHeading="设备型号的简短说明，最多 1000 个字符。"
           className="border-b-0 pb-[10px]"
         >
           <Input
@@ -172,15 +172,15 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
             name={zo.fields.description()}
             disabled={disabled}
             className="w-full"
-            placeholder="Add a description for this asset model."
+            placeholder="填写该设备型号的描述。"
             defaultValue={assetModel?.description || ""}
           />
         </FormRow>
 
         {/* -- Default Category -- */}
         <FormRow
-          rowLabel="Default category"
-          subHeading="Fills an asset's empty category when it joins this model."
+          rowLabel="默认分类"
+          subHeading="设备加入该型号时，用此分类填充空分类。"
           className="border-b-0 pb-[10px]"
         >
           <DynamicSelect
@@ -202,8 +202,8 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 
         {/* -- Default Valuation -- */}
         <FormRow
-          rowLabel="Default valuation"
-          subHeading="Fills an asset's empty value when it joins this model."
+          rowLabel="默认价值"
+          subHeading="设备加入该型号时，用此价值填充空价值。"
           className="border-b-0 py-[10px]"
         >
           <div className="relative w-full">
@@ -232,13 +232,13 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 
         {/* -- Image -- */}
         <FormRow
-          rowLabel="Image"
-          subHeading="Uploaded once and shown on every asset of this model that has no image of its own."
+          rowLabel="图片"
+          subHeading="上传一次后，型号下没有独立图片的设备都会显示此图。"
           className="border-b-0 pt-[10px]"
         >
           <ImageFileField
             name="image"
-            label="Image"
+            label="图片"
             currentImage={
               assetModel?.image ? (
                 // `imageUrl` is required alongside `withPreview`: the preview
@@ -253,7 +253,7 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
                 />
               ) : null
             }
-            previewAlt="Asset model image"
+            previewAlt="设备型号图片"
             validateFileAtom={assetModelImageValidateFileAtom}
             hint={IMAGE_HINT_8MB}
             belowInput={
@@ -262,12 +262,8 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
               // resolves the new URL on its next render.
               <When truthy={Boolean(assetModel?._count?.assets)}>
                 <p className="mt-2 text-[12px] text-gray-500">
-                  Used by <b>{assetModel?._count?.assets}</b>{" "}
-                  {assetModel?._count?.assets === 1 ? "asset" : "assets"} that
-                  {assetModel?._count?.assets === 1
-                    ? " doesn't"
-                    : " don't"}{" "}
-                  have an image of their own.
+                  已被 <b>{assetModel?._count?.assets}</b>{" "}
+                  台设备使用，这些设备没有独立图片。
                 </p>
               </When>
             }
@@ -301,21 +297,21 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
 /* ====================================================================== */
 
 /**
- * Cancel + Save buttons shared between top and bottom of the form.
+ * 取消 + Save buttons shared between top and bottom of the form.
  */
 function Actions({ disabled }: { disabled: boolean }) {
   return (
     <>
       {/* Save is first in DOM so Enter triggers it */}
       <Button type="submit" disabled={disabled} className="order-last">
-        {disabled ? "Saving..." : "Save"}
+        {disabled ? "保存中…" : "保存"}
       </Button>
       <Button
         variant="secondary"
         to="/settings/asset-models"
         disabled={disabled}
       >
-        Cancel
+        取消
       </Button>
     </>
   );

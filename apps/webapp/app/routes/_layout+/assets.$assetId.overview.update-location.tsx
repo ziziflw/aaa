@@ -32,7 +32,7 @@ import {
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
 
-export const meta = () => [{ title: appendToMetaTitle("Update location") }];
+export const meta = () => [{ title: appendToMetaTitle("更新位置") }];
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -207,8 +207,8 @@ export default function Custody() {
             <LocationMarkerIcon />
           </div>
           <div className="mb-5">
-            <h4>Update location</h4>
-            <p>Adjust the location of this asset.</p>
+            <h4>更新位置</h4>
+            <p>调整该设备所在位置。</p>
           </div>
           <div className=" relative z-50 mb-8">
             <LocationSelect
@@ -223,7 +223,7 @@ export default function Custody() {
                 htmlFor="newLocationQuantity"
                 className="mb-1 block text-sm font-medium text-gray-700"
               >
-                Quantity to place at this location
+                放置到该位置的数量
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -281,7 +281,7 @@ export default function Custody() {
               width="full"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="primary"
@@ -289,7 +289,7 @@ export default function Custody() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              确认
             </Button>
           </div>
         </div>

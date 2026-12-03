@@ -34,7 +34,7 @@ import {
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
 
-const title = "New asset model";
+const title = "新建设备型号";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();

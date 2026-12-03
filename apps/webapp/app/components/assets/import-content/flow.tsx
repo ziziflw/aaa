@@ -348,7 +348,7 @@ export function ContentImportFlow({
           ref={fileInputRef}
           type="file"
           name="file"
-          label="Select a csv file"
+          label="选择 CSV 文件"
           required
           onChange={handleFileSelect}
           accept=".csv"
@@ -367,17 +367,16 @@ export function ContentImportFlow({
           className="my-4"
           disabled={!selectedFile || isAnalyzing || uploadBlocked}
         >
-          {isAnalyzing ? "Reading your file..." : "Continue"}
+          {isAnalyzing ? "正在读取文件…" : "继续"}
         </Button>
       </analyzeFetcher.Form>
 
       {stage === "map" && analysis && summary ? (
         <section aria-labelledby="mapping-review-title" className="mt-4">
-          <h4 id="mapping-review-title">Check how your columns map</h4>
+          <h4 id="mapping-review-title">确认列映射</h4>
           <p className="text-[14px] text-gray-600">
-            {selectedFile ? <b>{selectedFile.name}</b> : "Your file"}: each
-            column goes to the Shelf field on its right. Change any that look
-            wrong, or set them to Skip.
+            {selectedFile ? <b>{selectedFile.name}</b> : "你的文件"}
+            ：每一列对应右侧的 Shelf 字段。可修改不正确的映射或设为跳过。
           </p>
 
           <MappingReview
@@ -406,8 +405,7 @@ export function ContentImportFlow({
 
           {duplicateRows.size > 0 ? (
             <p role="alert" className="mt-2 text-[14px] text-error-600">
-              Two or more columns go to the same Shelf field. Fix the rows
-              marked above to continue.
+              两列或更多列映射到了同一 Shelf 字段。请修正上方标记的行后继续。
             </p>
           ) : null}
 
@@ -424,7 +422,7 @@ export function ContentImportFlow({
               className="my-4"
               onClick={handleBackToUpload}
             >
-              Back
+              返回
             </Button>
             <Button
               type="button"
@@ -439,7 +437,7 @@ export function ContentImportFlow({
                 uploadBlocked
               }
             >
-              {isPreviewLoading ? "Checking file..." : "Preview import"}
+              {isPreviewLoading ? "正在检查文件…" : "预览导入"}
             </Button>
           </div>
         </section>

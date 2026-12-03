@@ -293,8 +293,8 @@ export function buildFormatNotes(columns: ColumnMapping[]): string[] {
       if (bad) {
         notes.push(
           CUSTOM_FIELD_DATE_FORMAT.test(bad.trim())
-            ? `"${source}" has "${bad}", which is not a real calendar date. Fix the dates or pick a text field.`
-            : `"${source}" has dates like "${bad}", but the importer needs YYYY-MM-DD. Fix the dates or pick a text field.`
+            ? `"${source}" 包含 "${bad}"，不是有效日期。请修正日期或改用文本字段。`
+            : `"${source}" 包含 "${bad}" 等日期，但导入要求 YYYY-MM-DD。请修正日期或改用文本字段。`
         );
       }
     }
@@ -305,7 +305,7 @@ export function buildFormatNotes(columns: ColumnMapping[]): string[] {
       const bad = sample.find((cell) => parseYesNo(cell) === undefined);
       if (bad) {
         notes.push(
-          `"${source}" has values like "${bad}". Yes/no fields accept only yes or no; other values are left empty.`
+          `"${source}" 包含 "${bad}" 等值。是/否字段只接受 yes 或 no，其他值会留空。`
         );
       }
     }

@@ -1,7 +1,7 @@
 /**
  * PDF Templates Settings
  *
- * The "PDF templates" card on Settings > Bookings: the workspace's list of
+ * The "PDF 模板" card on Settings > Bookings: the workspace's list of
  * templates, each a saved layout for a booking's PDF. Owners and admins add,
  * edit, duplicate, delete and pick the default template here; the Generate PDF
  * dialog on a booking then offers them by name.
@@ -71,7 +71,7 @@ type TemplateCustomField = {
 };
 
 /**
- * The PDF templates card.
+ * The PDF 模板 card.
  *
  * @param props.templates - The workspace's booking templates, default first
  * @param props.customFields - The custom fields a template can print
@@ -89,12 +89,10 @@ export function PdfTemplatesSettings({
   return (
     <Card id={BOOKING_SETTINGS_ANCHORS.pdfTemplates} className="my-0 w-full">
       <div className="mb-4 border-b pb-4">
-        <CardTitle>PDF templates</CardTitle>
+        <CardTitle>PDF 模板</CardTitle>
         <p className="text-sm text-gray-600">
-          What prints when someone generates a PDF for a booking. Each template
-          is a saved layout with its own columns, rows and header lines, picked
-          by name when the PDF is generated. Code pictures follow the "Print
-          code images on PDFs" switch in Settings, General on every template.
+          生成预约 PDF 时打印的内容。每个模板保存自己的列、行和表头，生成 PDF
+          时按名称选择。代码图片遵循“常规设置”中的“在 PDF 上打印代码图片”开关。
         </p>
       </div>
 
@@ -124,6 +122,16 @@ export function PdfTemplatesSettings({
   );
 }
 
+/** 内置模板名称的显示文案；自定义模板保持原名。 */
+const TEMPLATE_NAME_ZH: Record<string, string> = {
+  Checklist: "清单",
+  "Check-out receipt": "借出回执",
+};
+
+function templateDisplayName(name: string) {
+  return TEMPLATE_NAME_ZH[name] ?? name;
+}
+
 /** One template in the list, with its actions. */
 function TemplateRow({
   template,
@@ -151,8 +159,10 @@ function TemplateRow({
     <li className="flex flex-col gap-1 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-gray-900">{template.name}</span>
-          {template.isDefault ? <GrayBadge>Default template</GrayBadge> : null}
+          <span className="font-medium text-gray-900">
+            {templateDisplayName(template.name)}
+          </span>
+          {template.isDefault ? <GrayBadge>默认模板</GrayBadge> : null}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -162,7 +172,7 @@ function TemplateRow({
             onClick={onEdit}
             disabled={disabled}
           >
-            Edit
+            编辑
           </Button>
           <Button
             type="button"
@@ -171,7 +181,7 @@ function TemplateRow({
             onClick={() => submit("duplicate-template")}
             disabled={disabled}
           >
-            Duplicate
+            复制
           </Button>
           {!template.isDefault ? (
             <Button
@@ -181,7 +191,7 @@ function TemplateRow({
               onClick={() => submit("default-template")}
               disabled={disabled}
             >
-              Make default
+              设为默认
             </Button>
           ) : null}
           <Button
@@ -192,11 +202,11 @@ function TemplateRow({
             disabled={
               disabled ||
               (!canDelete && {
-                reason: "A workspace always keeps at least one template.",
+                reason: "工作空间至少保留一个模板。",
               })
             }
           >
-            Delete
+            删除
           </Button>
         </div>
       </div>
@@ -243,7 +253,7 @@ function TemplateRow({
   );
 }
 
-/** Adds a template laid out like the Checklist, then opens it for editing. */
+/** Adds a template laid out like the 清单, then opens it for editing. */
 function AddTemplateForm({
   onAdded,
 }: {
@@ -286,7 +296,7 @@ function AddTemplateForm({
         name="name"
         label="New template name"
         hideLabel
-        placeholder="New template name, for example Client quote"
+        placeholder="新模板名称，例如客户报价单"
         value={name}
         onChange={(event) => setName(event.target.value)}
         maxLength={MAX_TEMPLATE_NAME_LENGTH}
@@ -296,11 +306,9 @@ function AddTemplateForm({
       <Button
         type="submit"
         variant="secondary"
-        disabled={
-          disabled || (!name.trim() && { reason: "Name the template." })
-        }
+        disabled={disabled || (!name.trim() && { reason: "请填写模板名称。" })}
       >
-        {disabled ? <Spinner /> : "Add template"}
+        {disabled ? <Spinner /> : "添加模板"}
       </Button>
     </fetcher.Form>
   );
@@ -430,7 +438,7 @@ function EditTemplateDialog({
         className="w-full md:w-[640px]"
         title={
           <div>
-            <h3>Edit template</h3>
+            <h3>编辑模板</h3>
             <p className="text-sm font-normal text-gray-600">
               Changes apply to every booking printed with this template.
             </p>
@@ -489,7 +497,7 @@ function EditTemplateDialog({
                   label={`Custom field ${i + 1}`}
                   defaultValue={value}
                   options={optionsForSlot(value)}
-                  searchPlaceholder="Search custom fields"
+                  searchPlaceholder="搜索自定义字段"
                   emptyMessage="No custom fields match"
                 />
               ))

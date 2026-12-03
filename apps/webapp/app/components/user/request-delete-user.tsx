@@ -48,7 +48,7 @@ export const RequestDeleteUser = () => {
           variant="danger"
           className="mt-3"
         >
-          Send delete request
+          提交删除申请
         </Button>
       </AlertDialogTrigger>
 
@@ -60,27 +60,21 @@ export const RequestDeleteUser = () => {
                 <TrashIcon />
               </span>
             </div>
-            <AlertDialogTitle>
-              Are you sure you want to delete your account?
-            </AlertDialogTitle>
+            <AlertDialogTitle>确定要删除账户吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              In order to delete your account you need to send a request that
-              will be fulfilled within the next 72 hours. Account deletion is
-              final and cannot be undone.
+              删除申请将在 72 小时内处理。账户删除不可撤销。
               <br />
               <br />
-              <strong className="text-gray-900">
-                Deleting the user will also delete:
-              </strong>
+              <strong className="text-gray-900">删除用户还会删除：</strong>
             </AlertDialogDescription>
             <ul className="!mt-0 list-inside list-disc">
-              <li>All the user's data</li>
-              <li>All user's workspaces</li>
+              <li>该用户的全部数据</li>
+              <li>该用户的所有工作空间</li>
             </ul>
             <Input
               inputType="textarea"
               name="reason"
-              label="Reason for deleting your account"
+              label="删除账户的原因"
               required
               error={zo.errors.reason()?.message}
             />
@@ -89,7 +83,7 @@ export const RequestDeleteUser = () => {
             <div className="flex justify-center gap-2">
               <AlertDialogCancel asChild>
                 <Button variant="secondary" disabled={disabled} type="button">
-                  Cancel
+                  取消
                 </Button>
               </AlertDialogCancel>
 
@@ -104,7 +98,7 @@ export const RequestDeleteUser = () => {
                 name="intent"
                 value="deleteUser"
               >
-                Confirm
+                确认
               </Button>
             </div>
           </AlertDialogFooter>

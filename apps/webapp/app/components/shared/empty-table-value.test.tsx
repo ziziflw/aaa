@@ -7,7 +7,7 @@ describe("EmptyTableValue", () => {
   it("renders placeholder with default accessibility labels", () => {
     render(<EmptyTableValue />);
 
-    const placeholder = screen.getByLabelText("No data");
+    const placeholder = screen.getByLabelText("暂无数据");
     expect(placeholder).toBeInTheDocument();
     expect(placeholder).toHaveTextContent("—");
   });
@@ -22,7 +22,7 @@ describe("EmptyTableValue", () => {
   it("renders with custom symbol", () => {
     render(<EmptyTableValue symbol="N/A" />);
 
-    const placeholder = screen.getByLabelText("No data");
+    const placeholder = screen.getByLabelText("暂无数据");
     expect(placeholder).toHaveTextContent("N/A");
   });
 
@@ -36,14 +36,14 @@ describe("EmptyTableValue", () => {
   it("applies custom className", () => {
     render(<EmptyTableValue className="custom-class" />);
 
-    const placeholder = screen.getByLabelText("No data");
+    const placeholder = screen.getByLabelText("暂无数据");
     expect(placeholder).toHaveClass("custom-class");
   });
 
   it("has correct accessibility structure", () => {
     render(<EmptyTableValue />);
 
-    const placeholder = screen.getByLabelText("No data");
+    const placeholder = screen.getByLabelText("暂无数据");
 
     // Visual symbol should be hidden from screen readers
     const visualSymbol = placeholder.querySelector('[aria-hidden="true"]');
@@ -53,6 +53,6 @@ describe("EmptyTableValue", () => {
     // Screen reader text should be present but visually hidden
     const srText = placeholder.querySelector(".sr-only");
     expect(srText).toBeInTheDocument();
-    expect(srText).toHaveTextContent("No data");
+    expect(srText).toHaveTextContent("暂无数据");
   });
 });

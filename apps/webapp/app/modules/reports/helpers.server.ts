@@ -3325,9 +3325,7 @@ async function computeDistributionByCategory(
     .map(([id, b]) => ({
       id,
       groupName:
-        id === "uncategorized"
-          ? "Uncategorized"
-          : categoryMap.get(id) || "Unknown",
+        id === "uncategorized" ? "未分类" : categoryMap.get(id) || "Unknown",
       assetCount: b.assetCount,
       percentage:
         totalAssets > 0 ? Math.round((b.assetCount / totalAssets) * 100) : 0,
@@ -3371,7 +3369,7 @@ function computeDistributionByLocation(
     if (asset.assetLocations.length === 0) {
       addToBucket(
         "without-location",
-        "No Location",
+        "未设置位置",
         asset.valuation === null
           ? null
           : asset.valuation * (asset.quantity ?? 1)
@@ -3429,9 +3427,9 @@ function computeDistributionByStatus(
   const totalAssets = assets.length;
 
   const statusLabels: Record<string, string> = {
-    AVAILABLE: "Available",
-    IN_CUSTODY: "In Custody",
-    CHECKED_OUT: "Checked Out",
+    AVAILABLE: "可借出",
+    IN_CUSTODY: "保管中",
+    CHECKED_OUT: "已借出",
   };
 
   const buckets = new Map<
@@ -3511,7 +3509,7 @@ async function computeDistributionByAssetModel(
       id,
       groupName:
         id === NO_ASSET_MODEL_BUCKET_ID
-          ? "No model"
+          ? "未设置型号"
           : modelNameById.get(id) || "Unknown",
       assetCount: b.assetCount,
       percentage:
@@ -3586,7 +3584,7 @@ async function computeDistributionKpis({
   return [
     {
       id: "total_assets",
-      label: "Total Assets",
+      label: "设备总数",
       value: totalAssets.toLocaleString(),
       rawValue: totalAssets,
       format: "number",
@@ -3857,7 +3855,7 @@ async function computeInventoryKpis(
   return [
     {
       id: "total_assets",
-      label: "Total Assets",
+      label: "设备总数",
       value: totalAssets.toLocaleString(),
       rawValue: totalAssets,
       format: "number",
@@ -4035,10 +4033,8 @@ export async function monthlyBookingTrendsReport(
 
         return {
           id: key,
-          // why: kept ISO/English on purpose — chart-axis month label stays
-          // in English for consistent report visuals; not driven by the
-          // user's display date-format preference.
-          month: data.monthStart.toLocaleDateString("en-US", {
+          // 月度报表统一使用中文月份标签，服务器时区按 UTC 分组。
+          month: data.monthStart.toLocaleDateString("zh-CN", {
             month: "short",
             year: "numeric",
             timeZone: "UTC", // Match UTC-based grouping
@@ -4144,7 +4140,7 @@ export async function monthlyBookingTrendsReport(
     const chartSeries: ChartSeries[] = [
       {
         id: "bookings_completed",
-        name: "Bookings Completed",
+        name: "已完成预约",
         data: rows.map((r) => ({
           date: r.month,
           value: r.bookingsCompleted,
@@ -4154,7 +4150,7 @@ export async function monthlyBookingTrendsReport(
       },
       {
         id: "bookings_created",
-        name: "Bookings Created",
+        name: "已创建预约",
         data: rows.map((r) => ({
           date: r.month,
           value: r.bookingsCreated,
@@ -4695,7 +4691,7 @@ export async function assetUtilizationReport(
       },
       {
         id: "total_booking_days",
-        label: "Total Booking Days",
+        label: "总预约天数",
         value: totalBookingDays.toLocaleString(),
         rawValue: totalBookingDays,
         format: "number",

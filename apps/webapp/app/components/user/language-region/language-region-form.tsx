@@ -177,19 +177,19 @@ export function LanguageRegionForm({
   return (
     <Card className="my-0">
       <div className="mb-6">
-        <h3 className="text-text-lg font-semibold">Language &amp; region</h3>
+        <h3 className="text-text-lg font-semibold">语言与地区</h3>
         <p className="text-sm text-gray-600">
-          Choose how dates, times, and calendars appear for your account.
+          设置日期、时间和日历的显示方式。
         </p>
       </div>
       <Form method="post" ref={zo.ref} replace>
         <FormRow
-          rowLabel="Date format"
+          rowLabel="日期格式"
           className="border-b-0 border-t"
           required={false}
         >
           <FormatPrefField
-            label="Date format"
+            label="日期格式"
             error={validationErrors?.dateFormat?.message}
           >
             <DateFormatSelect
@@ -200,9 +200,9 @@ export function LanguageRegionForm({
           </FormatPrefField>
         </FormRow>
 
-        <FormRow rowLabel="Time format" required={false}>
+        <FormRow rowLabel="时间格式" required={false}>
           <FormatPrefField
-            label="Time format"
+            label="时间格式"
             error={validationErrors?.timeFormat?.message}
           >
             <TimeFormatSelect
@@ -213,9 +213,9 @@ export function LanguageRegionForm({
           </FormatPrefField>
         </FormRow>
 
-        <FormRow rowLabel="Week starts on" required={false}>
+        <FormRow rowLabel="每周起始日" required={false}>
           <FormatPrefField
-            label="Week starts on"
+            label="每周起始日"
             error={validationErrors?.weekStart?.message}
           >
             <WeekStartSelect
@@ -226,9 +226,9 @@ export function LanguageRegionForm({
           </FormatPrefField>
         </FormRow>
 
-        <FormRow rowLabel="Time zone" required={false}>
+        <FormRow rowLabel="时区" required={false}>
           <FormatPrefField
-            label="Time zone"
+            label="时区"
             error={
               validationErrors?.timeZone?.message ||
               zo.errors.timeZone()?.message
@@ -246,7 +246,7 @@ export function LanguageRegionForm({
           className="mt-2 flex items-center gap-2 text-xs text-gray-500"
           aria-live="polite"
         >
-          <span>Dates will look like:</span>
+          <span>日期预览：</span>
           <span className="font-medium text-gray-700">{preview}</span>
         </div>
 
@@ -258,7 +258,7 @@ export function LanguageRegionForm({
             name="intent"
             value="updateFormatPrefs"
           >
-            {disabled ? "Saving..." : "Save"}
+            {disabled ? "保存中…" : "保存"}
           </Button>
         </div>
       </Form>

@@ -87,7 +87,7 @@ export function ComplianceReportPdf({
   });
 
   const disabled = !hasData && {
-    reason: "No data to export",
+    reason: "没有可导出的数据",
   };
 
   return (
@@ -97,9 +97,9 @@ export function ComplianceReportPdf({
         variant="secondary"
         onClick={() => setIsDialogOpen(true)}
         disabled={disabled}
-        title={!hasData ? "No data to export" : "Generate PDF report"}
+        title={!hasData ? "没有可导出的数据" : "Generate PDF report"}
       >
-        Export PDF
+        导出 PDF
       </Button>
 
       <DialogPortal>

@@ -38,7 +38,7 @@ export function TagsRequiredSettings({
           onChange={(e) => void fetcher.submit(e.currentTarget)}
         >
           <FormRow
-            rowLabel="Require tags for bookings"
+            rowLabel="预约必须添加标签"
             subHeading={
               <div>
                 When enabled, users must add at least one tag to their bookings.
@@ -52,13 +52,13 @@ export function TagsRequiredSettings({
                 name={zo.fields.tagsRequired()}
                 disabled={disabled}
                 defaultChecked={defaultValue}
-                title="Require tags for bookings"
+                title="预约必须添加标签"
               />
               <label
                 htmlFor={`tagsRequired-${zo.fields.tagsRequired()}`}
                 className=" hidden text-gray-500"
               >
-                Require tags for bookings
+                预约必须添加标签
               </label>
             </div>
           </FormRow>

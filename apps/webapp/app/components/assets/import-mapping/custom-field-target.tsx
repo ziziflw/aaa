@@ -56,7 +56,7 @@ export function CustomFieldTarget({
           htmlFor={`${id}-name`}
           className="mb-1 block text-xs font-medium text-gray-600"
         >
-          Custom field name
+          自定义字段名称
         </label>
         <input
           id={`${id}-name`}

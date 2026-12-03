@@ -31,14 +31,14 @@ import { ReportTable, StatusCell, DateCell, NumberCell } from "./report-table";
 const BOOKING_COMPLIANCE_COLUMNS: ColumnDef<BookingComplianceRow>[] = [
   {
     accessorKey: "bookingName",
-    header: "Booking",
+    header: "预约",
     cell: ({ row }) => (
       <span className="font-medium">{row.original.bookingName}</span>
     ),
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: "状态",
     cell: ({ row }) => {
       const status = row.original.status;
       const variant = getStatusVariant(status);
@@ -47,27 +47,27 @@ const BOOKING_COMPLIANCE_COLUMNS: ColumnDef<BookingComplianceRow>[] = [
   },
   {
     accessorKey: "custodian",
-    header: "Booked by",
+    header: "预约人",
     cell: ({ row }) =>
       row.original.custodian || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "assetCount",
-    header: "Assets",
+    header: "设备",
     cell: ({ row }) => <NumberCell value={row.original.assetCount} />,
   },
   {
     accessorKey: "scheduledEnd",
-    header: "Due Date",
+    header: "到期日",
     cell: ({ row }) => <DateCell date={row.original.scheduledEnd} />,
   },
   {
     accessorKey: "latenessMs",
-    header: "Return Status",
+    header: "归还状态",
     cell: ({ row }) => {
       const { isOnTime, latenessMs } = row.original;
       if (isOnTime) {
-        return <StatusCell status="On time" variant="success" />;
+        return <StatusCell status="准时" variant="success" />;
       }
       const lateness = formatLateness(latenessMs);
       return (
@@ -174,9 +174,7 @@ export function BookingComplianceContent({
       {/* Booking details table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">
-            Booking Details
-          </h3>
+          <h3 className="text-sm font-semibold text-gray-900">预约明细</h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalBookings}
           </span>
@@ -193,8 +191,8 @@ export function BookingComplianceContent({
           emptyContent={
             <ReportEmptyState
               reason="no_data"
-              title="No bookings found"
-              description="No bookings match the current filters."
+              title="没有找到预约"
+              description="没有符合当前筛选条件的预约。"
             />
           }
         />
@@ -209,13 +207,13 @@ export function BookingComplianceContent({
  */
 function formatStatus(status: string): string {
   const labels: Record<string, string> = {
-    DRAFT: "Draft",
-    RESERVED: "Reserved",
-    ONGOING: "Ongoing",
-    OVERDUE: "Overdue",
-    COMPLETE: "Complete",
-    CANCELLED: "Cancelled",
-    ARCHIVED: "Archived",
+    DRAFT: "草稿",
+    RESERVED: "已预留",
+    ONGOING: "进行中",
+    OVERDUE: "已超期",
+    COMPLETE: "已完成",
+    CANCELLED: "已取消",
+    ARCHIVED: "已归档",
   };
   return labels[status] || status;
 }

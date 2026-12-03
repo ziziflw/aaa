@@ -128,20 +128,20 @@ export function usePollWhileVisible(refetch: () => void, active: boolean) {
 function announcement(status: AssetImportStatusPayload) {
   switch (status.status) {
     case "QUEUED":
-      return "Waiting to start...";
+      return "等待开始…";
     case "RUNNING":
       switch (status.phase) {
         case "PREPARE":
-          return "Preparing categories, locations and tags";
+          return "正在准备分类、位置和标签";
         case "FINALIZE":
-          return "Finishing up";
+          return "即将完成";
         default:
-          return "Importing assets";
+          return "正在导入设备";
       }
     case "COMPLETED":
-      return `${formatAssetCount(status.totalRows)} imported`;
+      return `已导入 ${formatAssetCount(status.totalRows)}`;
     case "FAILED":
-      return status.errorMessage ?? "The import stopped.";
+      return status.errorMessage ?? "导入已停止。";
     default:
       return "";
   }
@@ -212,23 +212,19 @@ export function ImportProgress({
 
       {status.status === "QUEUED" ? (
         <div>
-          <Progress className="mt-2" value={0} aria-label="Import progress" />
+          <Progress className="mt-2" value={0} aria-label="导入进度" />
         </div>
       ) : null}
 
       {status.status === "RUNNING" ? (
         <div>
-          <Progress
-            className="mt-2"
-            value={percent}
-            aria-label="Import progress"
-          />
+          <Progress className="mt-2" value={percent} aria-label="导入进度" />
           <p className="mt-2 text-sm text-gray-700">
-            Imported {formatCount(status.processedRows)} of{" "}
+            已导入 {formatCount(status.processedRows)} /{" "}
             {formatAssetCount(status.totalRows)}
           </p>
           <p className="mt-2 text-sm text-gray-600">
-            You can leave this page. We will email you when it is done.
+            你可以离开此页面，完成后我们会发送邮件通知。
           </p>
         </div>
       ) : null}
@@ -236,16 +232,16 @@ export function ImportProgress({
       {status.status === "COMPLETED" ? (
         <div>
           <div className="mt-4 flex gap-3">
-            <Button to="/assets">View assets</Button>
+            <Button to="/assets">查看设备</Button>
             <Button to="/assets/import" variant="secondary">
-              Import another file
+              导入其他文件
             </Button>
           </div>
           {status.warningCount > 0 ? (
             <div className="mt-6">
-              <h4>Warnings</h4>
+              <h4>警告</h4>
               <p className="text-sm text-gray-600">
-                {formatRowCount(status.warningCount)} imported with a warning
+                {formatRowCount(status.warningCount)} 行导入时带有警告
               </p>
               <ImportRowErrorsTable
                 tone="warning"
@@ -260,8 +256,8 @@ export function ImportProgress({
       {status.status === "FAILED" ? (
         <div>
           <p className="mt-1 text-sm text-gray-600">
-            Imported {formatCount(status.processedRows)} of{" "}
-            {formatCount(status.totalRows)} before it stopped.
+            停止前已导入 {formatCount(status.processedRows)} /{" "}
+            {formatCount(status.totalRows)}。
           </p>
           {resumeFetcher.data?.error ? (
             <p className="mt-2 text-sm text-red-600">
@@ -271,7 +267,7 @@ export function ImportProgress({
           <resumeFetcher.Form method="post" className="mt-4">
             <input type="hidden" name="intent" value="resume" />
             <Button type="submit" disabled={resuming}>
-              {resuming ? "Resuming..." : "Resume import"}
+              {resuming ? "正在恢复…" : "恢复导入"}
             </Button>
           </resumeFetcher.Form>
         </div>

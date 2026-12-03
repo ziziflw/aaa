@@ -13,7 +13,6 @@ import { AssetImage } from "~/components/assets/asset-image/component";
 import { AssetStatusBadge } from "~/components/assets/asset-status-badge";
 import BookingActionsDropdown from "~/components/assets/booking-actions-dropdown";
 
-import Header from "~/components/layout/header";
 import { RecordNavigation } from "~/components/layout/header/record-navigation";
 import type { HeaderData } from "~/components/layout/header/types";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
@@ -632,7 +631,7 @@ export default function AssetDetailsPage() {
   const roles = useOrganizationRoles();
 
   const items = [
-    { to: "overview", content: "Overview" },
+    { to: "overview", content: "概览" },
     // The activity loader requires `note:read` and 403s without it, so a role
     // that can't read notes must not be offered the tab. Mirrors the bookings
     // detail page.
@@ -641,15 +640,15 @@ export default function AssetDetailsPage() {
       entity: PermissionEntity.note,
       action: PermissionAction.read,
     })
-      ? [{ to: "activity", content: "Activity" }]
+      ? [{ to: "activity", content: "动态" }]
       : []),
-    { to: "bookings", content: "Bookings" },
+    { to: "bookings", content: "预约" },
     ...(userHasPermission({
       roles,
       entity: PermissionEntity.assetReminders,
       action: PermissionAction.read,
     })
-      ? [{ to: "reminders", content: "Reminders" }]
+      ? [{ to: "reminders", content: "提醒" }]
       : []),
   ];
 
@@ -660,28 +659,23 @@ export default function AssetDetailsPage() {
 
   return (
     <div className="relative">
-      <Header
-        slots={{
-          "left-of-title": (
-            <AssetImage
-              key={asset.id}
-              asset={{
-                id: asset.id,
-                mainImage: asset.mainImage,
-                thumbnailImage: asset.thumbnailImage,
-                mainImageExpiration: asset.mainImageExpiration,
-                assetModel: asset.assetModel ?? null,
-              }}
-              alt={`Image of ${asset.title}`}
-              className={tw(
-                "mr-4 size-14 cursor-pointer rounded border object-cover"
-              )}
-              withPreview
-            />
-          ),
-        }}
-        subHeading={
-          <div className="flex flex-wrap items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-start gap-3">
+        <AssetImage
+          key={asset.id}
+          asset={{
+            id: asset.id,
+            mainImage: asset.mainImage,
+            thumbnailImage: asset.thumbnailImage,
+            mainImageExpiration: asset.mainImageExpiration,
+            assetModel: asset.assetModel ?? null,
+          }}
+          alt={`Image of ${asset.title}`}
+          className={tw("size-14 cursor-pointer rounded border object-cover")}
+          withPreview
+        />
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-xl font-semibold">{asset.title}</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
             <AssetStatusBadge
               id={asset.id}
               status={asset.status}
@@ -689,27 +683,27 @@ export default function AssetDetailsPage() {
               asset={asset}
               isArchived={!!asset.archivedAt}
             />
-            {/* When it left service; who did it is on the Activity tab. */}
             {asset.archivedAt ? (
               <span className="text-sm text-gray-600">
-                Archived on <DateS date={asset.archivedAt} />
+                归档于 <DateS date={asset.archivedAt} />
               </span>
             ) : null}
           </div>
-        }
-      >
-        <When
-          truthy={userHasPermission({
-            roles,
-            entity: PermissionEntity.asset,
-            action: [PermissionAction.update, PermissionAction.custody],
-          })}
-        >
-          <ActionsDropdown />
-        </When>
-        <BookingActionsDropdown />
-        <RecordNavigation navigation={recordNavigation} />
-      </Header>
+        </div>
+        <div className="flex items-center gap-2">
+          <When
+            truthy={userHasPermission({
+              roles,
+              entity: PermissionEntity.asset,
+              action: [PermissionAction.update, PermissionAction.custody],
+            })}
+          >
+            <ActionsDropdown />
+          </When>
+          <BookingActionsDropdown />
+          <RecordNavigation navigation={recordNavigation} />
+        </div>
+      </div>
       <HorizontalTabs items={items} />
       <div>
         <Outlet />

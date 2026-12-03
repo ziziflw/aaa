@@ -1,7 +1,7 @@
 /**
- * Asset Model FormRow
+ * 设备型号 FormRow
  *
- * The Asset Model selector row used by `AssetForm` (`./form.tsx`).
+ * The 设备型号 selector row used by `AssetForm` (`./form.tsx`).
  * Extracted into its own component because the parent form is already
  * very large and the model selector is the kind of self-contained
  * field that benefits from a dedicated file — keeps the form's render
@@ -63,7 +63,7 @@ export function AssetModelFormRow({
 
   return (
     <FormRow
-      rowLabel="Asset Model"
+      rowLabel="设备型号"
       required={required}
       subHeading={
         <p>
@@ -76,7 +76,7 @@ export function AssetModelFormRow({
               className="text-gray-600 underline"
               target="_blank"
             >
-              Create asset models
+              创建设备型号
             </Button>
           ) : null}
         </p>
@@ -92,9 +92,9 @@ export function AssetModelFormRow({
           // model found by search pre-fills like one from the loader's page.
           model={{ name: "assetModel", queryKey: "name", withDefaults: "true" }}
           triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
-          placeholder="Select asset model"
-          contentLabel="Asset Models"
-          label="Asset Model"
+          placeholder="选择设备型号"
+          contentLabel="设备型号s"
+          label="设备型号"
           hideLabel
           initialDataKey="assetModels"
           countKey="totalAssetModels"

@@ -109,7 +109,7 @@ export default function TeamSettings() {
       <When truthy={!params.userId}>
         <div className="rounded border bg-white p-4 md:px-10 md:py-8">
           <h1 className="text-[18px] font-semibold">
-            {isPersonalOrg ? "Team" : `${orgName}’s team`}
+            {isPersonalOrg ? "团队" : `${orgName} 团队`}
           </h1>
           {/*
             A Personal workspace has no team to manage, so the standard line
@@ -118,8 +118,8 @@ export default function TeamSettings() {
           */}
           <p className="mb-6 text-sm text-gray-600">
             {isPersonalOrg
-              ? "Track who has custody of your assets."
-              : "Manage your existing team and give team members custody to certain assets."}
+              ? "查看谁在保管你的设备。"
+              : "管理现有团队，并为成员分配设备保管权限。"}
           </p>
           {isPersonalOrg ? (
             <TeamUpgradeBanner

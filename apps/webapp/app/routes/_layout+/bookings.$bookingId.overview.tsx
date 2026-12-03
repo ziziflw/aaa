@@ -1409,9 +1409,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         // hard refresh (SearchForm reads `search` from loader data).
         search,
         // Asset search label + tooltip listing searchable fields
-        searchFieldLabel: "Search assets & kits",
+        searchFieldLabel: "搜索设备与套件",
         searchFieldTooltip: {
-          title: "Search booking items",
+          title: "搜索预约内容",
           text: "Search the assets and kits in this booking. Separate keywords with a comma (,) to search with OR. Supported fields:\n- Name\n- Asset ID (SAM-id, assets only)\n- Category\n- Tags (assets only)\n- Location\n- QR code value\n- Barcode value",
         },
         ...notifyData,
@@ -2216,8 +2216,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           cancelledBooking.name.trim()
         );
         await createNotes({
-          content: `${actor} cancelled booking ${cancelledBookingLink}.${
-            cancellationReason ? `\n\nReason: ${cancellationReason}` : ""
+          content: `${actor} 取消了预约 ${cancelledBookingLink}。${
+            cancellationReason ? `\n\n原因：${cancellationReason}` : ""
           }`,
           type: "UPDATE",
           userId,
@@ -2232,8 +2232,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking canceled",
-          message: "Your booking has been canceled successfully",
+          title: "预约已取消",
+          message: "预约已成功取消",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

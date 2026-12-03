@@ -65,7 +65,7 @@ type PdfApiResponse =
 
 /**
  * The title printed on a booking's PDF, and its file name. A workspace without
- * PDF templates keeps the title the booking PDF has always had.
+ * PDF 模板 keeps the title the booking PDF has always had.
  *
  * @param templateName - The saved template's name, or `null` without one
  * @param bookingName - The booking's name
@@ -415,7 +415,7 @@ function columnKey(column: TemplateColumn) {
  * @param props.pdfMeta - Everything the template renders, as returned by
  *   `fetchAllPdfRelatedData`. Renders nothing until it arrives.
  * @param props.pdfTemplate - The saved template the page is laid out by, its
- *   name titling the page. `null` prints the built-in Checklist under the
+ *   name titling the page. `null` prints the built-in 清单 under the
  *   title the booking PDF has always had.
  * @returns The template, or `null` while `pdfMeta` is still loading.
  */

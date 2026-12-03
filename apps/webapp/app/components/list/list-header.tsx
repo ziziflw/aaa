@@ -65,7 +65,7 @@ export const ListHeader = ({
               )}
             >
               <div className="flex items-center gap-1">
-                Name{" "}
+                名称{" "}
                 {modeIsAdvanced && freezeColumn ? (
                   <span className=" size-4 text-gray-400">
                     <LockIcon />

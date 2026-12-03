@@ -282,7 +282,7 @@ export default function CheckoutDropdown({
             size="sm"
           >
             <span className="flex items-center gap-2">
-              Check out <ChevronRightIcon className="chev size-4 rotate-90" />
+              借出 <ChevronRightIcon className="chev size-4 rotate-90" />
             </span>
           </Button>
         </DropdownMenuTrigger>
@@ -298,7 +298,7 @@ export default function CheckoutDropdown({
           size="sm"
         >
           <span className="flex items-center gap-2">
-            Check out <ChevronRightIcon className="chev size-4" />
+            借出 <ChevronRightIcon className="chev size-4" />
           </span>
         </Button>
 

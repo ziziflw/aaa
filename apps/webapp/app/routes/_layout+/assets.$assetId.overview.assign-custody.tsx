@@ -561,10 +561,10 @@ export default function Custody() {
             <UserIcon />
           </div>
           <div className="mb-5">
-            <h4>{assignsSelfOnly ? "Take" : "Assign"} custody of asset</h4>
+            <h4>{assignsSelfOnly ? "接管" : "分配"}设备保管权</h4>
             <p>
-              This asset is currently available. You’re about to assign custody
-              to {assignsSelfOnly ? "yourself" : "one of your team members"}.
+              该设备当前可用。即将把保管权分配给
+              {assignsSelfOnly ? "你自己" : "一名团队成员"}。
             </p>
           </div>
           <div className="relative z-50 mb-8">
@@ -589,10 +589,10 @@ export default function Custody() {
                 custodyPurpose: "custody-assignment",
               }}
               fieldName="custodian"
-              contentLabel="Team members"
+              contentLabel="团队成员"
               initialDataKey="teamMembers"
               countKey="totalTeamMembers"
-              placeholder="Select a team member"
+              placeholder="选择团队成员"
               allowClear
               closeOnSelect
               showSearch={!assignsSelfOnly}
@@ -635,7 +635,7 @@ export default function Custody() {
               width="full"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="primary"
@@ -643,7 +643,7 @@ export default function Custody() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              确认
             </Button>
           </div>
         </div>

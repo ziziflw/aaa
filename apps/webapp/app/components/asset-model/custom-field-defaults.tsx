@@ -52,12 +52,12 @@ export function AssetModelCustomFieldDefaults({
   if (fields.length === 0) {
     return (
       <FormRow
-        rowLabel="Default custom field values"
-        subHeading="Your workspace has no custom fields yet."
+        rowLabel="默认自定义字段值"
+        subHeading="当前工作空间还没有自定义字段。"
         className="border-b-0 py-[10px]"
       >
         <Button to="/settings/custom-fields/new" variant="secondary">
-          Create a custom field
+          创建自定义字段
         </Button>
       </FormRow>
     );

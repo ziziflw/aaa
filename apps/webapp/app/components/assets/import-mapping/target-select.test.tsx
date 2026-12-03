@@ -31,7 +31,7 @@ function renderPicker() {
 /** The trigger button of the picker. */
 const trigger = () =>
   screen.getByRole("button", {
-    name: "Shelf field for column Legacy ID: Skip",
+    name: "列 Legacy ID 的 Shelf 字段：跳过",
   });
 
 describe("TargetSelect", () => {
@@ -41,7 +41,7 @@ describe("TargetSelect", () => {
     await user.click(trigger());
 
     await user.type(
-      screen.getByRole("textbox", { name: "Search Shelf fields" }),
+      screen.getByRole("textbox", { name: "搜索 Shelf 字段" }),
       "{ArrowDown}{Enter}"
     );
 
@@ -55,10 +55,10 @@ describe("TargetSelect", () => {
     const user = userEvent.setup();
     const { onChange } = renderPicker();
     await user.click(trigger());
-    const search = screen.getByRole("textbox", { name: "Search Shelf fields" });
+    const search = screen.getByRole("textbox", { name: "搜索 Shelf 字段" });
 
     await user.type(search, "{ArrowDown}{ArrowDown}");
-    await user.type(search, "Location{Enter}");
+    await user.type(search, "位置{Enter}");
 
     expect(onChange).toHaveBeenCalledWith({ kind: "field", name: "location" });
   });
@@ -68,13 +68,13 @@ describe("TargetSelect", () => {
     const { onChange } = renderPicker();
     await user.click(trigger());
     await user.type(
-      screen.getByRole("textbox", { name: "Search Shelf fields" }),
+      screen.getByRole("textbox", { name: "搜索 Shelf 字段" }),
       "Loc{ArrowDown}"
     );
     await user.keyboard("{Escape}");
 
     await user.click(trigger());
-    const search = screen.getByRole("textbox", { name: "Search Shelf fields" });
+    const search = screen.getByRole("textbox", { name: "搜索 Shelf 字段" });
     expect(search).toHaveValue("");
     await user.type(search, "{Enter}");
 

@@ -43,12 +43,16 @@ import { getDefaultWeeklySchedule } from "../working-hours/service.server";
 
 const label: ErrorLabel = "Organization";
 
+/** Base-typed delegate: avoids the extended client's recursive include types. */
+const organizationDb =
+  db.organization as unknown as Prisma.TransactionClient["organization"];
+
 export async function getOrganizationById<T extends Prisma.OrganizationInclude>(
   id: Organization["id"],
   extraIncludes?: T
 ) {
   try {
-    return (await db.organization.findUniqueOrThrow({
+    return (await organizationDb.findUniqueOrThrow({
       where: { id },
       include: extraIncludes,
     })) as Prisma.OrganizationGetPayload<{ include: T }>;
@@ -70,7 +74,7 @@ export const getOrganizationByUserId = async ({
   orgType: OrganizationType;
 }) => {
   try {
-    return await db.organization.findFirstOrThrow({
+    return await organizationDb.findFirstOrThrow({
       where: {
         owner: {
           is: {
@@ -117,7 +121,7 @@ export async function getOrganizationsBySsoDomain(emailDomain: string) {
     }
 
     // Query for organizations where the domain field contains the email domain
-    const organizations = await db.organization.findMany({
+    const organizations = await organizationDb.findMany({
       where: {
         ssoDetails: {
           isNot: null,
@@ -271,7 +275,7 @@ export async function createOrganization({
       ...pdfTemplatesForNewWorkspace(),
     } satisfies Prisma.OrganizationCreateInput;
 
-    const org = await db.organization.create({ data });
+    const org = await organizationDb.create({ data });
 
     if (logo) {
       await db.image.create({
@@ -635,7 +639,7 @@ export async function toggleOrganizationSso({
   enabledSso: boolean;
 }) {
   try {
-    return await db.organization.update({
+    return await organizationDb.update({
       where: { id: organizationId, type: OrganizationType.TEAM },
       data: {
         enabledSso,
@@ -660,7 +664,7 @@ export async function toggleWorkspaceDisabled({
   workspaceDisabled: boolean;
 }) {
   try {
-    return await db.organization.update({
+    return await organizationDb.update({
       where: { id: organizationId, type: OrganizationType.TEAM },
       data: {
         workspaceDisabled,
@@ -685,7 +689,7 @@ export async function toggleBarcodeEnabled({
   barcodesEnabled: boolean;
 }) {
   try {
-    return await db.organization.update({
+    return await organizationDb.update({
       where: { id: organizationId },
       data: {
         barcodesEnabled,
@@ -711,7 +715,7 @@ export async function toggleAuditEnabled({
   auditsEnabled: boolean;
 }) {
   try {
-    return await db.organization.update({
+    return await organizationDb.update({
       where: { id: organizationId },
       data: {
         auditsEnabled,
@@ -758,7 +762,7 @@ export async function setRequireSsoLogin({
   actorUserId: string;
 }) {
   try {
-    const organization = await db.organization.findUnique({
+    const organization = await organizationDb.findUnique({
       where: { id: organizationId },
       select: { ssoDetailsId: true },
     });
@@ -810,7 +814,7 @@ export async function setRequireSsoLogin({
  * - baseUserCanSeeBookings
  */
 export function getOrganizationPermissionColumns(id: string) {
-  return db.organization.findUnique({
+  return organizationDb.findUnique({
     where: { id },
     select: {
       selfServiceCanSeeCustody: true,
@@ -842,7 +846,7 @@ export function updateOrganizationPermissions({
     | "baseUserCanSeeBookings"
   >;
 }) {
-  return db.organization.update({
+  return organizationDb.update({
     where: { id },
     data: {
       ...configuration,
@@ -865,7 +869,7 @@ export function updateOrganizationManagersCanEditAssets({
   id: Organization["id"];
   managersCanEditAssets: boolean;
 }) {
-  return db.organization.update({
+  return organizationDb.update({
     where: { id },
     data: { managersCanEditAssets },
     select: { id: true, managersCanEditAssets: true },
@@ -1352,7 +1356,7 @@ ${
  */
 export async function resetPersonalWorkspaceBranding(userId: User["id"]) {
   try {
-    return await db.organization.updateMany({
+    return await organizationDb.updateMany({
       where: {
         userId,
         type: OrganizationType.PERSONAL,

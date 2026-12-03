@@ -41,6 +41,17 @@ import { tw } from "~/utils/tw";
  *
  * @param props.text - The row's plain-words description
  */
+const DESCRIPTION_LABELS: Record<string, string> = {
+  "Asset created": "设备创建",
+  "Asset updated": "设备更新",
+  "Checked out": "已借出",
+  "Checked in": "已归还",
+  "Location changed": "位置变更",
+  "Category changed": "分类变更",
+  Archived: "已归档",
+  Reinstated: "已恢复",
+};
+
 function DetailsCell({ text }: { text: string }) {
   const [expanded, setExpanded] = useState(false);
   const [clamped, setClamped] = useState(false);
@@ -64,7 +75,7 @@ function DetailsCell({ text }: { text: string }) {
           !expanded && "line-clamp-3"
         )}
       >
-        {text}
+        {DESCRIPTION_LABELS[text] ?? text}
       </span>
       {clamped || expanded ? (
         <button
@@ -91,7 +102,7 @@ function DetailsCell({ text }: { text: string }) {
 const ASSET_ACTIVITY_COLUMNS: ColumnDef<AssetActivityRow>[] = [
   {
     accessorKey: "assetName",
-    header: "Asset",
+    header: "设备",
     cell: ({ row }) => (
       <AssetCell
         name={row.original.assetName}
@@ -104,23 +115,23 @@ const ASSET_ACTIVITY_COLUMNS: ColumnDef<AssetActivityRow>[] = [
   },
   {
     accessorKey: "activityType",
-    header: "Activity",
+    header: "活动",
     cell: ({ row }) => {
       const type = row.original.activityType;
       // Plain English labels — no jargon or internal codes
       // Keyed by every activity type, so a new type cannot ship without its
       // label and color.
       const labels: Record<AssetActivityType, string> = {
-        CREATED: "Asset created",
-        UPDATED: "Asset updated",
-        CUSTODY_ASSIGNED: "Assigned to team member",
-        CUSTODY_RELEASED: "Returned from team member",
-        BOOKING_CHECKED_OUT: "Checked out",
-        BOOKING_CHECKED_IN: "Checked in",
-        LOCATION_CHANGED: "Location changed",
-        CATEGORY_CHANGED: "Category changed",
-        ARCHIVED: "Archived",
-        REINSTATED: "Reinstated",
+        CREATED: "设备创建",
+        UPDATED: "设备更新",
+        CUSTODY_ASSIGNED: "分配给成员",
+        CUSTODY_RELEASED: "成员归还",
+        BOOKING_CHECKED_OUT: "已借出",
+        BOOKING_CHECKED_IN: "已归还",
+        LOCATION_CHANGED: "位置变更",
+        CATEGORY_CHANGED: "分类变更",
+        ARCHIVED: "已归档",
+        REINSTATED: "已恢复",
       };
       // Semantic colors for activity types
       const colors: Record<AssetActivityType, string> = {
@@ -150,18 +161,18 @@ const ASSET_ACTIVITY_COLUMNS: ColumnDef<AssetActivityRow>[] = [
   },
   {
     accessorKey: "description",
-    header: "Details",
+    header: "详情",
     cell: ({ row }) => <DetailsCell text={row.original.description} />,
   },
   {
     accessorKey: "performedBy",
-    header: "Changed by",
+    header: "操作人",
     cell: ({ row }) =>
       row.original.performedBy || <span className="text-gray-400">System</span>,
   },
   {
     accessorKey: "occurredAt",
-    header: "Date & Time",
+    header: "日期与时间",
     // `includeTime` renders date + time in the user's format, matching the
     // "Date & Time" column header.
     cell: ({ row }) => <DateCell date={row.original.occurredAt} includeTime />,
@@ -218,7 +229,7 @@ export function AssetActivityContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Activities
+                活动总数
               </span>
             </div>
           </div>
@@ -226,19 +237,19 @@ export function AssetActivityContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Assignments</span>
+              <span className="text-xs text-gray-500">分配</span>
               <span className="text-lg font-medium text-gray-900">
                 {custodyChanges}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Check-ins/outs</span>
+              <span className="text-xs text-gray-500">借还次数</span>
               <span className="text-lg font-medium text-gray-900">
                 {bookingActivities}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Most Active Asset</span>
+              <span className="text-xs text-gray-500">最活跃设备</span>
               <span
                 className="max-w-[120px] truncate text-lg font-medium text-gray-900"
                 title={mostActiveAsset}
@@ -253,25 +264,25 @@ export function AssetActivityContent({
         <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 md:px-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-xs font-medium text-gray-700">
-              Activity types:
+              活动类型：
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-              Asset created
+              设备创建
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
-              Updated / Moved
+              更新 / 移动
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700">
-              Custody changed
+              保管变更
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700">
-              Checked out
+              已借出
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-              Checked in
+              已归还
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700">
-              Archived / Reinstated
+              归档 / 恢复
             </span>
           </div>
         </div>
@@ -280,9 +291,7 @@ export function AssetActivityContent({
       {/* Data table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">
-            Recent Activity
-          </h3>
+          <h3 className="text-sm font-semibold text-gray-900">最近活动</h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>

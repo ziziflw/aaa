@@ -198,7 +198,7 @@ function KitsFormInner({
           referer={referer}
         />
 
-        <FormRow rowLabel="Name" className="border-b-0 pb-[10px]" required>
+        <FormRow rowLabel="名称" className="border-b-0 pb-[10px]" required>
           <Input
             ref={nameInputRef}
             label="Name"
@@ -214,7 +214,7 @@ function KitsFormInner({
         </FormRow>
 
         <FormRow
-          rowLabel="Description"
+          rowLabel="描述"
           subHeading={
             <p>
               Briefly describe what is included and/or what is will be used for.
@@ -239,11 +239,10 @@ function KitsFormInner({
         </FormRow>
 
         <FormRow
-          rowLabel="Category"
+          rowLabel="分类"
           subHeading={
             <p>
-              Make it unique. Each kit can have 1 category. It will show on your
-              index.{" "}
+              每个套件只能属于 1 个分类，会显示在套件列表中。{" "}
               {canCreateInline.category ? (
                 <Button
                   to="/categories/new"
@@ -251,7 +250,7 @@ function KitsFormInner({
                   className="text-gray-600 underline"
                   target="_blank"
                 >
-                  Create categories
+                  创建分类
                 </Button>
               ) : null}
             </p>
@@ -294,11 +293,10 @@ function KitsFormInner({
         </FormRow>
 
         <FormRow
-          rowLabel="Location"
+          rowLabel="位置"
           subHeading={
             <p>
-              A location is a place where an item is supposed to be located.
-              This is different than the last scanned location{" "}
+              位置表示物品应存放的地点，与最近扫码位置不同。{" "}
               {canCreateInline.location ? (
                 <Button
                   to="/locations/new"
@@ -306,7 +304,7 @@ function KitsFormInner({
                   target="_blank"
                   variant="link-gray"
                 >
-                  Create locations
+                  创建位置
                 </Button>
               ) : null}
             </p>
@@ -359,7 +357,7 @@ function KitsFormInner({
           />
         </FormRow>
 
-        <FormRow rowLabel="Image" className="border-b-0 pt-[10px]">
+        <FormRow rowLabel="图片" className="border-b-0 pt-[10px]">
           <ImageFileField
             name="image"
             label="Image"
@@ -404,10 +402,10 @@ function KitsFormInner({
         <FormRow className="border-y-0 pb-0 pt-5" rowLabel="">
           <div className="ml-auto flex gap-2">
             <Button to={cancelTo} variant="secondary" disabled={disabled}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" disabled={disabled}>
-              {disabled ? "Saving..." : "Save"}
+              {disabled ? "保存中…" : "保存"}
             </Button>
           </div>
         </FormRow>

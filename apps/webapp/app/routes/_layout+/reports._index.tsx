@@ -70,8 +70,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
     // Standard header object for app Header component
     const header = {
-      title: "Reports",
-      subHeading: "Track and analyze your asset management operations",
+      title: "统计报表",
+      subHeading: "查看并分析设备与预约数据",
     };
 
     // The plan is the workspace's (its owner's tier), never the viewer's own.

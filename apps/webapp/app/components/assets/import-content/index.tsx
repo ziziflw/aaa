@@ -101,7 +101,7 @@ function ImportContentBody({
 
   return (
     <div className="w-full text-left">
-      <h3>Import assets</h3>
+      <h3>导入设备</h3>
 
       {runningStatus ? <RunningImportBox status={runningStatus} /> : null}
 
@@ -113,18 +113,17 @@ function ImportContentBody({
           className="mt-0.5 shrink-0 text-gray-500"
         />
         <p className="text-[14px] text-gray-600">
-          <b>Want to update existing assets instead?</b> If you've exported
-          assets from the Asset Index and made changes in Excel, you can
-          re-import them to bulk update.{" "}
+          <b>想更新已有设备？</b>如果已从设备列表导出并在 Excel
+          中修改，可重新导入以批量更新。{" "}
           <Button variant="link" to="/assets/import-update">
-            Go to bulk update →
+            前往批量更新 →
           </Button>
         </p>
       </div>
 
-      <h4>Create new assets from CSV</h4>
+      <h4>通过 CSV 创建设备</h4>
       <p>
-        Upload a CSV file to create new assets. Start with our{" "}
+        上传 CSV 文件以创建设备。可先使用{" "}
         <Button
           variant="link"
           to={
@@ -135,15 +134,14 @@ function ImportContentBody({
           target="_blank"
           download
         >
-          CSV template
+          CSV 模板
         </Button>{" "}
-        - each row becomes a new asset.
+        - 每一行都会创建一台新设备。
       </p>
 
       <p className="my-4 text-[14px] text-gray-600">
-        Already have a spreadsheet from another tool? Upload it as it is. Before
-        anything is imported, you will check how each of its columns maps to a
-        Shelf field.
+        已有其他工具的表格？可直接上传。导入前会先确认每一列映射到哪个 Shelf
+        字段。
       </p>
 
       <div className="my-5 flex flex-col gap-4">
@@ -155,28 +153,24 @@ function ImportContentBody({
             className="mt-0.5 shrink-0 text-gray-500"
           />
           <div>
-            <h5 className="font-semibold">Base rules</h5>
+            <h5 className="font-semibold">基本规则</h5>
             <ul className="list-inside list-disc text-[14px] text-gray-600">
               <li>
-                Use <b>, (comma)</b> or <b>; (semicolon)</b> as delimiter
+                使用 <b>逗号 (,)</b> 或 <b>分号 (;)</b> 作为分隔符
               </li>
               <li>
-                Columns like <b>kit, category, location & custodian</b>{" "}
-                represent the name of the related entry - if it doesn't exist,
-                we'll create it
+                如 <b>套件、分类、位置、保管人</b>{" "}
+                等列填写关联项名称；不存在时会自动创建
               </li>
               <li>
-                <b>Tags</b> can be comma-separated - missing tags will be
-                created automatically
+                <b>标签</b>可用逗号分隔；不存在的标签会自动创建
               </li>
               <li>
-                Each row creates a <b>new</b> asset - existing assets will not
-                be merged or overwritten
+                每一行都会创建<b>新</b>设备，已有设备不会被合并或覆盖
               </li>
               <li>
-                To onboard stock-room consumables (boxes, batteries, fasteners),
-                or to link items to a reusable asset model, see{" "}
-                <b>"Quantity-tracked assets"</b> below
+                如需导入库存耗材（箱子、电池、紧固件）或将物品关联到可复用设备型号，请查看下方
+                <b>“按数量跟踪的设备”</b>
               </li>
             </ul>
           </div>
@@ -190,28 +184,27 @@ function ImportContentBody({
             className="mt-0.5 shrink-0 text-gray-500"
           />
           <div>
-            <h5 className="font-semibold">Custom fields</h5>
+            <h5 className="font-semibold">自定义字段</h5>
             <p className="text-[14px] text-gray-600">
-              Prefix your column heading with <b>"cf: "</b> and add the type
-              after a comma. Supported types:
+              列标题以 <b>"cf: "</b> 开头，并在逗号后填写类型。支持：
             </p>
             <ul className="list-inside list-disc pl-2 text-[14px] text-gray-600">
               <li>
-                <b>text</b> (default), <b>boolean</b>, <b>option</b>,{" "}
+                <b>text</b>（默认）、<b>boolean</b>、<b>option</b>、
                 <b>multiline text</b>
               </li>
               <li>
-                <b>date</b> - must be YYYY-MM-DD
+                <b>date</b> - 格式必须为 YYYY-MM-DD
               </li>
               <li>
-                <b>amount</b> - currency values, no symbols (e.g., 1234.56)
+                <b>amount</b> - 货币数值，不带符号（如 1234.56）
               </li>
               <li>
-                <b>number</b> - numeric values including negatives
+                <b>number</b> - 数值，可为负数
               </li>
             </ul>
             <p className="mt-1 text-[14px] text-gray-600">
-              Example header: <b>"cf:purchase date, type:date"</b>
+              示例表头：<b>"cf:purchase date, type:date"</b>
             </p>
           </div>
         </div>
@@ -224,32 +217,28 @@ function ImportContentBody({
             className="mt-0.5 shrink-0 text-gray-500"
           />
           <div>
-            <h5 className="font-semibold">QR codes</h5>
+            <h5 className="font-semibold">二维码</h5>
             <p className="text-[14px] text-gray-600">
-              You can link a Shelf QR code to each asset. This is useful if you
-              already have QR codes printed and want to connect them to the
-              assets you're importing. Limitations:
+              可为每台设备关联 Shelf
+              二维码。适用于已有印刷二维码并希望绑定到导入设备的情况。限制：
             </p>
             <ul className="list-inside list-disc pl-2 text-[14px] text-gray-600">
               <li>
-                <b>Existing code</b> - the QR code must already exist in Shelf
+                <b>二维码已存在</b> - 必须已在 Shelf 中
               </li>
               <li>
-                <b>No duplicates</b> - each qrId must be unique per asset
+                <b>不可重复</b> - 每台设备的 qrId 必须唯一
               </li>
               <li>
-                <b>No linked codes</b> - the qrId must not already be linked to
-                another asset or kit
+                <b>不可已关联</b> - qrId 不能已关联其他设备或套件
               </li>
               <li>
-                <b>QR ownership</b> - the code must be unclaimed or belong to
-                your organization
+                <b>二维码归属</b> - 必须未认领或属于当前工作空间
               </li>
             </ul>
             <p className="mt-1 text-[14px] text-gray-600">
-              If no <b>"qrId"</b> is provided, a new QR code will be generated.
-              Need unclaimed or unlinked codes? Contact support and we can
-              provide them.
+              未提供 <b>"qrId"</b>{" "}
+              时会自动生成新二维码。需要未认领或未关联的二维码？联系支持获取。
             </p>
           </div>
         </div>
@@ -263,9 +252,9 @@ function ImportContentBody({
               className="mt-0.5 shrink-0 text-gray-500"
             />
             <div>
-              <h5 className="font-semibold">Barcodes</h5>
+              <h5 className="font-semibold">条码</h5>
               <p className="text-[14px] text-gray-600">
-                Import assets with barcodes using these columns:
+                使用以下列导入带条码的设备：
               </p>
               <ul className="list-inside list-disc pl-2 text-[14px] text-gray-600">
                 <li>
@@ -307,11 +296,9 @@ function ImportContentBody({
             className="mt-0.5 shrink-0 text-gray-500"
           />
           <div>
-            <h5 className="font-semibold">Quantity-tracked assets</h5>
+            <h5 className="font-semibold">按数量跟踪的设备</h5>
             <p className="text-[14px] text-gray-600">
-              Six optional columns let you onboard stock-room consumables
-              (boxes, batteries, fasteners) and link individually-tracked assets
-              to a reusable asset model:
+              六个可选列可用于导入库存耗材（箱子、电池、紧固件），并将单件跟踪的设备关联到可复用设备型号：
             </p>
             <ul className="list-inside list-disc pl-2 text-[14px] text-gray-600">
               <li>
@@ -369,15 +356,11 @@ function ImportContentBody({
             className="mt-0.5 shrink-0 text-gray-500"
           />
           <div>
-            <h5 className="font-semibold">Good to know</h5>
+            <h5 className="font-semibold">注意事项</h5>
             <ul className="list-inside list-disc text-[14px] text-gray-600">
+              <li>第一行作为列标题，不会被导入</li>
               <li>
-                The first row is used as column headers - it won't be imported
-              </li>
-              <li>
-                Your file is checked before anything is imported. If any row is
-                invalid, nothing is created and you'll get a list of every
-                problem to fix
+                导入前会校验文件；如有无效行，则不会创建任何数据，并列出所有待修复问题
               </li>
             </ul>
           </div>
@@ -385,13 +368,13 @@ function ImportContentBody({
       </div>
 
       <p className="text-[14px] text-gray-500">
-        Need help preparing your file? Try our{" "}
+        需要帮助准备文件？可使用{" "}
         <Button
           variant="link"
           to="https://www.shelf.nu/csv-helper"
           target="_blank"
         >
-          CSV Helper Tool
+          CSV 辅助工具
         </Button>
         .
       </p>

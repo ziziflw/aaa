@@ -19,6 +19,7 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
+import { QR_FEATURES_ENABLED } from "~/config/features";
 import type { PineappleRole } from "./role";
 import { isAdminLike, isManagerLike } from "./role";
 
@@ -138,6 +139,7 @@ export function filterNavForRole(
       ...group,
       items: group.items.filter((item) => {
         if (item.requiresTeam && isPersonalWorkspace) return false;
+        if (item.href === "/scanner" && !QR_FEATURES_ENABLED) return false;
         if (!item.roles?.length) return true;
         return item.roles.includes(role);
       }),
@@ -169,7 +171,10 @@ export function pageTitleForPath(pathname: string) {
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
   if (pathname.startsWith("/assets/")) return "设备详情";
   if (pathname.startsWith("/bookings/")) return "预约详情";
-  return "菠萝";
+  if (pathname.startsWith("/account-details")) return "账户设置";
+  if (pathname.startsWith("/settings")) return "工作空间设置";
+  if (pathname.startsWith("/reports")) return "统计报表";
+  return "页面";
 }
 
 /** 供外壳使用的图标/权限辅助，避免页面重复判断。 */

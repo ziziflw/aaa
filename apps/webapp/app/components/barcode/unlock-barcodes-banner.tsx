@@ -136,7 +136,7 @@ export function UnlockBarcodesModal({
   triggerVariant = "secondary",
   triggerSize,
   triggerIcon,
-  triggerLabel = "Learn more",
+  triggerLabel = "了解更多",
 }: {
   triggerClassName?: string;
   triggerVariant?: CommonButtonProps["variant"];
@@ -164,7 +164,7 @@ export function UnlockBarcodesModal({
   );
 }
 
-/** Inline banner with "Learn more" that opens the unlock modal */
+/** Inline banner with "了解更多" that opens the unlock modal */
 export function UnlockBarcodesBanner() {
   const { ownsWorkspace: isOwner } = useRoleAccess();
 
@@ -197,7 +197,7 @@ function OwnerBarcodesBanner() {
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button type="button" variant="secondary" className="mt-3">
-            Learn more
+            了解更多
           </Button>
         </AlertDialogTrigger>
         <UnlockBarcodesModalContent {...state} />

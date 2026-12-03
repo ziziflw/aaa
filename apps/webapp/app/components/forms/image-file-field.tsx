@@ -32,13 +32,12 @@ import { useSetAtom } from "jotai";
 import { defaultValidateFileAtom } from "~/atoms/file";
 import { ACCEPT_SUPPORTED_IMAGES } from "~/utils/constants";
 import { tw } from "~/utils/tw";
-import Input from "./input";
 
 /** Hint for the default 4 MB limit of {@link defaultValidateFileAtom}. */
-export const IMAGE_HINT_4MB = "Accepts PNG, JPG, JPEG, or WebP (max.4 MB)";
+export const IMAGE_HINT_4MB = "支持 PNG、JPG、JPEG、WebP（最大 4MB）";
 
 /** Hint for the 8 MB limit of the asset, kit and asset-model validators. */
-export const IMAGE_HINT_8MB = "Accepts PNG, JPG, JPEG, or WebP (max.8 MB)";
+export const IMAGE_HINT_8MB = "支持 PNG、JPG、JPEG、WebP（最大 8MB）";
 
 /** Size and shape of the picture, saved or previewed, unless overridden. */
 export const IMAGE_FIELD_PICTURE_CLASSES =
@@ -108,6 +107,7 @@ export function ImageFileField({
 }: ImageFileFieldProps) {
   const validateFile = useSetAtom(validateFileAtom);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
   const hintId = useId();
 
   // Each object URL pins its file in memory until revoked: release the old
@@ -130,6 +130,7 @@ export function ImageFileField({
     // sanitised name.
     const file = event.target.files?.[0] ?? null;
     setPreviewUrl(file ? URL.createObjectURL(file) : null);
+    setFileName(file?.name ?? null);
     onFileChange?.(file);
   }
 
@@ -149,19 +150,32 @@ export function ImageFileField({
         <div id={hintId} className="order-last mt-2 lg:order-none lg:mt-0">
           {hint}
         </div>
-        <Input
-          accept={ACCEPT_SUPPORTED_IMAGES}
-          name={name}
-          type="file"
-          onChange={handleChange}
-          label={label}
-          hideLabel
-          aria-describedby={hintId}
-          error={error}
-          disabled={disabled}
-          className="mt-2"
-          inputClassName="border-0 shadow-none p-0 rounded-none"
-        />
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <label
+            htmlFor={`${name}-image-upload`}
+            className={tw(
+              "inline-flex cursor-pointer items-center rounded border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50",
+              disabled && "pointer-events-none opacity-50"
+            )}
+          >
+            选择文件
+          </label>
+          <input
+            id={`${name}-image-upload`}
+            accept={ACCEPT_SUPPORTED_IMAGES}
+            name={name}
+            type="file"
+            onChange={handleChange}
+            aria-label={label}
+            aria-describedby={hintId}
+            disabled={disabled}
+            className="sr-only"
+          />
+          <span className="text-sm text-gray-500">
+            {fileName ?? "未选择文件"}
+          </span>
+        </div>
+        {error ? <p className="mt-1 text-sm text-red-600">{error}</p> : null}
         {belowInput ? <div className="order-last">{belowInput}</div> : null}
       </div>
     </div>

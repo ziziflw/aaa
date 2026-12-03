@@ -214,7 +214,7 @@ export function BookingAssetsColumn() {
   return (
     <div className="flex-1">
       <div className="w-full">
-        <TextualDivider text="Assets & Kits" className="mb-8 lg:hidden" />
+        <TextualDivider text="设备与套件" className="mb-8 lg:hidden" />
         <div className="mb-3 flex gap-4 lg:hidden"></div>
 
         <div className="flex flex-col">
@@ -237,7 +237,7 @@ export function BookingAssetsColumn() {
             canAssign={canAssignModelUnits(booking.status)}
             shortfalls={modelShortfalls}
             className="-mx-4 mb-2 md:mx-0"
-            /* Gives the outstanding work the same weight as "Scan to add" on
+            /* Gives the outstanding work the same weight as "扫码添加" on
                the assets list below. Without it, assigning units meant either
                a per-row kebab or starting a check-out, so the section stated a
                problem and offered no visible way to act on it. Points at the
@@ -254,7 +254,7 @@ export function BookingAssetsColumn() {
                   disabled={manageAssetsButtonDisabled}
                   className="whitespace-nowrap"
                 >
-                  Scan to assign
+                  扫码分配
                 </Button>
               ) : null
             }
@@ -263,7 +263,7 @@ export function BookingAssetsColumn() {
                 request={request}
                 bookingId={booking.id}
                 bookingStatus={booking.status}
-                // The SAME filtered picker URL the "Add assets" button on this
+                // The SAME filtered picker URL the "添加设备" button on this
                 // page uses. A bare `manage-assets` link drops
                 // `hideUnavailable`, so the picker stops excluding assets in
                 // custody, kit members, and assets already committed to an
@@ -308,7 +308,7 @@ export function BookingAssetsColumn() {
                       : "Start by defining a booking period",
                   text: "Assets added to your booking will show up here. Scan tags or search for assets to add to your booking.",
                   newButtonRoute: manageAssetsUrl,
-                  newButtonContent: "Add assets",
+                  newButtonContent: "添加设备",
                   buttonProps: {
                     disabled: manageAssetsButtonDisabled,
                   },
@@ -328,12 +328,12 @@ export function BookingAssetsColumn() {
                     >
                       <BulkListHeader itemsGetter={itemsGetter} />
                     </When>
-                    <Th>Name</Th>
-                    <Th>Qty</Th>
+                    <Th>名称</Th>
+                    <Th>数量</Th>
                     <Th> </Th>
-                    <Th>Category</Th>
-                    <Th>Tags</Th>
-                    <Th>Location</Th>
+                    <Th>分类</Th>
+                    <Th>标签</Th>
+                    <Th>位置</Th>
                     {shouldShowCheckoutColumns && (
                       <>
                         <Th className="whitespace-nowrap">
@@ -489,7 +489,7 @@ function BookingAssetsHeader({
     return (
       <div className="flex justify-between">
         <ListTitle
-          title={"Assets & Kits"}
+          title={"设备与套件"}
           titleClassName="text-transform normal-case"
           hasBulkActions
           itemsGetter={itemsGetter}
@@ -506,14 +506,14 @@ function BookingAssetsHeader({
               to="scan-assets"
               disabled={manageAssetsButtonDisabled}
             >
-              Scan to add
+              扫码添加
             </Button>
             <Button
               to={manageAssetsUrl}
               className="whitespace-nowrap"
               disabled={manageAssetsButtonDisabled}
             >
-              Add assets
+              添加设备
             </Button>
           </div>
         </When>
@@ -527,7 +527,7 @@ function BookingAssetsHeader({
       {/* First row: ListTitle and ListBulkActionsDropdown */}
       <div className="flex items-start justify-between">
         <ListTitle
-          title="Assets & Kits"
+          title="设备与套件"
           hasBulkActions
           itemsGetter={itemsGetter}
           disableSelectAllItems
@@ -555,7 +555,7 @@ function BookingAssetsHeader({
             className="flex-1 whitespace-nowrap"
             disabled={manageAssetsButtonDisabled}
           >
-            Add assets
+            添加设备
           </Button>
         </div>
       </When>

@@ -17,6 +17,9 @@ import iconv from "iconv-lite";
 import type { BookingsList } from "~/components/booking/bookings-list-fields";
 import type { SortingDirection } from "~/components/list/filters/sort-by";
 import { db } from "~/database/db.server";
+
+/** Base-typed delegate: avoids the extended client's recursive include types. */
+const bookingDb = db.booking as unknown as Prisma.TransactionClient["booking"];
 import { stripHiddenAuditColumns } from "~/modules/asset/last-audit-date-access";
 import type { LastAuditDateAccess } from "~/modules/asset/last-audit-date-access";
 import { lastAuditDateAccessFor } from "~/modules/asset/last-audit-date-access.server";
@@ -1089,7 +1092,7 @@ export async function exportBookingsFromIndexToCsv({
       });
       bookings = bookingsData.bookings;
     } else {
-      bookings = await db.booking.findMany({
+      bookings = await bookingDb.findMany({
         where: {
           id: { in: bookingsIds },
           organizationId,

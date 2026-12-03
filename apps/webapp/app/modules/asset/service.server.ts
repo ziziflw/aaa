@@ -298,6 +298,9 @@ import { getUserByID } from "../user/service.server";
 
 const label: ErrorLabel = "Assets";
 
+/** Base-typed delegate: avoids the extended client's recursive include types. */
+const assetDb = db.asset as unknown as Prisma.TransactionClient["asset"];
+
 const ASSET_BEFORE_UPDATE_SELECT = Prisma.validator<Prisma.AssetSelect>()({
   title: true,
   description: true,
@@ -345,7 +348,7 @@ async function fetchAssetBeforeUpdate({
     return null;
   }
 
-  return db.asset.findUnique({
+  return assetDb.findUnique({
     // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: by-id before-state snapshot for updateAsset, which refuses archived assets via assertAssetsAreNotArchived
     where: { id, organizationId },
     select: ASSET_BEFORE_UPDATE_SELECT,
@@ -606,7 +609,7 @@ export async function getAsset<T extends Prisma.AssetInclude | undefined>({
       (org) => org.organizationId
     );
 
-    const asset = await db.asset.findFirstOrThrow({
+    const asset = await assetDb.findFirstOrThrow({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: serves the asset detail page and its sub-pages, which archived assets keep
       where: {
         OR: [
@@ -716,7 +719,7 @@ export async function getAssets(
      */
     const fetchAssetsForWhere = (assetWhere: Prisma.AssetWhereInput) =>
       Promise.all([
-        db.asset.findMany({
+        assetDb.findMany({
           skip,
           take,
           where: assetWhere,
@@ -738,7 +741,7 @@ export async function getAssets(
             ...(orderBy !== "id" ? [{ id: "asc" as const }] : []),
           ],
         }),
-        db.asset.count({ where: assetWhere }),
+        assetDb.count({ where: assetWhere }),
       ]);
 
     const [assets, totalAssets] = await fetchAssetsForWhere(where);
@@ -2012,7 +2015,7 @@ export async function updateAsset({
       quantity: number | null;
     } | null = null;
     if (shouldUpdatePlacement) {
-      const assetWithKit = await db.asset.findUnique({
+      const assetWithKit = await assetDb.findUnique({
         // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: by-id read after assertAssetsAreNotArchived already refused archived assets
         where: { id, organizationId },
         select: {
@@ -2186,7 +2189,7 @@ export async function updateAsset({
       // with a labelled 400 rather than letting it silently link.
       // Reads `type` directly off the asset row — sub-millisecond
       // org-scoped index lookup, only on the link branch.
-      const currentAsset = await db.asset.findUnique({
+      const currentAsset = await assetDb.findUnique({
         // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: by-id type check after assertAssetsAreNotArchived already refused archived assets
         where: { id, organizationId },
         select: { type: true },
@@ -2888,7 +2891,7 @@ export async function updateAsset({
         // the post-update state — callers that destructure
         // `preferredBarcodeId` (e.g., to drive an immediate cache
         // invalidation) would otherwise see the stale value from the
-        // earlier `db.asset.update` snapshot.
+        // earlier `assetDb.update` snapshot.
         asset.preferredBarcodeId = targetPreferred;
       }
     }
@@ -3440,7 +3443,7 @@ export async function assertAssetDeleteConfirmed({
   await assertDeleteConfirmedFor({
     confirmation,
     findName: () =>
-      db.asset
+      assetDb
         .findFirst({
           // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: an archived asset can be deleted too, and needs the same typed confirm
           where: { id, organizationId },
@@ -3477,7 +3480,7 @@ async function archivedMidWriteError(
   }
 
   // A read of the archive state itself, so it must reach archived rows.
-  const current = await db.asset.findFirst({
+  const current = await assetDb.findFirst({
     // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: reads the archive state itself, so it must reach archived rows
     where: { id: asset.id, organizationId: asset.organizationId },
     select: { archivedAt: true },
@@ -3826,7 +3829,7 @@ export async function archiveAsset({
   confirmModelShortfall?: boolean;
 }) {
   try {
-    const asset = await db.asset.findFirst({
+    const asset = await assetDb.findFirst({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: archive service reads archivedAt to answer 409 already archived
       where: { id, organizationId },
       select: {
@@ -4037,7 +4040,7 @@ export async function unarchiveAsset({
   actorUserId?: string;
 }) {
   try {
-    const asset = await db.asset.findFirst({
+    const asset = await assetDb.findFirst({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: reinstate service must find archived assets and 409 on active ones
       where: { id, organizationId },
       select: {
@@ -4224,7 +4227,7 @@ export async function bulkArchiveAssets({
 
     // Fetch the eligible subset first so we can emit one event per asset
     // actually archived and report how many were skipped.
-    const eligible = await db.asset.findMany({
+    const eligible = await assetDb.findMany({
       where: {
         id: { in: resolvedIds },
         organizationId,
@@ -4423,7 +4426,7 @@ export async function bulkUnarchiveAssets({
       bookableScope,
     });
 
-    const eligible = await db.asset.findMany({
+    const eligible = await assetDb.findMany({
       where: {
         id: { in: resolvedIds },
         organizationId,
@@ -4584,7 +4587,7 @@ export async function replaceAssetPlacements({
       actorUserId: userId,
     });
 
-    const asset = await db.asset.findUniqueOrThrow({
+    const asset = await assetDb.findUniqueOrThrow({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: by-id read after assertAssetsAreNotArchived already refused archived assets
       where: { id: assetId, organizationId },
       select: {
@@ -5599,7 +5602,7 @@ export async function duplicateAsset({
           );
 
           if (typeof imagePath === "string") {
-            await db.asset.update({
+            await assetDb.update({
               // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: duplicatedAsset was just created by createAsset({ organizationId }) above; this only writes back its own mainImage
               where: { id: duplicatedAsset.id },
               data: {
@@ -6957,7 +6960,7 @@ export async function refreshExpiredAssetImages(
    * would previously `await` inline (the re-signed URLs AND the retry-storm
    * backoff bumps) is buffered here and flushed OFF the awaited path in a
    * single background batch after the response value is built — the concurrent
-   * `db.asset.update` burst on this read path was part of what exhausted the
+   * `assetDb.update` burst on this read path was part of what exhausted the
    * Prisma pool (P2024). The response already carries the fresh URLs, so a
    * failed background write is harmless: the next load simply re-signs
    * (idempotent). Each entry is an `updateMany` guarded on the original
@@ -7178,7 +7181,7 @@ export async function refreshExpiredAssetImages(
         // nothing safe to persist. Both are expected no-ops, and updateMany
         // returns count 0 rather than throwing P2025, so those cases need no
         // per-write error handling.
-        withBackgroundWriteSlot(() => db.asset.updateMany(args)).catch(
+        withBackgroundWriteSlot(() => assetDb.updateMany(args)).catch(
           (error: unknown) => {
             // why: URL already served; log as a warning so a persist failure
             // never becomes an unhandled rejection or a Sentry error.
@@ -7276,7 +7279,7 @@ export async function bulkDeleteAssets({
      * post-delete (useful for activity feeds where the asset row no longer
      * exists to JOIN against).
      */
-    const assets = await db.asset.findMany({
+    const assets = await assetDb.findMany({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: permanent delete is allowed on archived assets, and their images must be cleaned up
       where: {
         id: { in: resolvedIds },
@@ -7458,7 +7461,7 @@ export async function bulkCheckOutAssets({
      * In order to make notes for the assets we have to make this query to get info about assets
      */
     const [allAssets, user, custodianTeamMember] = await Promise.all([
-      db.asset.findMany({
+      assetDb.findMany({
         where: {
           id: { in: resolvedIds },
           organizationId,
@@ -7794,7 +7797,7 @@ export async function bulkCheckInAssets({
      * In order to make notes for the assets we have to make this query to get info about assets
      */
     const [allAssets, user] = await Promise.all([
-      db.asset.findMany({
+      assetDb.findMany({
         // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: unchanged behaviour; archived assets never hold custody, so they hit the existing without-custody error rather than being silently dropped
         where: {
           id: { in: resolvedIds },
@@ -8055,7 +8058,7 @@ export async function bulkUpdateAssetLocation({
 
     /** We have to create notes for all the assets so we have make this query */
     const [assets, user] = await Promise.all([
-      db.asset.findMany({
+      assetDb.findMany({
         where: {
           id: { in: resolvedIds },
           organizationId,
@@ -8369,7 +8372,7 @@ export async function bulkUpdateAssetMinQuantity({
 
     // Org-scoped read, so every id below is already proven to belong here.
     // Quantity assets only, see the note on skipping INDIVIDUAL above.
-    const assetsBeforeUpdate = await db.asset.findMany({
+    const assetsBeforeUpdate = await assetDb.findMany({
       where: {
         id: { in: resolvedIds },
         organizationId,
@@ -8506,7 +8509,7 @@ export async function bulkUpdateAssetCategory({
     // Fetch before-state so we can emit per-asset events and notes only for
     // assets whose category actually changes.
     const newCategoryId = categoryId || null;
-    const assetsBeforeUpdate = await db.asset.findMany({
+    const assetsBeforeUpdate = await assetDb.findMany({
       where: {
         id: { in: resolvedIds },
         organizationId,
@@ -8770,7 +8773,7 @@ export async function bulkUpdateAssetModel({
      * list verbatim when it is not a select-all, so nothing upstream has
      * checked them against this organization yet.
      */
-    const assetsBeforeUpdate = await db.asset.findMany({
+    const assetsBeforeUpdate = await assetDb.findMany({
       where: { id: { in: resolvedIds }, organizationId, archivedAt: null },
       select: {
         id: true,
@@ -9112,7 +9115,7 @@ export async function bulkAssignAssetTags({
 
     const loadUserForNotes = createLoadUserForNotes(userId);
 
-    const previousTagsByAssetId = await db.asset
+    const previousTagsByAssetId = await assetDb
       .findMany({
         where: {
           id: { in: resolvedIds },
@@ -9426,7 +9429,7 @@ export async function relinkAssetQrCode({
         displayName: true,
       } satisfies Prisma.UserSelect,
     }),
-    db.asset.findFirst({
+    assetDb.findFirst({
       // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: by-id read after assertAssetsAreNotArchived already refused archived assets
       where: { id: assetId, organizationId },
       select: { qrCodes: { select: { id: true } } },
@@ -9641,8 +9644,8 @@ export async function getUserAssetsTabLoaderData({
     });
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "台设备",
+      plural: "台设备",
     };
 
     const userPrefsCookie = await userPrefs.serialize(cookie);
@@ -9850,7 +9853,7 @@ export async function getActiveCustomFieldsForAsset({
   id: string;
   organizationId: string;
 }) {
-  const asset = await db.asset.findUnique({
+  const asset = await assetDb.findUnique({
     // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: org-ownership lookup for the asset overview, which archived assets keep
     where: { id, organizationId },
     select: { categoryId: true },

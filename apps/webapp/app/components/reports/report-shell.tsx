@@ -117,10 +117,10 @@ export function ReportShell({
               "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
             )}
-            title={!exportable ? "No data to export" : undefined}
+            title={!exportable ? "没有可导出的数据" : undefined}
           >
             <Download className="size-4" />
-            <span>{exporting ? "Exporting..." : "Export CSV"}</span>
+            <span>{exporting ? "导出中…" : "导出 CSV"}</span>
           </button>
         </div>
 
@@ -207,8 +207,8 @@ export function ReportFooter({
       ) : (
         <span>
           {totalRows === 0
-            ? "No results for selected timeframe"
-            : `Showing ${start}–${end} of ${totalRows.toLocaleString()} results`}
+            ? "所选时间范围内没有结果"
+            : `显示第 ${start}–${end} 条，共 ${totalRows.toLocaleString()} 条`}
         </span>
       )}
 
@@ -216,7 +216,7 @@ export function ReportFooter({
         {showPagination && (
           <ReportPaginationInline page={page} totalPages={totalPages} />
         )}
-        <span>Computed in {computedMs}ms</span>
+        <span>计算耗时 {computedMs}ms</span>
       </div>
     </div>
   );

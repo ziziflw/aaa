@@ -98,7 +98,7 @@ export default function BookingFilters({
         <DynamicDropdown
           trigger={
             <div className="my-2 flex cursor-pointer items-center gap-2 md:my-0">
-              Custodian <ChevronRight className="hidden rotate-90 md:inline" />
+              保管人 <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{
@@ -111,8 +111,8 @@ export default function BookingFilters({
             custodyPurpose: "custody-filter",
           }}
           renderItem={(item) => resolveTeamMemberName(item, true)}
-          label="Filter by custodian"
-          placeholder="Search team members"
+          label="按保管人筛选"
+          placeholder="搜索团队成员"
           initialDataKey="teamMembers"
           countKey="totalTeamMembers"
         />
@@ -121,7 +121,7 @@ export default function BookingFilters({
       <DynamicDropdown
         trigger={
           <div className="flex cursor-pointer items-center gap-2">
-            Tags <ChevronRight className="hidden rotate-90 md:inline" />
+            标签 <ChevronRight className="hidden rotate-90 md:inline" />
           </div>
         }
         model={{ name: "tag", queryKey: "name" }}

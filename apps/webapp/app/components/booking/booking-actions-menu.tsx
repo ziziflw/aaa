@@ -159,8 +159,7 @@ const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
           className="flex"
         >
           <span className="flex items-center gap-2">
-            Actions{" "}
-            <ChevronRight className="chev rotate-90" aria-hidden="true" />
+            操作 <ChevronRight className="chev rotate-90" aria-hidden="true" />
           </span>
         </Button>
       </button>

@@ -80,10 +80,10 @@ export function AssetDistributionContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Assets
+                设备总数
               </span>
               <span className="text-xs text-gray-500">
-                Across {totalCategories} categories, {totalLocations} locations
+                覆盖 {totalCategories} 个分类、{totalLocations} 个位置
               </span>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function AssetDistributionContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Value</span>
+              <span className="text-xs text-gray-500">总价值</span>
               <span className="text-lg font-medium text-gray-900">
                 {totalValue > 0
                   ? formatCurrency({
@@ -110,32 +110,32 @@ export function AssetDistributionContent({
       {distributionBreakdown && (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           <DistributionDonut
-            title="By Category"
+            title="按分类"
             data={distributionBreakdown.byCategory}
-            emptyMessage="No categories defined"
+            emptyMessage="尚未定义分类"
             maxLegendItems={5}
             onItemClick={handleCategoryClick}
           />
           <DistributionDonut
-            title="By Location"
+            title="按位置"
             data={distributionBreakdown.byLocation}
-            emptyMessage="No locations defined"
+            emptyMessage="尚未定义位置"
             maxLegendItems={5}
             onItemClick={handleLocationClick}
           />
           <DistributionDonut
-            title="By Status"
+            title="按状态"
             data={distributionBreakdown.byStatus}
-            emptyMessage="No status data"
+            emptyMessage="暂无状态数据"
             maxLegendItems={5}
             onItemClick={handleStatusClick}
           />
           {/* Models have no simple-mode `/assets` filter to drill into, so
               this donut is read-only where the others navigate. */}
           <DistributionDonut
-            title="By Asset Model"
+            title="按设备型号"
             data={distributionBreakdown.byAssetModel}
-            emptyMessage="No asset models defined"
+            emptyMessage="尚未定义设备型号"
             maxLegendItems={5}
           />
         </div>

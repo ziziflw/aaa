@@ -85,7 +85,7 @@ export default function ImportUsersDialog({
         // No width/margin classes here on purpose: the actions row that
         // renders this owns the layout (see settings.team.users).
         <Button type="button" variant="secondary" onClick={openDialog}>
-          <span className="whitespace-nowrap">Import Users</span>
+          <span className="whitespace-nowrap">导入用户</span>
         </Button>
       )}
 

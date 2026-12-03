@@ -214,7 +214,7 @@ const ConditionalActionsDropdown = () => {
             className="asset-actions hidden md:flex"
           >
             <span className="flex items-center gap-2">
-              Actions <ChevronRight className="chev" />
+              操作 <ChevronRight className="chev" />
             </span>
           </Button>
         </PopoverTrigger>
@@ -228,7 +228,7 @@ const ConditionalActionsDropdown = () => {
           onClick={() => setOpen(true)}
         >
           <span className="flex items-center gap-2">
-            Actions <ChevronRight className="chev" />
+            操作 <ChevronRight className="chev" />
           </span>
         </Button>
 

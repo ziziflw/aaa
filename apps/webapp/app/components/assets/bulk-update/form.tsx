@@ -235,11 +235,11 @@ export function UpdateImportForm({
         >
           <div className="text-center">
             <p className="mb-2 text-sm text-gray-600">
-              <span className="font-medium text-gray-900">Click to upload</span>{" "}
-              or paste CSV content here
+              <span className="font-medium text-gray-900">点击上传</span>{" "}
+              或在此粘贴 CSV 内容
             </p>
             <p className="text-xs text-gray-500">
-              CSV file exported from Asset Index (.csv)
+              从设备列表导出的 CSV 文件（.csv）
             </p>
           </div>
 
@@ -247,7 +247,7 @@ export function UpdateImportForm({
             <Input
               type="file"
               name="file"
-              label="CSV file"
+              label="CSV 文件"
               hideLabel
               required
               onChange={handleFileSelect}
@@ -274,7 +274,7 @@ export function UpdateImportForm({
         <When truthy={!!previewFetcher.data?.error}>
           <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-4">
             <h5 className="text-red-500">
-              {previewFetcher.data?.error?.title || "Import Error"}
+              {previewFetcher.data?.error?.title || "导入错误"}
             </h5>
             <p className="text-red-500">
               {previewFetcher.data?.error?.message}
@@ -296,7 +296,7 @@ export function UpdateImportForm({
 
         {stage === "upload" && (
           <Button type="submit" disabled={!canAnalyze} className="my-4">
-            {isPreviewLoading ? "Analyzing..." : "Analyze file"}
+            {isPreviewLoading ? "正在分析…" : "分析文件"}
           </Button>
         )}
       </previewFetcher.Form>

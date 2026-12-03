@@ -507,17 +507,17 @@ export function formatBookingDuration(from: Date, to: Date): string {
   let durationStr = "";
 
   if (days > 0) {
-    durationStr += `${days} day${days !== 1 ? "s" : ""}`;
+    durationStr += `${days} 天`;
   }
 
   if (hours > 0) {
     durationStr += durationStr ? " · " : "";
-    durationStr += `${hours} hour${hours !== 1 ? "s" : ""}`;
+    durationStr += `${hours} 小时`;
   }
 
   if (minutes > 0 || (days === 0 && hours === 0)) {
     durationStr += durationStr ? " · " : "";
-    durationStr += `${minutes} minute${minutes !== 1 ? "s" : ""}`;
+    durationStr += `${minutes} 分钟`;
   }
 
   return durationStr;

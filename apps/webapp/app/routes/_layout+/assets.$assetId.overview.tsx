@@ -46,6 +46,7 @@ import {
   TooltipTrigger,
 } from "~/components/shared/tooltip";
 import When from "~/components/when/when";
+import { QR_FEATURES_ENABLED } from "~/config/features";
 import { db } from "~/database/db.server";
 import { useAssetCustodySources } from "~/hooks/use-asset-custody-sources";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
@@ -1042,17 +1043,17 @@ export default function AssetOverview() {
               {asset?.sequentialId ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Asset ID
+                    设备编号
                   </span>
                   <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                     {asset.sequentialId}
                   </div>
                 </li>
               ) : null}
-              {asset?.qrCodes?.[0] ? (
+              {QR_FEATURES_ENABLED && asset?.qrCodes?.[0] ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Shelf QR ID
+                    二维码 ID
                   </span>
                   <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                     {asset.qrCodes[0].id}
@@ -1061,7 +1062,7 @@ export default function AssetOverview() {
               ) : null}
               <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                 <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                  Created
+                  创建时间
                 </span>
                 <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                   <DateS date={asset.createdAt} includeTime />
@@ -1070,7 +1071,7 @@ export default function AssetOverview() {
 
               <InlineEditableField
                 fieldName="category"
-                label="Category"
+                label="分类"
                 canEdit={canEditAsset}
                 renderDisplay={() => (
                   <CategoryBadge category={asset.category} linkToAssets />
@@ -1193,7 +1194,7 @@ export default function AssetOverview() {
               ) : (
                 <InlineEditableField
                   fieldName="location"
-                  label="Location"
+                  label="位置"
                   canEdit={canEditAsset}
                   isEmpty={!location}
                   renderDisplay={() =>
@@ -1209,7 +1210,7 @@ export default function AssetOverview() {
                         />
                       </div>
                     ) : (
-                      <span className="text-gray-600">No location</span>
+                      <span className="text-gray-600">无位置</span>
                     )
                   }
                   renderEditor={() => (
@@ -1227,7 +1228,7 @@ export default function AssetOverview() {
 
               <InlineEditableField
                 fieldName="description"
-                label="Description"
+                label="描述"
                 canEdit={canEditAsset}
                 isEmpty={!asset.description}
                 renderDisplay={() => (
@@ -1245,7 +1246,7 @@ export default function AssetOverview() {
                 renderEditor={() => (
                   <div>
                     <Input
-                      label="Description"
+                      label="描述"
                       hideLabel
                       inputType="textarea"
                       name="fieldValue"
@@ -1262,7 +1263,7 @@ export default function AssetOverview() {
                   DynamicSelect variant for compact inline contexts). */}
               <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                 <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                  Tags
+                  标签
                 </span>
                 <div className="mt-1 text-gray-600 md:mt-0 md:w-3/5">
                   {asset.tags?.length > 0 ? (
@@ -1284,14 +1285,14 @@ export default function AssetOverview() {
                       ))}
                     </div>
                   ) : (
-                    <span className="text-gray-600">No tags</span>
+                    <span className="text-gray-600">无标签</span>
                   )}
                 </div>
               </li>
 
               <InlineEditableField
                 fieldName="valuation"
-                label="Value"
+                label="价值"
                 canEdit={canEditAsset}
                 isEmpty={asset.valuation == null}
                 renderDisplay={() => (
@@ -1302,7 +1303,7 @@ export default function AssetOverview() {
                           locale,
                           currency: asset.organization.currency,
                         })
-                      : "No value"}
+                      : "无价值"}
                   </div>
                 )}
                 renderEditor={() => (
@@ -1323,7 +1324,7 @@ export default function AssetOverview() {
                    * the numeric keypad.
                    */
                   <Input
-                    label="Value"
+                    label="价值"
                     hideLabel
                     type="text"
                     inputMode="decimal"
@@ -1492,17 +1493,17 @@ export default function AssetOverview() {
                 <div className="flex justify-between gap-3">
                   <div>
                     <p className="text-[14px] font-medium text-gray-700">
-                      Available for bookings
+                      可预约
                     </p>
                     <p className="text-[12px] text-gray-600">
                       {/* An archived asset can't be booked whatever this says.
                           The switch shows Off for it, and this line keeps the
                           stored setting, which a reinstate brings back. */}
                       {asset?.archivedAt
-                        ? `Archived assets can't be booked. When reinstated, it will be ${
-                            asset.availableToBook ? "available" : "unavailable"
-                          } for bookings again.`
-                        : "Asset is available for being used in bookings"}
+                        ? `已归档设备不可预约。恢复后将重新变为${
+                            asset.availableToBook ? "可预约" : "不可预约"
+                          }。`
+                        : "该设备可用于预约"}
                     </p>
                   </div>
                   <Switch
@@ -1913,7 +1914,7 @@ export default function AssetOverview() {
             />
           ) : null}
 
-          {asset && (
+          {asset && QR_FEATURES_ENABLED && (
             <CodePreview
               qrObj={qrObj}
               barcodes={

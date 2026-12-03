@@ -469,8 +469,8 @@ export async function simpleModeLoader({
   };
 
   const modelName = {
-    singular: "asset",
-    plural: "assets",
+    singular: "台设备",
+    plural: "台设备",
   };
 
   const userPrefsCookie = await userPrefs.serialize(cookie);
@@ -1025,8 +1025,8 @@ export async function advancedModeLoader({
   };
 
   const modelName = isModelView
-    ? { singular: "asset model", plural: "asset models" }
-    : { singular: "asset", plural: "assets" };
+    ? { singular: "设备型号", plural: "设备型号" }
+    : { singular: "台设备", plural: "台设备" };
 
   const userPrefsCookie = await userPrefs.serialize(cookie);
   const headers = [

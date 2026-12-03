@@ -23,10 +23,10 @@ type NotificationPreviewProps = {
  * recipient name in the preview list.
  */
 const reasonLabels: Record<string, string> = {
-  custodian: "custodian — always notified",
-  creator: "creator — workspace setting",
-  always_notify: "always notified — workspace setting",
-  booking_recipient: "added to this booking",
+  custodian: "保管人 — 始终通知",
+  creator: "创建人 — 工作空间设置",
+  always_notify: "始终通知 — 工作空间设置",
+  booking_recipient: "已添加到此预约",
 };
 
 /**
@@ -53,9 +53,7 @@ export function NotificationPreview({
 
   return (
     <div className="mt-3 rounded border border-gray-200 bg-gray-50 p-3">
-      <p className="mb-2 text-[14px] font-medium text-gray-700">
-        Who will be notified
-      </p>
+      <p className="mb-2 text-[14px] font-medium text-gray-700">通知对象</p>
       <ul className="space-y-1">
         {recipients.map((r) => (
           <li
@@ -76,7 +74,7 @@ export function NotificationPreview({
                 type="button"
                 className="ml-2 inline-flex size-4 shrink-0 items-center justify-center rounded-full text-gray-400 hover:bg-gray-200 hover:text-gray-600"
                 onClick={() => onRemoveRecipient(r.id!)}
-                aria-label={`Remove ${r.name}`}
+                aria-label={`移除 ${r.name}`}
               >
                 <svg
                   className="size-3"
@@ -95,8 +93,8 @@ export function NotificationPreview({
       {notifyAdminsOnNewBooking ? (
         <p className="mt-1 text-[13px] text-gray-500">
           {adminCount > 0
-            ? `+ ${adminCount} more (${RESERVATION_AUDIENCE}) will be notified on reservation`
-            : `+ Workspace ${RESERVATION_AUDIENCE} will be notified on reservation`}
+            ? `另有 ${adminCount} 人（${RESERVATION_AUDIENCE}）将在预留时收到通知`
+            : `工作空间的${RESERVATION_AUDIENCE}将在预留时收到通知`}
         </p>
       ) : null}
     </div>

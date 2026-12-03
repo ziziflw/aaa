@@ -292,16 +292,16 @@ export const AssetsList = ({
   const isSwappingMode = modeFetcher?.formData;
   const headerChildren = modeIsSimple ? (
     <>
-      <Th>Category</Th>
-      <Th>Tags</Th>
+      <Th>分类</Th>
+      <Th>标签</Th>
       <When truthy={!isUserPage}>
         <Th className="flex items-center gap-1 whitespace-nowrap">
-          Custodian{" "}
+          保管人{" "}
           <InfoTooltip
             iconClassName="size-4"
             content={
               <>
-                <h6>Asset custody</h6>
+                <h6>设备保管</h6>
                 <p>
                   This column shows if a user has custody of the asset either
                   via direct assignment or via a booking. If you see{" "}
@@ -313,11 +313,11 @@ export const AssetsList = ({
           />
         </Th>
       </When>
-      <Th>Location</Th>
+      <Th>位置</Th>
       <Th className="whitespace-nowrap">
         {ASSET_QUANTITY_FIGURE_LABELS.TOTAL}
       </Th>
-      <Th>Actions</Th>
+      <Th>操作</Th>
     </>
   ) : (
     <AdvancedTableHeader columns={columns} />
@@ -425,7 +425,7 @@ export const AssetsList = ({
                   header would slide over unpinned body cells. */}
               <AssetIndexSettingsProvider freezeColumn={false}>
                 <List
-                  title="Asset models"
+                  title="设备型号"
                   // The ONLY model count on this screen. `totalItems` counts
                   // rendered rows, which includes the "No model" bucket, and a
                   // bucket is not a model; `totalModels` excludes it. Two
@@ -551,7 +551,7 @@ export const AssetsList = ({
             </>
           ) : (
             <List
-              title="Assets"
+              title="设备"
               ItemComponent={modeIsSimple ? ListAssetContent : AdvancedAssetRow}
               customPagination={<AssetIndexPagination />}
               bulkActions={

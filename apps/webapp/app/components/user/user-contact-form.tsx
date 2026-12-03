@@ -40,23 +40,21 @@ export function UserContactDetailsForm({
   return (
     <Card className="my-0">
       <div className="mb-6">
-        <h3 className="text-text-lg font-semibold">Contact Information</h3>
+        <h3 className="text-text-lg font-semibold">联系信息</h3>
         <p className="text-sm text-gray-600">
-          Update your contact details and address information here. This
-          information will be visible to other users within your workspace and
-          may be used for communication purposes.
+          在这里更新联系方式和地址。工作空间内的其他成员可以看到这些信息，用于沟通联系。
         </p>
       </div>
       <Form method="post" ref={zo.ref} className="" replace>
         <FormRow
-          rowLabel="Phone number"
+          rowLabel="电话"
           className="border-t"
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.phone
           )}
         >
           <Input
-            label="Phone"
+            label="电话"
             type="tel"
             autoComplete="tel"
             hideLabel
@@ -74,13 +72,13 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="Street address"
+          rowLabel="街道地址"
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.street
           )}
         >
           <Input
-            label="Street"
+            label="街道"
             type="text"
             autoComplete="street-address"
             name={zo.fields.street()}
@@ -98,11 +96,11 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="City"
+          rowLabel="城市"
           required={zodFieldIsRequired(UserContactDetailsFormSchema.shape.city)}
         >
           <Input
-            label="City"
+            label="城市"
             type="text"
             hideLabel
             autoComplete="city"
@@ -118,14 +116,14 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="State/Province and Postal Code"
+          rowLabel="省/州及邮编"
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.stateProvince
           )}
         >
           <div className="flex gap-6">
             <Input
-              label="State/Province"
+              label="省/州"
               hideLabel
               autoComplete="state"
               type="text"
@@ -142,7 +140,7 @@ export function UserContactDetailsForm({
               disabled={isDisabled}
             />
             <Input
-              label="ZIP/Postal Code"
+              label="邮编"
               type="text"
               hideLabel
               autoComplete="postal-code"
@@ -162,14 +160,14 @@ export function UserContactDetailsForm({
         </FormRow>
 
         <FormRow
-          rowLabel="Country/Region"
+          rowLabel="国家/地区"
           className="border-b-0 pb-0"
           required={zodFieldIsRequired(
             UserContactDetailsFormSchema.shape.countryRegion
           )}
         >
           <Input
-            label="Country/Region"
+            label="国家/地区"
             type="text"
             hideLabel
             autoComplete="country"
@@ -195,7 +193,7 @@ export function UserContactDetailsForm({
             name="intent"
             value="updateUserContact"
           >
-            Save
+            保存
           </Button>
         </div>
       </Form>

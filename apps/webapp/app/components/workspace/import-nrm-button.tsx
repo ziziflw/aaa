@@ -16,15 +16,15 @@ export const ImportNrmButton = ({
         ? {
             reason: (
               <>
-                Importing is not available on the free tier of shelf.{" "}
+                当前方案不支持导入。
                 <UpgradeMessage />
               </>
             ),
           }
         : false
     }
-    title="Import"
+    title="导入"
   >
-    Import NRM
+    导入非注册成员
   </Button>
 );

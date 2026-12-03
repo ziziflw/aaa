@@ -60,7 +60,7 @@ export const AuditNotes = () => {
           download
           reloadDocument
         >
-          Export activity CSV
+          导出活动 CSV
         </Button>
       ) : null}
       {auditAcceptsComments(session.status) ? (

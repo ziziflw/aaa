@@ -19,9 +19,9 @@
 
 // Base asset status enum (AssetStatus in the Prisma schema).
 export const ASSET_STATUS_LABELS = Object.freeze({
-  AVAILABLE: "Available",
-  IN_CUSTODY: "In custody",
-  CHECKED_OUT: "Checked out",
+  AVAILABLE: "可借出",
+  IN_CUSTODY: "保管中",
+  CHECKED_OUT: "已借出",
 });
 
 // Quantity-aware asset status labels. A QUANTITY_TRACKED asset whose units are
@@ -29,13 +29,13 @@ export const ASSET_STATUS_LABELS = Object.freeze({
 // raw enum. These are the labels that helper can emit (web canonical: the
 // quantity path in asset-status-badge/quantity-data.ts).
 export const ASSET_QTY_STATUS_LABELS = Object.freeze({
-  AVAILABLE: "Available",
-  IN_CUSTODY: "In custody",
-  PARTIAL_CUSTODY: "Partial custody",
-  CHECKED_OUT: "Checked out",
-  PARTIALLY_CHECKED_OUT: "Partially checked out",
-  RESERVED: "Reserved",
-  PARTIALLY_RESERVED: "Partially reserved",
+  AVAILABLE: "可借出",
+  IN_CUSTODY: "保管中",
+  PARTIAL_CUSTODY: "部分保管",
+  CHECKED_OUT: "已借出",
+  PARTIALLY_CHECKED_OUT: "部分借出",
+  RESERVED: "已预留",
+  PARTIALLY_RESERVED: "部分预留",
 });
 
 // Labels for the quantity FIGURES on a pool (not its status badge).
@@ -52,18 +52,18 @@ export const ASSET_QTY_STATUS_LABELS = Object.freeze({
 // and not the others is worse than not renaming it at all: the same number ends
 // up with two names in one product. One constant, one edit.
 export const ASSET_QUANTITY_FIGURE_LABELS = Object.freeze({
-  TOTAL: "Total quantity",
-  FREE_NOW: "Free now",
-  IN_CUSTODY: "In custody",
-  RESERVED: "Reserved",
+  TOTAL: "总数量",
+  FREE_NOW: "当前可用",
+  IN_CUSTODY: "保管中",
+  RESERVED: "已预留",
 });
 
 // Booking-context pseudo-statuses an asset row can show inside a booking
 // (web canonical: the enum path in asset-status-badge/status-labels.ts).
 export const ASSET_BOOKING_PSEUDO_STATUS_LABELS = Object.freeze({
-  ALREADY_CHECKED_IN: "Already checked in",
-  PARTIALLY_CHECKED_IN: "Partially checked in",
-  PARTIALLY_CHECKED_OUT: "Partially checked out",
+  ALREADY_CHECKED_IN: "已归还",
+  PARTIALLY_CHECKED_IN: "部分归还",
+  PARTIALLY_CHECKED_OUT: "部分借出",
 });
 
 /**
@@ -90,27 +90,27 @@ export const ASSET_BOOKING_PSEUDO_STATUS_LABELS = Object.freeze({
  * holds those three strings together: reword both maps, or neither.
  */
 export const KIT_STATUS_LABELS = Object.freeze({
-  AVAILABLE: "Available",
-  IN_CUSTODY: "In custody",
-  CHECKED_OUT: "Checked out",
+  AVAILABLE: "可借出",
+  IN_CUSTODY: "保管中",
+  CHECKED_OUT: "已借出",
   PARTIALLY_CHECKED_IN: ASSET_BOOKING_PSEUDO_STATUS_LABELS.ALREADY_CHECKED_IN,
 });
 
 // Booking status enum (BookingStatus in the Prisma schema).
 export const BOOKING_STATUS_LABELS = Object.freeze({
-  DRAFT: "Draft",
-  RESERVED: "Reserved",
-  ONGOING: "Ongoing",
-  OVERDUE: "Overdue",
-  COMPLETE: "Complete",
-  ARCHIVED: "Archived",
-  CANCELLED: "Cancelled",
+  DRAFT: "草稿",
+  RESERVED: "已预留",
+  ONGOING: "进行中",
+  OVERDUE: "已超期",
+  COMPLETE: "已完成",
+  ARCHIVED: "已归档",
+  CANCELLED: "已取消",
 });
 
 // Booking states derived from data rather than a BookingStatus value.
 export const BOOKING_PSEUDO_STATUS_LABELS = Object.freeze({
   // A RESERVED booking whose approval is still outstanding.
-  PENDING_APPROVAL: "Pending approval",
+  PENDING_APPROVAL: "待审批",
 });
 
 // Audit session status enum (AuditStatus in the Prisma schema).
@@ -118,8 +118,8 @@ export const AUDIT_STATUS_LABELS = Object.freeze({
   PENDING: "Pending",
   ACTIVE: "Active",
   COMPLETED: "Completed",
-  CANCELLED: "Cancelled",
-  ARCHIVED: "Archived",
+  CANCELLED: "已取消",
+  ARCHIVED: "已归档",
 });
 
 // Who may act on an audit that has no specific assignee. One idea, three
@@ -650,8 +650,8 @@ export const AUDIT_ASSET_STATUS_TONES = Object.freeze({
  * message pairs the literal value with the label rather than replacing it.
  */
 export const ASSET_TYPE_LABELS = Object.freeze({
-  INDIVIDUAL: "Individually tracked",
-  QUANTITY_TRACKED: "Tracked by quantity",
+  INDIVIDUAL: "按单件跟踪",
+  QUANTITY_TRACKED: "按数量跟踪",
 });
 
 /**
@@ -683,7 +683,7 @@ export const CONSUMPTION_TYPE_DESCRIPTIONS = Object.freeze({
  * title. Both are needed, and the bulk dialogs already use these words.
  */
 export const ASSET_TYPE_ADJECTIVES = Object.freeze({
-  INDIVIDUAL: "individually tracked",
+  INDIVIDUAL: "按单件跟踪",
   QUANTITY_TRACKED: "quantity-tracked",
 });
 
@@ -735,18 +735,14 @@ export const STOCK_STATUS_LABELS = Object.freeze({
  */
 export const EXPLICIT_REQUIREMENT_LABELS = Object.freeze({
   CHECKIN: Object.freeze({
-    TITLE: "Check-in needs each item scanned or selected",
-    EXEMPTION:
-      "The workspace owner is never restricted. Base users cannot check in.",
-    PHONE_HINT:
-      "Your workspace requires each item to be scanned or selected to check in.",
+    TITLE: "归还时需逐项扫码或选择",
+    EXEMPTION: "所有者不受限制，普通用户不能归还。",
+    PHONE_HINT: "工作空间要求逐项扫码或选择后才能归还。",
   }),
   CHECKOUT: Object.freeze({
-    TITLE: "Check-out needs each item scanned or selected",
-    EXEMPTION:
-      "The workspace owner is never restricted. Base users cannot check out.",
-    PHONE_HINT:
-      "Your workspace requires each item to be scanned or selected to check out.",
+    TITLE: "借出时需逐项扫码或选择",
+    EXEMPTION: "所有者不受限制，普通用户不能借出。",
+    PHONE_HINT: "工作空间要求逐项扫码或选择后才能借出。",
   }),
 });
 
@@ -757,8 +753,8 @@ export const EXPLICIT_REQUIREMENT_LABELS = Object.freeze({
  * exemption sentence in {@link EXPLICIT_REQUIREMENT_LABELS}.
  */
 export const EXPLICIT_REQUIREMENT_ROLE_LABELS = Object.freeze({
-  ADMIN: "Admins and Managers",
-  SELF_SERVICE: "Self Service users",
+  ADMIN: "管理员与设备管理员",
+  SELF_SERVICE: "自助用户",
 });
 
 /**
@@ -772,9 +768,9 @@ export const EXPLICIT_REQUIREMENT_ROLE_LABELS = Object.freeze({
 export function explicitRequirementSwitchDescription(direction, role) {
   const roleLabel = EXPLICIT_REQUIREMENT_ROLE_LABELS[role];
   if (direction === "CHECKIN") {
-    return `Removes the one-click check-in for ${roleLabel}. They check items in by scanning them or by selecting them from the list.`;
+    return `已移除${roleLabel}的一键归还。该角色需扫码或从列表选择设备后归还。`;
   }
-  return `Removes the one-click check-out for ${roleLabel}. They check items out by scanning them or by selecting them from the list.`;
+  return `已移除${roleLabel}的一键借出。该角色需扫码或从列表选择设备后借出。`;
 }
 
 /**

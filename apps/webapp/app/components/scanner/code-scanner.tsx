@@ -489,10 +489,10 @@ function ScannerMode({
             name="code"
             label={
               paused
-                ? "Scanner paused"
+                ? "扫描器已暂停"
                 : inputIsFocused
-                ? "Waiting for scan..."
-                : "Please click on the text field before scanning"
+                ? "等待扫描…"
+                : "请先点击输入框再扫描"
             }
             icon={inputIsFocused ? "qr-code" : "mouse-pointer-click"}
             iconClassName={tw(
@@ -510,13 +510,13 @@ function ScannerMode({
             disabled={paused || !inputValue.trim()}
             variant="secondary"
             className="absolute bottom-1 right-1"
-            aria-label={`Submit scanned code: ${inputValue}`}
+            aria-label={`提交扫描代码：${inputValue}`}
           >
             <ArrowRight className="size-4" />
           </Button>
         </div>
         <p className="relative mt-2 text-xs text-white/70">
-          Scan with your barcode scanner, or type a code and press Enter.
+          使用条码扫描器扫描，或输入代码后按 Enter。
         </p>
       </div>
     </div>

@@ -690,7 +690,7 @@ describe("assetDistributionReport — quantity-aware bucket values", () => {
     });
     expect(byAssetModel[1]).toMatchObject({
       id: "no-model",
-      groupName: "No model",
+      groupName: "未设置型号",
       assetCount: 1,
       totalValue: null,
     });

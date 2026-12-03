@@ -23,11 +23,9 @@ import { ROLE_PLURAL_LABELS, rolesWhere } from "./role-access";
 export function describeRoleAudience(
   predicate: (policy: RolePolicy) => boolean
 ): string {
-  const names = rolesWhere(predicate).map((role) =>
-    ROLE_PLURAL_LABELS[role].toLowerCase()
-  );
+  const names = rolesWhere(predicate).map((role) => ROLE_PLURAL_LABELS[role]);
   if (names.length <= 1) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  return `${names.slice(0, -1).join("、")}和${names[names.length - 1]}`;
 }
 
 /** Who hears a new reservation, e.g. "owners, administrators and managers". */

@@ -1071,7 +1071,7 @@ export function computeAssetDiffs({
       failedRows.push({
         rowNumber,
         id: assetId,
-        reason: "Asset not found in your organization",
+        reason: "设备不存在于当前工作空间",
       });
       continue;
     }

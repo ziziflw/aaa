@@ -74,7 +74,7 @@ export function ProgressiveCheckinSettings({
           onChange={(e) => void fetcher.submit(e.currentTarget)}
         >
           <FormRow
-            rowLabel="Count each kit as a single unit"
+            rowLabel="每个套件按一个单位计数"
             subHeading={
               <div>
                 When visualising the state of a booking, treat each kit as one
@@ -89,10 +89,10 @@ export function ProgressiveCheckinSettings({
                 name={countKitsField}
                 disabled={disabled}
                 defaultChecked={defaultValue}
-                title="Count each kit as a single unit"
+                title="每个套件按一个单位计数"
               />
               <label htmlFor={countKitsFieldId} className="sr-only">
-                Count each kit as a single unit
+                每个套件按一个单位计数
               </label>
             </div>
           </FormRow>

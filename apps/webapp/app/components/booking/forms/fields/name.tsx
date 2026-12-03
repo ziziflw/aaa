@@ -28,13 +28,13 @@ export function NameField({
   const inputRef = useAutoFocus<HTMLInputElement>({ when: focusOnMount });
   return (
     <FormRow
-      rowLabel={"Name"}
+      rowLabel={"名称"}
       className="mobile-styling-only border-b-0 p-0"
       required
     >
       <Input
         ref={inputRef}
-        label="Name"
+        label="名称"
         hideLabel
         name={fieldName}
         disabled={disabled}

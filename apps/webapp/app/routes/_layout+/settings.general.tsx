@@ -9,8 +9,9 @@ import { data, redirect, useLoaderData } from "react-router";
 
 import { z } from "zod";
 import { ErrorContent } from "~/components/errors";
-
 import type { HeaderData } from "~/components/layout/header/types";
+import ContentSection from "~/components/pineapple/layout/content-section";
+
 import TransferOwnershipCard, {
   TransferOwnershipSchema,
 } from "~/components/settings/transfer-ownership-card";
@@ -144,7 +145,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       ]);
 
     const header: HeaderData = {
-      title: "General",
+      title: "常规",
     };
 
     const canHideBranding = canHideShelfBranding(tierLimit);
@@ -345,7 +346,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
+          title: "工作空间已更新",
           message: "Your workspace  has been updated successfully",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
@@ -390,7 +391,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
+          title: "工作空间已更新",
           message: "Your workspace  has been updated successfully",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
@@ -432,7 +433,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
+          title: "工作空间已更新",
           message: managersCanEditAssets
             ? "Managers can now add and edit assets and kits."
             : "Managers can no longer add or edit assets and kits.",
@@ -446,7 +447,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
+            title: "权限不足",
             message: "You are not allowed to edit SSO settings.",
             label: "Settings",
             status: 403,
@@ -502,7 +503,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
+          title: "工作空间已更新",
           message: "Your workspace has been updated successfully",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
@@ -518,7 +519,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
+            title: "权限不足",
             message: "Only the workspace owner can transfer ownership.",
             label: "Settings",
             status: 403,
@@ -540,7 +541,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Ownership transferred",
+          title: "所有权已转移",
           message: `You have successfully transferred ownership of ${
             currentOrganization.name
           } to ${resolveUserDisplayName(newOwner)}`,
@@ -566,7 +567,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
+            title: "权限不足",
             message: "You are not allowed to manage SCIM tokens.",
             label: "SCIM",
             status: 403,
@@ -618,7 +619,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!access.ownsWorkspace) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
+            title: "权限不足",
             message: "You are not allowed to manage SCIM tokens.",
             label: "SCIM",
             status: 403,
@@ -676,23 +677,28 @@ export default function GeneralPage() {
     isPersonalWorkspace,
   } = useLoaderData<typeof loader>();
   return (
-    <div className="mb-2.5 flex flex-col justify-between">
-      <WorkspaceEditForms
-        name={organization.name}
-        currency={organization.currency}
-        qrIdDisplayPreference={organization.qrIdDisplayPreference}
-        scimEnabled={scimEnabled}
-        scimTokens={scimTokens}
-        showManagersSwitch
-      />
+    <ContentSection
+      title="常规设置"
+      desc="管理工作空间名称、货币、品牌与权限开关。"
+    >
+      <div className="flex flex-col">
+        <WorkspaceEditForms
+          name={organization.name}
+          currency={organization.currency}
+          qrIdDisplayPreference={organization.qrIdDisplayPreference}
+          scimEnabled={scimEnabled}
+          scimTokens={scimTokens}
+          showManagersSwitch
+        />
 
-      <TransferOwnershipCard
-        admins={admins}
-        ownerSubscriptionInfo={ownerSubscriptionInfo}
-        ownerOtherTeamWorkspacesCount={ownerOtherTeamWorkspacesCount}
-        premiumIsEnabled={premiumEnabled}
-        isPersonalWorkspace={isPersonalWorkspace}
-      />
-    </div>
+        <TransferOwnershipCard
+          admins={admins}
+          ownerSubscriptionInfo={ownerSubscriptionInfo}
+          ownerOtherTeamWorkspacesCount={ownerOtherTeamWorkspacesCount}
+          premiumIsEnabled={premiumEnabled}
+          isPersonalWorkspace={isPersonalWorkspace}
+        />
+      </div>
+    </ContentSection>
   );
 }

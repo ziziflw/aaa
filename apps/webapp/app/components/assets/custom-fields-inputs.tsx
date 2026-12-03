@@ -231,7 +231,7 @@ export default function AssetCustomFields({
   return (
     <div className="border-b pb-6">
       <div className=" border-t py-5">
-        <h2 className="mb-1 text-[18px] font-semibold">Custom Fields</h2>
+        <h2 className="mb-1 text-[18px] font-semibold">自定义字段</h2>
         {canManageCustomFields ? (
           <Button
             to="/settings/custom-fields"
@@ -239,7 +239,7 @@ export default function AssetCustomFields({
             target="_blank"
             variant="link"
           >
-            Manage custom fields
+            管理自定义字段
           </Button>
         ) : null}
       </div>
@@ -319,10 +319,10 @@ export default function AssetCustomFields({
               <div className="mb-4 inline-flex items-center justify-center rounded-full border-8 border-solid border-gray-50 bg-gray-100 p-2 text-gray-600">
                 <SearchIcon />
               </div>
-              <h4 className="mb-6 text-base">No active custom fields</h4>
+              <h4 className="mb-6 text-base">暂无启用的自定义字段</h4>
               {canManageCustomFields ? (
                 <Button to="/settings/custom-fields/new" variant="primary">
-                  Create custom fields
+                  创建自定义字段
                 </Button>
               ) : null}
             </div>

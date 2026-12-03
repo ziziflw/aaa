@@ -30,9 +30,8 @@ export const REPORTS: ReportDefinition[] = [
   // -------------------------------------------------------------------------
   {
     id: "booking-compliance",
-    title: "Booking Compliance",
-    description:
-      "Track booking lifecycle compliance: on-time checkouts, late returns, and overdue items.",
+    title: "预约合规",
+    description: "跟踪预约生命周期：准时借出、延迟归还与超期项目。",
     category: "bookings",
     icon: "ClipboardCheck",
     enabled: true, // R2 — the first report we're building
@@ -49,9 +48,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "top-booked-assets",
-    title: "Top Booked Assets",
-    description:
-      "Identify your most frequently booked assets and their utilization patterns.",
+    title: "热门预约设备",
+    description: "查看预约最频繁的设备及其使用模式。",
     category: "bookings",
     icon: "TrendingUp",
     enabled: true, // R3
@@ -66,9 +64,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "top-booked-kits",
-    title: "Top Booked Kits",
-    description:
-      "Identify your most frequently booked kits and their utilization patterns.",
+    title: "热门预约套件",
+    description: "查看预约最频繁的套件及其使用模式。",
     category: "bookings",
     icon: "Boxes",
     enabled: true,
@@ -81,9 +78,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "monthly-booking-trends",
-    title: "Monthly Booking Trends",
-    description:
-      "Visualize booking volume trends over time with month-over-month comparisons.",
+    title: "月度预约趋势",
+    description: "按月份对比预约数量变化趋势。",
     category: "bookings",
     icon: "BarChart3",
     enabled: true, // R9
@@ -98,9 +94,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "overdue-items",
-    title: "Overdue Items",
-    description:
-      "Live view of all currently overdue bookings requiring immediate attention.",
+    title: "超期项目",
+    description: "实时查看当前所有需要处理的超期预约。",
     category: "bookings",
     icon: "AlertTriangle",
     enabled: true, // R6
@@ -120,9 +115,8 @@ export const REPORTS: ReportDefinition[] = [
   // -------------------------------------------------------------------------
   {
     id: "asset-inventory",
-    title: "Asset Inventory",
-    description:
-      "Complete snapshot of your asset inventory with filtering and export capabilities.",
+    title: "资产清单",
+    description: "设备资产的完整快照，支持筛选与导出。",
     category: "assets",
     icon: "Package",
     enabled: true, // R1
@@ -138,9 +132,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "asset-activity",
-    title: "Asset Activity Summary",
-    description:
-      "Comprehensive activity history for all assets including changes, custody, and bookings.",
+    title: "资产活动汇总",
+    description: "全部设备的活动历史，包括变更、保管与预约。",
     category: "assets",
     icon: "Activity",
     enabled: true, // R7
@@ -156,9 +149,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "asset-utilization",
-    title: "Asset Utilization",
-    description:
-      "Measure how effectively assets are being used based on booking and custody time.",
+    title: "资产利用率",
+    description: "根据预约与保管时长衡量设备使用效率。",
     category: "assets",
     icon: "PieChart",
     enabled: true, // R8
@@ -173,9 +165,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "idle-assets",
-    title: "Idle Assets",
-    description:
-      "Find assets that haven't been booked or checked out recently.",
+    title: "闲置资产",
+    description: "查找近期未预约或未借出的设备。",
     category: "assets",
     icon: "Clock",
     enabled: true, // R4
@@ -190,9 +181,8 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "distribution",
-    title: "Asset Distribution",
-    description:
-      "Breakdown of assets by category, location, and status for inventory planning.",
+    title: "资产分布",
+    description: "按分类、位置和状态统计设备，用于库存规划。",
     category: "assets",
     icon: "LayoutGrid",
     enabled: true, // R10
@@ -211,9 +201,8 @@ export const REPORTS: ReportDefinition[] = [
   // -------------------------------------------------------------------------
   {
     id: "custody-snapshot",
-    title: "Custody Snapshot",
-    description:
-      "Live view of all assets currently in custody and their assigned team members.",
+    title: "保管快照",
+    description: "查看当前所有保管中的设备及保管人。",
     category: "custody",
     icon: "Users",
     enabled: true, // R5
@@ -233,9 +222,8 @@ export const REPORTS: ReportDefinition[] = [
   // -------------------------------------------------------------------------
   {
     id: "audit-completion",
-    title: "Audit Completion",
-    description:
-      "Track audit sessions: completion rate, overdue audits, and assets found missing.",
+    title: "盘点完成情况",
+    description: "跟踪盘点完成率、超期盘点与缺失设备。",
     category: "audits",
     icon: "ClipboardCheck",
     enabled: true,
@@ -289,23 +277,23 @@ export const REPORT_CATEGORIES: Record<
   { label: string; description: string }
 > = {
   overview: {
-    label: "Overview",
-    description: "High-level snapshots and distributions",
+    label: "总览",
+    description: "整体快照与分布",
   },
   bookings: {
-    label: "Bookings",
-    description: "Booking lifecycle and compliance tracking",
+    label: "预约",
+    description: "预约生命周期与合规跟踪",
   },
   assets: {
-    label: "Assets",
-    description: "Asset activity, utilization, and inventory",
+    label: "设备",
+    description: "设备活动、利用率与库存",
   },
   custody: {
-    label: "Custody",
-    description: "Custody assignments and history",
+    label: "保管",
+    description: "保管分配与历史",
   },
   audits: {
-    label: "Audits",
-    description: "Audit completion and compliance",
+    label: "盘点",
+    description: "盘点完成情况与合规",
   },
 };

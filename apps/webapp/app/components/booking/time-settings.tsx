@@ -61,7 +61,7 @@ export function TimeSettings({
       <div>
         <Form ref={zo.ref} method="post">
           <FormRow
-            rowLabel={`Minimum advance notice (hours)`}
+            rowLabel={`最短提前通知（小时）`}
             subHeading={
               <div>
                 Users must book at least this many hours ahead of their booking
@@ -74,14 +74,14 @@ export function TimeSettings({
             required
           >
             <Input
-              label="Minimum advance notice (hours)"
+              label="最短提前通知（小时）"
               hideLabel
               type="number"
               name={zo.fields.bufferStartTime()}
               disabled={disabled}
               defaultValue={defaultBufferValue}
               required
-              title={"Minimum advance notice (hours)"}
+              title={"最短提前通知（小时）"}
               min={0}
               max={168}
               step={1}
@@ -94,7 +94,7 @@ export function TimeSettings({
           </FormRow>
 
           <FormRow
-            rowLabel={`Maximum booking length (hours)`}
+            rowLabel={`最长预约时长（小时）`}
             subHeading={
               <div>
                 Set the maximum duration for a single booking. Leave empty for
@@ -105,14 +105,14 @@ export function TimeSettings({
           >
             <div className="flex flex-col">
               <Input
-                label="Maximum booking length (hours)"
+                label="最长预约时长（小时）"
                 hideLabel
                 type="number"
                 name={zo.fields.maxBookingLength()}
                 disabled={disabled}
                 defaultValue={defaultMaxLengthValue || ""}
                 placeholder="No limit"
-                title={"Maximum booking length (hours)"}
+                title={"最长预约时长（小时）"}
                 min={1}
                 max={8760}
                 step={1}
@@ -160,9 +160,7 @@ export function TimeSettings({
                   Skip closed days
                 </span>
               </div>
-              <p className="mt-1 text-sm text-gray-500">
-                Closed days will not be considered for calculations.
-              </p>
+              <p className="mt-1 text-sm text-gray-500">计算时不考虑闭馆日。</p>
             </div>
           </FormRow>
 
@@ -173,7 +171,7 @@ export function TimeSettings({
               value="updateTimeSettings"
               name="intent"
             >
-              {disabled ? <Spinner /> : "Save settings"}
+              {disabled ? <Spinner /> : "保存设置"}
             </Button>
           </div>
         </Form>

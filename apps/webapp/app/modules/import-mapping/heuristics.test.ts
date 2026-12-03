@@ -222,7 +222,7 @@ describe("proposeByRules", () => {
     ).notes;
     // A real YYYY-MM-DD shape that is not a real day is refused on import.
     expect(notes.join(" ")).toContain(
-      '"cf:Bought, type:date" has "2026-02-31"'
+      '"cf:Bought, type:date" 包含 "2026-02-31"'
     );
     // The importer trims and ignores case, so " YES " is a valid yes.
     expect(notes.join(" ")).not.toContain("cf:Insured");
@@ -248,8 +248,8 @@ describe("proposeByRules", () => {
 
   it("says a YYYY-MM-DD value that is not a real day is not a real date", () => {
     const [note] = propose([["cf:Bought, type:date"], ["2026-02-31"]]).notes;
-    expect(note).toContain("is not a real calendar date");
-    expect(note).not.toContain("needs YYYY-MM-DD");
+    expect(note).toContain("不是有效日期");
+    expect(note).not.toContain("要求 YYYY-MM-DD");
   });
 
   it("keeps cf: headers and refuses malformed ones", () => {

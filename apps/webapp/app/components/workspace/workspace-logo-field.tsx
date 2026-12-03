@@ -47,7 +47,8 @@ export function WorkspaceLogoField({
   return (
     <ImageFileField
       name="image"
-      label="Main image"
+      label="主图"
+      hint="支持 PNG、JPG、JPEG、WebP（最大 4MB）"
       currentImage={
         <Image
           imageId={imageId}

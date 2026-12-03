@@ -160,7 +160,7 @@ export const CodePreview = ({
       codes.push({
         id: qrObj.qr.id,
         type: "qr",
-        label: "Shelf QR Code",
+        label: "菠萝二维码",
         qrData: {
           size: qrObj.qr.size,
           src: qrObj.qr.src,
@@ -252,7 +252,7 @@ export const CodePreview = ({
 
     const prefix = `${slugify(item.name || item.type)}`;
     if (selectedCode.type === "qr") {
-      return `${prefix}-${selectedCode.qrData?.size}-shelf-qr-code-${selectedCode.id}.png`;
+      return `${prefix}-${selectedCode.qrData?.size}-pineapple-qr-code-${selectedCode.id}.png`;
     } else {
       return `${prefix}-${selectedCode.barcodeData?.type}-barcode-${selectedCode.barcodeData?.value}.png`;
     }
@@ -353,18 +353,17 @@ export const CodePreview = ({
                         <>
                           Shelf QR codes are included in every plan. Adding
                           other barcodes, like Code128 or a QR code from another
-                          system, needs the Alternative Barcodes add-on.{" "}
+                          system, needs the 备用条码 add-on.{" "}
                           <UnlockBarcodesModal
                             triggerVariant="link"
-                            triggerLabel="Learn more"
+                            triggerLabel="了解更多"
                           />
                         </>
                       ) : (
                         <>
                           Shelf QR codes are included in every plan. Adding
-                          other barcodes needs the Alternative Barcodes add-on:
-                          contact your workspace owner to enable it, or get in
-                          touch with{" "}
+                          other barcodes needs the 备用条码 add-on: contact your
+                          workspace owner to enable it, or get in touch with{" "}
                           <CrispButton variant="link">sales</CrispButton>.
                         </>
                       ),
@@ -466,7 +465,7 @@ export const QrLabel = React.forwardRef<HTMLDivElement, QrLabelProps>(
         <figure className="qr-code flex justify-center">
           <img
             src={data?.qr?.src}
-            alt={`${data?.qr?.size}-shelf-qr-code.png`}
+            alt={`${data?.qr?.size}-pineapple-qr-code.png`}
           />
         </figure>
         <div className="w-full text-center text-[12px]">

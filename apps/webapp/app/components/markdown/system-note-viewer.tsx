@@ -17,6 +17,7 @@
  */
 import { useMemo } from "react";
 import { encodeRawTagAttributeValues } from "~/utils/markdoc-tag-strings";
+import { translateSystemNoteContent } from "~/utils/translate-system-note";
 import { MarkdownViewer } from "./markdown-viewer";
 
 /** Props for {@link SystemNoteViewer}. */
@@ -42,7 +43,7 @@ export function SystemNoteViewer({
   disablePortal,
 }: SystemNoteViewerProps) {
   const encoded = useMemo(
-    () => encodeRawTagAttributeValues(content),
+    () => encodeRawTagAttributeValues(translateSystemNoteContent(content)),
     [content]
   );
 

@@ -104,7 +104,7 @@ export function ReportPdf({
   });
 
   const disabled = !hasData && {
-    reason: "No data to export",
+    reason: "没有可导出的数据",
   };
 
   return (
@@ -114,9 +114,9 @@ export function ReportPdf({
         variant="secondary"
         onClick={() => setIsDialogOpen(true)}
         disabled={disabled}
-        title={!hasData ? "No data to export" : "Generate PDF report"}
+        title={!hasData ? "没有可导出的数据" : "Generate PDF report"}
       >
-        Export PDF
+        导出 PDF
       </Button>
 
       <DialogPortal>
@@ -538,13 +538,9 @@ function AssetInventoryPreview({
       <section className="mb-6">
         <h2 className="mb-3 text-sm font-semibold text-gray-700">Summary</h2>
         <div className="flex gap-6">
+          <MetricBox label="设备总数" value={pdfMeta.totalCount} highlight />
           <MetricBox
-            label="Total Assets"
-            value={pdfMeta.totalCount}
-            highlight
-          />
-          <MetricBox
-            label="Total Value"
+            label="总价值"
             value={formatCurrency({
               value: pdfMeta.totalValuation,
               currency: pdfMeta.currency,
@@ -645,7 +641,7 @@ function CustodySnapshotPreview({
           />
           <MetricBox label="Team Members" value={pdfMeta.totalCustodians} />
           <MetricBox
-            label="Total Value"
+            label="总价值"
             value={formatCurrency({
               value: pdfMeta.totalValuation,
               currency: pdfMeta.currency,

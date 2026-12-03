@@ -160,15 +160,15 @@ export function ReportFilterBar({
 
       {renderedConfigs.length > 0 ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-gray-500">Filter by</span>
+          <span className="text-xs font-medium text-gray-500">筛选</span>
           {declared.has("category") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Category" />}
+                trigger={<DropdownTriggerLabel label="分类" />}
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{ name: "category", queryKey: "name" }}
-                label="Filter by category"
-                placeholder="Search categories"
+                label="按分类筛选"
+                placeholder="搜索分类"
                 initialDataKey="categories"
                 countKey="totalCategories"
                 selectionMode={multiFor(filterConfigs, "category")}
@@ -178,11 +178,11 @@ export function ReportFilterBar({
           {declared.has("location") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Location" />}
+                trigger={<DropdownTriggerLabel label="位置" />}
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{ name: "location", queryKey: "name" }}
-                label="Filter by location"
-                placeholder="Search locations"
+                label="按位置筛选"
+                placeholder="搜索位置"
                 initialDataKey="locations"
                 countKey="totalLocations"
                 selectionMode={multiFor(filterConfigs, "location")}
@@ -196,7 +196,7 @@ export function ReportFilterBar({
           {declared.has("team_member") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Custodian" />}
+                trigger={<DropdownTriggerLabel label="保管人" />}
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{
                   name: "teamMember",
@@ -206,7 +206,7 @@ export function ReportFilterBar({
                   custodyPurpose: "custody-filter",
                 }}
                 renderItem={(item) => resolveTeamMemberName(item, true)}
-                label="Filter by custodian"
+                label="按保管人筛选"
                 placeholder="Search team members"
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
@@ -223,10 +223,10 @@ export function ReportFilterBar({
           {declared.has("asset_model") ? (
             <div className="flex-none">
               <DynamicDropdown
-                trigger={<DropdownTriggerLabel label="Asset model" />}
+                trigger={<DropdownTriggerLabel label="设备型号" />}
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{ name: "assetModel", queryKey: "name" }}
-                label="Filter by asset model"
+                label="按设备型号筛选"
                 placeholder="Search asset models"
                 initialDataKey="assetModels"
                 countKey="totalAssetModels"

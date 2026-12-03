@@ -94,6 +94,10 @@ import { createNote } from "../note/service.server";
 import { getUserByID } from "../user/service.server";
 
 const label: ErrorLabel = "Location";
+
+/** Base-typed delegate: avoids the extended client's recursive include types. */
+const locationDb =
+  db.location as unknown as Prisma.TransactionClient["location"];
 const MAX_LOCATION_DEPTH = 12;
 
 /**
@@ -343,7 +347,7 @@ export async function getLocation(
 
     const [location, totalAssetsWithinLocation, assets] = await Promise.all([
       /** Get the items */
-      db.location.findFirstOrThrow({
+      locationDb.findFirstOrThrow({
         where: {
           OR: [
             { id, organizationId },
@@ -747,7 +751,7 @@ export async function getLocations(params: {
 
     const [locations, totalLocations] = await Promise.all([
       /** Get the items */
-      db.location.findMany({
+      locationDb.findMany({
         skip,
         take,
         where,
@@ -758,7 +762,7 @@ export async function getLocations(params: {
       }),
 
       /** Count them */
-      db.location.count({ where }),
+      locationDb.count({ where }),
     ]);
 
     return { locations, totalLocations };
@@ -847,7 +851,7 @@ async function validateParentLocation({
     });
   }
 
-  const parentLocation = await db.location.findFirst({
+  const parentLocation = await locationDb.findFirst({
     where: { id: parentId, organizationId },
     select: { id: true },
   });
@@ -1086,7 +1090,7 @@ export async function assertLocationDeleteConfirmed({
   await assertDeleteConfirmedFor({
     confirmation,
     findName: () =>
-      db.location
+      locationDb
         .findFirst({ where: { id, organizationId }, select: { name: true } })
         .then((location) => location?.name ?? null),
     label,
@@ -1155,7 +1159,7 @@ export async function updateLocation(payload: {
 
   try {
     // Get the current location to check for changes
-    const currentLocation = await db.location.findUniqueOrThrow({
+    const currentLocation = await locationDb.findUniqueOrThrow({
       where: { id, organizationId },
       select: {
         name: true,
@@ -1329,7 +1333,7 @@ async function createLocationEditNotes({
 
     let newParentDisplay = "*none*";
     if (next.parentId) {
-      const newParent = await db.location.findFirst({
+      const newParent = await locationDb.findFirst({
         where: { id: next.parentId, organizationId },
         select: { id: true, name: true },
       });
@@ -1384,7 +1388,7 @@ export async function createLocationsIfNotExists({
     // now we loop through the locations and check if they exist
     for (const [location, _] of locations) {
       const trimmedLocation = (location as string).trim();
-      const existingLocation = await db.location.findFirst({
+      const existingLocation = await locationDb.findFirst({
         where: {
           name: { equals: trimmedLocation, mode: "insensitive" },
           organizationId,
@@ -1393,7 +1397,7 @@ export async function createLocationsIfNotExists({
 
       if (!existingLocation) {
         // if the location doesn't exist, we create a new one
-        const newLocation = await db.location.create({
+        const newLocation = await locationDb.create({
           data: {
             name: trimmedLocation,
             user: {
@@ -1466,7 +1470,7 @@ export async function bulkDeleteLocations({
      * the index's own builder, so it removes exactly the locations the list
      * shows for the active search.
      */
-    const locations = await db.location.findMany({
+    const locations = await locationDb.findMany({
       where: locationIds.includes(ALL_SELECTED_KEY)
         ? getLocationsWhereInput({ organizationId, currentSearchParams })
         : { id: { in: locationIds }, organizationId },
@@ -1590,7 +1594,7 @@ export async function updateLocationImage({
       thumbnailPublicUrl = publicUrl;
     }
 
-    await db.location.update({
+    await locationDb.update({
       where: { id: locationId, organizationId },
       data: {
         imageUrl: imagePublicUrl,
@@ -1651,7 +1655,7 @@ export async function generateLocationWithImages({
         },
       });
 
-      await db.location.create({
+      await locationDb.create({
         data: {
           /**
            * We are using id() for names because location names are unique.
@@ -2094,7 +2098,7 @@ export async function updateLocationAssets({
     // the `AssetLocation` pivot. We need the assets list for ALL_SELECTED
     // expansion, to skip no-op connects below, and to detect qty edits
     // against the existing pivot rows.
-    const location = await db.location
+    const location = await locationDb
       .findUniqueOrThrow({
         where: {
           id: locationId,
@@ -2724,7 +2728,7 @@ export async function updateLocationKits({
   request: Request;
 }) {
   try {
-    const location = await db.location
+    const location = await locationDb
       .findUniqueOrThrow({
         where: { id: locationId, organizationId },
         include: {

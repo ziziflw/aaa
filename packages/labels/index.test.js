@@ -281,8 +281,7 @@ test("the two explicit-requirement cards say the same thing, verb aside", () => 
   // A reader who learned one card must be able to read the other without
   // re-reading it, so the sentences differ only in "check in" vs "check out".
   const sameShape = (a, b) =>
-    a.replace(/check-in|check in/gi, "check-X") ===
-    b.replace(/check-out|check out/gi, "check-X");
+    a.replace(/归还|借出/g, "动作") === b.replace(/归还|借出/g, "动作");
   assert.ok(sameShape(CHECKIN.TITLE, CHECKOUT.TITLE));
   assert.ok(sameShape(CHECKIN.EXEMPTION, CHECKOUT.EXEMPTION));
   assert.ok(sameShape(CHECKIN.PHONE_HINT, CHECKOUT.PHONE_HINT));
@@ -291,8 +290,8 @@ test("the two explicit-requirement cards say the same thing, verb aside", () => 
 test("the exemption names both roles the switches never apply to", () => {
   for (const direction of ["CHECKIN", "CHECKOUT"]) {
     const sentence = EXPLICIT_REQUIREMENT_LABELS[direction].EXEMPTION;
-    assert.match(sentence, /workspace owner is never restricted/);
-    assert.match(sentence, /Base users cannot check (in|out)/);
+    assert.match(sentence, /所有者不受限制/);
+    assert.match(sentence, /普通用户不能(归还|借出)/);
   }
 });
 
@@ -300,7 +299,7 @@ test("a switch description names its role and both explicit ways", () => {
   const admin = explicitRequirementSwitchDescription("CHECKIN", "ADMIN");
   assert.equal(
     admin,
-    "Removes the one-click check-in for Admins and Managers. They check items in by scanning them or by selecting them from the list."
+    "已移除管理员与设备管理员的一键归还。该角色需扫码或从列表选择设备后归还。"
   );
   const selfService = explicitRequirementSwitchDescription(
     "CHECKOUT",
@@ -308,7 +307,7 @@ test("a switch description names its role and both explicit ways", () => {
   );
   assert.equal(
     selfService,
-    "Removes the one-click check-out for Self Service users. They check items out by scanning them or by selecting them from the list."
+    "已移除自助用户的一键借出。该角色需扫码或从列表选择设备后借出。"
   );
 });
 

@@ -97,7 +97,7 @@ export function ExportReportButton({
     >
       <Download className="size-4" />
       <span className="hidden sm:inline">
-        {exporting ? "Exporting..." : "Export CSV"}
+        {exporting ? "导出中…" : "导出 CSV"}
       </span>
     </Button>
   );

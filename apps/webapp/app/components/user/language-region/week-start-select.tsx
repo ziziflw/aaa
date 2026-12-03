@@ -25,18 +25,18 @@ type Option = {
 const OPTIONS: Option[] = [
   {
     value: "MONDAY",
-    label: "Monday",
-    description: "Weeks start on Monday",
+    label: "周一",
+    description: "每周从周一开始",
   },
   {
     value: "SUNDAY",
-    label: "Sunday",
-    description: "Weeks start on Sunday",
+    label: "周日",
+    description: "每周从周日开始",
   },
   {
     value: "SATURDAY",
-    label: "Saturday",
-    description: "Weeks start on Saturday",
+    label: "周六",
+    description: "每周从周六开始",
   },
 ];
 
@@ -66,7 +66,7 @@ export function WeekStartSelect(props: WeekStartSelectProps) {
     <EnumPreferenceSelect
       {...props}
       options={OPTIONS}
-      ariaLabel="Week start options"
+      ariaLabel="每周起始日选项"
     />
   );
 }

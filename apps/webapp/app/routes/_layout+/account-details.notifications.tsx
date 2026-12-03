@@ -52,20 +52,20 @@ const SWITCH_COPY: Record<
   { label: string; help: string }
 > = {
   pushEnabled: {
-    label: "Push notifications",
-    help: "Turn this off to pause every push to your phones; your choices below are kept for when you turn it back on.",
+    label: "推送通知",
+    help: "关闭后将暂停所有手机推送；下方偏好会保留，重新开启后继续生效。",
   },
   bookings: {
-    label: "Bookings",
-    help: "Updates and reminders about bookings you are the custodian of, such as check-out and check-in reminders and overdue notices.",
+    label: "预约",
+    help: "与你保管的预约相关的更新和提醒，包括借出、归还提醒及超期通知。",
   },
   audits: {
-    label: "Audits",
-    help: "Audits assigned to you, with reminders before they are due, and a notice when an audit you are assigned to or created is overdue.",
+    label: "盘点",
+    help: "分配给你的盘点、到期前提醒，以及盘点超期通知。",
   },
   stockAndReminders: {
-    label: "Stock and reminders",
-    help: "Asset reminders that you are included in, when they are due.",
+    label: "库存与提醒",
+    help: "你参与的设备提醒到期时通知你。",
   },
 };
 
@@ -146,15 +146,13 @@ export default function NotificationSettings() {
   return (
     <Card className="my-0 p-0">
       <div className="border-b border-gray-200 px-4 py-5 md:px-6">
-        <h3 className="text-text-lg font-semibold text-gray-900">
-          Push notifications
-        </h3>
+        <h3 className="text-text-lg font-semibold text-gray-900">推送通知</h3>
         <p className="mt-1 text-sm text-gray-600">
-          Push arrives on phones where you are signed in to the Shelf app.
+          推送会发送到已登录菠萝应用的手机。
         </p>
         {pushAvailable ? null : (
           <p className="mt-4 rounded border border-warning-300 bg-warning-25 p-4 text-sm text-warning-700">
-            Push notifications are not included in your workspaces' plans.
+            当前工作空间套餐不包含推送通知。
           </p>
         )}
       </div>

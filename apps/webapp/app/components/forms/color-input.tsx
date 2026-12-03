@@ -147,7 +147,7 @@ export const ColorInput = ({
         />
         <input
           type="color"
-          aria-label="Choose a color"
+          aria-label="选择颜色"
           ref={swatchRef}
           value={swatchColor}
           onChange={handleColorChange}
@@ -156,7 +156,7 @@ export const ColorInput = ({
         />
       </label>
       <Input
-        label="Color"
+        label="颜色"
         value={color}
         onChange={handleColorChange}
         className="w-full min-w-[120px] lg:max-w-[120px]"

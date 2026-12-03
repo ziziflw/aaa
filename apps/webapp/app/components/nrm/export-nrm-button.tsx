@@ -58,9 +58,7 @@ export function ExportNrmButton() {
       variant="secondary"
       className="w-max"
       disabled={
-        disabled
-          ? { reason: "You must select at least one NRM to export" }
-          : isDownloading
+        disabled ? { reason: "请至少选择一个非注册成员再导出" } : isDownloading
       }
       onClick={handleExport}
     >
@@ -71,8 +69,12 @@ export function ExportNrmButton() {
           </span>
         ) : null}{" "}
         <span>
-          Export Selection
-          {allSelected ? "(All)" : disabled ? "" : `(${selectedNRMs.length})`}
+          导出所选
+          {allSelected
+            ? "（全部）"
+            : disabled
+            ? ""
+            : `（${selectedNRMs.length}）`}
         </span>
       </div>
     </Button>

@@ -7,6 +7,7 @@ import type {
 import { data, redirect, useLoaderData } from "react-router";
 
 import { z } from "zod";
+import ContentSection from "~/components/pineapple/layout/content-section";
 import { Card } from "~/components/shared/card";
 import { createChangeEmailSchema } from "~/components/user/change-email";
 import {
@@ -511,38 +512,36 @@ export default function UserPage() {
   const { user } = useLoaderData<typeof loader>();
 
   return (
-    <div className="mb-2.5 flex flex-col justify-between gap-3">
-      <UserDetailsForm user={user} />
-      {user.sso ? <DisplayNameForm user={user} /> : null}
-      <UserContactDetailsForm user={user} />
-      <LanguageRegionForm user={user} />
-      {!user.sso && (
-        <>
-          <Card className="my-0">
-            <div className="mb-6">
-              <h3 className="text-text-lg font-semibold">Password</h3>
-              <p className="text-sm text-gray-600">
-                Update your password here.
-              </p>
-            </div>
-            <div>
-              <p>Need to reset your password?</p>
-              <p>
-                Click below to start the reset process. You'll be logged out and
-                redirected to our password reset page.
-              </p>
-            </div>
-            <PasswordResetForm />
-          </Card>
-          <Card className="my-0">
-            <h3 className="text-text-lg font-semibold">Delete account</h3>
-            <p className="text-sm text-gray-600">
-              Send a request to delete your account.
-            </p>
-            <RequestDeleteUser />
-          </Card>
-        </>
-      )}
-    </div>
+    <ContentSection
+      title="个人资料"
+      desc="更新账户资料、联系方式与语言地区偏好。"
+    >
+      <div className="flex flex-col gap-3">
+        <UserDetailsForm user={user} />
+        {user.sso ? <DisplayNameForm user={user} /> : null}
+        <UserContactDetailsForm user={user} />
+        <LanguageRegionForm user={user} />
+        {!user.sso && (
+          <>
+            <Card className="my-0">
+              <div className="mb-6">
+                <h3 className="text-text-lg font-semibold">密码</h3>
+                <p className="text-sm text-gray-600">在这里更新密码。</p>
+              </div>
+              <div>
+                <p>需要重置密码？</p>
+                <p>点击下方开始重置，你会退出登录并跳转到密码重置页。</p>
+              </div>
+              <PasswordResetForm />
+            </Card>
+            <Card className="my-0">
+              <h3 className="text-text-lg font-semibold">删除账户</h3>
+              <p className="text-sm text-gray-600">提交删除账户申请。</p>
+              <RequestDeleteUser />
+            </Card>
+          </>
+        )}
+      </div>
+    </ContentSection>
   );
 }

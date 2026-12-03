@@ -36,7 +36,7 @@ export async function loader({ context }: LoaderFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => "My profile",
+  breadcrumb: () => "我的资料",
 };
 
 export function meta({ data }: MetaArgs<typeof loader>) {
@@ -56,9 +56,9 @@ export default function Me() {
   });
 
   const TABS: Item[] = [
-    { to: "assets", content: "Assets" },
-    { to: "bookings", content: "Bookings" },
-    ...(canReadNotes ? [{ to: "notes", content: "Notes" }] : []),
+    { to: "assets", content: "设备" },
+    { to: "bookings", content: "预约" },
+    ...(canReadNotes ? [{ to: "notes", content: "备注" }] : []),
   ];
 
   return (

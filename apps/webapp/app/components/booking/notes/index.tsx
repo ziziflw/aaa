@@ -54,7 +54,7 @@ export const BookingNotes = () => {
           download
           reloadDocument
         >
-          Export activity CSV
+          导出活动 CSV
         </Button>
       ) : null}
       <NewBookingNote fetcher={fetcher} />

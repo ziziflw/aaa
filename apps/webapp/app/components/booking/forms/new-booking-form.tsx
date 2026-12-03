@@ -229,9 +229,8 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
             id="new-booking-draft-hint"
             className="mt-1 text-left text-sm text-gray-600"
           >
-            This creates a draft. You can{" "}
-            {reservationIsRequest ? "request a reservation" : "reserve it"} from
-            the booking page.
+            此操作会创建草稿。你可以在预约页面
+            {reservationIsRequest ? "请求预留" : "预留"}。
           </p>
           <div className={tw("actions-wrapper mt-2 flex flex-col gap-2")}>
             {!assetIds ? (
@@ -244,7 +243,7 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
                 name="intent"
                 width={"full"}
               >
-                Scan QR codes
+                扫描二维码
               </Button>
             ) : null}
             <Button
@@ -257,7 +256,7 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
               width={"full"}
               aria-describedby="new-booking-draft-hint"
             >
-              {assetIds ? "Create draft" : "View assets list"}
+              {assetIds ? "创建草稿" : "查看设备列表"}
             </Button>
             <hr />
             <Button
@@ -267,7 +266,7 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
               disabled={disabled}
               className="cancellation-button whitespace-nowrap"
             >
-              Cancel
+              取消
             </Button>
           </div>
           <div className="h-3" />

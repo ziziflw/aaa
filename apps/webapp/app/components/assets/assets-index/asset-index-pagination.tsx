@@ -92,9 +92,9 @@ export function AssetIndexPagination() {
                   )}
                   name="mode"
                   value="SIMPLE"
-                  aria-label="Switch to simple mode"
+                  aria-label="切换到简单模式"
                 >
-                  Simple
+                  简单
                 </Button>
                 <Button
                   type="submit"
@@ -105,9 +105,9 @@ export function AssetIndexPagination() {
                   )}
                   name="mode"
                   value="ADVANCED"
-                  aria-label="Switch to advanced mode"
+                  aria-label="切换到高级模式"
                 >
-                  Advanced
+                  高级
                 </Button>
               </ButtonGroup>
             </fetcher.Form>

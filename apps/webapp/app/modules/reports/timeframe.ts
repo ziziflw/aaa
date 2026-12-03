@@ -62,7 +62,7 @@ export function resolveTimeframe(
         preset,
         from: startOfToday.toJSDate(),
         to: now.toJSDate(),
-        label: "Today",
+        label: "今天",
       };
 
     case "last_7d": {
@@ -71,7 +71,7 @@ export function resolveTimeframe(
         preset,
         from: startOfToday.minus({ days: 6 }).toJSDate(),
         to: now.toJSDate(),
-        label: "Last 7 days",
+        label: "近 7 天",
       };
     }
 
@@ -81,7 +81,7 @@ export function resolveTimeframe(
         preset,
         from: startOfToday.minus({ days: 29 }).toJSDate(),
         to: now.toJSDate(),
-        label: "Last 30 days",
+        label: "近 30 天",
       };
     }
 
@@ -91,7 +91,7 @@ export function resolveTimeframe(
         preset,
         from: startOfToday.minus({ days: 89 }).toJSDate(),
         to: now.toJSDate(),
-        label: "Last 90 days",
+        label: "近 90 天",
       };
     }
 
@@ -127,7 +127,7 @@ export function resolveTimeframe(
         preset,
         from: from.toJSDate(),
         to: now.toJSDate(),
-        label: `Q${now.quarter} ${now.year}`,
+        label: `第 ${now.quarter} 季度 ${now.year}`,
       };
     }
 
@@ -152,7 +152,7 @@ export function resolveTimeframe(
         preset,
         from: from.toJSDate(),
         to: now.toJSDate(),
-        label: "All time",
+        label: "全部时间",
       };
     }
 

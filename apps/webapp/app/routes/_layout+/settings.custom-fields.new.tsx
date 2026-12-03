@@ -23,7 +23,7 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 import { assertUserCanCreateMoreCustomFields } from "~/utils/subscription.server";
 
-const title = "New Custom Field";
+const title = "新建自定义字段";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -141,7 +141,7 @@ export default function NewCustomFieldPage() {
     <>
       <Header
         hideBreadcrumbs
-        title={title ? title : "Untitled custom field"}
+        title={title ? title : "未命名字段"}
         classNames="-mt-5"
       />
       <div>

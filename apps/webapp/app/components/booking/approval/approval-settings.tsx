@@ -76,15 +76,10 @@ export function ApprovalSettings({
           onChange={(e) => void fetcher.submit(e.currentTarget)}
         >
           <FormRow
-            rowLabel="Base users request bookings"
+            rowLabel="普通用户提交预约申请"
             subHeading={
               <div>
-                A Base user never checks out themself: an administrator or
-                manager hands the gear over. Off, their reservation is final at
-                once. On, it is a request that shows as "Pending approval" until
-                an administrator or manager approves it with the Approve button;
-                then it can be checked out. The requested items are held either
-                way.
+                普通用户不能自行借出设备，需由管理员或设备管理员交付。关闭时预约立即生效；开启后预约变为“待审批”，管理员批准后才能借出，申请期间设备会保留。
               </div>
             }
             className="pt-0"
@@ -95,23 +90,18 @@ export function ApprovalSettings({
                 name={baseField}
                 disabled={disabled}
                 defaultChecked={defaultValues.requireApprovalForBase}
-                title="Base users request bookings"
+                title="普通用户提交预约申请"
               />
               <label htmlFor={baseFieldId} className="sr-only text-gray-500">
-                Base users request bookings
+                普通用户提交预约申请
               </label>
             </div>
           </FormRow>
           <FormRow
-            rowLabel="Self service users request bookings"
+            rowLabel="自助用户提交预约申请"
             subHeading={
               <div>
-                Self service users check gear out and back in themselves. Off,
-                their reservation is final at once. On, an administrator or
-                manager must approve it first; after that they still check out
-                on their own. Switching this off makes new reservations final;
-                requests already waiting stay pending while either switch is on,
-                so approve them, or switch both off to release them.
+                自助用户可自行借出和归还设备。关闭时预约立即生效；开启后需管理员或设备管理员先批准，之后仍由用户自行借出。
               </div>
             }
             className="border-b-0 pb-[10px]"
@@ -122,13 +112,13 @@ export function ApprovalSettings({
                 name={selfServiceField}
                 disabled={disabled}
                 defaultChecked={defaultValues.requireApprovalForSelfService}
-                title="Self service users request bookings"
+                title="自助用户提交预约申请"
               />
               <label
                 htmlFor={selfServiceFieldId}
                 className="sr-only text-gray-500"
               >
-                Self service users request bookings
+                自助用户提交预约申请
               </label>
             </div>
           </FormRow>

@@ -18,7 +18,7 @@ export function DescriptionField({
       className="mobile-styling-only h-full border-b-0 p-0"
     >
       <Input
-        label="Description"
+        label="描述"
         inputType="textarea"
         hideLabel
         name={fieldName}
@@ -26,7 +26,7 @@ export function DescriptionField({
         error={error}
         className="mobile-styling-only w-full p-0"
         defaultValue={description || undefined}
-        placeholder="Add a description..."
+        placeholder="添加描述…"
       />
     </FormRow>
   );

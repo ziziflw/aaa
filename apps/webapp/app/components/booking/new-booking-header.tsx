@@ -1,5 +1,5 @@
 export const newBookingHeader = {
-  title: "Create new booking",
+  title: "新建预约",
   subHeading:
-    "Choose a name for your booking, select a start and end time and choose the custodian. Based on the selected information, asset availability will be determined.",
+    "填写预约名称，选择开始与结束时间并指定保管人。系统会根据这些信息判断设备可用性。",
 };

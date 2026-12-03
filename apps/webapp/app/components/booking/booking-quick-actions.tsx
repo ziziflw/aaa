@@ -81,16 +81,16 @@ type BookingQuickActionsProps = {
 
 /** Each action's tooltip and accessible name, and its icon. */
 const ACTIONS = {
-  checkOut: { label: "Check out", icon: <LogOutIcon className="size-4" /> },
+  checkOut: { label: "借出", icon: <LogOutIcon className="size-4" /> },
   checkOutRemaining: {
-    label: "Check out remaining",
+    label: "借出剩余设备",
     icon: <ArrowRightFromLineIcon className="size-4" />,
   },
-  checkIn: { label: "Check in", icon: <LogInIcon className="size-4" /> },
+  checkIn: { label: "归还", icon: <LogInIcon className="size-4" /> },
 } satisfies Record<string, { label: string; icon: ReactNode }>;
 
 /** Why a row's icon buttons are disabled while its request runs. */
-const BUSY_REASON = "Updating this booking...";
+const BUSY_REASON = "正在更新该预约…";
 
 /**
  * Stands in for an action's dialog trigger while the row's request runs: the

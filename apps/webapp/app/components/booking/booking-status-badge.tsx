@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { BookingStatus } from "@prisma/client";
-import { BOOKING_PSEUDO_STATUS_LABELS } from "@shelf/labels";
+import {
+  BOOKING_PSEUDO_STATUS_LABELS,
+  BOOKING_STATUS_LABELS,
+} from "@shelf/labels";
 import { useRerenderAt } from "~/hooks/use-rerender-at";
 import { useReservationIsRequest } from "~/hooks/use-reservation-is-request";
 import { useUserData } from "~/hooks/use-user-data";
@@ -68,13 +71,13 @@ export function BookingStatusBadge({
     custodianUserId === user?.id;
 
   const colors = isExpired ? BADGE_COLORS.gray : bookingStatusColorMap[status];
-  const label = isExpired ? "EXPIRED" : status;
+  const label = isExpired ? "已过期" : BOOKING_STATUS_LABELS[status] ?? status;
   const statusBadge = (
     <Badge color={colors.bg} textColor={colors.text} withDot={false}>
       {shouldShowExtraInfo ? (
         <ExtraInfoTooltip>
           <span className="block whitespace-nowrap lowercase first-letter:uppercase">
-            {label} - subject to review
+            {label} - 待审核
           </span>
         </ExtraInfoTooltip>
       ) : (

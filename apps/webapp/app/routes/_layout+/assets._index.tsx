@@ -1,3 +1,6 @@
+import type { ColumnDef } from "@tanstack/react-table";
+import { Plus } from "lucide-react";
+import { data, Link, useLoaderData } from "react-router";
 import type {
   ActionFunctionArgs,
   LinksFunction,
@@ -5,9 +8,15 @@ import type {
   MetaFunction,
   ShouldRevalidateFunctionArgs,
 } from "react-router";
-import { data, Link, useLoaderData } from "react-router";
 import { z } from "zod";
-import { Plus } from "lucide-react";
+import { assetsEmptyStateContent } from "~/components/assets/assets-index/assets-empty-state";
+import { AssetsList } from "~/components/assets/assets-index/assets-list";
+import { BulkDeleteAssetsSchema } from "~/components/assets/bulk-delete-dialog";
+import { ImportButton } from "~/components/assets/import-button";
+import { NewAssetDropdown } from "~/components/assets/new-asset-dropdown";
+import Header from "~/components/layout/header";
+import { DataTable } from "~/components/pineapple/data-table/data-table";
+import { DataTableColumnHeader } from "~/components/pineapple/data-table/data-table-column-header";
 import {
   ASSET_STATUS_LABELS,
   EmptyState,
@@ -18,21 +27,6 @@ import {
 } from "~/components/pineapple/page-ui";
 import { DateS } from "~/components/shared/date";
 import { Button } from "~/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "~/components/ui/table";
-import { ArchivedViewMenu } from "~/components/assets/archived-view-menu";
-import { assetsEmptyStateContent } from "~/components/assets/assets-index/assets-empty-state";
-import { AssetsList } from "~/components/assets/assets-index/assets-list";
-import { BulkDeleteAssetsSchema } from "~/components/assets/bulk-delete-dialog";
-import { ImportButton } from "~/components/assets/import-button";
-import { NewAssetDropdown } from "~/components/assets/new-asset-dropdown";
-import Header from "~/components/layout/header";
 import When from "~/components/when/when";
 import { db } from "~/database/db.server";
 
@@ -393,6 +387,92 @@ function useAssetsEmptyState(canImportAssets: boolean) {
   });
 }
 
+type AssetRow = {
+  id: string;
+  title: string;
+  status: string;
+  type?: string | null;
+  quantity?: number | null;
+  sequentialId?: string | null;
+  category?: { id: string; name: string } | null;
+  createdAt?: string | Date;
+};
+
+const columns: ColumnDef<AssetRow>[] = [
+  {
+    accessorKey: "title",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="设备" />
+    ),
+    cell: ({ row }) => {
+      const asset = row.original;
+      return (
+        <div>
+          <Link
+            to={`/assets/${asset.id}`}
+            className="font-medium text-gray-900 hover:text-primary"
+          >
+            {asset.title}
+          </Link>
+          <p className="text-xs text-muted-foreground">
+            {asset.sequentialId || "—"}
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "category",
+    header: "分类",
+    cell: ({ row }) => (
+      <span className="text-muted-foreground">
+        {row.original.category?.name ?? "未分类"}
+      </span>
+    ),
+  },
+  {
+    id: "quantity",
+    header: "数量",
+    cell: ({ row }) =>
+      row.original.type === "QUANTITY_TRACKED"
+        ? `${row.original.quantity ?? 0} 件`
+        : "单件",
+  },
+  {
+    accessorKey: "status",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="状态" />
+    ),
+    cell: ({ row }) => {
+      const st = ASSET_STATUS_LABELS[row.original.status] ?? {
+        label: row.original.status,
+        tone: "neutral" as const,
+      };
+      return <StatusPill tone={st.tone}>{st.label}</StatusPill>;
+    },
+  },
+  {
+    id: "createdAt",
+    header: "登记时间",
+    cell: ({ row }) => (
+      <span className="text-muted-foreground">
+        <DateS date={row.original.createdAt ?? null} />
+      </span>
+    ),
+  },
+  {
+    id: "actions",
+    header: () => <div className="text-right">操作</div>,
+    cell: ({ row }) => (
+      <div className="text-right">
+        <Button type="button" asChild variant="ghost" size="sm">
+          <Link to={`/assets/${row.original.id}`}>详情</Link>
+        </Button>
+      </div>
+    ),
+  },
+];
+
 export default function AssetIndexPage() {
   const data = useLoaderData<typeof loader>() as unknown as {
     items: Array<{
@@ -425,7 +505,7 @@ export default function AssetIndexPage() {
         title="设备列表"
         description="查看、搜索并管理当前工作空间的全部设备。"
         actions={
-          <Button asChild>
+          <Button type="button" asChild>
             <Link to="/assets/new">
               <Plus className="mr-1.5 size-4" />
               新增设备
@@ -435,7 +515,10 @@ export default function AssetIndexPage() {
       />
 
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <SearchForm placeholder="搜索设备名称、编号…" defaultValue={data.search} />
+        <SearchForm
+          placeholder="搜索设备名称、编号…"
+          defaultValue={data.search}
+        />
         <div className="flex flex-wrap gap-1 rounded-lg border bg-white p-1">
           {tabs.map((tab) => {
             const next = new URLSearchParams(params);
@@ -462,60 +545,11 @@ export default function AssetIndexPage() {
 
       <div className="overflow-hidden rounded-xl border bg-white">
         {data.items.length > 0 ? (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>设备</TableHead>
-                <TableHead>分类</TableHead>
-                <TableHead>数量</TableHead>
-                <TableHead>状态</TableHead>
-                <TableHead>登记时间</TableHead>
-                <TableHead className="text-right">操作</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.items.map((asset) => {
-                const st = ASSET_STATUS_LABELS[asset.status] ?? {
-                  label: asset.status,
-                  tone: "neutral" as const,
-                };
-                return (
-                  <TableRow key={asset.id}>
-                    <TableCell>
-                      <Link
-                        to={`/assets/${asset.id}`}
-                        className="font-medium text-gray-900 hover:text-primary"
-                      >
-                        {asset.title}
-                      </Link>
-                      <p className="text-xs text-muted-foreground">
-                        {asset.sequentialId || "—"}
-                      </p>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {asset.category?.name ?? "未分类"}
-                    </TableCell>
-                    <TableCell>
-                      {asset.type === "QUANTITY_TRACKED"
-                        ? `${asset.quantity ?? 0} 件`
-                        : "单件"}
-                    </TableCell>
-                    <TableCell>
-                      <StatusPill tone={st.tone}>{st.label}</StatusPill>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      <DateS date={asset.createdAt ?? null} />
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button asChild variant="ghost" size="sm">
-                        <Link to={`/assets/${asset.id}`}>详情</Link>
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
+          <DataTable
+            columns={columns}
+            data={data.items}
+            showPagination={false}
+          />
         ) : (
           <EmptyState
             title="还没有设备"

@@ -127,34 +127,39 @@ export default function AssetModelsIndexPage() {
     <>
       <div className="mb-2.5 flex items-center justify-between bg-white md:rounded md:border md:border-gray-200 md:px-6 md:py-5">
         <div>
-          <h2 className="text-lg text-gray-900">Asset Models</h2>
+          <h2 className="text-lg text-gray-900">设备型号</h2>
           <p className="text-sm text-gray-600">
-            Asset models are templates for grouping similar assets. Use them to
-            define default values and track groups of identical items.
+            设备型号用于归组同类设备，可设置默认字段并批量管理。
           </p>
         </div>
         {canCreateAssetModel ? (
           <Button
             to="new"
             role="link"
-            aria-label="new asset model"
+            aria-label="新建设备型号"
             data-test-id="createNewAssetModel"
           >
-            New asset model
+            新建设备型号
           </Button>
         ) : null}
       </div>
       <List
+        customEmptyStateContent={{
+          title: "还没有设备型号",
+          text: "创建设备型号，为同类设备设置默认字段。",
+          newButtonRoute: "new",
+          newButtonContent: "新建设备型号",
+        }}
         bulkActions={
           showBulkActions ? <AssetModelBulkActionsDropdown /> : undefined
         }
         ItemComponent={AssetModelItem}
         headerChildren={
           <>
-            <Th>Description</Th>
-            <Th>Default category</Th>
-            <Th>Assets</Th>
-            <Th>Actions</Th>
+            <Th>描述</Th>
+            <Th>默认分类</Th>
+            <Th>设备</Th>
+            <Th>操作</Th>
           </>
         }
       />

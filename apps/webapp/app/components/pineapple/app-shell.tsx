@@ -3,8 +3,8 @@
  *
  * 只替换展示层；路由、loader/action、权限与会话仍由 Shelf 原实现负责。
  */
+import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import {
   Building2,
   Check,
@@ -16,6 +16,13 @@ import {
   Settings,
   ShieldCheck,
 } from "lucide-react";
+import {
+  Link,
+  NavLink,
+  useLocation,
+  useNavigate,
+  useSubmit,
+} from "react-router";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import {
@@ -38,11 +45,7 @@ import {
 } from "~/components/ui/sidebar";
 import { cn } from "~/utils/cn";
 import { useLegacyI18n } from "./legacy-i18n";
-import {
-  NAV_GROUPS,
-  filterNavForRole,
-  pageTitleForPath,
-} from "./nav";
+import { NAV_GROUPS, filterNavForRole, pageTitleForPath } from "./nav";
 import type { PineappleRole } from "./role";
 import { ROLE_LABELS, getPineappleRole } from "./role";
 
@@ -57,6 +60,7 @@ type UserLite = {
   lastName?: string | null;
   displayName?: string | null;
   email?: string | null;
+  profilePicture?: string | null;
 };
 
 export type PineappleShellProps = {
@@ -66,7 +70,7 @@ export type PineappleShellProps = {
   currentOrganizationId: string;
   roles?: string[] | null;
   pendingApprovalCount?: number;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 function useCurrentRole(roles?: string[] | null) {
@@ -85,13 +89,16 @@ function isItemActive(pathname: string, href: string) {
 
 function Brand() {
   return (
-    <Link to="/home" className="flex items-center gap-2.5 px-2">
+    <Link
+      to="/home"
+      className="flex items-center gap-2.5 px-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:px-0"
+    >
       <img
         src="/static/images/pineapple.svg"
         alt="菠萝"
         width={36}
         height={36}
-        className="size-9 shrink-0 object-contain"
+        className="size-9 shrink-0 object-contain group-data-[collapsible=icon]:size-8"
       />
       <span className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
         <span className="text-base font-semibold tracking-wide text-foreground">
@@ -135,7 +142,7 @@ function WorkspaceSwitcher({
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className="flex w-full items-center gap-2 rounded-lg border border-border bg-white px-2.5 py-2 text-left transition hover:bg-accent"
+            className="flex w-full items-center gap-2 rounded-lg border border-border bg-white px-2.5 py-2 text-left transition group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-1 hover:bg-accent"
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-md bg-orange-50 text-primary">
               <Building2 className="size-4" />
@@ -150,7 +157,7 @@ function WorkspaceSwitcher({
                   : "团队工作空间"}
               </span>
             </span>
-            <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+            <ChevronDown className="size-4 shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">
@@ -190,7 +197,10 @@ function SidebarNav({
   const groups = filterNavForRole(NAV_GROUPS, role, isPersonalWorkspace);
 
   return (
-    <nav className="flex-1 space-y-5 overflow-y-auto px-2 py-3" id="navigation">
+    <nav
+      className="flex-1 space-y-5 overflow-y-auto px-2 py-3 group-data-[collapsible=icon]:px-1"
+      id="navigation"
+    >
       {groups.map((group) => (
         <div key={group.title}>
           <p className="px-2 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground group-data-[collapsible=icon]:hidden">
@@ -207,14 +217,16 @@ function SidebarNav({
                     to={item.href}
                     onClick={onNavigate}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition",
+                      "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0",
                       active
                         ? "bg-orange-50 font-medium text-primary"
                         : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                     )}
                   >
                     <item.icon className="size-4 shrink-0" />
-                    <span className="flex-1 truncate group-data-[collapsible=icon]:hidden">{item.title}</span>
+                    <span className="flex-1 truncate group-data-[collapsible=icon]:hidden">
+                      {item.title}
+                    </span>
                     {showBadge ? (
                       <Badge className="h-5 min-w-5 rounded-full bg-primary px-1.5 text-[10px] text-white">
                         {pendingApprovalCount}
@@ -231,6 +243,25 @@ function SidebarNav({
   );
 }
 
+function UserAvatar({ user, name }: { user: UserLite; name: string }) {
+  const [failed, setFailed] = useState(false);
+  if (user.profilePicture && !failed) {
+    return (
+      <img
+        src={user.profilePicture}
+        alt={name}
+        onError={() => setFailed(true)}
+        className="size-8 shrink-0 rounded-full object-cover"
+      />
+    );
+  }
+  return (
+    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-orange-100 text-sm font-semibold text-primary">
+      {name.slice(0, 1).toUpperCase()}
+    </span>
+  );
+}
+
 function UserMenu({
   user,
   role,
@@ -240,12 +271,12 @@ function UserMenu({
   role: PineappleRole;
   compact?: boolean;
 }) {
+  const submit = useSubmit();
   const name =
     user.displayName ||
     [user.firstName, user.lastName].filter(Boolean).join(" ") ||
     user.email ||
     "用户";
-  const initials = name.slice(0, 1).toUpperCase();
 
   return (
     <DropdownMenu>
@@ -254,12 +285,12 @@ function UserMenu({
           type="button"
           className={cn(
             "flex items-center gap-2 rounded-lg text-left transition hover:bg-gray-50",
-            compact ? "p-1" : "w-full border border-border p-2"
+            compact
+              ? "p-1"
+              : "w-full border border-border p-2 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:p-1"
           )}
         >
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-orange-100 text-sm font-semibold text-primary">
-            {initials}
-          </span>
+          <UserAvatar user={user} name={name} />
           {!compact ? (
             <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
               <span className="block truncate text-sm font-medium">{name}</span>
@@ -268,7 +299,7 @@ function UserMenu({
               </span>
             </span>
           ) : null}
-          <ChevronDown className="size-4 text-muted-foreground" />
+          <ChevronDown className="size-4 text-muted-foreground group-data-[collapsible=icon]:hidden" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
@@ -286,14 +317,17 @@ function UserMenu({
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild className="cursor-pointer text-red-600">
-          <form method="POST" action="/logout" className="w-full">
-            <input type="hidden" name="redirectTo" value="/login" />
-            <button type="submit" className="flex w-full items-center">
-              <LogOut className="mr-2 size-4" />
-              退出登录
-            </button>
-          </form>
+        <DropdownMenuItem
+          className="cursor-pointer text-red-600"
+          onSelect={() =>
+            submit(
+              { redirectTo: "/login" },
+              { method: "post", action: "/logout" }
+            )
+          }
+        >
+          <LogOut className="mr-2 size-4" />
+          退出登录
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -317,10 +351,10 @@ function SidebarBody({
 }) {
   return (
     <>
-      <SidebarHeader className="px-3 pb-2 pt-3">
+      <SidebarHeader className="px-3 pb-2 pt-3 group-data-[collapsible=icon]:px-1">
         <Brand />
       </SidebarHeader>
-      <div className="px-3 pb-2">
+      <div className="px-3 pb-2 group-data-[collapsible=icon]:px-1">
         <WorkspaceSwitcher
           organizations={organizations}
           currentOrganization={currentOrganization}
@@ -335,7 +369,7 @@ function SidebarBody({
           onNavigate={onNavigate}
         />
       </SidebarContent>
-      <SidebarFooter className="border-t p-3">
+      <SidebarFooter className="border-t p-3 group-data-[collapsible=icon]:p-1">
         <UserMenu user={user} role={role} />
       </SidebarFooter>
     </>
@@ -351,8 +385,68 @@ export function PineappleShell({
   children,
 }: PineappleShellProps) {
   const role = useCurrentRole(roles);
-  useLegacyI18n();
   const { pathname, search } = useLocation();
+  const sourceLocalizedRoutes = new Set([
+    "/assets",
+    "/settings/team/users",
+    "/settings/general",
+    "/settings/bookings",
+    "/settings/asset-models",
+    "/settings/asset-models/new",
+    "/settings/custom-fields",
+    "/settings/custom-fields/new",
+    "/settings/emails",
+    "/bookings",
+    "/bookings/new",
+    "/locations",
+    "/calendar",
+    "/reports",
+    "/audits",
+    "/reports/asset-inventory",
+    "/reports/asset-utilization",
+    "/reports/asset-activity",
+    "/reports/custody-snapshot",
+    "/reports/idle-assets",
+    "/reports/booking-compliance",
+    "/reports/audit-completion",
+    "/reports/monthly-booking-trends",
+    "/reports/top-booked-assets",
+    "/reports/top-booked-kits",
+    "/reports/overdue-items",
+    "/reports/distribution",
+    "/kits",
+    "/settings/team/invites",
+    "/settings/team/nrm",
+    "/settings/team/nrm/add-member",
+    "/settings/team/nrm/import-members",
+    "/kits/new",
+    "/locations/new",
+    "/categories/new",
+    "/assets/import",
+    "/assets/import-update",
+    "/me/assets",
+    "/me/bookings",
+    "/account-details/general",
+    "/account-details/calendars",
+    "/account-details/notifications",
+  ]);
+  useLegacyI18n(
+    !sourceLocalizedRoutes.has(pathname) &&
+      !/^\/assets\/[^/]+\/overview$/.test(pathname) &&
+      !/^\/assets\/[^/]+\/activity$/.test(pathname) &&
+      !/^\/assets\/[^/]+\/bookings$/.test(pathname) &&
+      !/^\/assets\/[^/]+\/reminders$/.test(pathname) &&
+      !/^\/bookings\/[^/]+\/overview$/.test(pathname) &&
+      !/^\/bookings\/[^/]+\/activity$/.test(pathname) &&
+      !/^\/assets\/(new|[^/]+\/edit)$/.test(pathname) &&
+      !/^\/assets\/[^/]+\/overview\/(update-location|assign-custody|create-new-booking)$/.test(
+        pathname
+      ) &&
+      !/^\/settings\/team\/users\/[^/]+$/.test(pathname) &&
+      !/^\/settings\/team\/users\/[^/]+\/(assets|bookings|notes)$/.test(
+        pathname
+      )
+  );
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const title = pageTitleForPath(pathname);
@@ -390,7 +484,9 @@ export function PineappleShell({
               onSubmit={(event) => {
                 event.preventDefault();
                 const value = query.trim();
-                navigate(value ? `/assets?s=${encodeURIComponent(value)}` : "/assets");
+                void navigate(
+                  value ? `/assets?s=${encodeURIComponent(value)}` : "/assets"
+                );
               }}
             >
               <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

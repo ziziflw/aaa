@@ -1,7 +1,7 @@
 /**
  * Scan history sheet
  *
- * A "View all scans" button for the Last scan card that opens a side sheet
+ * A "查看全部扫描" button for the Last scan card that opens a side sheet
  * listing every recorded scan of one asset or kit, newest first, 25 at a
  * time. Loads when opened, never with the page, and starts over each time it
  * is opened.
@@ -51,7 +51,7 @@ function scanHistoryUrl(target: ScanTarget, cursor: string | null) {
 }
 
 /**
- * The "View all scans" button and the sheet it opens.
+ * The "查看全部扫描" button and the sheet it opens.
  *
  * @param props.target - The asset or kit whose scans to list
  * @param props.itemName - Its name, shown under the sheet's title
@@ -125,7 +125,7 @@ export function ScanHistoryButton({
           `onOpenChange`, which requests the first page. */}
       <SheetTrigger asChild>
         <Button type="button" variant="secondary" className="w-full">
-          View all scans
+          查看全部扫描
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full overflow-y-auto bg-white sm:max-w-md">

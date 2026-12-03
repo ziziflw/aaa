@@ -70,7 +70,7 @@ export function AuditStatusFilter(props: AuditStatusFilterProps) {
           aria-label="Filter by audit status"
           className="mt-2 px-3.5 py-2 text-left text-base text-gray-500 md:mt-0 md:max-w-fit"
         >
-          <SelectValue placeholder="Filter by status" />
+          <SelectValue placeholder="按状态筛选" />
         </SelectTrigger>
         <SelectContent
           position="popper"
@@ -78,7 +78,7 @@ export function AuditStatusFilter(props: AuditStatusFilterProps) {
           align="start"
         >
           <div className="max-h-[320px] overflow-auto">
-            {[["ALL", "All"] as const, ...Object.entries(statusOptions)].map(
+            {[["ALL", "全部"] as const, ...Object.entries(statusOptions)].map(
               ([value, itemLabel]) => (
                 <SelectItem
                   value={value}

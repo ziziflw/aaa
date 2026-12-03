@@ -84,45 +84,44 @@ export function ScanDetails({
             )}
           >
             <div className="flex justify-between py-2">
-              <p>Date/Time</p>
+              <p>日期与时间</p>
               <p>
                 <DateS date={lastScan.dateTime} includeTime />
               </p>
             </div>
             <div className="flex justify-between py-2">
-              <p>Coordinates</p>
+              <p>坐标</p>
               <p>
-                {lastScan.coordinates}
+                {lastScan.coordinates === "Unknown location"
+                  ? "未知位置"
+                  : lastScan.coordinates}
                 {lastScan.locatedAt ? (
                   <span className="block text-xs text-gray-500">
-                    From the scan on{" "}
-                    <DateS date={lastScan.locatedAt} includeTime />
+                    扫描于 <DateS date={lastScan.locatedAt} includeTime />
                   </span>
                 ) : null}
               </p>
             </div>
             <div className="flex justify-between py-2">
-              <p>Device</p>
-              <p>
-                {describeDeviceHardware(lastScan.ua.device) ?? "Unknown device"}
-              </p>
+              <p>设备</p>
+              <p>{describeDeviceHardware(lastScan.ua.device) ?? "未知设备"}</p>
             </div>
             <div className="flex justify-between py-2">
-              <p>Browser</p>
+              <p>浏览器</p>
               {/* why: ua-parser-js can return empty sub-objects for malformed UA */}
               {/* strings; fall back to "Unknown" instead of crashing the page. */}
               <p>{lastScan.ua.browser?.name ?? "Unknown"}</p>
             </div>
             <div className="flex justify-between py-2">
-              <p>OS</p>
+              <p>操作系统</p>
               <p>{lastScan.ua.os?.name ?? "Unknown"}</p>
             </div>
             <div className="flex justify-between py-2">
-              <p>Scanned By</p>
+              <p>扫描人</p>
               <p>{lastScan.scannedBy}</p>
             </div>
             <div className="flex justify-between pt-2">
-              <p>Source</p>
+              <p>来源</p>
               <p>
                 {describeScanSource(lastScan)}{" "}
                 <InfoTooltip
@@ -160,7 +159,7 @@ export function ScanDetails({
                 rel="nofollow noopener noreferrer"
                 className="w-full"
               >
-                See in Google Maps
+                在 Google 地图中查看
               </Button>
             ) : null}
             {/* Keyed by the item: moving between two assets or kits keeps

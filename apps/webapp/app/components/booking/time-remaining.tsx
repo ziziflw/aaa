@@ -93,18 +93,18 @@ export function TimeRemaining({
       <div className="flex items-center text-sm text-gray-600 md:ml-4 [&_span]:whitespace-nowrap">
         <Clock className="mr-1 size-4 text-gray-400" />
         <span className="font-medium text-gray-900">
-          Starts in: {remainingDays} days
+          还有 {remainingDays} 天
         </span>
         {remainingHours > 0 && (
           <>
             <span className="mx-1">·</span>
-            <span>{remainingHours} hours</span>
+            <span>{remainingHours} 小时</span>
           </>
         )}
         {remainingMinutes > 0 && (
           <>
             <span className="mx-1">·</span>
-            <span>{remainingMinutes} minutes</span>
+            <span>{remainingMinutes} 分钟</span>
           </>
         )}
       </div>
@@ -115,20 +115,20 @@ export function TimeRemaining({
   return (
     <div className="flex items-center text-sm text-gray-600 md:ml-4 [&_span]:whitespace-nowrap">
       <Clock className="mr-1 size-4 text-gray-400" />
-      <span className="font-medium text-gray-900">{remainingDays} days</span>
+      <span className="font-medium text-gray-900">剩余 {remainingDays} 天</span>
       {remainingHours > 0 && (
         <>
           <span className="mx-1">·</span>
-          <span>{remainingHours} hours</span>
+          <span>{remainingHours} 小时</span>
         </>
       )}
       {remainingMinutes > 0 && (
         <>
           <span className="mx-1">·</span>
-          <span>{remainingMinutes} minutes</span>
+          <span>{remainingMinutes} 分钟</span>
         </>
       )}
-      <span className="ml-1">remaining</span>
+      <span className="ml-1">剩余</span>
     </div>
   );
 }

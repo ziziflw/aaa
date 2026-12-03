@@ -48,7 +48,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.read,
     });
 
-    const title = "Calendars";
+    const title = "日历";
     const feeds = await getMemberCalendarFeeds({ userId });
 
     return payload({ title, feeds });
@@ -63,7 +63,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Calendars",
+  breadcrumb: () => "日历",
 };
 
 /**
@@ -82,26 +82,21 @@ export default function CalendarsSettings() {
       <Card className="my-0 p-0">
         {/* Intro: what calendar feeds are + the privacy warning. */}
         <div className="border-b border-gray-200 px-4 py-5 md:px-6">
-          <h3 className="text-text-lg font-semibold text-gray-900">
-            Calendars
-          </h3>
+          <h3 className="text-text-lg font-semibold text-gray-900">日历</h3>
           <p className="mt-1 text-sm text-gray-600">
-            Subscribe your external calendar (Google, Apple or Outlook) to a
-            live feed of your Shelf bookings, per workspace. Calendars refresh
-            on their app’s own schedule (often a few hours). Keep these links
-            private — anyone with one can see those bookings.
+            按工作空间将外部日历（Google、Apple、Outlook）订阅到你的预约动态。日历会按对应应用的刷新周期更新（通常几小时）。请勿公开这些链接——任何拿到链接的人都能看到对应预约。
           </p>
         </div>
 
         {/* Workspaces: one row per workspace that can have a booking calendar. */}
         <section className="px-4 py-5 md:px-6">
           <h4 className="mb-1 text-xs font-medium uppercase tracking-wide text-gray-500">
-            Workspaces
+            工作空间
           </h4>
 
           {feeds.length === 0 ? (
             <p className="py-4 text-sm text-gray-500">
-              You don’t have any workspaces with bookings yet.
+              你还没有启用预约的工作空间。
             </p>
           ) : (
             <div className="mt-3 flex flex-col gap-3">
@@ -131,9 +126,8 @@ export default function CalendarsSettings() {
         {feeds.length > 0 ? (
           <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 md:px-6">
             <p className="text-xs text-gray-500">
-              In Google Calendar: <strong>Other calendars → From URL</strong>,
-              then paste a link. Regenerating creates a new link and stops the
-              old one.
+              在 Google 日历中：<strong>其他日历 → 通过 URL 添加</strong>，
+              然后粘贴链接。重新生成会创建新链接并停用旧链接。
             </p>
           </div>
         ) : null}

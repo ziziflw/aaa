@@ -58,9 +58,9 @@ function getAssetStatusVariant(
  */
 function formatAssetStatus(status: string): string {
   const labels: Record<string, string> = {
-    AVAILABLE: "Available",
-    IN_CUSTODY: "In custody",
-    CHECKED_OUT: "Checked out",
+    AVAILABLE: "可借出",
+    IN_CUSTODY: "保管中",
+    CHECKED_OUT: "已借出",
   };
   return labels[status] || status;
 }
@@ -73,7 +73,7 @@ function formatAssetStatus(status: string): string {
 const ASSET_INVENTORY_COLUMNS: ColumnDef<AssetInventoryRow>[] = [
   {
     accessorKey: "assetName",
-    header: "Asset",
+    header: "设备",
     cell: ({ row }) => (
       <AssetCell
         name={row.original.assetName}
@@ -86,7 +86,7 @@ const ASSET_INVENTORY_COLUMNS: ColumnDef<AssetInventoryRow>[] = [
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: "状态",
     cell: ({ row }) => (
       <StatusCell
         status={formatAssetStatus(row.original.status)}
@@ -96,25 +96,25 @@ const ASSET_INVENTORY_COLUMNS: ColumnDef<AssetInventoryRow>[] = [
   },
   {
     accessorKey: "category",
-    header: "Category",
+    header: "分类",
     cell: ({ row }) =>
       row.original.category || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "location",
-    header: "Location",
+    header: "位置",
     cell: ({ row }) =>
       row.original.location || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "custodian",
-    header: "Assigned to",
+    header: "分配给",
     cell: ({ row }) =>
       row.original.custodian || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "valuation",
-    header: "Value",
+    header: "价值",
     // Asset-aware: shows TOTAL (valuation × quantity) for QT assets, with
     // a "<unit price> × N <unit>" subtext. INDIVIDUAL assets render the
     // single-line value as before. See {@link CurrencyCell}.
@@ -122,7 +122,7 @@ const ASSET_INVENTORY_COLUMNS: ColumnDef<AssetInventoryRow>[] = [
   },
   {
     accessorKey: "createdAt",
-    header: "Created",
+    header: "创建时间",
     cell: ({ row }) => <DateCell date={row.original.createdAt} />,
   },
 ];
@@ -183,7 +183,7 @@ export function AssetInventoryContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Total Assets
+                设备总数
               </span>
             </div>
           </div>
@@ -191,7 +191,7 @@ export function AssetInventoryContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Value</span>
+              <span className="text-xs text-gray-500">总价值</span>
               <span className="text-lg font-medium text-gray-900">
                 {totalValue > 0
                   ? formatCurrency({
@@ -203,13 +203,13 @@ export function AssetInventoryContent({
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Not in use</span>
+              <span className="text-xs text-gray-500">未使用</span>
               <span className="text-lg font-medium text-gray-900">
                 {availableCount}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Assigned</span>
+              <span className="text-xs text-gray-500">已分配</span>
               <span className="text-lg font-medium text-gray-900">
                 {inCustodyCount}
               </span>
@@ -221,7 +221,7 @@ export function AssetInventoryContent({
       {/* Data table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">Assets</h3>
+          <h3 className="text-sm font-semibold text-gray-900">设备</h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>

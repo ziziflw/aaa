@@ -30,10 +30,8 @@ export function EnableWorkingHoursForm({
           onChange={(e) => fetcher.submit(e.currentTarget)}
         >
           <FormRow
-            rowLabel={`Enable working hours`}
-            subHeading={
-              <div>Working hours will be enabled for your workspace.</div>
-            }
+            rowLabel={`启用工作时间`}
+            subHeading={<div>将为工作空间启用工作时间。</div>}
             className="border-b-0 pb-[10px] pt-0"
           >
             <div className="flex flex-col items-center gap-2">
@@ -42,13 +40,13 @@ export function EnableWorkingHoursForm({
                 disabled={disabled} // Disable for self service users
                 defaultChecked={enabled}
                 required
-                title={"Toggle working hours"}
+                title={"切换工作时间"}
               />
               <label
                 htmlFor={`enableWorkingHours-${zo.fields.enableWorkingHours()}`}
                 className=" hidden text-gray-500"
               >
-                Enable working hours
+                启用工作时间
               </label>
             </div>
             <input type="hidden" value="toggle" name="intent" />

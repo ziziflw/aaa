@@ -55,14 +55,14 @@ export interface TimeframePickerProps {
 
 /** Preset button configuration */
 const PRESETS: { id: TimeframePreset; label: string; shortLabel: string }[] = [
-  { id: "today", label: "Today", shortLabel: "Today" },
-  { id: "last_7d", label: "Last 7 days", shortLabel: "7d" },
-  { id: "last_30d", label: "Last 30 days", shortLabel: "30d" },
-  { id: "last_90d", label: "Last 90 days", shortLabel: "90d" },
-  { id: "this_month", label: "This month", shortLabel: "Month" },
-  { id: "this_quarter", label: "This quarter", shortLabel: "Qtr" },
-  { id: "this_year", label: "This year", shortLabel: "Year" },
-  { id: "all_time", label: "All time", shortLabel: "All" },
+  { id: "today", label: "今天", shortLabel: "今天" },
+  { id: "last_7d", label: "近 7 天", shortLabel: "7 天" },
+  { id: "last_30d", label: "近 30 天", shortLabel: "30 天" },
+  { id: "last_90d", label: "近 90 天", shortLabel: "90 天" },
+  { id: "this_month", label: "本月", shortLabel: "月" },
+  { id: "this_quarter", label: "本季度", shortLabel: "季度" },
+  { id: "this_year", label: "今年", shortLabel: "年" },
+  { id: "all_time", label: "全部", shortLabel: "全部" },
 ];
 
 const EMPTY_EXCLUDE_PRESETS: TimeframePreset[] = [];
@@ -208,7 +208,7 @@ export function TimeframePicker({
         value={customRange}
         onChange={handleCustomChange}
         disabled={disabled}
-        placeholder="Custom range"
+        placeholder="自定义范围"
         className="w-full min-w-0 text-sm sm:w-[260px]"
       />
     </div>

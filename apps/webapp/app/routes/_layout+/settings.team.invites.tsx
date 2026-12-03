@@ -12,6 +12,8 @@ import type { HeaderData } from "~/components/layout/header/types";
 import { List } from "~/components/list";
 import { ListContentWrapper } from "~/components/list/content-wrapper";
 import { Filters } from "~/components/list/filters";
+import type { PineappleRole } from "~/components/pineapple/role";
+import { ROLE_LABELS } from "~/components/pineapple/role";
 import InviteUserDialog from "~/components/settings/invite-user-dialog";
 import { ROLES_HELP_URL } from "~/components/settings/roles-help-link";
 import { Button } from "~/components/shared/button";
@@ -89,12 +91,12 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       });
 
     const header: HeaderData = {
-      title: `Settings - ${organization.name}`,
+      title: `团队设置 - ${organization.name}`,
     };
 
     const modelName = {
-      singular: "pending invite",
-      plural: "pending invites",
+      singular: "待处理邀请",
+      plural: "待处理邀请",
     };
 
     return payload({
@@ -181,7 +183,7 @@ export default function UserInvitesSetting() {
                 variant="primary"
                 className="mt-2 w-full md:mt-0 md:w-max"
               >
-                <span className=" whitespace-nowrap">Invite a user</span>
+                <span className=" whitespace-nowrap">邀请成员</span>
               </Button>
             }
           />
@@ -194,14 +196,14 @@ export default function UserInvitesSetting() {
             <>
               <Th>
                 <div className="flex items-center gap-1 [&_svg]:size-[15px]">
-                  Custodies{" "}
-                  <InfoTooltip content="Custodies count includes only direct asset custodies and doesn't count any assets assigned via bookings." />
+                  保管数量{" "}
+                  <InfoTooltip content="保管数量只统计直接分配的设备，不包含通过预约分配的设备。" />
                 </div>
               </Th>
-              <Th>Role</Th>
-              <Th>Message</Th>
-              <Th>Status</Th>
-              <Th>Actions</Th>
+              <Th>角色</Th>
+              <Th>留言</Th>
+              <Th>状态</Th>
+              <Th>操作</Th>
             </>
           }
         />
@@ -219,7 +221,7 @@ function UserRow({ item }: { item: TeamMembersWithUserOrInvite }) {
         <TeamMemberDetails details={item} />
       </Td>
       <Td>{item.custodies || 0}</Td>
-      <Td>{item.role}</Td>
+      <Td>{ROLE_LABELS[item.roleEnum as PineappleRole] ?? item.role}</Td>
       <Td>
         <InviteMessageCell message={item.inviteMessage} />
       </Td>
@@ -285,7 +287,15 @@ const InviteStatusBadge = ({ status }: { status: InviteStatuses }) => {
         colorClasses
       )}
     >
-      <span>{status}</span>
+      <span>
+        {status === "PENDING"
+          ? "已邀请"
+          : status === "ACCEPTED"
+          ? "已接受"
+          : status === "REJECTED"
+          ? "已拒绝"
+          : status}
+      </span>
     </span>
   );
 };

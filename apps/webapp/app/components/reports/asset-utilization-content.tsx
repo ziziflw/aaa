@@ -2,7 +2,7 @@
  * @file Asset Utilization report content.
  *
  * Renders the body of the "Asset Utilization" report: a hero section showing
- * the average usage rate across the inventory (with a visual bar and the
+ * the 平均使用率 rate across the inventory (with a visual bar and the
  * supporting "total assets" / "total booking days" stats), a short
  * explanation of how the rate is calculated, and a table of per-asset usage
  * rates.
@@ -35,7 +35,7 @@ import type { AssetUtilizationRow, ReportKpi } from "~/modules/reports/types";
 const ASSET_UTILIZATION_COLUMNS: ColumnDef<AssetUtilizationRow>[] = [
   {
     accessorKey: "assetName",
-    header: "Asset",
+    header: "设备",
     cell: ({ row }) => (
       <AssetCell
         name={row.original.assetName}
@@ -48,7 +48,7 @@ const ASSET_UTILIZATION_COLUMNS: ColumnDef<AssetUtilizationRow>[] = [
   },
   {
     accessorKey: "utilizationRate",
-    header: "Usage Rate",
+    header: "使用率",
     cell: ({ row }) => {
       const rate = row.original.utilizationRate;
       return (
@@ -68,7 +68,7 @@ const ASSET_UTILIZATION_COLUMNS: ColumnDef<AssetUtilizationRow>[] = [
   },
   {
     accessorKey: "daysInUse",
-    header: "Days Booked",
+    header: "预约天数",
     cell: ({ row }) => (
       <span>
         {row.original.daysInUse} / {row.original.totalDays}
@@ -77,18 +77,18 @@ const ASSET_UTILIZATION_COLUMNS: ColumnDef<AssetUtilizationRow>[] = [
   },
   {
     accessorKey: "bookingCount",
-    header: "Bookings",
+    header: "预约",
     cell: ({ row }) => <NumberCell value={row.original.bookingCount} />,
   },
   {
     accessorKey: "category",
-    header: "Category",
+    header: "分类",
     cell: ({ row }) =>
       row.original.category || <span className="text-gray-400">—</span>,
   },
   {
     accessorKey: "valuation",
-    header: "Value",
+    header: "价值",
     // Asset-aware: shows TOTAL (valuation × quantity) for QT assets, with
     // a "<unit price> × N <unit>" subtext. See {@link CurrencyCell}.
     cell: ({ row }) => <CurrencyCell asset={row.original} treatZeroAsEmpty />,
@@ -101,14 +101,14 @@ type Props = {
   rows: AssetUtilizationRow[];
   /** KPI values for the hero metrics (`avg_utilization`, `total_booking_days`). */
   kpis: ReportKpi[];
-  /** Total row count shown in the table header pill and "Total Assets" stat. */
+  /** Total row count shown in the table header pill and "设备总数" stat. */
   totalRows: number;
   /** Click handler for table rows; usually navigates to the asset detail page. */
   onRowClick?: (row: AssetUtilizationRow) => void;
 };
 
 /**
- * Renders the Asset Utilization report content: hero metrics (average usage
+ * Renders the Asset Utilization report content: hero metrics (平均使用率
  * rate, total assets, total booking days), a short explainer of how the rate
  * is calculated, and a table of per-asset usage rates.
  *
@@ -142,7 +142,7 @@ export function AssetUtilizationContent({
                   {avgUtilization}%
                 </span>
                 <span className="text-sm font-medium text-gray-500">
-                  average usage
+                  平均使用率
                 </span>
               </div>
               <div className="h-2 w-48 overflow-hidden rounded-full bg-gray-200">
@@ -157,13 +157,13 @@ export function AssetUtilizationContent({
           {/* Supporting stats */}
           <div className="flex gap-6 border-t border-gray-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Assets</span>
+              <span className="text-xs text-gray-500">设备总数</span>
               <span className="text-lg font-medium text-gray-900">
                 {totalRows}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs text-gray-500">Total Booking Days</span>
+              <span className="text-xs text-gray-500">总预约天数</span>
               <span className="text-lg font-medium text-gray-900">
                 {kpis.find((k) => k.id === "total_booking_days")?.value || "0"}
               </span>
@@ -174,14 +174,10 @@ export function AssetUtilizationContent({
         {/* How utilization is calculated */}
         <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 md:px-6">
           <p className="text-xs text-gray-500">
-            <span className="font-medium text-gray-700">
-              How it's calculated:
-            </span>{" "}
-            For individual assets, usage rate = days booked ÷ days in the period
-            × 100. For quantity-tracked pools, Days Booked counts booked time
-            in the period, rounded up to whole days, while usage rate weights
-            booked unit-days against historical pool capacity so the rate tops
-            out at 100%.
+            <span className="font-medium text-gray-700">计算方式：</span>{" "}
+            单件设备的使用率 = 预约天数 ÷ 统计周期天数 ×
+            100。按数量跟踪的设备，预约天数按周期内预约时长向上取整；使用率按已预约单位天数与历史容量加权，最高为
+            100%。
           </p>
         </div>
       </div>
@@ -189,9 +185,7 @@ export function AssetUtilizationContent({
       {/* Data table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">
-            Asset Usage Rates
-          </h3>
+          <h3 className="text-sm font-semibold text-gray-900">设备使用率</h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>

@@ -120,7 +120,7 @@ export default function CalendarFeedControls({
               type="button"
               variant="secondary"
               onClick={copyUrl}
-              aria-label="Copy calendar link"
+              aria-label="复制日历链接"
             >
               {copied ? (
                 <CheckIcon className="size-4" />
@@ -133,7 +133,7 @@ export default function CalendarFeedControls({
           <div className="flex flex-wrap items-center gap-2">
             {webcalUrl ? (
               <Button to={webcalUrl} variant="secondary">
-                Add to calendar
+                添加到日历
               </Button>
             ) : null}
             <fetcher.Form method="post" action="/api/calendar-subscription">
@@ -144,7 +144,7 @@ export default function CalendarFeedControls({
               />
               <input type="hidden" name="intent" value="regenerate" />
               <Button type="submit" variant="secondary" disabled={disabled}>
-                {disabled ? "Working…" : "Regenerate"}
+                {disabled ? "处理中…" : "重新生成"}
               </Button>
             </fetcher.Form>
             {confirmingRevoke ? (
@@ -159,11 +159,9 @@ export default function CalendarFeedControls({
                   value={organizationId}
                 />
                 <input type="hidden" name="intent" value="revoke" />
-                <span className="text-sm text-gray-600">
-                  Stop updating this link?
-                </span>
+                <span className="text-sm text-gray-600">停止更新此链接？</span>
                 <Button type="submit" variant="danger" disabled={disabled}>
-                  {disabled ? "Stopping…" : "Yes, stop"}
+                  {disabled ? "正在停止…" : "确认停止"}
                 </Button>
                 <Button
                   type="button"
@@ -171,7 +169,7 @@ export default function CalendarFeedControls({
                   onClick={() => setConfirmingRevoke(false)}
                   disabled={disabled}
                 >
-                  Cancel
+                  取消
                 </Button>
               </fetcher.Form>
             ) : (
@@ -180,16 +178,15 @@ export default function CalendarFeedControls({
                 variant="danger"
                 onClick={() => setConfirmingRevoke(true)}
               >
-                Stop sharing
+                停止共享
               </Button>
             )}
           </div>
 
           {showHelp ? (
             <p className="text-xs text-gray-500">
-              In Google Calendar: <strong>Other calendars → From URL</strong>,
-              then paste the link. Regenerating creates a new link and stops the
-              old one — use it if the link is ever shared by mistake.
+              在 Google 日历中：<strong>其他日历 → 通过 URL 添加</strong>，
+              然后粘贴链接。重新生成会创建新链接并停用旧链接；如果链接被误分享，请使用此操作。
             </p>
           ) : null}
         </div>
@@ -198,7 +195,7 @@ export default function CalendarFeedControls({
           <input type="hidden" name="organizationId" value={organizationId} />
           <input type="hidden" name="intent" value="generate" />
           <Button type="submit" variant="secondary" disabled={disabled}>
-            {disabled ? "Generating…" : "Generate calendar link"}
+            {disabled ? "生成中…" : "生成日历链接"}
           </Button>
         </fetcher.Form>
       )}

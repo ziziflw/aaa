@@ -58,11 +58,11 @@ export function BookingStatistics({
 }) {
   return (
     <div className="m-0">
-      <h3>Booking statistics</h3>
+      <h3>预约统计</h3>
       <div className="mt-4 flex flex-col gap-4">
         <Separator />
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-500">Booking duration</span>
+          <span className="text-sm text-gray-500">预约时长</span>
           <span className="text-right font-medium">{duration}</span>
         </div>
 
@@ -81,18 +81,18 @@ export function BookingStatistics({
           )}
         <Separator />
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-500">Assets</span>
+          <span className="text-sm text-gray-500">设备</span>
           <span className="text-right font-medium">{assetsCount}</span>
         </div>
         <Separator />
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-500">Kits</span>
+          <span className="text-sm text-gray-500">套件</span>
           <span className="text-right font-medium">{kitsCount}</span>
         </div>
         <Separator />
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1 text-sm text-gray-500">
-            Total assets{" "}
+            设备总数{" "}
             <InfoTooltip
               iconClassName="size-4"
               content={
@@ -156,16 +156,16 @@ export function BookingStatistics({
         )}
         <Separator />
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-500">Total value</span>
+          <span className="text-sm text-gray-500">总价值</span>
           <span className="text-right font-medium">{totalValue}</span>
         </div>
         <Separator />
         <div className="flex items-start justify-between">
-          <span className="text-sm text-gray-500">Categories</span>
+          <span className="text-sm text-gray-500">分类</span>
           <div className="text-right">
             <ItemsWithViewMore
               items={allCategories}
-              emptyMessage="No categories"
+              emptyMessage="无分类"
               renderItem={(category) => (
                 <CategoryBadge category={category} key={category.id} />
               )}
@@ -174,11 +174,11 @@ export function BookingStatistics({
         </div>
         <Separator />
         <div className="flex items-start justify-between">
-          <span className="text-sm text-gray-500">Tags</span>
+          <span className="text-sm text-gray-500">标签</span>
           <div className="text-right">
             <ItemsWithViewMore
               items={tags}
-              emptyMessage="No tags"
+              emptyMessage="无标签"
               renderItem={(tag) => (
                 <TagBadge
                   key={tag.id}
@@ -194,7 +194,7 @@ export function BookingStatistics({
         <Separator />
 
         <div className="flex items-start justify-between">
-          <span className="text-sm text-gray-500">Created by</span>
+          <span className="text-sm text-gray-500">创建人</span>
 
           <UserBadge user={creator} />
         </div>
@@ -203,9 +203,7 @@ export function BookingStatistics({
           <>
             <Separator />
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-500">
-                Automatically archived
-              </span>
+              <span className="text-sm text-gray-500">自动归档于</span>
               <span className="text-right font-medium">
                 <DateS date={autoArchivedAt} />
               </span>
