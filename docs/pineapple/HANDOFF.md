@@ -1,9 +1,28 @@
 # 菠萝前端交接说明（换机用）
 
-快照时间：2026-12-11  
+快照时间：2026-12-13  
+GitHub：https://github.com/ziziflw/aaa  
 分支：`refactor/pineapple-frontend`  
-基线提交：`da6b7ba`  
-工作区状态：已包含未提交的前端中文化与修复改动
+功能提交：`5357116`  
+工作区状态：前端中文化与修复改动已提交并推送
+
+## 从 GitHub 恢复（推荐）
+
+```powershell
+git clone git@github.com:ziziflw/aaa.git
+cd aaa
+git checkout refactor/pineapple-frontend
+```
+
+如果新机器没有配置 SSH key，使用 HTTPS：
+
+```powershell
+git clone https://github.com/ziziflw/aaa.git
+cd aaa
+git checkout refactor/pineapple-frontend
+```
+
+代码拉取后，仍需按下方步骤准备 `.env`、启动 Supabase、恢复数据库。
 
 ## 包内内容
 
@@ -154,5 +173,5 @@ pnpm --filter @shelf/webapp exec vitest run app/components/scanner app/component
 
 - 二维码开关：根目录 `.env` 中 `VITE_ENABLE_QR="true"`
 - 修改 `.env` 后必须重新构建
-- 当前工作区有未提交改动；换机后不要执行 `git reset --hard`，否则会丢失本次中文化修改
+- 代码已在 GitHub 分支 `refactor/pineapple-frontend`；换机时优先 clone，不要用旧压缩包覆盖新提交
 - 本地数据库快照包含测试工作空间、设备、预约、账号与角色数据
