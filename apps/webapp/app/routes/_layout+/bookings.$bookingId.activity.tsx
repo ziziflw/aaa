@@ -208,8 +208,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Note created",
-          message: "Your note has been created successfully",
+          title: "备注已创建",
+          message: "备注已成功创建。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -234,8 +234,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Note deleted",
-          message: "Your note has been deleted successfully",
+          title: "备注已删除",
+          message: "备注已成功删除。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

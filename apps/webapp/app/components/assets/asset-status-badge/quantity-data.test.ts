@@ -50,7 +50,7 @@ describe("quantity pool status label", () => {
   it("says Partially checked out while units remain on the shelf", () => {
     // why: 5 out on a booking, 5 reserved for next month, 10 owned. The
     // reservation-aware number hits zero, but five units are physically
-    // present, so the badge must not read "Checked out" while the Free now
+    // present, so the badge must not read "已借出" while the Free now
     // column on the same row says 5.
     const label = labelFor(
       asset({
@@ -59,7 +59,7 @@ describe("quantity pool status label", () => {
       })
     );
 
-    expect(label).toBe("Partially checked out");
+    expect(label).toBe("部分借出");
   });
 
   it("says Checked out only when nothing is left on the shelf", () => {
@@ -67,7 +67,7 @@ describe("quantity pool status label", () => {
       asset({ quantity: 10, bookingAssets: [slice(10, "ONGOING")] })
     );
 
-    expect(label).toBe("Checked out");
+    expect(label).toBe("已借出");
   });
 
   it("counts custody toward the shelf being empty", () => {
@@ -81,7 +81,7 @@ describe("quantity pool status label", () => {
       })
     );
 
-    expect(label).toBe("Checked out");
+    expect(label).toBe("已借出");
   });
 
   it("counts kit-allocated units toward the shelf being empty", () => {
@@ -98,7 +98,7 @@ describe("quantity pool status label", () => {
       })
     );
 
-    expect(label).toBe("Checked out");
+    expect(label).toBe("已借出");
   });
 
   it("says Partial custody while units remain on the shelf", () => {
@@ -110,7 +110,7 @@ describe("quantity pool status label", () => {
       })
     );
 
-    expect(label).toBe("Partial custody");
+    expect(label).toBe("部分保管");
   });
 
   it("keeps the reservation-aware test on the reserved branch", () => {
@@ -122,7 +122,7 @@ describe("quantity pool status label", () => {
       asset({ quantity: 10, bookingAssets: [slice(12, "RESERVED")] })
     );
 
-    expect(label).toBe("Reserved");
+    expect(label).toBe("已预留");
   });
 
   it("says Partially reserved when some units are still uncommitted", () => {
@@ -130,7 +130,7 @@ describe("quantity pool status label", () => {
       asset({ quantity: 200, bookingAssets: [slice(6, "RESERVED")] })
     );
 
-    expect(label).toBe("Partially reserved");
+    expect(label).toBe("部分预留");
   });
 
   it("never reports a negative free-now figure", () => {

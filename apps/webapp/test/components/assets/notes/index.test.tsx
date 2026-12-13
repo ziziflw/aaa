@@ -165,7 +165,7 @@ describe("Notes", () => {
     renderNotes();
 
     expect(useFetcherMock).toHaveBeenCalled();
-    const link = screen.getByRole("link", { name: "Export activity CSV" });
+    const link = screen.getByRole("link", { name: "导出活动 CSV" });
     expect(link).toHaveAttribute("download");
     expect(link).toHaveAttribute("href", "/assets/asset-123/activity.csv");
   });
@@ -243,7 +243,7 @@ describe("Notes", () => {
     renderNotes();
 
     expect(
-      screen.getByRole("link", { name: "Export activity CSV" })
+      screen.getByRole("link", { name: "导出活动 CSV" })
     ).toBeInTheDocument();
     // the filtered view is empty, so the "no matching activity" state is shown
     expect(screen.getByText("No matching activity")).toBeInTheDocument();

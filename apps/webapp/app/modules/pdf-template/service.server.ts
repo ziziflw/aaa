@@ -475,7 +475,7 @@ async function assertPrintableCustomFields(
   if (live !== customFieldIds.length) {
     throw new ShelfError({
       cause: null,
-      title: "Custom field deleted",
+      title: "自定义字段已删除",
       message:
         "One of the chosen custom fields was deleted. Reload the page and pick again.",
       label,

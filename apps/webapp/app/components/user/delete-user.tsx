@@ -65,7 +65,7 @@ export const DeleteUser = ({ email }: { email: string }) => {
           variant="danger"
           className="mt-3"
         >
-          Delete user
+          删除用户
         </Button>
       </AlertDialogTrigger>
 
@@ -78,7 +78,7 @@ export const DeleteUser = ({ email }: { email: string }) => {
               </span>
             </div>
             <AlertDialogTitle>
-              Are you sure you want to delete this user?
+              确定要删除该用户吗？
             </AlertDialogTitle>
             <AlertDialogDescription>
               This closes the account for good and cannot be reverted:

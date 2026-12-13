@@ -235,7 +235,7 @@ export function AuditItemRow({
               )}
               <div className="flex flex-wrap items-center gap-1">
                 <span className={assetTypeBadgeClass}>
-                  {itemType === "asset" ? "asset" : "kit"}
+                  {itemType === "asset" ? "设备" : "套件"}
                 </span>
                 <AuditLabels />
                 {isAsset && data?.id && auditCounts[data.id] ? (
@@ -329,11 +329,11 @@ export function AuditPendingRow({
                 </span>
               )}
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypeBadgeClass}>asset</span>
+                <span className={assetTypeBadgeClass}>设备</span>
                 <AvailabilityBadge
-                  badgeText="Pending"
-                  tooltipTitle="Pending scan"
-                  tooltipContent="This asset is expected but has not been scanned yet."
+                  badgeText="未扫描"
+                  tooltipTitle="待扫描"
+                  tooltipContent="该设备在应有清单中，但尚未扫描。"
                   className="border-gray-200 bg-gray-50 text-gray-600"
                 />
                 {typeof asset.expectedQuantity === "number" ? (

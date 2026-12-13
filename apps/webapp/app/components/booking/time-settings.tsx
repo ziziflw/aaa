@@ -64,10 +64,7 @@ export function TimeSettings({
             rowLabel={`最短提前通知（小时）`}
             subHeading={
               <div>
-                Users must book at least this many hours ahead of their booking
-                start time. Enter 0 to allow immediate bookings. This limitation
-                is only valid for <strong>Self service</strong> &{" "}
-                <strong>Base</strong> users.
+                用户必须至少提前这么多小时预约。填 0 表示允许立即预约。此限制仅适用于<strong>自助用户</strong>和<strong>普通用户</strong>。
               </div>
             }
             className="border-b-0 pb-[10px] pt-0"
@@ -97,8 +94,7 @@ export function TimeSettings({
             rowLabel={`最长预约时长（小时）`}
             subHeading={
               <div>
-                Set the maximum duration for a single booking. Leave empty for
-                no limit. This helps prevent excessively long bookings.
+                设置单次预约的最长时长；留空表示不限制，可避免过长预约。
               </div>
             }
             className="border-b-0 pb-[10px]"
@@ -111,7 +107,7 @@ export function TimeSettings({
                 name={zo.fields.maxBookingLength()}
                 disabled={disabled}
                 defaultValue={defaultMaxLengthValue || ""}
-                placeholder="No limit"
+                placeholder="不限"
                 title={"最长预约时长（小时）"}
                 min={1}
                 max={8760}
@@ -125,7 +121,7 @@ export function TimeSettings({
               <div className="mt-2 flex items-center gap-2">
                 <Input
                   id="maxBookingLengthSkipClosedDays"
-                  label="Skip closed days"
+                  label="跳过闭馆日"
                   hideLabel
                   type="checkbox"
                   name={zo.fields.maxBookingLengthSkipClosedDays()}
@@ -133,7 +129,7 @@ export function TimeSettings({
                   defaultChecked={
                     defaultMaxBookingLengthSkipClosedDays || false
                   }
-                  title={"Skip closed days"}
+                  title={"跳过闭馆日"}
                   error={
                     validationErrors?.maxBookingLengthSkipClosedDays?.message ||
                     zo.errors.maxBookingLengthSkipClosedDays()?.message
@@ -157,7 +153,7 @@ export function TimeSettings({
                   })}
                   className="cursor-default"
                 >
-                  Skip closed days
+                  跳过闭馆日
                 </span>
               </div>
               <p className="mt-1 text-sm text-gray-500">计算时不考虑闭馆日。</p>

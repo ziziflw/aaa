@@ -170,6 +170,6 @@ describe("BarcodeCell", () => {
     renderCell(buildAsset([{ id: "b1", type: "Code39", value: "ZZZ-999" }]));
 
     expect(screen.queryByText("ZZZ-999")).toBeNull();
-    expect(screen.getByLabelText("No data")).toBeTruthy();
+    expect(screen.getByLabelText("暂无数据")).toBeTruthy();
   });
 });

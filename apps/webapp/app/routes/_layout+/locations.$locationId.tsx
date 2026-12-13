@@ -163,8 +163,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     await deleteLocation({ id, organizationId });
 
     sendNotification({
-      title: "Location deleted",
-      message: "Your location has been deleted successfully",
+      title: "位置已删除",
+      message: "位置已成功删除。",
       icon: { name: "trash", variant: "error" },
       senderId: authSession.userId,
     });

@@ -58,8 +58,8 @@ export function BookingLifecycleProgress({ progress }: { progress: Progress }) {
 
   const isCheckoutPhase = bookedCount > 0;
   const headlineLabel = isCheckoutPhase
-    ? "Check-out progress"
-    : "Check-in progress";
+    ? "借出进度"
+    : "归还进度";
   const headlineCount = isCheckoutPhase
     ? checkoutProgressCount
     : checkinProgressCount;
@@ -76,13 +76,12 @@ export function BookingLifecycleProgress({ progress }: { progress: Progress }) {
             content={
               <>
                 {countMode === "units" ? (
-                  <p>Kits count as one item.</p>
+                  <p>套件按一件计算。</p>
                 ) : (
-                  <p>All assets inside kits are counted individually.</p>
+                  <p>套件内设备逐台计算。</p>
                 )}
                 <p>
-                  Partial means a quantity-tracked asset has some, but not all,
-                  units out.
+                  “部分”表示按数量跟踪的设备只借出了部分数量。
                 </p>
               </>
             }
@@ -95,7 +94,7 @@ export function BookingLifecycleProgress({ progress }: { progress: Progress }) {
 
       <div
         role="img"
-        aria-label={`${bookedCount} booked, ${partialCount} partial, ${checkedOutCount} checked out, ${returnedCount} returned, out of ${totalUnits}`}
+        aria-label={`共 ${totalUnits} 台：待借出 ${bookedCount}，部分借出 ${partialCount}，已借出 ${checkedOutCount}，已归还 ${returnedCount}`}
         className="flex h-2 w-full overflow-hidden rounded-full bg-gray-200"
       >
         <div
@@ -123,22 +122,22 @@ export function BookingLifecycleProgress({ progress }: { progress: Progress }) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <LegendItem
           colorClassName="bg-gray-300"
-          label="Booked"
+          label="待借出"
           count={bookedCount}
         />
         <LegendItem
           colorClassName="bg-amber-500"
-          label="Partial"
+          label="部分借出"
           count={partialCount}
         />
         <LegendItem
           colorClassName="bg-violet-600"
-          label="Fully out"
+          label="已借出"
           count={checkedOutCount}
         />
         <LegendItem
           colorClassName="bg-green-500"
-          label="Returned"
+          label="已归还"
           count={returnedCount}
         />
       </div>

@@ -296,7 +296,7 @@ describe("fulfil-and-checkout action", () => {
       })
     );
     expect(sendNotification).not.toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Checked out" })
+      expect.objectContaining({ title: "已借出" })
     );
   });
 });

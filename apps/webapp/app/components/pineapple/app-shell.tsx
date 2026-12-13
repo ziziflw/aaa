@@ -44,7 +44,6 @@ import {
   SidebarTrigger,
 } from "~/components/ui/sidebar";
 import { cn } from "~/utils/cn";
-import { useLegacyI18n } from "./legacy-i18n";
 import { NAV_GROUPS, filterNavForRole, pageTitleForPath } from "./nav";
 import type { PineappleRole } from "./role";
 import { ROLE_LABELS, getPineappleRole } from "./role";
@@ -386,67 +385,6 @@ export function PineappleShell({
 }: PineappleShellProps) {
   const role = useCurrentRole(roles);
   const { pathname, search } = useLocation();
-  const sourceLocalizedRoutes = new Set([
-    "/assets",
-    "/settings/team/users",
-    "/settings/general",
-    "/settings/bookings",
-    "/settings/asset-models",
-    "/settings/asset-models/new",
-    "/settings/custom-fields",
-    "/settings/custom-fields/new",
-    "/settings/emails",
-    "/bookings",
-    "/bookings/new",
-    "/locations",
-    "/calendar",
-    "/reports",
-    "/audits",
-    "/reports/asset-inventory",
-    "/reports/asset-utilization",
-    "/reports/asset-activity",
-    "/reports/custody-snapshot",
-    "/reports/idle-assets",
-    "/reports/booking-compliance",
-    "/reports/audit-completion",
-    "/reports/monthly-booking-trends",
-    "/reports/top-booked-assets",
-    "/reports/top-booked-kits",
-    "/reports/overdue-items",
-    "/reports/distribution",
-    "/kits",
-    "/settings/team/invites",
-    "/settings/team/nrm",
-    "/settings/team/nrm/add-member",
-    "/settings/team/nrm/import-members",
-    "/kits/new",
-    "/locations/new",
-    "/categories/new",
-    "/assets/import",
-    "/assets/import-update",
-    "/me/assets",
-    "/me/bookings",
-    "/account-details/general",
-    "/account-details/calendars",
-    "/account-details/notifications",
-  ]);
-  useLegacyI18n(
-    !sourceLocalizedRoutes.has(pathname) &&
-      !/^\/assets\/[^/]+\/overview$/.test(pathname) &&
-      !/^\/assets\/[^/]+\/activity$/.test(pathname) &&
-      !/^\/assets\/[^/]+\/bookings$/.test(pathname) &&
-      !/^\/assets\/[^/]+\/reminders$/.test(pathname) &&
-      !/^\/bookings\/[^/]+\/overview$/.test(pathname) &&
-      !/^\/bookings\/[^/]+\/activity$/.test(pathname) &&
-      !/^\/assets\/(new|[^/]+\/edit)$/.test(pathname) &&
-      !/^\/assets\/[^/]+\/overview\/(update-location|assign-custody|create-new-booking)$/.test(
-        pathname
-      ) &&
-      !/^\/settings\/team\/users\/[^/]+$/.test(pathname) &&
-      !/^\/settings\/team\/users\/[^/]+\/(assets|bookings|notes)$/.test(
-        pathname
-      )
-  );
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const title = pageTitleForPath(pathname);

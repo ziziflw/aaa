@@ -31,10 +31,10 @@ export default function BulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "booking" : "bookings";
+    const noun = "个预约";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} with their notes, model reservations and check-in and check-out history. Assets on an ongoing or overdue booking become available. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} ${noun}及其备注、型号预留和借还记录。进行中或已逾期预约中的设备会恢复可用。此操作不可撤销。`,
     };
   };
 

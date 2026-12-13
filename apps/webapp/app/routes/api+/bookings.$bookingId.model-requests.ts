@@ -137,7 +137,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Model reservation saved",
+        title: "型号预留已保存",
         message: `Reserved ${quantity} unit${
           quantity === 1 ? "" : "s"
         } of this model on the booking.`,
@@ -159,8 +159,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Model reservation cancelled",
-        message: "The model-level reservation was removed from the booking.",
+        title: "型号预留已取消",
+        message: "预约中的型号预留已移除。",
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });

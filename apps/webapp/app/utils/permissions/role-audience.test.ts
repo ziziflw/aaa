@@ -16,24 +16,24 @@ describe("describeRoleAudience", () => {
   it("names everyone who hears a reservation, most privileged first", () => {
     expect(
       describeRoleAudience((p) => p.notifications.orgBookingBroadcasts)
-    ).toBe("owners, administrators and managers");
+    ).toBe("所有者、管理员和设备管理员");
   });
 
   it("names everyone who can be picked as a recipient", () => {
     expect(
       describeRoleAudience((p) => p.notifications.selectableAsRecipient)
-    ).toBe("owners, administrators and managers");
+    ).toBe("所有者、管理员和设备管理员");
   });
 
   it("names a single role without a list", () => {
     expect(describeRoleAudience((p) => p.membership.ownsWorkspace)).toBe(
-      "owners"
+      "所有者"
     );
   });
 
   it("names every role in its own plural", () => {
     expect(describeRoleAudience(() => true)).toBe(
-      "owners, administrators, managers, self service users and base users"
+      "所有者、管理员、设备管理员、自助用户和普通用户"
     );
   });
 
@@ -43,7 +43,7 @@ describe("describeRoleAudience", () => {
 
   it("builds the audit dialogs' sentence from every role that sees all audits", () => {
     expect(AUDIT_ANY_PERFORMER_SENTENCE).toBe(
-      "Owners, administrators and managers can perform any audit."
+      "所有者、管理员和设备管理员可以执行任何盘点。"
     );
   });
 });

@@ -230,7 +230,7 @@ export const action = async ({
       });
 
       sendNotification({
-        title: `'${asset.title}' is no longer in custody of '${custodianDisplayName}'`,
+        title: `设备“${asset.title}”已解除 ${custodianDisplayName} 的保管`,
         message: "This asset is available again.",
         icon: { name: "success", variant: "success" },
         senderId: userId,

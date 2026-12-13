@@ -329,7 +329,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Asset removed",
+          title: "设备已移除",
           message: "Asset has been removed from this location",
           icon: { name: "success", variant: "success" },
           senderId: userId,
@@ -377,7 +377,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Assets removed",
+          title: "设备已移除",
           message: `${resolvedAssetIds.length} asset(s) removed from this location`,
           icon: { name: "success", variant: "success" },
           senderId: userId,

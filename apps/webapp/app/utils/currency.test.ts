@@ -130,9 +130,9 @@ describe("ISO 4217 Currency Codes", () => {
 
   describe("getCurrencyName", () => {
     it("should return currency name for valid code", () => {
-      expect(getCurrencyName("USD")).toBe("US Dollar");
-      expect(getCurrencyName("JPY")).toBe("Yen");
-      expect(getCurrencyName("GBP")).toBe("Pound Sterling");
+      expect(getCurrencyName("USD")).toBe("美元");
+      expect(getCurrencyName("JPY")).toBe("日元");
+      expect(getCurrencyName("GBP")).toBe("英镑");
     });
 
     it("should return code as fallback for invalid code", () => {

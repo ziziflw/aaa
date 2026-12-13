@@ -103,14 +103,14 @@ describe('kit ActionsDropdown: kit edits under "Managers can edit assets"', () =
 
     renderMenu();
 
-    expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "编辑" })).toHaveAttribute(
       "href",
       "/edit"
     );
     expect(
-      screen.getByRole("link", { name: "Update location" })
+      screen.getByRole("link", { name: "更新位置" })
     ).toHaveAttribute("href", "/assets/update-location");
-    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "删除" })).toBeNull();
   });
 
   it("offers a Manager neither Edit nor Update location while the switch is off", () => {
@@ -120,9 +120,9 @@ describe('kit ActionsDropdown: kit edits under "Managers can edit assets"', () =
 
     renderMenu();
 
-    expect(screen.queryByRole("link", { name: "Edit" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Update location" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "编辑" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "更新位置" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "删除" })).toBeNull();
   });
 
   it("offers an Administrator Delete", () => {
@@ -132,6 +132,6 @@ describe('kit ActionsDropdown: kit edits under "Managers can edit assets"', () =
 
     renderMenu();
 
-    expect(screen.getByRole("button", { name: "Delete" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "删除" })).toBeEnabled();
   });
 });

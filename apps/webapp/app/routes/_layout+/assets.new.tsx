@@ -293,8 +293,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       });
 
       sendNotification({
-        title: "Assets created",
-        message: `${result.createdAssetIds.length} assets created.`,
+        title: "设备已创建",
+        message: `已创建 ${result.createdAssetIds.length} 台设备。`,
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
       });
@@ -375,8 +375,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     await Promise.all(postCreationTasks);
 
     sendNotification({
-      title: "Asset created",
-      message: "Your asset has been created successfully",
+      title: "设备已创建",
+      message: "设备已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -410,6 +410,7 @@ export default function NewAssetPage() {
 
   return (
     <ContentSection
+      wide
       title={bulkMode ? "批量新增设备" : "新增设备"}
       desc="登记设备信息、图片、分类与自定义字段。"
     >

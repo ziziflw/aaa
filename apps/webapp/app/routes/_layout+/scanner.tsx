@@ -51,7 +51,7 @@ import {
 } from "./scanner-sam-id";
 import type { AllowedModelNames } from "../api+/model-filters";
 
-const DEFAULT_ERROR_TITLE = "Unsupported Barcode detected";
+const DEFAULT_ERROR_TITLE = "不支持的条码";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: scannerCss },
@@ -363,7 +363,7 @@ const QRScanner = () => {
 
   return (
     <>
-      <Header title="QR code scanner" hidePageDescription hideBreadcrumbs />
+      <Header title="扫码借还" hidePageDescription hideBreadcrumbs />
       <div
         ref={scannerContainerRef}
         className="-mx-4 flex flex-col overflow-hidden"

@@ -106,7 +106,7 @@ export default function KitOverview() {
       <ul className="item-information">
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            ID
+            编号
           </span>
           <div className="mt-1 w-3/5 text-gray-600 md:mt-0">{kit?.id}</div>
         </li>
@@ -114,7 +114,7 @@ export default function KitOverview() {
         {kit?.qrCodes?.[0] ? (
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              二维码 ID
+              二维码编号
             </span>
             <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
               {kit.qrCodes[0].id}
@@ -123,7 +123,7 @@ export default function KitOverview() {
         ) : null}
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            Created
+            创建时间
           </span>
           <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
             <DateS date={kit.createdAt} includeTime />
@@ -133,7 +133,7 @@ export default function KitOverview() {
         {kit?.description ? (
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Description
+              描述
             </span>
             <div className="mt-1 whitespace-pre-wrap text-gray-600 md:mt-0 md:w-3/5">
               {kit.description}
@@ -144,7 +144,7 @@ export default function KitOverview() {
         <When truthy={!!kit.category}>
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Category
+              分类
             </span>
             <div className="mt-1 whitespace-pre-wrap text-gray-600 md:mt-0 md:w-3/5">
               <CategoryBadge category={kit.category} />
@@ -155,7 +155,7 @@ export default function KitOverview() {
         <When truthy={!!kit.location}>
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Location
+              位置
             </span>
             <div className="mt-1 md:mt-0 md:w-3/5">
               {kit.location ? (
@@ -174,15 +174,14 @@ export default function KitOverview() {
 
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            Total value{" "}
+            总价值{" "}
             <InfoTooltip
               iconClassName="size-4"
               content={
                 <>
-                  <h6>Total value</h6>
+                  <h6>总价值</h6>
                   <p>
-                    A sum of all assets' values in this kit. If no assets are
-                    present, this will be zero.
+                    该套件中所有设备价值之和；没有设备时为 0。
                   </p>
                 </>
               }
@@ -208,21 +207,20 @@ export default function KitOverview() {
         })() ? (
           <li className="w-full p-4 last:border-b-0 md:block">
             <span className="mb-3 flex items-center gap-1 text-[14px] font-medium text-gray-900">
-              Barcodes ({(kit as KitWithOptionalBarcodes).barcodes?.length})
+              条码（{(kit as KitWithOptionalBarcodes).barcodes?.length}）
               <InfoTooltip
                 iconClassName="size-4"
                 content={
                   <>
-                    <h6>Barcodes support</h6>
+                    <h6>条码支持</h6>
                     <p>
-                      Want to know more about barcodes? Check out our knowledge
-                      base article on{" "}
+                      想了解更多条码功能？请查看知识库中的
                       <Button
                         variant="link"
                         target="_blank"
                         to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
                       >
-                        barcode support
+                        条码支持
                       </Button>
                     </p>
                   </>

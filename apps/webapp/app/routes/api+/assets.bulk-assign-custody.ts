@@ -200,7 +200,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         : "";
 
     sendNotification({
-      title: `Assets are now in custody of ${custodian.name}`,
+      title: `设备已交由 ${custodian.name} 保管`,
       message: `Remember, these assets will be unavailable until custody is manually released.${skippedNote}`,
       icon: { name: "success", variant: "success" },
       senderId: userId,

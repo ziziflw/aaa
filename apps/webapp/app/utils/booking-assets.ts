@@ -350,11 +350,11 @@ export function isAssetPartiallyCheckedIn(
  * ({@link getBookingContextAssetStatus}, {@link calculatePartialCheckinProgress})
  * but flattens them to the three plain-text tokens an export consumer needs:
  *
- * - `"Checked in"`  — the asset has been returned. True when the booking is in
+ * - `"已归还"` — the asset has been returned. True when the booking is in
  *   a final state (COMPLETE/ARCHIVED, where every asset is returned by
  *   definition) OR when the asset appears in the booking's partial check-ins
  *   while the booking is still ONGOING/OVERDUE.
- * - `"Checked out"` — the booking is active (ONGOING/OVERDUE) and the asset has
+ * - `"已借出"` — the booking is active (ONGOING/OVERDUE) and the asset has
  *   not yet been checked in.
  * - `""` (blank)    — check-in status does not apply. Covers DRAFT/RESERVED
  *   (nothing was ever checked out) and CANCELLED. CANCELLED is deliberately
@@ -366,28 +366,28 @@ export function isAssetPartiallyCheckedIn(
  *   booking-level `Status`/rollup columns still show "Cancelled" and `0 / N`.
  *
  * The tokens are deliberately exact and status-agnostic so a downstream script
- * (e.g. a reminder workflow) can filter to "Checked out" across both
+ * (e.g. a reminder workflow) can filter to "已借出" across both
  * Checked-Out and Overdue bookings without parsing prose. A blank CANCELLED row
- * correctly yields no reminder (it won't match a "Checked out" filter).
+ * correctly yields no reminder (it won't match a "已借出" filter).
  *
  * @param assetId - The asset whose label to resolve
  * @param checkedInAssetIds - Set of asset IDs partially checked in for the booking
  * @param bookingStatus - The parent booking's status (BookingStatus value)
- * @returns The export label: "Checked in", "Checked out", or "" when N/A
+ * @returns The export label: "已归还", "已借出", or "" when N/A
  */
 export function getBookingAssetCheckinLabel(
   assetId: string,
   checkedInAssetIds: Set<string>,
   bookingStatus: string
-): "Checked in" | "Checked out" | "" {
+): "已归还" | "已借出" | "" {
   // Final booking states: every asset is returned by definition.
   if (["COMPLETE", "ARCHIVED"].includes(bookingStatus)) {
-    return "Checked in";
+    return "已归还";
   }
 
   // Active states: distinguish returned vs still-out per asset.
   if (["ONGOING", "OVERDUE"].includes(bookingStatus)) {
-    return checkedInAssetIds.has(assetId) ? "Checked in" : "Checked out";
+    return checkedInAssetIds.has(assetId) ? "已归还" : "已借出";
   }
 
   // DRAFT / RESERVED — nothing was ever checked out.

@@ -223,11 +223,11 @@ function checkoutDialogTitle({
   isExpiredCheckout: boolean;
   asksSource: boolean;
 }): string {
-  if (hasUnassigned) return "Some reserved units aren't assigned";
-  if (isEarlyCheckout) return "Early Check-Out Warning";
-  if (isExpiredCheckout) return "Reservation dates have passed";
-  if (asksSource) return "Where do the units come from?";
-  return "Check out booking";
+  if (hasUnassigned) return "部分预留数量尚未分配";
+  if (isEarlyCheckout) return "提前借出提醒";
+  if (isExpiredCheckout) return "预约时间已过";
+  if (asksSource) return "这些数量从哪里出库？";
+  return "借出预约设备";
 }
 
 /**
@@ -244,14 +244,14 @@ function plainCheckoutSentence(intent: string): {
 } {
   if (intent === "checkOut") {
     return {
-      lead: "This checks out every asset of",
-      tail: " and starts the booking.",
+      lead: "将借出以下预约的全部设备：",
+      tail: "，并开始该预约。",
     };
   }
   if (intent === "checkOutRemaining") {
-    return { lead: "This checks out the remaining assets of", tail: "." };
+    return { lead: "将借出以下预约的剩余设备：", tail: "。" };
   }
-  return { lead: "This checks out the selected assets of", tail: "." };
+  return { lead: "将借出以下预约的已选设备：", tail: "。" };
 }
 
 export default function CheckoutDialog({
@@ -261,7 +261,7 @@ export default function CheckoutDialog({
   formId,
   triggerClassName,
   intent = "checkOut",
-  label = "Check Out",
+  label = "借出设备",
   variant = "default",
   icon,
   suppressEarlyCheckoutPrompt = false,
@@ -269,7 +269,7 @@ export default function CheckoutDialog({
   unassignedUnits = NO_UNASSIGNED_UNITS,
   sourceQuestions = NO_SOURCE_QUESTIONS,
   allowNewEndDate = false,
-  expiredRescheduleHint = "Or use Check out on the booking page to give the whole booking a new end date.",
+  expiredRescheduleHint = "或在预约页面借出，并为整个预约设置新的结束时间。",
   confirm = true,
   open: controlledOpen,
   onOpenChange: onControlledOpenChange,
@@ -461,41 +461,37 @@ export default function CheckoutDialog({
                     {unassignedSummary}
                   </span>{" "}
                   {unassignedUnitCount === 1
-                    ? "is not assigned yet. It stays on the booking so you can scan it later or release it."
-                    : "are not assigned yet. They stay on the booking so you can scan them later or release them."}
+                    ? "尚未分配，仍保留在预约中，之后可扫码或释放。"
+                    : "尚未分配，仍保留在预约中，之后可扫码或释放。"}
                 </p>
               ) : null}
               {isEarlyCheckout ? (
                 <p>
-                  You are checking out the booking more than 15 minutes before
-                  the start date. If you proceed, the start date will be
-                  adjusted to now:{" "}
+                  当前距离预约开始时间超过 15 分钟。继续操作会将开始时间调整为现在：{" "}
                   <span className="font-bold text-gray-700">
                     <DateS date={new Date()} includeTime />
                   </span>
-                  . Do you want to adjust the start date or keep the original
-                  date?
+                  。要调整开始时间还是保留原时间？
                 </p>
               ) : null}
               {asksSource ? (
                 <p>
                   {sourceQuestions.length === 1
-                    ? "This item is kept at more than one location."
-                    : "These items are kept at more than one location."}{" "}
-                  Pick where the units leave from. Units used up on this booking
-                  come off that location at check-in.
+                    ? "该物品存放在多个位置。"
+                    : "这些物品存放在多个位置。"}{" "}
+                  请选择出库位置。本次预约消耗的数量会在归还时从该位置扣除。
                 </p>
               ) : null}
               {isExpiredCheckout ? (
                 <p>
-                  This booking's reserved period ended on{" "}
+                  该预约的预留时间已于{" "}
                   <span className="font-bold text-gray-700">
                     <DateS date={booking.to!} includeTime />
                   </span>
-                  .{" "}
+                  结束。{" "}
                   {allowNewEndDate
-                    ? "Check it out with a new end date, starting now, or check it out as overdue."
-                    : `Check these items out as overdue. ${expiredRescheduleHint}`}
+                    ? "可设置新的结束时间并从现在开始借出，或按已逾期借出。"
+                    : `请按已逾期借出。${expiredRescheduleHint}`}
                 </p>
               ) : null}
             </div>
@@ -508,7 +504,7 @@ export default function CheckoutDialog({
               htmlFor={`${EXPIRED_CHECKOUT_NEW_TO_FIELD}-${booking.id}`}
               className="text-sm font-medium text-gray-700"
             >
-              New end date
+              新结束时间
             </label>
             {/* Proposed: now plus the planned length, in the user's timezone.
                 Posted with the form; the server reads it only for "with a new
@@ -567,7 +563,7 @@ export default function CheckoutDialog({
         <AlertDialogFooter>
           <AlertDialogCancel asChild>
             <Button type="button" disabled={isDisabled} variant="secondary">
-              Cancel
+              取消
             </Button>
           </AlertDialogCancel>
 
@@ -584,7 +580,7 @@ export default function CheckoutDialog({
                 form={formId}
                 onClick={closeOnSubmit}
               >
-                Check out as overdue
+                按已逾期借出
               </Button>
 
               {allowNewEndDate ? (
@@ -597,7 +593,7 @@ export default function CheckoutDialog({
                   form={formId}
                   onClick={submitWithNewEndDate}
                 >
-                  Check out with new end date
+                  设置新结束时间并借出
                 </Button>
               ) : null}
             </>
@@ -614,7 +610,7 @@ export default function CheckoutDialog({
                 form={formId}
                 onClick={closeOnSubmit}
               >
-                Don't Adjust Date
+                不调整时间
               </Button>
 
               <Button
@@ -626,7 +622,7 @@ export default function CheckoutDialog({
                 form={formId}
                 onClick={closeOnSubmit}
               >
-                Adjust Date
+                调整时间
               </Button>
             </>
           ) : (
@@ -639,7 +635,7 @@ export default function CheckoutDialog({
               form={formId}
               onClick={closeOnSubmit}
             >
-              {unassignedSummary ? "Check out anyway" : "Check out"}
+              {unassignedSummary ? "仍然借出" : "借出"}
             </Button>
           )}
         </AlertDialogFooter>

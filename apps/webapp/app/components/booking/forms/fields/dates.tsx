@@ -151,8 +151,7 @@ export function DatesFields({
         />
 
         <p className="text-[14px] text-gray-600">
-          Within this period the assets in this booking will be checked out and
-          unavailable for other bookings.
+          该时间段内，预约中的设备将被借出，其他预约不可再用。
         </p>
         {(maxBookingLength || bufferStartTime > 0) && (
           <Separator className="my-2" />

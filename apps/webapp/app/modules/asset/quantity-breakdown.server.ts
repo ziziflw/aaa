@@ -45,7 +45,7 @@ type GetAssetQuantityRowsArgs = {
  * gone out yet, and units may have come back or been used up. Per the
  * `getQuantityData` contract, active rows MUST ship the units still out, which
  * come from {@link computeCheckedOutByBookingForAsset}, the same figures the
- * asset overview's "Checked out" tile sums. RESERVED rows pass through
+ * asset overview's "已借出" tile sums. RESERVED rows pass through
  * unchanged.
  *
  * Active rows are collapsed to one per booking, because the tooltip groups by
@@ -175,7 +175,7 @@ type StillOutBookingRow<Row extends QuantityTooltipBookingRow> = {
  * ride along on it. Active bookings with nothing still out are dropped.
  *
  * Every loader that feeds the tooltip goes through this, so the tooltip and
- * the asset overview's "Checked out" figure cannot disagree.
+ * the asset overview's "已借出" figure cannot disagree.
  *
  * @param rows - The asset's RESERVED / ONGOING / OVERDUE booking slices.
  * @param stillOutByBooking - Output of {@link computeCheckedOutByBookingForAsset}.

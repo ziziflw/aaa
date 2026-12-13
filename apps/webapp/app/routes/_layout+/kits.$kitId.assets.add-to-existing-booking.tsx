@@ -297,7 +297,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Booking Updated",
+      title: "预约已更新",
       message: `Your booking has been updated successfully.${
         archivedMembersLeftOut > 0
           ? ` ${archivedAssetsLeftOut(archivedMembersLeftOut)}`

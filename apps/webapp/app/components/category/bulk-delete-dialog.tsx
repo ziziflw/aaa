@@ -30,10 +30,10 @@ export default function BulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "category" : "categories";
+    const noun = "个分类";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun}. Assets and kits in them are left without a category, and a custom field limited to these categories only will show on every asset. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} ${noun}。其中的设备和套件会变为无分类，仅限这些分类的自定义字段会显示在所有设备上。此操作不可撤销。`,
     };
   };
 

@@ -5373,7 +5373,7 @@ function buildActivityDescription(
   unitOfMeasure?: string | null
 ): ActivityDescription {
   const actionLabels: Record<string, string> = {
-    ASSET_CREATED: "Asset created",
+    ASSET_CREATED: "设备已创建",
     ASSET_NAME_CHANGED: "Name changed",
     ASSET_DESCRIPTION_CHANGED: "Description updated",
     ASSET_CATEGORY_CHANGED: "Category changed",
@@ -5388,7 +5388,7 @@ function buildActivityDescription(
     ASSET_AVAILABLE_TO_BOOK_CHANGED: "Available for bookings changed",
     CUSTODY_ASSIGNED: "Custody assigned",
     CUSTODY_RELEASED: "Custody released",
-    BOOKING_CHECKED_OUT: "Checked out",
+    BOOKING_CHECKED_OUT: "已借出",
     BOOKING_CHECKED_IN: "Checked in",
     ASSET_ARCHIVED: "Archived",
     ASSET_UNARCHIVED: "Reinstated",

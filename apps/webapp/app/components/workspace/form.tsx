@@ -8,7 +8,7 @@ import { z } from "zod";
 import { updateDynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { fileErrorAtom } from "~/atoms/file";
 import { useSearchParams } from "~/hooks/search-params";
-import { ISO_4217_CURRENCIES } from "~/utils/currency";
+import { getCurrencyName, ISO_4217_CURRENCIES } from "~/utils/currency";
 import { isFormProcessing } from "~/utils/form";
 import { zodFieldIsRequired } from "~/utils/zod";
 import { Form } from "../custom-form";
@@ -110,19 +110,19 @@ export const WorkspaceForm = ({ name, currency, children }: Props) => {
 
         <div>
           <FormRow
-            rowLabel={"Currency"}
+            rowLabel={"币种"}
             className={children ? "border-b-0" : ""}
-            subHeading="Choose the currency for your workspace. All ISO 4217 currencies are supported."
+            subHeading="选择工作空间使用的币种，支持所有 ISO 4217 货币。"
           >
-            <InnerLabel hideLg>Currency</InnerLabel>
+            <InnerLabel hideLg>币种</InnerLabel>
 
             <Select
-              defaultValue={currency || "USD"}
+              defaultValue={currency || "CNY"}
               disabled={disabled}
               name={zo.fields.currency()}
             >
               <SelectTrigger className="px-3.5 py-3">
-                <SelectValue placeholder="Choose a currency" />
+                <SelectValue placeholder="选择币种" />
               </SelectTrigger>
               <SelectContent
                 position="popper"
@@ -134,7 +134,7 @@ export const WorkspaceForm = ({ name, currency, children }: Props) => {
                     <SelectItem value={c.code} key={c.code}>
                       <span className="mr-4 text-[14px] text-gray-700">
                         <span className="font-medium">{c.code}</span>
-                        <span className="ml-2 text-gray-500">{c.name}</span>
+                        <span className="ml-2 text-gray-500">{getCurrencyName(c.code)}</span>
                       </span>
                     </SelectItem>
                   ))}
@@ -145,7 +145,7 @@ export const WorkspaceForm = ({ name, currency, children }: Props) => {
         </div>
         <div className="text-right">
           <Button type="submit" disabled={disabled}>
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "保存"}
           </Button>
         </div>
       </Form>

@@ -30,10 +30,10 @@ export default function BulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "tag" : "tags";
+    const noun = "个标签";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} and removes them from every asset and booking that has them. The assets and bookings are kept. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} ${noun}，并从所有使用该标签的设备和预约中移除。设备和预约本身会保留。此操作不可撤销。`,
     };
   };
 

@@ -258,31 +258,23 @@ function ImportContentBody({
               </p>
               <ul className="list-inside list-disc pl-2 text-[14px] text-gray-600">
                 <li>
-                  <b>barcode_Code128</b> - 4-40 characters, supports letters,
-                  numbers, and symbols
+                  <b>barcode_Code128</b> - 4-40 个字符，支持字母、数字和符号
                 </li>
                 <li>
-                  <b>barcode_Code39</b> - 4-43 characters
+                  <b>barcode_Code39</b> - 4-43 个字符
                 </li>
                 <li>
-                  <b>barcode_DataMatrix</b> - 4-100 characters
+                  <b>barcode_DataMatrix</b> - 4-100 个字符
                 </li>
                 <li>
-                  <b>barcode_ExternalQR</b> - 1-2048 characters (URLs, text, or
-                  any external QR content)
+                  <b>barcode_ExternalQR</b> - 1-2048 个字符（URL、文本或任意外部二维码内容）
                 </li>
                 <li>
-                  <b>barcode_EAN13</b> - 13-digit product identification codes
+                  <b>barcode_EAN13</b> - 13 位商品识别码
                 </li>
               </ul>
               <p className="mt-1 text-[14px] text-gray-600">
-                <b>Rules:</b> Use comma separation for multiple barcodes of the
-                same type (e.g., "ABC123,DEF456"). Each value must be unique in
-                your organization. Code39 and DataMatrix allow only letters and
-                numbers; Code128 supports most symbols. Values are automatically
-                converted to uppercase. Leave barcode columns empty if you don't
-                want to assign barcodes. Enter External QR values exactly as the
-                label encodes them, including https://.
+                <b>规则：</b>同类型多个条码用逗号分隔（例如 "ABC123,DEF456"）。每个值在工作空间内必须唯一。Code39 和 DataMatrix 只允许字母和数字；Code128 支持大多数符号。值会自动转为大写。不需要分配条码时，将条码列留空。External QR 请按标签编码原样填写，包括 https://。
               </p>
             </div>
           </div>
@@ -302,48 +294,27 @@ function ImportContentBody({
             </p>
             <ul className="list-inside list-disc pl-2 text-[14px] text-gray-600">
               <li>
-                <b>type</b> - <code>INDIVIDUAL</code> (the default if the column
-                is missing or the cell is blank) or{" "}
-                <code>QUANTITY_TRACKED</code>. On <b>update</b> imports, the
-                cell is silently ignored - type cannot be changed once an asset
-                exists.
+                <b>type</b> - <code>INDIVIDUAL</code>（缺少该列或单元格为空时的默认值）或{" "}
+                <code>QUANTITY_TRACKED</code>。在<b>更新</b>导入中会忽略该单元格，设备创建后不能更改跟踪方式。
               </li>
               <li>
-                <b>quantity</b> - required, must be a positive integer when{" "}
-                <code>type = QUANTITY_TRACKED</code>. Ignored on{" "}
-                <code>INDIVIDUAL</code> rows.
+                <b>quantity</b> - 当 <code>type = QUANTITY_TRACKED</code> 时必填，且必须为正整数。在 <code>INDIVIDUAL</code> 行中忽略。
               </li>
               <li>
-                <b>minQuantity</b> - optional non-negative integer; sets the
-                low-stock alert threshold. Ignored on <code>INDIVIDUAL</code>{" "}
-                rows.
+                <b>minQuantity</b> - 可选非负整数，设置低库存提醒阈值。在 <code>INDIVIDUAL</code> 行中忽略。
               </li>
               <li>
-                <b>unitOfMeasure</b> - optional free-text label (e.g.{" "}
-                <code>boxes</code>, <code>liters</code>, <code>kg</code>).
-                Markdoc injection characters (<code>{"{"}</code>, <code>%</code>
-                , <code>{"}"}</code>) are stripped.
+                <b>unitOfMeasure</b> - 可选自由文本单位（例如 <code>箱</code>、<code>升</code>、<code>kg</code>）。会移除 Markdoc 注入字符（<code>{"{"}</code>、<code>%</code>、<code>{"}"}</code>）。
               </li>
               <li>
-                <b>consumptionType</b> - required when{" "}
-                <code>type = QUANTITY_TRACKED</code>. <code>ONE_WAY</code>{" "}
-                (consumed on checkout, no return) or <code>TWO_WAY</code>{" "}
-                (returned with a consumption report). Ignored on{" "}
-                <code>INDIVIDUAL</code> rows.
+                <b>consumptionType</b> - 当 <code>type = QUANTITY_TRACKED</code> 时必填。<code>ONE_WAY</code>（借出即消耗，不归还）或 <code>TWO_WAY</code>（归还时提交消耗报告）。在 <code>INDIVIDUAL</code> 行中忽略。
               </li>
               <li>
-                <b>assetModel</b> - optional asset model name; created
-                automatically (case-insensitive lookup) if it doesn't exist yet.{" "}
-                <b>INDIVIDUAL rows only</b> - on a <code>QUANTITY_TRACKED</code>{" "}
-                row during update, the cell is skipped with a warning and the
-                rest of the row still applies.
+                <b>assetModel</b> - 可选设备型号名称；不存在时自动创建（不区分大小写）。<b>仅适用于 INDIVIDUAL 行</b> - 更新时若为 <code>QUANTITY_TRACKED</code> 行，会跳过该单元格并给出警告，其余内容仍会应用。
               </li>
             </ul>
             <p className="mt-1 text-[14px] text-gray-600">
-              <b>Tip:</b> the downloaded template above already contains one{" "}
-              <code>INDIVIDUAL</code> example with an <code>assetModel</code>{" "}
-              and one <code>QUANTITY_TRACKED</code> example with{" "}
-              <code>quantity</code> and <code>consumptionType</code> filled in.
+              <b>提示：</b>上方下载的模板已包含一个带 <code>assetModel</code> 的 <code>INDIVIDUAL</code> 示例，以及一个填写了 <code>quantity</code> 和 <code>consumptionType</code> 的 <code>QUANTITY_TRACKED</code> 示例。
             </p>
           </div>
         </div>

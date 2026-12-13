@@ -99,8 +99,7 @@ export function AutoArchiveSettings({
             rowLabel="自动归档已完成的预约"
             subHeading={
               <div>
-                Automatically move completed bookings to Archived after they've
-                been completed for the specified number of days.
+                预约完成指定天数后，自动移入已归档。
               </div>
             }
             className="border-b-0 pb-[10px] pt-0"
@@ -137,9 +136,7 @@ export function AutoArchiveSettings({
             rowLabel="预约结束后自动归档已预留的预约"
             subHeading={
               <div>
-                Automatically move reserved bookings to Archived once their end
-                date has passed without ever being checked out — for teams that
-                use bookings as a reservation calendar.
+                已预留预约的结束日期已过且从未借出时，自动移入已归档；适合将预约用作日历的团队。
               </div>
             }
             className="border-b-0 pb-[10px] pt-0"
@@ -165,12 +162,10 @@ export function AutoArchiveSettings({
         {(isEnabled || isExpiredEnabled) && (
           <Form ref={daysZo.ref} method="post">
             <FormRow
-              rowLabel="Days before auto-archiving"
+              rowLabel="自动归档前等待天数"
               subHeading={
                 <div>
-                  Number of days to wait after a booking is completed (or its
-                  reservation's end date has passed) before automatically
-                  archiving it.
+                  预约完成（或预留结束日期已过）后，等待多少天自动归档。
                 </div>
               }
               className="border-b-0 pb-[10px]"

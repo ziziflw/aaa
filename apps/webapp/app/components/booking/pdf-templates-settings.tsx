@@ -219,11 +219,11 @@ function TemplateRow({
       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete "{template.name}"</AlertDialogTitle>
+            <AlertDialogTitle>删除“{template.name}”</AlertDialogTitle>
             <AlertDialogDescription>
-              Nobody can print this template any more.
+              之后将无法再使用此模板打印。
               {template.isDefault
-                ? " The oldest remaining template becomes the default."
+                ? " 剩余模板中最早创建的会成为默认模板。"
                 : ""}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -233,7 +233,7 @@ function TemplateRow({
               variant="secondary"
               onClick={() => setConfirmDelete(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -244,7 +244,7 @@ function TemplateRow({
                 setConfirmDelete(false);
               }}
             >
-              Delete
+              删除
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -294,7 +294,7 @@ function AddTemplateForm({
       <input type="hidden" name="intent" value="add-template" />
       <Input
         name="name"
-        label="New template name"
+        label="新模板名称"
         hideLabel
         placeholder="新模板名称，例如客户报价单"
         value={name}
@@ -371,10 +371,10 @@ export function customFieldSlotOptions(
   /** Type name, plus where the field prints when it is not a column. */
   const hintFor = (field: TemplateCustomField) =>
     `${FIELD_TYPE_NAME[field.type]}${
-      printsAsColumn(field.type) ? "" : ", prints under the asset"
+      printsAsColumn(field.type) ? "" : "，打印在设备下方"
     }`;
   const options: SearchableSelectOption[] = [
-    { value: EMPTY_SLOT, label: "None" },
+    { value: EMPTY_SLOT, label: "无" },
     ...customFields
       .filter((field) => field.active)
       .map((field) => ({
@@ -388,7 +388,7 @@ export function customFieldSlotOptions(
     options.push({
       value: saved.id,
       label: saved.name,
-      hint: `${hintFor(saved)}, inactive`,
+      hint: `${hintFor(saved)}，已停用`,
       hiddenFromList: true,
     });
   }
@@ -440,7 +440,7 @@ function EditTemplateDialog({
           <div>
             <h3>编辑模板</h3>
             <p className="text-sm font-normal text-gray-600">
-              Changes apply to every booking printed with this template.
+              修改会应用到使用此模板打印的所有预约。
             </p>
           </div>
         }
@@ -451,7 +451,7 @@ function EditTemplateDialog({
 
           <Input
             name="name"
-            label="Name"
+            label="名称"
             defaultValue={template.name}
             maxLength={MAX_TEMPLATE_NAME_LENGTH}
             required
@@ -460,10 +460,10 @@ function EditTemplateDialog({
 
           <fieldset>
             <legend className="text-sm font-semibold text-gray-900">
-              Columns
+              列
             </legend>
             <p className="text-[13px] text-gray-600">
-              #, Name and Code always print, in a fixed order.
+              序号、名称和编码始终按固定顺序打印。
             </p>
             {TEMPLATE_OPTIONAL_COLUMNS.map((column) => (
               <TemplateSwitch
@@ -478,27 +478,25 @@ function EditTemplateDialog({
 
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-gray-900">
-              Custom fields
+              自定义字段
             </legend>
             <p className="text-[13px] text-gray-600">
-              Up to {MAX_TEMPLATE_CUSTOM_FIELDS}. Each prints as a column before
-              Code. A multi-line text prints under the asset instead, while the
-              description row is on.
+              最多 {MAX_TEMPLATE_CUSTOM_FIELDS} 个，每个字段在编码前打印为一列。多行文本会在描述行开启时打印在设备下方。
             </p>
             {customFields.length === 0 ? (
               <p className="text-[13px] text-gray-500">
-                This workspace has no custom fields a template can print.
+                当前工作空间没有可用于模板的自定义字段。
               </p>
             ) : (
               slots.map((value, i) => (
                 <SearchableSelect
                   key={i}
                   name={`customFieldIds[${i}]`}
-                  label={`Custom field ${i + 1}`}
+                  label={`自定义字段 ${i + 1}`}
                   defaultValue={value}
                   options={optionsForSlot(value)}
                   searchPlaceholder="搜索自定义字段"
-                  emptyMessage="No custom fields match"
+                  emptyMessage="没有匹配的自定义字段"
                 />
               ))
             )}
@@ -511,24 +509,24 @@ function EditTemplateDialog({
 
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-gray-900">
-              Rows
+              行
             </legend>
             <TemplateSwitch
               id={`${idPrefix}-asset-description`}
               name="assetDescription"
-              label="Asset description under each asset"
+              label="在每台设备下方显示描述"
               defaultChecked={config.assetDescription}
             />
             <SearchableSelect
               name="groupBy"
-              label="Group by"
+              label="分组方式"
               defaultValue={config.groupBy}
               options={TEMPLATE_GROUP_BY_OPTIONS}
               searchable={false}
             />
             <SearchableSelect
               name="sortBy"
-              label="Sort by"
+              label="排序方式"
               defaultValue={config.sortBy}
               options={TEMPLATE_SORT_BY_OPTIONS}
               searchable={false}
@@ -537,26 +535,26 @@ function EditTemplateDialog({
 
           <fieldset>
             <legend className="text-sm font-semibold text-gray-900">
-              Header and footer
+              页眉与页脚
             </legend>
             <TemplateSwitch
               id={`${idPrefix}-booking-description`}
               name="bookingDescription"
-              label="Booking description"
+              label="预约描述"
               defaultChecked={config.bookingDescription}
             />
             <TemplateSwitch
               id={`${idPrefix}-total-value`}
               name="totalValue"
-              label="Total assets value"
-              description="The value of everything on the PDF."
+              label="设备总价值"
+              description="PDF 中所有设备的价值。"
               defaultChecked={config.totalValue}
             />
             <TemplateSwitch
               id={`${idPrefix}-signature-lines`}
               name="signatureLines"
-              label="Signature lines"
-              description="Lines for the custodian and the person handing out, each with a date."
+              label="签名栏"
+              description="保管人和交付人的签名栏，各带日期。"
               defaultChecked={config.signatureLines}
             />
           </fieldset>
@@ -569,7 +567,7 @@ function EditTemplateDialog({
 
           <div className="flex justify-end gap-3">
             <Button type="button" variant="secondary" onClick={onClose}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" disabled={disabled}>
               {disabled ? <Spinner /> : "Save template"}

@@ -61,7 +61,7 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
         onClick={handleOpenDialog}
         disabled={booking.status !== BookingStatus.RESERVED}
       >
-        Revert to Draft
+        恢复为草稿
       </Button>
       <DialogPortal>
         <Dialog
@@ -119,7 +119,7 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
         onClick={handleOpenDialog}
         disabled={booking.status !== BookingStatus.RESERVED}
       >
-        Revert to Draft
+        恢复为草稿
       </Button>
     </>
   );

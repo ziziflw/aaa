@@ -312,7 +312,7 @@ export async function createInvite(
       sendNotification({
         title: `Cannot invite user ${inviteeEmail}`,
         message:
-          "There is a user with same email already part of the organization",
+          "该邮箱用户已是组织成员。",
         icon: { name: "x", variant: "error" },
         senderId: userId,
       });
@@ -1071,14 +1071,14 @@ export async function bulkInviteUsers({
     const messageResult = processInvitationMessage(extraMessage);
     if (!messageResult.success) {
       sendNotification({
-        title: "Invalid invitation message",
+        title: "邀请信息无效",
         message: messageResult.error || "The invitation message is invalid",
         icon: { name: "x", variant: "error" },
         senderId: userId,
       });
       throw new ShelfError({
         cause: null,
-        message: messageResult.error || "Invalid invitation message",
+        message: messageResult.error || "邀请信息无效",
         additionalData: { extraMessage },
         label,
       });
@@ -1213,9 +1213,9 @@ export async function bulkInviteUsers({
     /* All emails are already invited */
     if (emails.every((email) => existingInviteEmails.has(email))) {
       sendNotification({
-        title: "Users already invited",
+        title: "用户已邀请",
         message:
-          "All users in csv file are already invited to the organization.",
+          "CSV 中的用户都已邀请到该组织。",
         icon: { name: "success", variant: "error" },
         senderId: userId,
       });
@@ -1224,15 +1224,15 @@ export async function bulkInviteUsers({
         inviteSentUsers: [],
         skippedUsers: users,
         extraMessage:
-          "All users in csv file are already invited to the organization.",
+          "CSV 中的用户都已邀请到该组织。",
       };
     }
 
     /* All emails are already in organization */
     if (emails.every((email) => existingEmailsInOrg.has(email))) {
       sendNotification({
-        title: "Users already member of organization",
-        message: "All user in csv file are already part of your organization.",
+        title: "用户已是组织成员",
+        message: "CSV 中的用户都已是组织成员。",
         icon: { name: "success", variant: "error" },
         senderId: userId,
       });
@@ -1241,7 +1241,7 @@ export async function bulkInviteUsers({
         inviteSentUsers: [],
         skippedUsers: users,
         extraMessage:
-          "All user in csv file are already part of your organization.",
+          "CSV 中的用户都已是组织成员。",
       };
     }
 
@@ -1253,9 +1253,9 @@ export async function bulkInviteUsers({
       )
     ) {
       sendNotification({
-        title: "0 users invited",
+        title: "未邀请任何用户",
         message:
-          "All users in file are either in organization or already invited.",
+          "文件中的用户都已在组织内或已邀请。",
         icon: { name: "success", variant: "error" },
         senderId: userId,
       });
@@ -1264,7 +1264,7 @@ export async function bulkInviteUsers({
         inviteSentUsers: [],
         skippedUsers: users,
         extraMessage:
-          "All users in file are either in organization or already invited.",
+          "文件中的用户都已在组织内或已邀请。",
       };
     }
 
@@ -1388,7 +1388,7 @@ export async function bulkInviteUsers({
     }
 
     sendNotification({
-      title: "Successfully invited users",
+      title: "邀请已发送",
       message: `${createdInvites.length} user(s) have been invited successfully. They will receive an email in which they can complete their registration.`,
       icon: { name: "success", variant: "success" },
       senderId: userId,

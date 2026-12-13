@@ -110,9 +110,9 @@ describe("TransferOwnershipCard", () => {
     });
 
     expect(
-      screen.getByRole("button", { name: /transfer ownership/i })
+      screen.getByRole("button", { name: /转移所有权|转移工作空间所有权/ })
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /learn more/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /了解更多/ })).toHaveAttribute(
       "href",
       expect.stringContaining("transfer-workspace-ownership")
     );
@@ -123,13 +123,13 @@ describe("TransferOwnershipCard", () => {
       layoutData: createLayoutLoaderData({ roles: [OrganizationRoles.ADMIN] }),
     });
 
-    const explainer = screen.getByText(/only the workspace owner/i, {
+    const explainer = screen.getByText(/只有工作空间所有者/, {
       selector: "p",
     });
     expect(explainer).toHaveTextContent(OWNER_EMAIL);
     // No transfer button for non-owners
     expect(
-      screen.queryByRole("button", { name: /transfer ownership/i })
+      screen.queryByRole("button", { name: /转移所有权|转移工作空间所有权/ })
     ).not.toBeInTheDocument();
   });
 
@@ -142,7 +142,7 @@ describe("TransferOwnershipCard", () => {
     });
 
     expect(
-      screen.getByRole("button", { name: /transfer ownership/i })
+      screen.getByRole("button", { name: /转移所有权|转移工作空间所有权/ })
     ).toBeInTheDocument();
   });
 
@@ -153,7 +153,7 @@ describe("TransferOwnershipCard", () => {
     });
 
     expect(
-      screen.getByText(/personal workspaces cannot be transferred/i, {
+      screen.getByText(/个人工作空间不能转移/, {
         selector: "p",
       })
     ).toBeInTheDocument();
@@ -161,7 +161,7 @@ describe("TransferOwnershipCard", () => {
       screen.getByRole("link", { name: /go to account settings/i })
     ).toHaveAttribute("href", "/account-details/general");
     expect(
-      screen.queryByRole("button", { name: /transfer ownership/i })
+      screen.queryByRole("button", { name: /转移所有权|转移工作空间所有权/ })
     ).not.toBeInTheDocument();
   });
 
@@ -175,7 +175,7 @@ describe("TransferOwnershipCard", () => {
     // why: disabled-with-reason buttons render without the `disabled`
     // attribute (HoverCard wrapper prevents the click instead), so we assert
     // the behavior — clicking must not open the transfer dialog.
-    const button = screen.getByRole("button", { name: /transfer ownership/i });
+    const button = screen.getByRole("button", { name: /转移所有权|转移工作空间所有权/ });
     await user.click(button);
     expect(screen.queryByText(/select new owner/i)).not.toBeInTheDocument();
   });

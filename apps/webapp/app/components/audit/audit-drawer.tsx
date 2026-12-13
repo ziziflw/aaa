@@ -140,7 +140,7 @@ function AuditDrawerFooter({
     >
       {/* Close button */}
       <Button type="button" variant="secondary" to=".." className="ml-auto">
-        Close
+        关闭
       </Button>
       {/* Complete Audit dialog trigger */}
       <CompleteAuditDialog
@@ -192,7 +192,7 @@ function AuditDrawerTitle({
   return (
     <div className="text-right">
       <span className="block text-gray-600">
-        Audit: {contextName} • {foundCount}/{totalExpected} found
+        盘点：{contextName} • 已找到 {foundCount}/{totalExpected}
         {unexpectedCount > 0 && ` • ${unexpectedCount} unexpected`}
       </span>
       {units ? (
@@ -210,13 +210,13 @@ function AuditDrawerTitle({
       ) : null}
       {pendingScanCount > 0 ? (
         <span className="flex items-center gap-1.5 text-xs text-gray-500">
-          Saving scans: {pendingScanCount} remaining
+          正在保存扫描：剩余 {pendingScanCount}
           <Spinner className="size-3" />
         </span>
       ) : (
         <span className="flex h-5 flex-col justify-center font-medium text-gray-900">
           <Progress
-            aria-label={`Audit progress: ${foundCount} of ${totalExpected} assets found`}
+            aria-label={`盘点进度：已找到 ${foundCount}/${totalExpected} 台设备`}
             value={totalExpected > 0 ? (foundCount / totalExpected) * 100 : 0}
           />
         </span>
@@ -274,7 +274,7 @@ function AuditDrawerEmptyState({
     <div className="py-8 text-center">
       <p className="text-gray-500">
         {expanded
-          ? `No assets scanned yet. Start scanning to audit this ${contextLabel.toLowerCase()}.`
+          ? `还没有扫描设备。开始扫描以盘点该${contextLabel}。`
           : `Scan assets to audit this ${contextLabel.toLowerCase()}...`}
       </p>
       {auditSession && expanded && (
@@ -697,7 +697,7 @@ export default function AuditDrawer({
       <>
         {scannedCount > 0 ? (
           <ScanItemGroup
-            label="Scanned this session"
+            label="本次已扫描"
             count={scannedCount}
             tone="active"
             openWhenCountGrows
@@ -706,7 +706,7 @@ export default function AuditDrawer({
           </ScanItemGroup>
         ) : null}
         {pendingCount > 0 ? (
-          <ScanItemGroup label="Pending" count={pendingCount} tone="muted">
+          <ScanItemGroup label="待处理" count={pendingCount} tone="muted">
             {renderAuditPendingRows(rowArgs)}
           </ScanItemGroup>
         ) : null}

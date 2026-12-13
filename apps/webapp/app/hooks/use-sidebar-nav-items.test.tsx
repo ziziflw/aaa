@@ -61,39 +61,39 @@ function sidebarFor(roles: OrganizationRoles[]): string[] {
 }
 
 const ADMIN_VIEW = [
-  "Asset management",
-  "Home",
-  "Assets",
-  "Kits",
-  "Categories",
-  "Tags",
-  "Locations",
-  "Audits",
-  "Bookings",
-  "Bookings/View Bookings",
-  "Bookings/Calendar",
-  "Reminders",
-  "Reports",
-  "Organization",
-  "Team",
-  "Team/Users",
-  "Team/Pending invites",
-  "Team/Non-registered members",
-  "Workspace settings",
-  "Workspace settings/General",
-  "Workspace settings/Bookings",
-  "Workspace settings/Custom fields",
-  "Workspace settings/Asset models",
+  "设备管理",
+  "总览",
+  "设备",
+  "套件",
+  "设备分类",
+  "标签",
+  "存放位置",
+  "盘点",
+  "预约",
+  "预约/预约管理",
+  "预约/预约日历",
+  "提醒",
+  "统计报表",
+  "组织",
+  "团队成员",
+  "团队成员/用户",
+  "团队成员/待接受邀请",
+  "团队成员/非注册成员",
+  "工作空间设置",
+  "工作空间设置/常规",
+  "工作空间设置/预约",
+  "工作空间设置/自定义字段",
+  "工作空间设置/设备型号",
 ];
 
 const RESTRICTED_VIEW = [
-  "Asset management",
-  "Assets",
-  "Kits",
-  "Audits",
-  "Bookings",
-  "Bookings/View Bookings",
-  "Bookings/Calendar",
+  "设备管理",
+  "设备",
+  "套件",
+  "盘点",
+  "预约",
+  "预约/预约管理",
+  "预约/预约日历",
 ];
 
 describe("useSidebarNavItems", () => {
@@ -133,10 +133,10 @@ describe("useSidebarNavItems pending approval badge", () => {
     });
     const bookings = renderHook(() =>
       useSidebarNavItems()
-    ).result.current.topMenuItems.find((item) => item.title === "Bookings");
+    ).result.current.topMenuItems.find((item) => item.title === "预约");
     if (bookings?.type !== "parent")
       throw new Error("Bookings has no children");
-    return bookings.children.find((child) => child.title === "View Bookings")
+    return bookings.children.find((child) => child.title === "预约管理")
       ?.badge;
   }
 

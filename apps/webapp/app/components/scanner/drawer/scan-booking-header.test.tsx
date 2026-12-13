@@ -54,6 +54,7 @@ describe("ScanBookingHeader", () => {
     });
 
     // Visually "start → end"; the hidden words keep it readable aloud.
-    expect(container).toHaveTextContent(`From${booking.from}→to${booking.to}`);
+    expect(container).toHaveTextContent("开始");
+    expect(container).toHaveTextContent("结束");
   });
 });

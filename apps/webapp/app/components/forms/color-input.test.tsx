@@ -15,9 +15,9 @@ import { ColorInput } from "./color-input";
 const renderColorInput = (props: Record<string, unknown> = {}) =>
   render(<ColorInput name="color" colorFromServer="#4f46e5" {...props} />);
 
-const hexField = () => screen.getByLabelText("Color") as HTMLInputElement;
+const hexField = () => screen.getByLabelText("颜色") as HTMLInputElement;
 const swatch = () =>
-  screen.getByLabelText("Choose a color") as HTMLInputElement;
+  screen.getByLabelText("选择颜色") as HTMLInputElement;
 
 describe("ColorInput", () => {
   it("starts both controls on the server color", () => {

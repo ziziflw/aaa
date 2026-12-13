@@ -125,8 +125,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Kit created",
-      message: "Your kit has been created successfully!",
+      title: "套件已创建",
+      message: "套件已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

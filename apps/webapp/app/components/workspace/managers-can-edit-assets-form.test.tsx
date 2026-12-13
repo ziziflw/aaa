@@ -51,7 +51,7 @@ vi.mock("~/hooks/use-role-access", () => ({
   useRoleAccess: () => mockUseRoleAccess(),
 }));
 
-const OWNER_ONLY_NOTE = "Only the workspace owner can change this setting.";
+const OWNER_ONLY_NOTE = "只有工作空间所有者可以修改此设置。";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -63,7 +63,7 @@ describe("ManagersCanEditAssetsForm", () => {
     render(<ManagersCanEditAssetsForm defaultChecked={false} />);
 
     fireEvent.click(
-      screen.getByRole("switch", { name: "Add and edit assets and kits" })
+      screen.getByRole("switch", { name: "添加和编辑设备与套件" })
     );
 
     expect(mockSubmit).toHaveBeenCalledTimes(1);
@@ -80,7 +80,7 @@ describe("ManagersCanEditAssetsForm", () => {
     render(<ManagersCanEditAssetsForm defaultChecked={true} />);
 
     const toggle = screen.getByRole("switch", {
-      name: "Add and edit assets and kits",
+      name: "添加和编辑设备与套件",
     });
     expect(toggle).toHaveAttribute("aria-checked", "true");
     expect(toggle).toBeDisabled();
@@ -94,10 +94,10 @@ describe("ManagersCanEditAssetsForm", () => {
     render(<ManagersCanEditAssetsForm defaultChecked={false} />);
 
     screen.getByText(
-      "By default, Managers run bookings, custody and audits for everyone, but cannot change the catalogue."
+      "设备管理员默认负责预约、保管和盘点，但不能修改设备目录。"
     );
     screen.getByText(
-      "Switch on to let Managers add and edit assets and kits, update locations and link codes. They still cannot delete, archive, or create categories, locations, tags, custom fields or asset models."
+      "开启后，设备管理员可以添加/编辑设备和套件、更新位置和关联编码；仍不能删除、归档或创建分类、位置、标签、自定义字段和设备型号。"
     );
   });
 });

@@ -66,7 +66,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     sendNotification({
       icon: { name: "success", variant: "success" },
       senderId: userId,
-      title: "Bulk assets removed from kits",
+      title: "设备已批量移出套件",
       // What was actually detached. `assetIds` is what was ASKED for: it
       // counts assets that turned out not to be in a kit, and under
       // select-all it is the single `ALL_SELECTED_KEY` sentinel, so it would

@@ -222,7 +222,7 @@ export function AssetStatusBadge({
   /**
    * For quantity-tracked assets, render the qty-aware branch even before
    * the lazy fetch resolves. The label falls back to the asset's bare
-   * status until the breakdown lands; on resolve, "Checked out" may refine
+   * status until the breakdown lands; on resolve, "已借出" may refine
    * to "Partially checked out" etc. The hover-card stays empty until
    * either inline or lazy data is available — Radix HoverCard skips
    * rendering when the content is empty.

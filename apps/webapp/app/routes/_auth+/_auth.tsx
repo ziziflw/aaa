@@ -79,10 +79,6 @@ export default function App() {
           </div>
           <Outlet />
         </Card>
-
-        <p className="mt-6 text-center text-xs text-muted-foreground">
-          本地部署 · 数据保存在当前工作空间
-        </p>
       </div>
     </main>
   );

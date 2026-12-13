@@ -33,7 +33,7 @@ describe("ArchiveBookingAction", () => {
 
   it("submits intent=archive to /bookings/b1/overview", () => {
     render(<ArchiveBookingAction booking={{ id: "b1" }} />);
-    fireEvent.click(screen.getByRole("button", { name: "Archive" }));
+    fireEvent.click(screen.getByRole("button", { name: "归档" }));
 
     expect(submit).toHaveBeenCalledWith(
       { intent: "archive" },
@@ -43,7 +43,7 @@ describe("ArchiveBookingAction", () => {
 
   it("submits intent=discard-draft to /bookings/b1/overview as Discard draft", () => {
     render(<ArchiveBookingAction booking={{ id: "b1" }} discardDraft />);
-    fireEvent.click(screen.getByRole("button", { name: "Discard draft" }));
+    fireEvent.click(screen.getByRole("button", { name: "丢弃草稿" }));
 
     expect(submit).toHaveBeenCalledWith(
       { intent: "discard-draft" },
@@ -58,7 +58,7 @@ describe("DuplicateBookingAction", () => {
 
     expect(
       screen
-        .getByRole("link", { name: "Duplicate booking" })
+        .getByRole("link", { name: "复制预约" })
         .getAttribute("href")
     ).toBe("/bookings/b1/overview/duplicate");
   });

@@ -75,7 +75,7 @@ export const DeleteTag = ({
       type="button"
       className="text-[12px]"
       icon={"trash"}
-      title={"Delete"}
+      title={"删除"}
       data-test-id="deleteCategoryButton"
     />
   );
@@ -119,11 +119,11 @@ function DeleteTagContent({ tag }: { tag: Pick<Tag, "name" | "id"> }) {
         <span className="flex size-12 items-center justify-center rounded-full bg-error-50 p-2 text-error-600">
           <TrashIcon />
         </span>
-        <AlertDialogTitle>Delete {tag.name}</AlertDialogTitle>
+        <AlertDialogTitle>删除标签：{tag.name}</AlertDialogTitle>
         <AlertDialogDescription>
           {usage
-            ? `This tag is on ${usage}. It is removed from them; they are kept. This cannot be undone.`
-            : "This permanently deletes the tag. This cannot be undone."}
+            ? `该标签正用于 ${usage}。删除后会从这些内容中移除，但内容本身保留。此操作不可撤销。`
+            : "此操作将永久删除该标签。此操作不可撤销。"}
         </AlertDialogDescription>
       </AlertDialogHeader>
 
@@ -151,7 +151,7 @@ function DeleteTagContent({ tag }: { tag: Pick<Tag, "name" | "id"> }) {
             data-test-id="confirmDeleteCategoryButton"
             disabled={disabled || (needsTypedConfirm && !confirm.isConfirmed)}
           >
-            {disabled ? "Deleting..." : "Delete"}
+            {disabled ? "正在删除…" : "删除"}
           </Button>
         </Form>
       </AlertDialogFooter>

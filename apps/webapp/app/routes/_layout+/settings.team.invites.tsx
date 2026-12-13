@@ -166,10 +166,9 @@ export default function UserInvitesSetting() {
       <ContextualModal />
 
       <p className="mb-6 text-xs text-gray-600">
-        Users by default have a mail registered in shelf and can get reminders,
-        log in or perform other actions. Read more about our{" "}
+        用户默认拥有一个 Shelf 邮箱，可接收提醒、登录或执行其他操作。了解更多关于我们的{" "}
         <Link to={ROLES_HELP_URL} target="_blank" className="underline">
-          permissions here
+          权限说明
         </Link>
         .
       </p>

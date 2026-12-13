@@ -174,8 +174,8 @@ export function ScanDetails({
         </>
       ) : (
         <MapPlaceholder
-          title="Waiting for first QR code scan"
-          description="Scan your asset’s QR code with a phone, grant location permissions. Wait a few seconds and see the first scan location on a map!"
+          title="等待首次二维码扫描"
+          description="用手机扫描设备二维码并允许定位，几秒后即可在地图上看到首次扫描位置。"
         />
       )}
     </div>

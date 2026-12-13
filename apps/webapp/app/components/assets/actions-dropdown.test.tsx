@@ -13,7 +13,7 @@
  *   the request (`assertNotKitMembers`) and the menu says so before the click.
  *   A quantity-tracked asset in a kit keeps its quantity custody action,
  *   because the units outside every kit can still be handed over on their own.
- * - "Update location" stays enabled while the asset is checked out. A booking
+ * - "更新位置" stays enabled while the asset is checked out. A booking
  *   owns status and custody, not location, and no server path refuses the
  *   move. A kit member stays disabled, because its kit owns its location.
  * - A Manager edits the asset (Edit, Update location) only while "Managers can
@@ -147,10 +147,10 @@ describe("ActionsDropdown: custody-only caller (SELF_SERVICE)", () => {
   it("opens the menu and offers the mobile Close button", () => {
     renderMenu();
 
-    expect(screen.getByRole("button", { name: /^close$/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^关闭$/ })).toBeTruthy();
     expect(
       screen.queryByText(
-        /some actions are disabled due to the asset being checked out/i
+        /设备已借出，部分操作不可用/
       )
     ).toBeNull();
   });
@@ -158,10 +158,10 @@ describe("ActionsDropdown: custody-only caller (SELF_SERVICE)", () => {
   it("also shows the checked-out notice when the asset is checked out", () => {
     renderMenu({ status: "CHECKED_OUT" });
 
-    expect(screen.getByRole("button", { name: /^close$/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^关闭$/ })).toBeTruthy();
     expect(
       screen.getByText(
-        /some actions are disabled due to the asset being checked out/i
+        /设备已借出，部分操作不可用/
       )
     ).toBeTruthy();
   });
@@ -177,7 +177,7 @@ describe("ActionsDropdown: custody of kit members", () => {
   it("disables Assign custody for an individually tracked kit member, naming the kit", () => {
     renderMenu({ assetKits: IN_CAMERA_KIT });
 
-    const item = screen.getByRole("link", { name: /assign custody/i });
+    const item = screen.getByRole("link", { name: /分配保管/ });
     expect(item).toHaveAttribute("aria-disabled", "true");
     expect(item).toHaveAccessibleDescription(
       'This asset is part of kit "Camera Kit". Assign custody to the kit, or remove the asset from the kit first.'
@@ -187,7 +187,7 @@ describe("ActionsDropdown: custody of kit members", () => {
   it("keeps Assign custody enabled for an asset in no kit", () => {
     renderMenu();
 
-    const item = screen.getByRole("link", { name: /assign custody/i });
+    const item = screen.getByRole("link", { name: /分配保管/ });
     expect(item).not.toHaveAttribute("aria-disabled");
     expect(item).toHaveAttribute("href", "/overview/assign-custody");
   });
@@ -199,7 +199,7 @@ describe("ActionsDropdown: custody of kit members", () => {
       assetKits: IN_CAMERA_KIT,
     });
 
-    const item = screen.getByRole("button", { name: /assign custody/i });
+    const item = screen.getByRole("button", { name: /分配保管/ });
     expect(item).toBeEnabled();
     expect(item).not.toHaveAttribute("aria-disabled");
   });
@@ -207,7 +207,7 @@ describe("ActionsDropdown: custody of kit members", () => {
   it("still disables Update location for a kit member, pointing at the kit", () => {
     renderMenu({ assetKits: IN_CAMERA_KIT });
 
-    const item = screen.getByRole("link", { name: /update location/i });
+    const item = screen.getByRole("link", { name: /更新位置/ });
     expect(item).toHaveAttribute("aria-disabled", "true");
     expect(item).toHaveAccessibleDescription(
       /location is managed by its parent kit/i
@@ -224,7 +224,7 @@ describe("ActionsDropdown: location of a checked-out asset", () => {
   it("keeps Update location enabled for a checked-out asset", () => {
     renderMenu({ status: "CHECKED_OUT" });
 
-    const item = screen.getByRole("link", { name: /update location/i });
+    const item = screen.getByRole("link", { name: /更新位置/ });
     // A bare `disabled` renders the attribute, a reasoned one `aria-disabled`.
     expect(item).not.toHaveAttribute("disabled");
     expect(item).not.toHaveAttribute("aria-disabled");
@@ -238,7 +238,7 @@ describe("ActionsDropdown: location of a checked-out asset", () => {
       quantity: 10,
     });
 
-    const item = screen.getByRole("link", { name: /manage placements/i });
+    const item = screen.getByRole("link", { name: /管理存放位置/ });
     expect(item).not.toHaveAttribute("disabled");
     expect(item).not.toHaveAttribute("aria-disabled");
     expect(item).toHaveAttribute("href", "/overview/manage-placements");
@@ -247,7 +247,7 @@ describe("ActionsDropdown: location of a checked-out asset", () => {
   it("still disables Update location for a checked-out kit member, pointing at the kit", () => {
     renderMenu({ status: "CHECKED_OUT", assetKits: IN_CAMERA_KIT });
 
-    const item = screen.getByRole("link", { name: /update location/i });
+    const item = screen.getByRole("link", { name: /更新位置/ });
     expect(item).toHaveAttribute("aria-disabled", "true");
     expect(item).toHaveAccessibleDescription(
       /location is managed by its parent kit/i
@@ -267,14 +267,14 @@ describe('ActionsDropdown: a Manager under "Managers can edit assets"', () => {
 
     renderMenu();
 
-    expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "编辑" })).toHaveAttribute(
       "href",
       "/edit"
     );
     expect(
-      screen.getByRole("link", { name: "Update location" })
+      screen.getByRole("link", { name: "更新位置" })
     ).toHaveAttribute("href", "/overview/update-location");
-    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "删除" })).toBeNull();
   });
 
   it("offers a Manager neither Edit nor Update location while the switch is off", () => {
@@ -284,8 +284,8 @@ describe('ActionsDropdown: a Manager under "Managers can edit assets"', () => {
 
     renderMenu();
 
-    expect(screen.queryByRole("link", { name: "Edit" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Update location" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "编辑" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "更新位置" })).toBeNull();
   });
 
   it("offers an Administrator Delete", () => {
@@ -295,6 +295,6 @@ describe('ActionsDropdown: a Manager under "Managers can edit assets"', () => {
 
     renderMenu();
 
-    expect(screen.getByRole("button", { name: "Delete" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "删除" })).toBeEnabled();
   });
 });

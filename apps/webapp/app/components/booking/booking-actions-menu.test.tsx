@@ -122,13 +122,13 @@ function stubEntry(label: string) {
 // action component (its dialog, fetcher and loader reads) has its own tests.
 // Cancel stays real: the menu tests open its dialog.
 vi.mock("./revert-to-draft-dialog", () => ({
-  default: stubEntry("Revert to Draft"),
+  default: stubEntry("恢复为草稿"),
 }));
 // why: see the revert-to-draft stub.
 vi.mock("./extend-booking-dialog", () => ({ default: stubEntry("Extend") }));
 // why: see the revert-to-draft stub.
 vi.mock("./archive-booking-action", () => ({
-  ArchiveBookingAction: stubEntry("Archive"),
+  ArchiveBookingAction: stubEntry("归档"),
 }));
 // why: see the revert-to-draft stub.
 vi.mock("./duplicate-booking-action", () => ({
@@ -136,7 +136,7 @@ vi.mock("./duplicate-booking-action", () => ({
 }));
 // why: see the revert-to-draft stub.
 vi.mock("./manage-notifications-dialog", () => ({
-  default: stubEntry("Manage notifications"),
+  default: stubEntry("管理通知"),
 }));
 // why: see the revert-to-draft stub.
 vi.mock("./delete-booking", () => ({ DeleteBooking: stubEntry("Delete") }));
@@ -193,18 +193,18 @@ describe("BookingActionsMenu", () => {
       </BookingActionsMenu>
     );
 
-    const trigger = getTrigger(/^Actions/);
+    const trigger = getTrigger(/^操作/);
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
 
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+      fireEvent.click(screen.getByRole("button", { name: "取消预约" }));
     });
 
     // The menu closed, and the dialog its entry opened is still there.
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
-    expect(screen.getByText("Cancel Studio shoot")).toBeInTheDocument();
+    expect(screen.getByText("取消预约：Studio shoot")).toBeInTheDocument();
   });
 
   it("lets the menu content go once the chosen dialog closes", async () => {
@@ -214,12 +214,12 @@ describe("BookingActionsMenu", () => {
       </BookingActionsMenu>
     );
 
-    const trigger = getTrigger(/^Actions/);
+    const trigger = getTrigger(/^操作/);
     fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "取消预约" }));
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Go back" }));
+    fireEvent.click(screen.getByRole("button", { name: "返回" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
@@ -238,7 +238,7 @@ describe("BookingActionsMenu", () => {
       </BookingActionsMenu>
     );
 
-    const trigger = getTrigger(/^Actions/);
+    const trigger = getTrigger(/^操作/);
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole("button", { name: "Open details" }));
 
@@ -270,7 +270,7 @@ describe("BookingActionsMenu", () => {
       </BookingActionsMenu>
     );
 
-    const trigger = getTrigger(/^Actions/);
+    const trigger = getTrigger(/^操作/);
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole("button", { name: "Duplicate" }));
 
@@ -375,7 +375,7 @@ function pageLoaderData(
 /** Opens the page menu and returns its entries' labels, in order. */
 function openPageMenu(): string[] {
   render(<ActionsDropdown />);
-  fireEvent.click(getTrigger(/^Actions/));
+  fireEvent.click(getTrigger(/^操作/));
   const content = document.querySelector<HTMLElement>("[data-mobile-sheet]");
   if (!content) throw new Error("The menu did not open");
   return (
@@ -396,10 +396,10 @@ describe("ActionsDropdown (booking page)", () => {
     mockLoaderData = pageLoaderData(BookingStatus.ONGOING);
 
     expect(openPageMenu()).toEqual([
-      "Cancel",
+      "取消预约",
       "Extend",
       "Duplicate",
-      "Manage notifications",
+      "管理通知",
       "Delete",
       "Booking document",
       "Check-in receipt",

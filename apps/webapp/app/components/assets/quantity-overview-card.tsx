@@ -387,7 +387,7 @@ export function QuantityOverviewCard({
       />
       {/* Render the kit allocation total only when the asset is actually
           in a kit. Mirrors the same conditional pattern used for "Reserved"
-          / "Checked out" below — clutter-free for assets that don't belong
+          / "已借出" below — clutter-free for assets that don't belong
           to any kit. The detailed per-kit breakdown lives in the dedicated
           "Included in kits" card. */}
       {inKits > 0 ? (

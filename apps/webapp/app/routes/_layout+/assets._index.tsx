@@ -262,8 +262,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Assets deleted",
-          message: "Your assets has been deleted successfully",
+          title: "设备已删除",
+          message: "设备已成功删除。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

@@ -160,10 +160,10 @@ describe("getBookingAssetCheckinLabel", () => {
     const checkedIn = new Set<string>(); // nothing checked in yet
 
     expect(getBookingAssetCheckinLabel(assetId, checkedIn, "ONGOING")).toBe(
-      "Checked out"
+      "已借出"
     );
     expect(getBookingAssetCheckinLabel(assetId, checkedIn, "OVERDUE")).toBe(
-      "Checked out"
+      "已借出"
     );
   });
 
@@ -171,10 +171,10 @@ describe("getBookingAssetCheckinLabel", () => {
     const checkedIn = new Set([assetId]);
 
     expect(getBookingAssetCheckinLabel(assetId, checkedIn, "ONGOING")).toBe(
-      "Checked in"
+      "已归还"
     );
     expect(getBookingAssetCheckinLabel(assetId, checkedIn, "OVERDUE")).toBe(
-      "Checked in"
+      "已归还"
     );
   });
 
@@ -184,10 +184,10 @@ describe("getBookingAssetCheckinLabel", () => {
     const checkedIn = new Set<string>();
 
     expect(getBookingAssetCheckinLabel(assetId, checkedIn, "COMPLETE")).toBe(
-      "Checked in"
+      "已归还"
     );
     expect(getBookingAssetCheckinLabel(assetId, checkedIn, "ARCHIVED")).toBe(
-      "Checked in"
+      "已归还"
     );
   });
 
@@ -215,11 +215,11 @@ describe("getBookingAssetCheckinLabel", () => {
     const checkedIn = new Set(["asset-other"]);
 
     expect(getBookingAssetCheckinLabel(assetId, checkedIn, "ONGOING")).toBe(
-      "Checked out"
+      "已借出"
     );
     expect(
       getBookingAssetCheckinLabel("asset-other", checkedIn, "ONGOING")
-    ).toBe("Checked in");
+    ).toBe("已归还");
   });
 });
 

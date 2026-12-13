@@ -111,8 +111,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Locations created",
-      message: "Your locations have been created successfully",
+      title: "位置已创建",
+      message: "位置已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

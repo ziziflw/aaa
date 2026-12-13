@@ -78,7 +78,7 @@ describe("ScanHistoryButton", () => {
     const view = renderSheet();
 
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
 
     expect(fetcher.load).toHaveBeenCalledWith("/api/scans?assetId=asset-1");
@@ -93,8 +93,8 @@ describe("ScanHistoryButton", () => {
       page(["1", "2"], null)
     );
 
-    expect(screen.getByText("Barcode: BC-1")).toBeInTheDocument();
-    expect(screen.getByText("Barcode: BC-2")).toBeInTheDocument();
+    expect(screen.getByText("条码：BC-1")).toBeInTheDocument();
+    expect(screen.getByText("条码：BC-2")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Load more" })).toBeNull();
   });
 
@@ -105,7 +105,7 @@ describe("ScanHistoryButton", () => {
     );
 
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
 
     expect(fetcher.load).toHaveBeenCalledWith("/api/scans?kitId=kit-1");
@@ -115,16 +115,16 @@ describe("ScanHistoryButton", () => {
     renderSheet();
 
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
 
-    expect(screen.getByRole("status")).toHaveTextContent("Loading");
+    expect(screen.getByRole("status")).toHaveTextContent("加载中");
     expect(screen.queryByRole("list")).toBeNull();
   });
 
   it("returns focus to the button when the sheet closes", async () => {
     renderSheet();
-    const button = screen.getByRole("button", { name: "View all scans" });
+    const button = screen.getByRole("button", { name: "查看全部扫描" });
 
     await userEvent.click(button);
     await userEvent.keyboard("{Escape}");
@@ -134,7 +134,7 @@ describe("ScanHistoryButton", () => {
 
   it("marks the button expanded while the sheet is open", async () => {
     renderSheet();
-    const trigger = screen.getByRole("button", { name: "View all scans" });
+    const trigger = screen.getByRole("button", { name: "查看全部扫描" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
 
     await userEvent.click(trigger);
@@ -150,7 +150,7 @@ describe("ScanHistoryButton", () => {
       );
 
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
     respond(rerender, page(["1"], "1"));
 
@@ -161,18 +161,18 @@ describe("ScanHistoryButton", () => {
     // The first page is still in fetcher.data until the next one arrives; it
     // must not be appended a second time.
     act(() => rerender());
-    expect(screen.getAllByText("Barcode: BC-1")).toHaveLength(1);
+    expect(screen.getAllByText("条码：BC-1")).toHaveLength(1);
 
     respond(rerender, page(["2"], null));
-    expect(screen.getByText("Barcode: BC-1")).toBeInTheDocument();
-    expect(screen.getByText("Barcode: BC-2")).toBeInTheDocument();
+    expect(screen.getByText("条码：BC-1")).toBeInTheDocument();
+    expect(screen.getByText("条码：BC-2")).toBeInTheDocument();
   });
 
   it("says when the asset has never been scanned", async () => {
     const view = renderSheet();
 
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
     respond(
       () =>
@@ -185,7 +185,7 @@ describe("ScanHistoryButton", () => {
       page([], null)
     );
 
-    expect(screen.getByText("Not scanned yet")).toBeInTheDocument();
+    expect(screen.getByText("尚未扫描")).toBeInTheDocument();
   });
 
   it("keeps the rows shown and offers a retry when a page fails", async () => {
@@ -196,13 +196,13 @@ describe("ScanHistoryButton", () => {
       );
 
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
     respond(rerender, page(["1"], "1"));
     await userEvent.click(screen.getByRole("button", { name: "Load more" }));
     respond(rerender, { error: { message: "Boom" } });
 
-    expect(screen.getByText("Barcode: BC-1")).toBeInTheDocument();
+    expect(screen.getByText("条码：BC-1")).toBeInTheDocument();
     expect(screen.getByText("Boom")).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
@@ -219,24 +219,24 @@ describe("ScanHistoryButton", () => {
       );
 
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
     respond(rerender, page(["old"], null));
-    expect(screen.getByText("Barcode: BC-old")).toBeInTheDocument();
+    expect(screen.getByText("条码：BC-old")).toBeInTheDocument();
 
     await userEvent.keyboard("{Escape}");
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
 
     // The previous opening's page is still on the fetcher; it must not be
     // taken for the answer to this opening's request.
     act(() => rerender());
-    expect(screen.queryByText("Barcode: BC-old")).toBeNull();
+    expect(screen.queryByText("条码：BC-old")).toBeNull();
 
     respond(rerender, page(["fresh"], null));
-    expect(screen.getByText("Barcode: BC-fresh")).toBeInTheDocument();
-    expect(screen.queryByText("Barcode: BC-old")).toBeNull();
+    expect(screen.getByText("条码：BC-fresh")).toBeInTheDocument();
+    expect(screen.queryByText("条码：BC-old")).toBeNull();
   });
 
   it("ignores a page that lands after its request was abandoned by closing", async () => {
@@ -248,25 +248,25 @@ describe("ScanHistoryButton", () => {
 
     // Open (request #1), then close before any response arrives.
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
     await userEvent.keyboard("{Escape}");
 
     // Page A lands while the sheet is closed.
     respond(rerender, page(["a"], null));
-    expect(screen.queryByText("Barcode: BC-a")).toBeNull();
+    expect(screen.queryByText("条码：BC-a")).toBeNull();
 
     // Reopen (request #2): page A is still on the fetcher and is not the
     // answer to this request.
     await userEvent.click(
-      screen.getByRole("button", { name: "View all scans" })
+      screen.getByRole("button", { name: "查看全部扫描" })
     );
     act(() => rerender());
-    expect(screen.queryByText("Barcode: BC-a")).toBeNull();
+    expect(screen.queryByText("条码：BC-a")).toBeNull();
 
     respond(rerender, page(["b"], null));
-    expect(screen.getByText("Barcode: BC-b")).toBeInTheDocument();
-    expect(screen.queryByText("Barcode: BC-a")).toBeNull();
+    expect(screen.getByText("条码：BC-b")).toBeInTheDocument();
+    expect(screen.queryByText("条码：BC-a")).toBeNull();
   });
 
   // Not covered: page A arriving after the reopen but before page B. A real

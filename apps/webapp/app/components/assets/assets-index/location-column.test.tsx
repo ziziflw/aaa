@@ -78,7 +78,7 @@ describe("LocationColumn", () => {
   it("renders the empty placeholder when locations is an empty array", () => {
     renderCell([]);
 
-    expect(screen.getByLabelText("No data")).toBeInTheDocument();
+    expect(screen.getByLabelText("暂无数据")).toBeInTheDocument();
     expect(screen.queryByTestId("location-more-chip")).not.toBeInTheDocument();
   });
 

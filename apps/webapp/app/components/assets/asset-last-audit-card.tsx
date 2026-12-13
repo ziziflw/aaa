@@ -72,7 +72,7 @@ export function AssetLastAuditCard({
               assetId={assetId}
               recent={earlier.slice(0, MAX_PER_SECTION)}
               upcoming={upcoming}
-              recentTitle="Earlier"
+              recentTitle="更早"
               showViewAll
             />
           </>

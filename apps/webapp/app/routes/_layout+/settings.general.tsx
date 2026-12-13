@@ -504,7 +504,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
         sendNotification({
           title: "工作空间已更新",
-          message: "Your workspace has been updated successfully",
+          message: "工作空间已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -641,8 +641,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "SCIM token deleted",
-          message: "The SCIM token has been deleted successfully",
+          title: "SCIM 令牌已删除",
+          message: "SCIM 令牌已成功删除。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

@@ -17,7 +17,7 @@ describe("describeScanSource", () => {
         codeType: "QR",
         code: null,
       })
-    ).toBe("Manual GPS update");
+    ).toBe("手动更新 GPS");
   });
 
   it("names the barcode that was scanned", () => {
@@ -27,7 +27,7 @@ describe("describeScanSource", () => {
         codeType: "BARCODE",
         code: "BC-0042",
       })
-    ).toBe("Barcode: BC-0042");
+    ).toBe("条码：BC-0042");
   });
 
   it("names the SAM ID that was scanned", () => {
@@ -37,7 +37,7 @@ describe("describeScanSource", () => {
         codeType: "SAM_ID",
         code: "SAM-0007",
       })
-    ).toBe("SAM ID: SAM-0007");
+    ).toBe("设备编号：SAM-0007");
   });
 
   it("falls back to the code type when the value is missing", () => {
@@ -47,14 +47,14 @@ describe("describeScanSource", () => {
         codeType: "BARCODE",
         code: null,
       })
-    ).toBe("Barcode");
+    ).toBe("条码");
     expect(
       describeScanSource({
         manuallyGenerated: false,
         codeType: "SAM_ID",
         code: null,
       })
-    ).toBe("SAM ID");
+    ).toBe("设备编号");
   });
 
   it("calls a QR scan a QR code, never showing its id", () => {
@@ -64,6 +64,6 @@ describe("describeScanSource", () => {
         codeType: "QR",
         code: null,
       })
-    ).toBe("QR code");
+    ).toBe("二维码");
   });
 });

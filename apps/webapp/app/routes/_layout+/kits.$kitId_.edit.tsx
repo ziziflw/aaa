@@ -190,8 +190,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: "Kit updated",
-      message: "Your kit has been updated successfully",
+      title: "套件已更新",
+      message: "套件已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

@@ -142,8 +142,8 @@ export default function CheckoutDropdown({
     ? "checkOutRemaining"
     : "checkOut";
   const quickCheckoutLabel = canCheckOutRemaining
-    ? "Check out remaining"
-    : "Check out";
+    ? "借出剩余设备"
+    : "借出";
 
   // The full check-out (RESERVED) must validate the WHOLE booking up front, so
   // it carries the strict precondition reasons (in custody, already booked,
@@ -184,7 +184,7 @@ export default function CheckoutDropdown({
       to={`/bookings/${booking.id}/overview/checkout-assets`}
     >
       <span className="flex items-center gap-2">
-        <ScanLine className="size-4" /> Scan to check out
+        <ScanLine className="size-4" /> 扫码借出
       </span>
     </Button>
   );
@@ -205,7 +205,7 @@ export default function CheckoutDropdown({
         to={`/bookings/${booking.id}/overview/checkout-assets`}
         disabled={disabled}
       >
-        Scan to check out
+        扫码借出
       </Button>
     );
   }
@@ -222,7 +222,7 @@ export default function CheckoutDropdown({
         to={`/bookings/${booking.id}/overview/checkout-assets`}
         disabled={disabled}
       >
-        Scan to check out
+        扫码借出
       </Button>
     );
   }

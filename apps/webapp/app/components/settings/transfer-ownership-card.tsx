@@ -77,7 +77,7 @@ function LearnMoreLink() {
       rel="noopener noreferrer"
       className="underline"
     >
-      Learn more
+      了解更多
     </Link>
   );
 }

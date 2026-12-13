@@ -153,6 +153,7 @@ export const PAGE_TITLES: Record<string, string> = {
   "/assets/new": "新增设备",
   "/categories": "设备分类",
   "/locations": "存放位置",
+  "/locations/new": "新增位置",
   "/bookings": "预约管理",
   "/bookings/new": "新建预约",
   "/calendar": "预约日历",

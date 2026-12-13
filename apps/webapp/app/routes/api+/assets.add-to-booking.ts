@@ -136,8 +136,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Booking Updated",
-      message: "Your booking has been updated successfully",
+      title: "预约已更新",
+      message: "预约已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

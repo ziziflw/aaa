@@ -74,8 +74,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Assets updated",
-      message: "Your asset's categories have been successfully updated",
+      title: "设备已更新",
+      message: "设备分类已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

@@ -74,7 +74,7 @@ export function checkinReceiptUnavailableReason(
 ): string {
   return bookingAssets.some((ba) => ba.checkedOutAt != null)
     ? NO_CHECKIN_RECEIPT_REASON
-    : "This booking was never checked out.";
+    : "该预约从未借出。";
 }
 
 /**
@@ -148,7 +148,7 @@ export const BookingCheckinReceiptPDF = ({
           for a phone-width menu. */}
       <BookingActionTrigger
         variant={trigger}
-        label="Generate check-in receipt"
+        label="生成归还回执"
         icon={<ReceiptTextIcon className="size-4" />}
         className={
           trigger === "menu-item" ? "hidden text-left md:block" : undefined
@@ -163,15 +163,14 @@ export const BookingCheckinReceiptPDF = ({
           className="h-dvh w-full md:h-[calc(100vh-4rem)] md:w-[90%] md:py-0"
           title={
             <div className="mx-auto w-full max-w-[210mm] border p-4 text-center">
-              <h3>Generate check-in receipt for "{booking?.name}"</h3>
+              <h3>为“{booking?.name}”生成归还回执</h3>
               <p>
-                You can either preview or download the PDF. It lists every
-                booked item and what came back.
+                可预览或下载 PDF，其中列出所有预约物品及归还情况。
               </p>
               {!isFetchingReceipt && (
                 <div className="mt-4">
                   <Button type="button" onClick={handlePrint}>
-                    Download PDF
+                    下载 PDF
                   </Button>
                 </div>
               )}
@@ -213,7 +212,7 @@ export const BookingCheckinReceiptPDF = ({
       {trigger === "menu-item" && (
         <BookingActionTrigger
           variant="menu-item"
-          label="Generate check-in receipt"
+          label="生成归还回执"
           icon={<ReceiptTextIcon className="size-4" />}
           className="block text-left md:hidden"
           disabled={disabled}
@@ -422,7 +421,7 @@ export const BookingCheckinReceiptPreview = ({
           <ReceiptFact label="Planned period">{plannedPeriod}</ReceiptFact>
 
           <When truthy={!!pdfMeta.checkedOutAt}>
-            <ReceiptFact label="Checked out">
+            <ReceiptFact label="已借出">
               {pdfMeta.checkedOutAt}
               <When truthy={!!pdfMeta.checkedOutByName}>
                 {` by ${pdfMeta.checkedOutByName}`}

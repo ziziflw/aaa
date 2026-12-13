@@ -22,7 +22,7 @@ export default function AssetModelBulkActionsDropdown() {
     return (
       <Button variant="secondary" to="#">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          操作 <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );
@@ -75,7 +75,7 @@ function ConditionalDropdown() {
           disabled={disabled}
         >
           <Button type="button" variant="secondary">
-            <span className="flex items-center gap-2">Actions</span>
+            <span className="flex items-center gap-2">操作</span>
           </Button>
         </DropdownMenuTrigger>
 
@@ -86,7 +86,7 @@ function ConditionalDropdown() {
           disabled={disabled}
           type="button"
         >
-          <span className="flex items-center gap-2">Actions</span>
+          <span className="flex items-center gap-2">操作</span>
         </Button>
 
         <MobileDropdownStyles open={open} />

@@ -41,7 +41,7 @@ export const DuplicateBookingAction = forwardRef<
       {...rest}
       ref={ref}
       variant={trigger}
-      label={trigger === "menu-item" ? "Duplicate booking" : "Duplicate"}
+      label={trigger === "menu-item" ? "复制预约" : "复制"}
       icon={<CopyIcon className="size-4" />}
       to={`/bookings/${booking.id}/overview/duplicate`}
     />

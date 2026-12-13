@@ -25,7 +25,6 @@ import { Button } from "~/components/shared/button";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
-import { ContinueWithEmailForm } from "~/modules/auth/components/continue-with-email-form";
 import {
   INVALID_CREDENTIALS_MESSAGE,
   signInWithEmail,
@@ -202,7 +201,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export default function IndexLoginForm() {
-  const { disableSignup, disableSSO } = useLoaderData<typeof loader>();
+  const { disableSignup } = useLoaderData<typeof loader>();
   const zo = useZorm("NewQuestionWizardScreen", LoginFormSchema);
   const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get("redirectTo") ?? undefined;
@@ -310,27 +309,6 @@ export default function IndexLoginForm() {
           {disabled ? "登录中…" : "登录"}
         </UiButton>
       </Form>
-
-      <div className="relative my-5">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t" />
-        </div>
-        <div className="relative flex justify-center text-xs">
-          <span className="bg-card px-2 text-muted-foreground">
-            或使用邮箱验证码
-          </span>
-        </div>
-      </div>
-
-      <ContinueWithEmailForm mode="login" />
-
-      {!disableSSO ? (
-        <p className="mt-4 text-center text-sm text-muted-foreground">
-          <Link to="/sso-login" className="text-primary hover:underline">
-            使用单点登录（SSO）
-          </Link>
-        </p>
-      ) : null}
 
       {disableSignup ? null : (
         <p className="mt-4 text-center text-sm text-muted-foreground">

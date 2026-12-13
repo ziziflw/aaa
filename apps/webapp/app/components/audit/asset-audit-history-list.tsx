@@ -41,17 +41,17 @@ function RowWhen({
   if (section === "recent") {
     return item.completedAt ? (
       <>
-        Completed <DateS date={item.completedAt} />
+        完成于 <DateS date={item.completedAt} />
       </>
     ) : null;
   }
-  if (item.status === "ACTIVE") return <>In progress</>;
+  if (item.status === "ACTIVE") return <>进行中</>;
   return item.dueDate ? (
     <>
-      Due <DateS date={item.dueDate} />
+      截止 <DateS date={item.dueDate} />
     </>
   ) : (
-    <>Scheduled</>
+    <>已计划</>
   );
 }
 
@@ -123,10 +123,10 @@ function Section({
 
 /**
  * The recent and upcoming sections, each shown only when it has audits and
- * divided by a rule, then the "View all audits" button. Renders nothing when
+ * divided by a rule, then the "查看全部盘点" button. Renders nothing when
  * there is nothing to list and `showViewAll` is off.
  *
- * @param props.assetId - The asset; scopes the "View all audits" link
+ * @param props.assetId - The asset; scopes the "查看全部盘点" link
  * @param props.recent - Counted audits, newest first
  * @param props.upcoming - Pending or active audits, soonest due first
  * @param props.recentTitle - Heading of the counted audits ("Recent" by default)
@@ -137,7 +137,7 @@ export function AssetAuditHistoryList({
   assetId,
   recent,
   upcoming,
-  recentTitle = "Recent",
+  recentTitle = "最近",
   showViewAll = false,
 }: {
   assetId: string;
@@ -159,11 +159,11 @@ export function AssetAuditHistoryList({
         <hr className="border-gray-200" />
       ) : null}
       {upcoming.length > 0 ? (
-        <Section title="Upcoming" items={upcoming} section="upcoming" />
+        <Section title="即将开始" items={upcoming} section="upcoming" />
       ) : null}
       <div>
         <Button to={`/audits?assetId=${assetId}`} variant="secondary" size="xs">
-          View all audits
+          查看全部盘点
         </Button>
       </div>
     </div>

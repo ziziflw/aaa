@@ -1,7 +1,7 @@
 /**
  * Tests for {@link CalendarFeedControls}: the "generate" empty state vs the
  * "manage" state (url + regenerate + stop sharing), and the two-step
- * "Stop sharing" confirm flow.
+ * "停止共享" confirm flow.
  *
  * @see {@link file://./calendar-feed-controls.tsx}
  */
@@ -51,7 +51,7 @@ describe("CalendarFeedControls", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Generate calendar link" })
+      screen.getByRole("button", { name: "生成日历链接" })
     ).toBeTruthy();
     expect(getHiddenInput("organizationId")?.value).toBe("org-1");
     expect(getHiddenInput("intent")?.value).toBe("generate");
@@ -72,8 +72,8 @@ describe("CalendarFeedControls", () => {
         "https://example.com/api/calendar/feed/token123.ics"
       )
     ).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Regenerate" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Stop sharing" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "重新生成" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "停止共享" })).toBeTruthy();
     // Regenerate's form also carries the org-scoped hidden field.
     expect(getHiddenInput("organizationId")?.value).toBe("org-1");
   });
@@ -88,11 +88,11 @@ describe("CalendarFeedControls", () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Stop sharing" }));
+    fireEvent.click(screen.getByRole("button", { name: "停止共享" }));
 
-    expect(screen.getByRole("button", { name: "Yes, stop" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeTruthy();
-    // The "Stop sharing" trigger button itself is gone once confirming.
-    expect(screen.queryByRole("button", { name: "Stop sharing" })).toBeNull();
+    expect(screen.getByRole("button", { name: "确认停止" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "取消" })).toBeTruthy();
+    // The "停止共享" trigger button itself is gone once confirming.
+    expect(screen.queryByRole("button", { name: "停止共享" })).toBeNull();
   });
 });

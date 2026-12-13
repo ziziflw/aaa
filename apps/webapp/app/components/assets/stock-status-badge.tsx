@@ -247,7 +247,7 @@ function StockStatusDetail({
   const claims = [
     { label: "In custody", value: inCustody },
     { label: "In kits", value: inKits },
-    { label: "Checked out", value: checkedOut },
+    { label: "已借出", value: checkedOut },
   ].filter((claim) => claim.value > 0);
 
   /**

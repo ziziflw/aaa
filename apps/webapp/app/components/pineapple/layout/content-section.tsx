@@ -12,12 +12,15 @@ interface ContentSectionProps {
   title: string;
   desc: string;
   children: ReactNode;
+  /** 宽表单页（新增设备/位置）使用更宽的内容区。 */
+  wide?: boolean;
 }
 
 export default function ContentSection({
   title,
   desc,
   children,
+  wide = false,
 }: ContentSectionProps) {
   return (
     <div className="flex flex-1 flex-col">
@@ -27,7 +30,15 @@ export default function ContentSection({
       </div>
       <Separator className="my-4 flex-none" />
       <ScrollArea className="faded-bottom -mx-4 flex-1 scroll-smooth px-4 md:pb-16">
-        <div className="-mx-1 px-1.5 lg:max-w-3xl">{children}</div>
+        <div
+          className={
+            wide
+              ? "mx-auto w-full px-1.5 lg:max-w-4xl"
+              : "-mx-1 px-1.5 lg:max-w-3xl"
+          }
+        >
+          {children}
+        </div>
       </ScrollArea>
     </div>
   );

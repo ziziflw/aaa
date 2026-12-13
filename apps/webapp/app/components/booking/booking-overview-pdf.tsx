@@ -204,7 +204,7 @@ export const BookingOverviewPDF = ({
           for a phone-width menu. */}
       <BookingActionTrigger
         variant={trigger}
-        label="Generate PDF"
+        label="生成 PDF"
         icon={<FileTextIcon className="size-4" />}
         className={
           trigger === "menu-item" ? "hidden text-left md:block" : undefined
@@ -219,14 +219,14 @@ export const BookingOverviewPDF = ({
           className="h-dvh w-full md:h-[calc(100vh-4rem)] md:w-[90%] md:py-0"
           title={
             <div className="mx-auto w-full max-w-[210mm] border p-4 text-center">
-              <h3>Generate PDF for {booking?.name}</h3>
+              <h3>为“{booking?.name}”生成 PDF</h3>
               <When truthy={canChoose}>
                 <div className="mx-auto mt-3 flex max-w-sm flex-col items-stretch gap-1 text-left">
                   <span
                     id={`template-picker-label-${booking.id}`}
                     className="text-sm font-medium text-gray-700"
                   >
-                    Template
+                    模板
                   </span>
                   <Select
                     value={shownTemplateId}
@@ -249,21 +249,25 @@ export const BookingOverviewPDF = ({
                           value={item.id}
                           className="p-2"
                         >
-                          {item.name}
-                          {item.isDefault ? " (default)" : ""}
+                          {item.name === "Checklist"
+                            ? "清单"
+                            : item.name === "Check-out receipt"
+                            ? "借出回执"
+                            : item.name}
+                          {item.isDefault ? "（默认）" : ""}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                   <p className="text-xs text-gray-500">
-                    Owners and admins set up templates in Settings, Bookings.
+                    所有者和管理员可在“设置 → 预约”中配置模板。
                   </p>
                 </div>
               </When>
               {!isLoading && response && (
                 <div className="mt-4">
                   <Button type="button" onClick={handlePrint}>
-                    Download PDF
+                    下载 PDF
                   </Button>
                 </div>
               )}
@@ -323,7 +327,7 @@ export const BookingOverviewPDF = ({
       {trigger === "menu-item" && (
         <BookingActionTrigger
           variant="menu-item"
-          label="Generate PDF"
+          label="生成 PDF"
           icon={<FileTextIcon className="size-4" />}
           className="block text-left md:hidden"
           disabled={disabled}

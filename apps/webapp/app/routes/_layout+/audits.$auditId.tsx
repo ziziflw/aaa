@@ -15,10 +15,10 @@ import {
 } from "react-router";
 import { z } from "zod";
 import { ActionsDropdown } from "~/components/audit/actions-dropdown";
+import { AuditStatusBadge } from "~/components/audit/audit-status-badge";
 import CompleteAuditDialog from "~/components/audit/complete-audit-dialog";
 import { EditAuditSchema } from "~/components/audit/edit-audit-dialog";
 import { ErrorContent } from "~/components/errors";
-import Header from "~/components/layout/header";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
 import { Button } from "~/components/shared/button";
 import { db } from "~/database/db.server";
@@ -366,13 +366,13 @@ export default function AuditDetailsPage() {
   // The activity loader requires `auditNote:read` and 403s without it, so the
   // tab follows the same gate rather than routing the user into an error.
   const items = [
-    { to: "overview", content: "Overview" },
+    { to: "overview", content: "概览" },
     ...(userHasPermission({
       roles,
       entity: PermissionEntity.auditNote,
       action: PermissionAction.read,
     })
-      ? [{ to: "activity", content: "Activity" }]
+      ? [{ to: "activity", content: "动态" }]
       : []),
   ];
 
@@ -393,17 +393,17 @@ export default function AuditDetailsPage() {
     <Outlet />
   ) : (
     <div className="relative">
-      <Header
-        title={session.name}
-        subHeading={
-          session.description ? (
-            <div className="mt-1">{session.description}</div>
-          ) : undefined
-        }
-      >
-        {/* Action Buttons */}
-        <div className="flex flex-wrap gap-2">
-          {/* Show actions dropdown to anyone who can view the audit (for PDF download) */}
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-semibold">{session.name}</h1>
+          {session.description ? (
+            <p className="mt-1 text-sm text-gray-600">{session.description}</p>
+          ) : null}
+          <div className="mt-2">
+            <AuditStatusBadge status={session.status} />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           {(canManageOthersAudits || isCreator || isAssignee) && (
             <ActionsDropdown />
           )}
@@ -417,7 +417,7 @@ export default function AuditDetailsPage() {
                 variant={"secondary"}
                 type={"button"}
               >
-                {hasScans ? "Continue scanning" : "Start scanning"}
+                {hasScans ? "继续扫描" : "开始扫描"}
               </Button>
             )}
 
@@ -432,7 +432,7 @@ export default function AuditDetailsPage() {
               />
             )}
         </div>
-      </Header>
+      </div>
       <HorizontalTabs items={items} />
       <div>
         <Outlet />

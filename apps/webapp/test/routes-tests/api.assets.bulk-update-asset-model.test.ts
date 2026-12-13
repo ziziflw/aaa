@@ -250,7 +250,7 @@ describe("api/assets/bulk-update-asset-model", () => {
 
       expect(response.status).toBe(200);
       expect(sentNotification()).toMatchObject({
-        title: "Assets grouped",
+        title: "设备已归入型号",
         message: "3 asset(s) were grouped into Panasonic PT-VZ580.",
         icon: { name: "success", variant: "success" },
         senderId: "user-123",
@@ -315,7 +315,7 @@ describe("api/assets/bulk-update-asset-model", () => {
       await callAction();
 
       expect(sentNotification()).toMatchObject({
-        title: "Assets grouped",
+        title: "设备已归入型号",
         message: "3 asset(s) were grouped into the selected asset model.",
       });
     });
@@ -338,7 +338,7 @@ describe("api/assets/bulk-update-asset-model", () => {
       await callAction({ assetModelId: "" });
 
       expect(sentNotification()).toMatchObject({
-        title: "Assets updated",
+        title: "设备已更新",
         message: "2 asset(s) were removed from their asset model.",
         icon: { name: "success", variant: "success" },
       });
@@ -358,7 +358,7 @@ describe("api/assets/bulk-update-asset-model", () => {
       expect(response.status).toBe(200);
       expect(await response.json()).toMatchObject({ success: true });
       expect(sentNotification()).toMatchObject({
-        title: "No assets updated",
+        title: "未更新任何设备",
         message: "Your filters no longer match any assets.",
         icon: { name: "asset-model", variant: "gray" },
       });
@@ -372,7 +372,7 @@ describe("api/assets/bulk-update-asset-model", () => {
       await callAction();
 
       expect(sentNotification()).toMatchObject({
-        title: "No assets updated",
+        title: "未更新任何设备",
         message: "The selected assets are already in this asset model.",
       });
     });
@@ -390,7 +390,7 @@ describe("api/assets/bulk-update-asset-model", () => {
       await callAction({ assetModelId: "" });
 
       expect(sentNotification()).toMatchObject({
-        title: "No assets updated",
+        title: "未更新任何设备",
         message: "None of the selected assets were in an asset model.",
       });
     });

@@ -27,7 +27,7 @@ type RemindersTableProps = {
 
 export const REMINDERS_SORTING_OPTIONS = {
   name: "Name",
-  alertDateTime: "Alert Time",
+  alertDateTime: "提醒时间",
   createdAt: "Date Created",
   updatedAt: "Date Updated",
 } as const;
@@ -110,7 +110,7 @@ export default function RemindersTable({
             <When truthy={!isAssetReminderPage}>
               <Td>Asset</Td>
             </When>
-            <Th>Alert Date</Th>
+            <Th>提醒日期</Th>
             <Th>Status</Th>
             <Th>Users</Th>
           </>

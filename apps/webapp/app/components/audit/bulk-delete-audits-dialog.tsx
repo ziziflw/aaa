@@ -53,10 +53,10 @@ export default function BulkDeleteAuditsDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "audit" : "audits";
+    const noun = "个盘点";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} archived ${noun} with all their scans, notes and images. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} 个已归档盘点及其扫描、备注和图片。此操作不可撤销。`,
     };
   };
 

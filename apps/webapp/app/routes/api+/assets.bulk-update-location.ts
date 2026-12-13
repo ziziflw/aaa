@@ -72,8 +72,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Assets updated",
-      message: "Your assets' locations have been successfully updated",
+      title: "设备已更新",
+      message: "设备位置已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

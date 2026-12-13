@@ -275,7 +275,7 @@ export default function BaseDrawer({
                   onClick={onClear}
                   className="text-[12px] font-normal text-gray-500"
                 >
-                  Clear list
+                  清空列表
                 </Button>
               )}
             </div>

@@ -5,7 +5,7 @@
  * refactor introduced:
  *
  *  - Only QUANTITY_TRACKED pending rows expose a
- *    "Check in without scanning" button.
+ *    "无需扫码归还" button.
  *  - Clicking that button inserts a synthetic-keyed entry into
  *    `scannedItemsAtom` (so the scanned/pending buckets reclassify).
  *  - The unit-weighted progress numerator counts individuals (1) plus
@@ -295,7 +295,7 @@ describe("PartialCheckinDrawer", () => {
     renderDrawer(store);
 
     const buttons = screen.queryAllByRole("button", {
-      name: /check in without scanning/i,
+      name: /无需扫码归还/,
     });
     // Exactly one — the qty-tracked pending row.
     expect(buttons).toHaveLength(1);
@@ -326,7 +326,7 @@ describe("PartialCheckinDrawer", () => {
     expect(Object.keys(store.get(scannedItemsAtom))).toHaveLength(0);
 
     const button = screen.getByRole("button", {
-      name: /check in without scanning/i,
+      name: /无需扫码归还/,
     });
     const user = userEvent.setup();
     await user.click(button);
@@ -365,7 +365,7 @@ describe("PartialCheckinDrawer", () => {
     renderDrawer(store);
 
     expect(
-      screen.getAllByRole("button", { name: /check in without scanning/i })
+      screen.getAllByRole("button", { name: /无需扫码归还/ })
     ).toHaveLength(2);
 
     const user = userEvent.setup();
@@ -373,11 +373,11 @@ describe("PartialCheckinDrawer", () => {
     // bucket (its button disappears), so re-query for the second.
     await user.click(
       screen.getAllByRole("button", {
-        name: /check in without scanning/i,
+        name: /无需扫码归还/,
       })[0]
     );
     await user.click(
-      screen.getByRole("button", { name: /check in without scanning/i })
+      screen.getByRole("button", { name: /无需扫码归还/ })
     );
 
     const keys = Object.keys(store.get(scannedItemsAtom)).sort();
@@ -449,7 +449,7 @@ describe("PartialCheckinDrawer", () => {
     renderDrawer(store);
 
     const button = screen.getByRole("button", {
-      name: /check in without scanning/i,
+      name: /无需扫码归还/,
     });
 
     const user = userEvent.setup();
@@ -516,7 +516,7 @@ describe("PartialCheckinDrawer after a save that got no answer", () => {
     renderDrawer(store);
 
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "Check in assets" }));
+    await user.click(screen.getByRole("button", { name: "归还设备" }));
 
     const dialog = screen.getByRole("alertdialog");
     expect(within(dialog).getByRole("alert").textContent).toContain(

@@ -30,10 +30,10 @@ export default function BulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "location" : "locations";
+    const noun = "个位置";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} with their notes and images. Assets and kits stored there are left without a location, and child locations move to the top level. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} ${noun}及其备注和图片。存放在此的设备和套件会变为无位置，子位置会移到顶层。此操作不可撤销。`,
     };
   };
 

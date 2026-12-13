@@ -2,8 +2,8 @@
  * Asset Last Audit Card UI Tests
  *
  * The sidebar card heads with the asset's last audit (or "never been
- * audited"), lists the audits before it as "Earlier" and the ones ahead as
- * "Upcoming", and links to every audit of the asset. Without history (a caller who may not see audit dates) it renders
+ * audited"), lists the audits before it as "更早" and the ones ahead as
+ * "即将开始", and links to every audit of the asset. Without history (a caller who may not see audit dates) it renders
  * nothing.
  *
  * @see {@link file://./asset-last-audit-card.tsx}
@@ -99,23 +99,23 @@ describe("AssetLastAuditCard", () => {
     const headline = screen
       .getByRole("link", { name: "Q3 audit" })
       .closest("li");
-    expect(headline).toHaveTextContent("Completed 2026-07-31");
-    expect(headline).toHaveTextContent("Missing");
+    expect(headline).toHaveTextContent("完成于 2026-07-31");
+    expect(headline).toHaveTextContent("缺失");
     expect(screen.getByRole("link", { name: "Q3 audit" })).toHaveAttribute(
       "href",
       "/audits/audit-new"
     );
-    // Older audits sit under "Earlier"; the headline is not repeated there.
-    expect(screen.getByText("Earlier")).toBeVisible();
+    // Older audits sit under "更早"; the headline is not repeated there.
+    expect(screen.getByText("更早")).toBeVisible();
     expect(screen.getAllByRole("link", { name: "Q3 audit" })).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Q2 audit" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Q4 audit" })).toHaveAttribute(
       "href",
       "/audits/audit-next"
     );
-    expect(screen.getByText("Upcoming")).toBeVisible();
+    expect(screen.getByText("即将开始")).toBeVisible();
     expect(
-      screen.getByRole("link", { name: "View all audits" })
+      screen.getByRole("link", { name: "查看全部盘点" })
     ).toHaveAttribute("href", "/audits?assetId=asset-1");
   });
 
@@ -130,8 +130,8 @@ describe("AssetLastAuditCard", () => {
       />
     );
 
-    expect(screen.queryByText("Earlier")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View all audits" })).toBeVisible();
+    expect(screen.queryByText("更早")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "查看全部盘点" })).toBeVisible();
   });
 
   it("says never audited and still lists an upcoming audit", () => {
@@ -151,9 +151,9 @@ describe("AssetLastAuditCard", () => {
       />
     );
 
-    expect(screen.getByText("This asset has never been audited")).toBeVisible();
+    expect(screen.getByText("该设备尚未盘点")).toBeVisible();
     expect(screen.getByRole("link", { name: /First audit/ })).toBeVisible();
-    expect(screen.queryByText("Earlier")).not.toBeInTheDocument();
+    expect(screen.queryByText("更早")).not.toBeInTheDocument();
   });
 
   it("omits the audit list and link when the asset has no audits", () => {
@@ -164,9 +164,9 @@ describe("AssetLastAuditCard", () => {
       />
     );
 
-    expect(screen.getByText("This asset has never been audited")).toBeVisible();
+    expect(screen.getByText("该设备尚未盘点")).toBeVisible();
     expect(
-      screen.queryByRole("link", { name: "View all audits" })
+      screen.queryByRole("link", { name: "查看全部盘点" })
     ).not.toBeInTheDocument();
   });
 });

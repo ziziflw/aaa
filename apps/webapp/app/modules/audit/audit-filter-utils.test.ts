@@ -22,10 +22,10 @@ describe("audit filter utils", () => {
       const metadata = getAuditFilterMetadata("ALL");
 
       expect(metadata).toEqual({
-        label: "All Assets",
+        label: "全部设备",
         emptyState: {
-          title: "No assets",
-          text: "This audit has no assets.",
+          title: "暂无设备",
+          text: "该盘点没有设备。",
         },
       });
     });
@@ -34,10 +34,10 @@ describe("audit filter utils", () => {
       const metadata = getAuditFilterMetadata("EXPECTED");
 
       expect(metadata).toEqual({
-        label: "Expected Assets",
+        label: "应有设备",
         emptyState: {
-          title: "No expected assets",
-          text: "This audit has no assets assigned to it.",
+          title: "没有应有设备",
+          text: "该盘点尚未分配设备。",
         },
       });
     });
@@ -46,10 +46,10 @@ describe("audit filter utils", () => {
       const metadata = getAuditFilterMetadata("FOUND");
 
       expect(metadata).toEqual({
-        label: "Found Assets",
+        label: "已找到设备",
         emptyState: {
-          title: "No found assets",
-          text: "No assets have been scanned yet. Start scanning to see found assets here.",
+          title: "暂无已找到设备",
+          text: "还没有扫描任何设备。开始扫描后可在此查看。",
         },
       });
     });
@@ -60,10 +60,10 @@ describe("audit filter utils", () => {
       const metadata = getAuditFilterMetadata("MISSING", true);
 
       expect(metadata).toEqual({
-        label: "Missing Assets",
+        label: "缺失设备",
         emptyState: {
-          title: "No missing assets",
-          text: "All expected assets have been found. Great job!",
+          title: "没有缺失设备",
+          text: "所有应有设备均已找到。",
         },
       });
     });
@@ -72,10 +72,10 @@ describe("audit filter utils", () => {
       const metadata = getAuditFilterMetadata("UNEXPECTED");
 
       expect(metadata).toEqual({
-        label: "Unexpected Assets",
+        label: "异常设备",
         emptyState: {
-          title: "No unexpected assets",
-          text: "No unexpected assets were scanned during this audit.",
+          title: "没有异常设备",
+          text: "本次盘点未扫描到异常设备。",
         },
       });
     });
@@ -84,10 +84,10 @@ describe("audit filter utils", () => {
       const metadata = getAuditFilterMetadata(null);
 
       expect(metadata).toEqual({
-        label: "All Assets",
+        label: "全部设备",
         emptyState: {
-          title: "No assets",
-          text: "This audit has no assets.",
+          title: "暂无设备",
+          text: "该盘点没有设备。",
         },
       });
     });
@@ -98,10 +98,10 @@ describe("audit filter utils", () => {
       );
 
       expect(metadata).toEqual({
-        label: "All Assets",
+        label: "全部设备",
         emptyState: {
-          title: "No assets",
-          text: "This audit has no assets.",
+          title: "暂无设备",
+          text: "该盘点没有设备。",
         },
       });
     });
@@ -293,18 +293,18 @@ describe("auditAssetStatusLabel (shared with the companion app)", () => {
     // why: `missingAssetCount` is seeded with the full expected count at
     // creation, so labelling it "Missing" told users a brand-new audit had
     // already lost every asset. Nothing is missing until the audit closes.
-    expect(auditAssetStatusLabel("PENDING", false)).toBe("Not scanned");
+    expect(auditAssetStatusLabel("PENDING", false)).toBe("未扫描");
   });
 
   it("calls an unscanned asset 'Missing' once the audit is completed", () => {
-    expect(auditAssetStatusLabel("PENDING", true)).toBe("Missing");
+    expect(auditAssetStatusLabel("PENDING", true)).toBe("缺失");
   });
 
   it("leaves resolved statuses untouched in both states", () => {
     for (const completed of [false, true]) {
-      expect(auditAssetStatusLabel("FOUND", completed)).toBe("Found");
-      expect(auditAssetStatusLabel("MISSING", completed)).toBe("Missing");
-      expect(auditAssetStatusLabel("UNEXPECTED", completed)).toBe("Unexpected");
+      expect(auditAssetStatusLabel("FOUND", completed)).toBe("已找到");
+      expect(auditAssetStatusLabel("MISSING", completed)).toBe("缺失");
+      expect(auditAssetStatusLabel("UNEXPECTED", completed)).toBe("异常");
     }
   });
 });
@@ -312,27 +312,27 @@ describe("auditAssetStatusLabel (shared with the companion app)", () => {
 describe("getAuditFilterMetadata — MISSING heading follows the audit state", () => {
   it("reads 'Not scanned Assets' while the audit is still open", () => {
     // why: this list is reached by clicking the statistics tile, which reads
-    // "Not scanned" on an open audit. A "Missing Assets" heading would
+    // "Not scanned" on an open audit. A "缺失设备" heading would
     // contradict the control the user just clicked.
     const metadata = getAuditFilterMetadata("MISSING", false);
-    expect(metadata.label).toBe("Not scanned Assets");
-    expect(metadata.emptyState.title).toBe("Nothing left to scan");
+    expect(metadata.label).toBe("未扫描设备");
+    expect(metadata.emptyState.title).toBe("没有待扫描设备");
   });
 
   it("reads 'Missing Assets' once the audit is completed", () => {
     const metadata = getAuditFilterMetadata("MISSING", true);
-    expect(metadata.label).toBe("Missing Assets");
+    expect(metadata.label).toBe("缺失设备");
   });
 
   it("leaves the other filters alone in both states", () => {
     for (const completed of [false, true]) {
       expect(getAuditFilterMetadata("FOUND", completed).label).toBe(
-        "Found Assets"
+        "已找到设备"
       );
       expect(getAuditFilterMetadata("EXPECTED", completed).label).toBe(
-        "Expected Assets"
+        "应有设备"
       );
-      expect(getAuditFilterMetadata("ALL", completed).label).toBe("All Assets");
+      expect(getAuditFilterMetadata("ALL", completed).label).toBe("全部设备");
     }
   });
 });

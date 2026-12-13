@@ -48,17 +48,17 @@ describe("BookingStatusComponent", () => {
       <BookingStatusComponent status="PENDING_APPROVAL" />
     );
 
-    expect(container.textContent).toBe("Pending approval");
+    expect(container.textContent).toBe("待审批");
   });
 
   it("shows the status a note recorded, without the viewer's subject to review suffix", () => {
     // The viewer (user-1) is the custodian and their reservations are
     // requests: a live badge would read "Reserved - subject to review".
     const { container } = render(
-      <BookingStatusComponent status="RESERVED" custodianUserId="user-1" />
+      <BookingStatusComponent status="已预留" custodianUserId="user-1" />
     );
 
-    expect(container.textContent).toBe("RESERVED");
+    expect(container.textContent).toBe("已预留");
   });
 
   it("still renders the badge for a real booking status", () => {
@@ -67,6 +67,6 @@ describe("BookingStatusComponent", () => {
     // The badge carries its status colour; the plain-text fallback does not.
     const badge = container.firstElementChild as HTMLElement;
     expect(badge.style.backgroundColor).not.toBe("");
-    expect(badge.textContent).toBe("COMPLETE");
+    expect(badge.textContent).toBe("已完成");
   });
 });

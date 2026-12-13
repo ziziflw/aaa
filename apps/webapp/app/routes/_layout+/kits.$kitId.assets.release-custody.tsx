@@ -121,7 +121,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     );
 
     sendNotification({
-      title: `‘${kit.name}’ is no longer in custody of ‘${custodianName}’`,
+      title: `套件“${kit.name}”已解除 ${custodianName} 的保管`,
       message: "This kit is available again.",
       icon: { name: "success", variant: "success" },
       senderId: userId,

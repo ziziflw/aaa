@@ -22,7 +22,7 @@ import {
 import ReportsIndex from "~/routes/_layout+/reports._index";
 
 const header = {
-  title: "Reports",
+  title: "统计报表",
   subHeading: "Track and analyze your asset management operations",
 };
 
@@ -36,7 +36,7 @@ async function renderIndex(loaderData: Record<string, unknown>) {
     },
   ]);
   render(<Stub initialEntries={["/reports"]} />);
-  await screen.findByRole("heading", { name: "Reports" });
+  await screen.findByRole("heading", { name: "统计报表" });
 }
 
 describe("reports index page", () => {

@@ -130,13 +130,13 @@ export function ScanHistoryButton({
       </SheetTrigger>
       <SheetContent className="w-full overflow-y-auto bg-white sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Scan history</SheetTitle>
+          <SheetTitle>扫描历史</SheetTitle>
           <SheetDescription>{itemName}</SheetDescription>
         </SheetHeader>
 
         {state.phase === "loaded" && state.rows.length === 0 ? (
           <p className="py-6 text-center text-sm text-gray-600">
-            Not scanned yet
+            尚未扫描
           </p>
         ) : null}
         {/* Only a list with rows: an empty one is announced as "list, 0
@@ -153,7 +153,7 @@ export function ScanHistoryButton({
           {state.phase === "loading" ? (
             <div role="status">
               <Spinner />
-              <span className="sr-only">Loading</span>
+              <span className="sr-only">加载中</span>
             </div>
           ) : null}
           {state.phase === "failed" ? (

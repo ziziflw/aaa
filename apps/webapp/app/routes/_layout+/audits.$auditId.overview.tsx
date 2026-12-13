@@ -159,8 +159,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         auditWideFindings,
         ...assetsData,
         modelName: {
-          singular: "asset",
-          plural: "assets",
+          singular: "台设备",
+          plural: "台设备",
         },
       })
     );
@@ -373,14 +373,14 @@ export default function AuditOverview() {
         <div className="flex min-w-0 flex-col gap-6">
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Statistics</h2>
+              <h2 className="text-lg font-semibold">统计</h2>
               {currentFilter && currentFilter !== "ALL" && (
                 <ClearFilterButton />
               )}
             </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <StatCard
-                label="Expected"
+                label="应有"
                 value={expectedCount}
                 filterType="EXPECTED"
                 isActive={currentFilter === "EXPECTED"}
@@ -412,12 +412,12 @@ export default function AuditOverview() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-lg font-semibold">Audit Information</h2>
+            <h2 className="mb-4 text-lg font-semibold">盘点信息</h2>
             <Card className="my-0 px-[-4] py-[-5] md:border">
               <ul className="item-information">
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Status
+                    状态
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <AuditStatusBadgeWithOverdue
@@ -428,7 +428,7 @@ export default function AuditOverview() {
                 </li>
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Created
+                    创建时间
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <DateS date={session.createdAt} includeTime />
@@ -437,7 +437,7 @@ export default function AuditOverview() {
                 {session.dueDate && (
                   <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                     <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                      Due date
+                      截止日期
                     </span>
                     <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                       <DateS date={session.dueDate} includeTime />
@@ -447,7 +447,7 @@ export default function AuditOverview() {
                 {session.startedAt && (
                   <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                     <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                      Started
+                      开始时间
                     </span>
                     <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                       <DateS date={session.startedAt} includeTime />
@@ -457,7 +457,7 @@ export default function AuditOverview() {
                 {session.completedAt && (
                   <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                     <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                      Completed
+                      完成时间
                     </span>
                     <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                       <DateS date={session.completedAt} includeTime />
@@ -466,14 +466,14 @@ export default function AuditOverview() {
                 )}
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Created by
+                    创建人
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <UserBadge
                       name={
                         resolveUserDisplayName(session.createdBy) ||
                         session.createdBy?.email ||
-                        "Unknown"
+                        "未知"
                       }
                       img={
                         session.createdBy?.profilePicture ||
@@ -484,7 +484,7 @@ export default function AuditOverview() {
                 </li>
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-2/5 text-[14px] font-medium text-gray-900">
-                    Assigned to
+                    分配给
                   </span>
                   <div className="mt-1 w-3/5 text-[14px] text-gray-600 md:mt-0">
                     <div className="flex flex-col gap-2">
@@ -495,7 +495,7 @@ export default function AuditOverview() {
                             name={
                               resolveUserDisplayName(assignment.user) ||
                               assignment.user?.email ||
-                              "Unknown"
+                              "未知"
                             }
                             img={
                               assignment.user?.profilePicture ||
@@ -505,7 +505,7 @@ export default function AuditOverview() {
                         ))
                       ) : (
                         <span className="flex items-center gap-1">
-                          Not assigned
+                          未分配
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
@@ -560,12 +560,12 @@ export default function AuditOverview() {
           headerChildren={
             <>
               {showAuditStatusColumn && (
-                <Th className="whitespace-nowrap">Audit Status</Th>
+                <Th className="whitespace-nowrap">盘点状态</Th>
               )}
-              <Th>Location</Th>
+              <Th>位置</Th>
               <CustodianHeader />
-              <Th>Category</Th>
-              <Th>Tags</Th>
+              <Th>分类</Th>
+              <Th>标签</Th>
               {canRemoveAssets && <Th className="w-[60px]" />}
             </>
           }
@@ -616,10 +616,10 @@ function CustodianHeader() {
   return (
     <Th>
       <div className="flex items-center gap-1">
-        Custodian
+        保管人
         <InfoTooltip
           iconClassName="size-4"
-          content="The team member currently in custody of this asset."
+          content="当前保管该设备的团队成员。"
         />
       </div>
     </Th>

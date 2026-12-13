@@ -256,8 +256,8 @@ export async function resolveUserAction(
         });
 
       sendNotification({
-        title: "Invitation cancelled",
-        message: "The invitation has successfully been cancelled.",
+        title: "邀请已取消",
+        message: "邀请已成功取消。",
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });
@@ -334,9 +334,9 @@ export async function resolveUserAction(
 
       if (invite) {
         sendNotification({
-          title: "Successfully invited user",
+          title: "邀请已发送",
           message:
-            "They will receive an email in which they can complete their registration.",
+            "他们将收到一封邮件以完成注册。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -488,7 +488,7 @@ export async function resolveUserAction(
       });
 
       sendNotification({
-        title: "Role updated",
+        title: "角色已更新",
         message: `User role has been changed to ${roleName}`,
         icon: { name: "success", variant: "success" },
         senderId: userId,
@@ -528,7 +528,7 @@ export async function resolveUserAction(
       );
 
       sendNotification({
-        title: "User logged out",
+        title: "用户已退出登录",
         message:
           "They have been signed out of Shelf on every device and must sign in again through your identity provider.",
         icon: { name: "success", variant: "success" },

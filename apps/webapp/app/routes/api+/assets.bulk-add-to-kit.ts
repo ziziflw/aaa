@@ -121,7 +121,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
     sendNotification({
       icon: { name: "success", variant: "success" },
       senderId: userId,
-      title: "Bulk assets added to kit",
+      title: "设备已批量添加到套件",
       message: `Successfully added ${individualAssetIds.length} assets to kit "${updatedKit.name}".${skippedNote}`,
     });
 

@@ -92,11 +92,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalCustomFields / perPage);
 
     const header: HeaderData = {
-      title: "Custom Fields",
+      title: "自定义字段",
     };
     const modelName = {
-      singular: "custom fields",
-      plural: "custom Fields",
+      singular: "自定义字段",
+      plural: "自定义字段",
     };
 
     return data(
@@ -203,7 +203,7 @@ function CustomFieldRow({
       <Td>
         <ItemsWithViewMore
           items={item.categories}
-          emptyMessage={<GrayBadge>All</GrayBadge>}
+          emptyMessage={<GrayBadge>全部</GrayBadge>}
           renderItem={(category) => (
             <CategoryBadge
               category={category}
@@ -215,23 +215,23 @@ function CustomFieldRow({
       </Td>
       <Td>
         <span className="text-text-sm font-medium capitalize text-gray-600">
-          {item.required ? "Yes" : "No"}
+          {item.required ? "是" : "否"}
         </span>
       </Td>
       <Td>
         {!item.active ? (
           <Badge color="#dc2626" withDot={false}>
-            Inactive
+            已停用
           </Badge>
         ) : (
           <Badge color="#059669" withDot={false}>
-            Active
+            已启用
           </Badge>
         )}
       </Td>
       <Td>
         <span className="text-text-sm font-medium text-gray-600">
-          {item.usageCount === 1 ? "1 asset" : `${item.usageCount} assets`}
+          {`${item.usageCount} 台设备`}
         </span>
       </Td>
       <Td>

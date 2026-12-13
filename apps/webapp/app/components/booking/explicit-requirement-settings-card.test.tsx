@@ -91,12 +91,12 @@ describe("ExplicitCheckoutSettings", () => {
 
     expect(
       screen.getByRole("switch", {
-        name: "Admins and Managers",
+        name: "管理员与设备管理员",
       })
     ).toHaveAttribute("aria-checked", "true");
     expect(
       screen.getByRole("switch", {
-        name: "Self Service users",
+        name: "自助用户",
       })
     ).toHaveAttribute("aria-checked", "false");
   });
@@ -114,7 +114,7 @@ describe("ExplicitCheckoutSettings", () => {
 
     fireEvent.click(
       screen.getByRole("switch", {
-        name: "Self Service users",
+        name: "自助用户",
       })
     );
 
@@ -139,7 +139,7 @@ describe("ExplicitCheckoutSettings", () => {
     );
     const adminSwitch = () =>
       screen.getByRole("switch", {
-        name: "Admins and Managers",
+        name: "管理员与设备管理员",
       });
 
     fireEvent.click(adminSwitch());
@@ -157,7 +157,7 @@ describe("ExplicitCheckoutSettings", () => {
     expect(adminSwitch()).toHaveAttribute("aria-checked", "false");
     expect(
       screen.getByRole("switch", {
-        name: "Self Service users",
+        name: "自助用户",
       })
     ).toHaveAttribute("aria-checked", "true");
 
@@ -165,7 +165,7 @@ describe("ExplicitCheckoutSettings", () => {
     mockSubmit.mockClear();
     fireEvent.click(
       screen.getByRole("switch", {
-        name: "Self Service users",
+        name: "自助用户",
       })
     );
     const formData = submittedFormData();
@@ -187,7 +187,7 @@ describe("ExplicitCheckoutSettings", () => {
     );
 
     const adminSwitch = screen.getByRole("switch", {
-      name: "Admins and Managers",
+      name: "管理员与设备管理员",
     });
     expect(adminSwitch).toBeDisabled();
     expect(
@@ -213,7 +213,7 @@ describe("ExplicitCheckinSettings", () => {
 
     fireEvent.click(
       screen.getByRole("switch", {
-        name: "Admins and Managers",
+        name: "管理员与设备管理员",
       })
     );
 
@@ -240,17 +240,17 @@ describe("what the cards say", () => {
     // learn that the owner is exempt and that Base users cannot check in.
     expect(
       screen.getByText(
-        "The workspace owner is never restricted. Base users cannot check in."
+        "所有者不受限制，普通用户不能归还。"
       )
     ).toBeVisible();
     expect(
       screen.getByText(
-        "Removes the one-click check-in for Admins and Managers. They check items in by scanning them or by selecting them from the list."
+        "已移除管理员与设备管理员的一键归还。该角色需扫码或从列表选择设备后归还。"
       )
     ).toBeVisible();
     expect(
       screen.getByText(
-        "Removes the one-click check-in for Self Service users. They check items in by scanning them or by selecting them from the list."
+        "已移除自助用户的一键归还。该角色需扫码或从列表选择设备后归还。"
       )
     ).toBeVisible();
   });
@@ -268,20 +268,20 @@ describe("what the cards say", () => {
 
     expect(
       screen.getByText(
-        "The workspace owner is never restricted. Base users cannot check out."
+        "所有者不受限制，普通用户不能借出。"
       )
     ).toBeVisible();
     expect(
       screen.getByText(
-        "Removes the one-click check-out for Admins and Managers. They check items out by scanning them or by selecting them from the list."
+        "已移除管理员与设备管理员的一键借出。该角色需扫码或从列表选择设备后借出。"
       )
     ).toBeVisible();
     // Both cards name the roles the same way, so the two cards read as one rule.
     expect(
-      screen.getByRole("switch", { name: "Admins and Managers" })
+      screen.getByRole("switch", { name: "管理员与设备管理员" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("switch", { name: "Self Service users" })
+      screen.getByRole("switch", { name: "自助用户" })
     ).toBeInTheDocument();
   });
 });
@@ -317,7 +317,7 @@ describe("both cards on one page", () => {
 
   it("tells the check-in switch from the check-out switch of the same role", () => {
     // Settings > Bookings renders both cards, so two switches are named
-    // "Admins and Managers". Each one's description names the direction, which is what a
+    // "管理员与设备管理员". Each one's description names the direction, which is what a
     // screen reader user hears to tell them apart.
     render(
       <>
@@ -339,24 +339,24 @@ describe("both cards on one page", () => {
     );
 
     const admins = screen.getAllByRole("switch", {
-      name: "Admins and Managers",
+      name: "管理员与设备管理员",
     });
     expect(admins).toHaveLength(2);
     expect(admins[0]).toHaveAccessibleDescription(
-      "Removes the one-click check-in for Admins and Managers. They check items in by scanning them or by selecting them from the list."
+      "已移除管理员与设备管理员的一键归还。该角色需扫码或从列表选择设备后归还。"
     );
     expect(admins[1]).toHaveAccessibleDescription(
-      "Removes the one-click check-out for Admins and Managers. They check items out by scanning them or by selecting them from the list."
+      "已移除管理员与设备管理员的一键借出。该角色需扫码或从列表选择设备后借出。"
     );
 
     const selfService = screen.getAllByRole("switch", {
-      name: "Self Service users",
+      name: "自助用户",
     });
     expect(selfService[0]).toHaveAccessibleDescription(
-      /one-click check-in for Self Service users/
+      /一键归还/
     );
     expect(selfService[1]).toHaveAccessibleDescription(
-      /one-click check-out for Self Service users/
+      /一键借出/
     );
   });
 });

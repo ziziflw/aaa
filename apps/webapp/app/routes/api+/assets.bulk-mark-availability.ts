@@ -74,7 +74,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: `Marked as ${type}.`,
+      title: `已标记为 ${type}。`,
       message: `All the assets are marked as ${type} now.`,
       icon: { name: "success", variant: "success" },
       senderId: userId,

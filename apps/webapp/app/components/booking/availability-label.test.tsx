@@ -117,7 +117,7 @@ describe("AvailabilityLabel — reserved by model", () => {
       />
     );
 
-    expect(screen.getByText("Already booked")).toBeInTheDocument();
+    expect(screen.getByText("已被预订")).toBeInTheDocument();
     expect(screen.queryByText("Reserved by model")).not.toBeInTheDocument();
   });
 
@@ -133,7 +133,7 @@ describe("AvailabilityLabel — reserved by model", () => {
     );
 
     // The unit-level reason describes this unit; the pool reason does not.
-    expect(screen.getByText("Checked out")).toBeInTheDocument();
+    expect(screen.getByText("已借出")).toBeInTheDocument();
     expect(screen.queryByText("Reserved by model")).not.toBeInTheDocument();
   });
 });

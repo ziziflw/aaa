@@ -542,7 +542,7 @@ export default function CheckoutAssetsFromBooking() {
         <CodeScanner
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Booking"
+          backButtonText="预约"
           // backButtonUrl={`/bookings/${booking.id}?state=${AssetStatus.CHECKED_OUT}`}
           allowNonShelfCodes
           paused={false}

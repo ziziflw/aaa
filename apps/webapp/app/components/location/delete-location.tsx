@@ -62,7 +62,7 @@ export const DeleteLocation = ({ location, trigger }: DeleteLocationProps) => {
             className="justify-start rounded-sm px-2 py-1.5 text-sm font-medium text-gray-700 outline-none hover:bg-slate-100 hover:text-gray-700"
             width="full"
           >
-            Delete
+            删除
           </Button>
         )}
       </AlertDialogTrigger>
@@ -74,17 +74,15 @@ export const DeleteLocation = ({ location, trigger }: DeleteLocationProps) => {
               <TrashIcon />
             </span>
           </div>
-          <AlertDialogTitle>Delete {location.name}</AlertDialogTitle>
+          <AlertDialogTitle>删除位置：{location.name}</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes the location with its notes and image.
-            Assets and kits stored here are left without a location. This cannot
-            be undone.
+            此操作将永久删除该位置及其备注和图片。
+            存放在此的设备和套件将变为无位置。此操作不可撤销。
           </AlertDialogDescription>
           {location.childCount && location.childCount > 0 ? (
             <div className="rounded border border-warning-200 bg-warning-50 p-3 text-sm text-warning-900">
-              This location has <strong>{location.childCount}</strong> child
-              {location.childCount > 1 ? " locations" : " location"}. They will
-              move to the root level if you delete this location.
+              该位置有 <strong>{location.childCount}</strong> 个子位置。
+              删除后它们会移到根层级。
             </div>
           ) : null}
         </AlertDialogHeader>
@@ -116,7 +114,7 @@ export const DeleteLocation = ({ location, trigger }: DeleteLocationProps) => {
                 data-test-id="confirmdeleteLocationButton"
                 disabled={disabled || !confirm.isConfirmed}
               >
-                {disabled ? "Deleting..." : "Delete"}
+                {disabled ? "正在删除…" : "删除"}
               </Button>
             </Form>
           </div>

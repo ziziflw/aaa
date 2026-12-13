@@ -143,15 +143,15 @@ describe("LastAuditDateCell", () => {
     });
     await openCard();
 
-    expect(await screen.findByText("Recent")).toBeInTheDocument();
-    expect(screen.getByText("Upcoming")).toBeInTheDocument();
+    expect(await screen.findByText("最近")).toBeInTheDocument();
+    expect(screen.getByText("即将开始")).toBeInTheDocument();
     for (const id of ["r1", "r2", "u1"]) {
       expect(
         screen.getByRole("link", { name: new RegExp(`Audit ${id}`) })
       ).toHaveAttribute("href", `/audits/${id}`);
     }
     expect(
-      screen.getByRole("link", { name: "View all audits" })
+      screen.getByRole("link", { name: "查看全部盘点" })
     ).toHaveAttribute("href", "/audits?assetId=a1");
   });
 
@@ -161,7 +161,7 @@ describe("LastAuditDateCell", () => {
     await openCard();
 
     expect(await screen.findByText(/No audits/)).toBeInTheDocument();
-    expect(screen.queryByText("View all audits")).not.toBeInTheDocument();
+    expect(screen.queryByText("查看全部盘点")).not.toBeInTheDocument();
   });
 
   it("shows an error line when the request fails", async () => {
@@ -198,13 +198,13 @@ describe("LastAuditDateCell", () => {
     const active = (
       await screen.findByRole("link", { name: /Audit x1/ })
     ).closest("li");
-    expect(active).toHaveTextContent("In progress");
-    expect(active).toHaveTextContent("Found");
+    expect(active).toHaveTextContent("进行中");
+    expect(active).toHaveTextContent("已找到");
     const pending = screen
       .getByRole("link", { name: /Audit p1/ })
       .closest("li");
-    expect(pending).toHaveTextContent("Scheduled");
-    expect(pending).not.toHaveTextContent("In progress");
+    expect(pending).toHaveTextContent("已计划");
+    expect(pending).not.toHaveTextContent("进行中");
     expect(pending).not.toHaveTextContent("Due");
   });
 });

@@ -95,8 +95,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Bookings deleted",
-          message: "Your bookings has been deleted successfully",
+          title: "预约已删除",
+          message: "预约已成功删除。",
           icon: { name: "trash", variant: "error" },
           senderId: userId,
         });
@@ -117,8 +117,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Bookings archived",
-          message: "Your bookings has been archived successfully",
+          title: "预约已归档",
+          message: "预约已成功归档。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -140,8 +140,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Bookings cancelled",
-          message: "Your bookings has been cancelled successfully",
+          title: "预约已取消",
+          message: "预约已成功取消。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -163,8 +163,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Bookings checked out",
-          message: "Your bookings have been checked out successfully",
+          title: "预约已借出",
+          message: "预约已成功借出。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -186,8 +186,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Bookings checked in",
-          message: "Your bookings have been checked in successfully",
+          title: "预约已归还",
+          message: "预约已成功归还。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

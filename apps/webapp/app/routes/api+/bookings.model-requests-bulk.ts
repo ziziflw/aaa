@@ -105,7 +105,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Models reserved",
+      title: "型号已预留",
       message: `Reserved units of ${requests.length} model${
         requests.length === 1 ? "" : "s"
       } on ${booking.name}.`,

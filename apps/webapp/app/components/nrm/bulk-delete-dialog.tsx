@@ -36,11 +36,10 @@ export default function BulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun =
-      count === 1 ? "non-registered member" : "non-registered members";
+    const noun = "个非注册成员";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This deletes ${count} ${noun}. Their past bookings and activity are kept. A member who holds custody of an asset or kit cannot be deleted. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将删除 ${count} ${noun}。其历史预约和活动会保留。仍保管设备或套件的成员不能删除。此操作不可撤销。`,
     };
   };
 

@@ -44,7 +44,7 @@ describe("booking check-in receipt: which sort it loads with", () => {
       />
     );
     fireEvent.click(
-      screen.getAllByRole("button", { name: /Generate check-in receipt/ })[0]
+      screen.getAllByRole("button", { name: /生成归还回执/ })[0]
     );
     return requested;
   }

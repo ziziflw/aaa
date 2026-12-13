@@ -80,14 +80,14 @@ export function TypeToConfirm({
   return (
     <div className="space-y-2">
       <p id={hintId} className="text-sm text-gray-600">
-        To confirm, type{" "}
+        请在下方输入{" "}
         <span className="break-all font-semibold text-gray-900">
           {deleteConfirmationTarget(expected)}
         </span>{" "}
-        below.
+        以确认。
       </p>
       <Input
-        label="Confirmation"
+        label="确认文本"
         name={DELETE_CONFIRMATION_FIELD}
         form={form}
         value={value}

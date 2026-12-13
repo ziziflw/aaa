@@ -1045,7 +1045,7 @@ const AssetFormInner = ({
             <FormRow
               rowLabel={ASSET_QUANTITY_FIGURE_LABELS.TOTAL}
               className="border-b-0 pb-[10px]"
-              subHeading="Total number of items in this pool."
+              subHeading="该库存池中的物品总数。"
               required={true}
             >
               <Input
@@ -1069,7 +1069,7 @@ const AssetFormInner = ({
             <FormRow
               rowLabel="计量单位"
               className="border-b-0 pb-[10px]"
-              subHeading="Label for the unit (e.g. pcs, boxes, liters)."
+              subHeading="单位名称（例如：件、箱、升）。"
             >
               <Input
                 label="计量单位"
@@ -1077,7 +1077,7 @@ const AssetFormInner = ({
                 name="unitOfMeasure"
                 disabled={disabled}
                 className="w-full"
-                placeholder="e.g., pcs, boxes, liters"
+                placeholder="例如：件、箱、升"
                 defaultValue={unitOfMeasure ?? ""}
               />
             </FormRow>
@@ -1085,7 +1085,7 @@ const AssetFormInner = ({
             <FormRow
               rowLabel="最小数量"
               className="border-b-0 pb-[10px]"
-              subHeading="Low-stock alert threshold. You will be notified when available quantity falls to or below this number."
+              subHeading="低库存提醒阈值。当可用数量低于或等于该数值时提醒你。"
             >
               <Input
                 type="number"
@@ -1108,7 +1108,7 @@ const AssetFormInner = ({
               rowLabel="消耗类型"
               className="border-b-0 pb-[10px]"
               subHeading={
-                'Choose "Used up (one-way)" for items that are consumed and not returned, or "Returnable (two-way)" for items that are checked out and returned.'
+                '选择“一次性消耗（单向）”用于使用后不归还的耗材，或“可归还（双向）”用于借出后归还的物品。'
               }
               required={true}
             >
@@ -1132,7 +1132,7 @@ const AssetFormInner = ({
             className="border-b-0 pb-[10px]"
             subHeading={
               id
-                ? "This is the unique identifier for this asset"
+                ? "这是该设备的唯一编号"
                 : "创建后将自动分配此设备编号"
             }
           >
@@ -1214,8 +1214,8 @@ const AssetFormInner = ({
             validateFileAtom={assetImageValidateFileAtom}
             hint={
               <>
-                支持 PNG、JPG、JPEG、WebP（最大 8MB）. Resized to 1200px wide on
-                upload.
+                支持 PNG、JPG、JPEG、WebP（最大 8MB），上传后宽度调整为
+                1200px。
               </>
             }
             onFileChange={(file) => setHasPickedImage(Boolean(file))}
@@ -1743,13 +1743,13 @@ const TRACKING_OPTIONS = [
     value: AssetType.INDIVIDUAL,
     title: ASSET_TYPE_LABELS.INDIVIDUAL,
     description:
-      "Each item gets its own QR code, custody record, and booking entry. Best for unique or high-value items.",
+      "每台设备都有独立二维码、保管记录和预约记录，适合唯一或高价值物品。",
   },
   {
     value: AssetType.QUANTITY_TRACKED,
     title: ASSET_TYPE_LABELS.QUANTITY_TRACKED,
     description:
-      "A single record represents a pool of identical items. Custody and bookings are managed by numeric quantity.",
+      "一条记录代表一组相同物品，保管和预约按数量管理。",
   },
 ] as const;
 
@@ -1882,7 +1882,7 @@ function ConsumptionTypeSelect({
 
   const selectedLabel =
     CONSUMPTION_OPTIONS.find((o) => o.value === selected)?.label ??
-    "Select consumption type";
+    "选择消耗类型";
 
   return (
     <div className="w-full">

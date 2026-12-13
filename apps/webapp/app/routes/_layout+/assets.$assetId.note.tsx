@@ -77,8 +77,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         );
 
         sendNotification({
-          title: "Note created",
-          message: "Your note has been created successfully",
+          title: "备注已创建",
+          message: "备注已成功创建。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -113,8 +113,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         // a refused cross-org attempt, so announcing success first would tell
         // the user it worked while the response says otherwise.
         sendNotification({
-          title: "Note deleted",
-          message: "Your note has been deleted successfully",
+          title: "备注已删除",
+          message: "备注已成功删除。",
           icon: { name: "trash", variant: "error" },
           senderId: authSession.userId,
         });

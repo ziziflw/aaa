@@ -121,8 +121,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Custom Field created",
-      message: "Your Custom Field has been created successfully",
+      title: "自定义字段已创建",
+      message: "自定义字段已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

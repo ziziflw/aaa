@@ -266,12 +266,12 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     kits = await updateKitsWithBookingCustodians(kits);
 
     const header = {
-      title: "Kits",
+      title: "套件",
     };
 
     const modelName = {
-      singular: "kit",
-      plural: "kits",
+      singular: "套件",
+      plural: "套件",
     };
 
     return data(
@@ -292,13 +292,13 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         search,
         hasActiveFilters,
-        searchFieldLabel: "Search kits",
+        searchFieldLabel: "搜索套件",
         teamMembers,
         totalTeamMembers,
         currentUserTeamMember,
         searchFieldTooltip: {
-          title: "Search your kits database",
-          text: "Search kits based on name or description.",
+          title: "搜索套件库",
+          text: "按名称或描述搜索套件。",
         },
         locations,
         totalLocations,
@@ -491,7 +491,7 @@ export default function KitsIndexPage() {
                     }
                   />
                 </Th>
-                <Th>Actions</Th>
+                <Th>操作</Th>
               </>
             }
           />

@@ -186,7 +186,7 @@ describe("AuditFindings next page", () => {
     renderFindings();
 
     fireEvent.click(loadMoreButton());
-    expect(screen.getByText("Loading more findings")).toBeInTheDocument();
+    expect(screen.getByText("正在加载更多发现")).toBeInTheDocument();
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(FINDINGS_REQUEST_TIMEOUT_MS);

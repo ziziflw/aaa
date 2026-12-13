@@ -754,7 +754,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
      */
     if (archivedMembersLeftOut > 0) {
       sendNotification({
-        title: "Kits added",
+        title: "套件已添加",
         message: archivedAssetsLeftOut(archivedMembersLeftOut),
         icon: { name: "success", variant: "success" },
         senderId: userId,

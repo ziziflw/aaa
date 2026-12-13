@@ -93,14 +93,14 @@ describe("CustodyColumn", () => {
   it("renders the empty placeholder when custody is null", () => {
     renderCell(null);
 
-    expect(screen.getByLabelText("No data")).toBeInTheDocument();
+    expect(screen.getByLabelText("暂无数据")).toBeInTheDocument();
     expect(screen.queryByTestId("team-member-badge")).not.toBeInTheDocument();
   });
 
   it("renders the empty placeholder when custody is an empty array", () => {
     renderCell([]);
 
-    expect(screen.getByLabelText("No data")).toBeInTheDocument();
+    expect(screen.getByLabelText("暂无数据")).toBeInTheDocument();
   });
 
   it("renders a single badge with no quantity suffix when quantity is 1", () => {

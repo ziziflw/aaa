@@ -111,7 +111,7 @@ export const BulkPartialCheckoutSchema = z.object({
 /**
  * Per-row qty picker for a single QUANTITY_TRACKED slice. Mirrors the
  * partial-check-IN drawer's `QuantityDispositionBlock` layout but collapses
- * to a single "Checked out" input — checkout has no Lost/Damaged/Consumed
+ * to a single "已借出" input — checkout has no Lost/Damaged/Consumed
  * split, just "how many units leave the pool now". The input clamps to
  * `[1..max]` via DOM attrs; the parent component additionally clamps the
  * serialized payload defensively.

@@ -3494,7 +3494,7 @@ async function archivedMidWriteError(
     // P2025 in the cause chain into a 404, which would report this conflict as
     // "not found" instead of the 400 below.
     cause: null,
-    title: "Asset is archived",
+    title: "设备已归档",
     message:
       "This asset was archived while you were editing it. Reinstate it to make changes.",
     additionalData,
@@ -5482,7 +5482,7 @@ export async function duplicateAsset({
     if (asset.archivedAt) {
       throw new ShelfError({
         cause: null,
-        title: "Asset is archived",
+        title: "设备已归档",
         message: archivedAssetsRefusal({
           titles: [asset.title],
           fix: "reinstate",

@@ -87,7 +87,7 @@ describe("DynamicSelect", () => {
       );
 
       // Should show placeholder
-      expect(screen.getByText("Select category")).toBeInTheDocument();
+      expect(screen.getByText("选择分类")).toBeInTheDocument();
     });
 
     it("displays items in the popover when opened", async () => {

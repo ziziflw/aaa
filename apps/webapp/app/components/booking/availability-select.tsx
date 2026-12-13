@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "../forms/select";
 
-export function AvailabilitySelect({ label = "assets" }: { label?: string }) {
+export function AvailabilitySelect({ label = "设备" }: { label?: string }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const hideUnavailable = searchParams.get("hideUnavailable");
 
@@ -38,9 +38,9 @@ export function AvailabilitySelect({ label = "assets" }: { label?: string }) {
     >
       <SelectTrigger
         className="text-left text-base text-gray-500 md:mt-0 md:max-w-fit"
-        aria-label="Select availability"
+        aria-label="选择可用性"
       >
-        <SelectValue placeholder="Select availability" />
+        <SelectValue placeholder="选择可用性" />
       </SelectTrigger>
 
       <SelectContent
@@ -56,7 +56,7 @@ export function AvailabilitySelect({ label = "assets" }: { label?: string }) {
             className="rounded-none border-b border-gray-200 px-6 py-4 pr-[5px]"
           >
             <span className="mr-4 block lowercase text-gray-700 first-letter:uppercase">
-              All {label}
+              全部{label}
             </span>
           </SelectItem>
           <SelectItem
@@ -65,7 +65,7 @@ export function AvailabilitySelect({ label = "assets" }: { label?: string }) {
             className="rounded-none border-b border-gray-200 px-6 py-4 pr-[5px]"
           >
             <span className="mr-4 block lowercase text-gray-700 first-letter:uppercase">
-              Hide unavailable
+              隐藏不可用
             </span>
           </SelectItem>
         </div>

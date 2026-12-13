@@ -88,8 +88,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Assets updated",
-      message: "Your asset's tags have been successfully updated",
+      title: "设备已更新",
+      message: "设备标签已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

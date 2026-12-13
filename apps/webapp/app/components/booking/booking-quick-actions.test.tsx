@@ -135,7 +135,7 @@ vi.mock("./cancel-booking-dialog", () => ({
 }));
 // why: see the extend stub.
 vi.mock("./archive-booking-action", () => ({
-  ArchiveBookingAction: stubEntry("Archive"),
+  ArchiveBookingAction: stubEntry("归档"),
 }));
 // why: see the extend stub.
 vi.mock("./duplicate-booking-action", () => ({
@@ -302,7 +302,7 @@ describe("BookingQuickActions: what the row renders", () => {
     fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     expect(
-      screen.getByText("Reservation dates have passed")
+      screen.getByText("预约时间已过")
     ).toBeInTheDocument();
   });
 
@@ -408,7 +408,7 @@ describe("BookingQuickActions: what the row renders", () => {
     expect(entries).toEqual(
       expect.arrayContaining(["Duplicate", "Booking document"])
     );
-    for (const absent of ["Extend", "Cancel", "Archive"]) {
+    for (const absent of ["Extend", "Cancel", "归档"]) {
       expect(entries).not.toContain(absent);
     }
   });
@@ -468,7 +468,7 @@ describe("BookingQuickActions: the ⋯ menu", () => {
     openMenu();
 
     expect(menuEntries()).toEqual([
-      "Archive",
+      "归档",
       "Duplicate",
       "Booking document",
       "Check-in receipt",
@@ -483,7 +483,7 @@ describe("BookingQuickActions: the ⋯ menu", () => {
     openMenu();
 
     expect(menuEntries()).toEqual(
-      expect.arrayContaining(["Cancel", "Archive"])
+      expect.arrayContaining(["Cancel", "归档"])
     );
     expect(menuEntries()).not.toContain("Extend");
   });
@@ -497,7 +497,7 @@ describe("BookingQuickActions: the ⋯ menu", () => {
       "Delete",
       "Revert to draft",
       "Reserve",
-      "Manage notifications",
+      "管理通知",
     ]) {
       expect(entries.toLowerCase()).not.toContain(forbidden.toLowerCase());
     }

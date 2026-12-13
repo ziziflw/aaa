@@ -209,7 +209,7 @@ export async function action({ request, context, params }: ActionFunctionArgs) {
     ].filter(Boolean);
 
     sendNotification({
-      title: "Booking duplicated",
+      title: "预约已复制",
       senderId: userId,
       icon: { name: "success", variant: "success" },
       message: [

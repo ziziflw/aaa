@@ -41,7 +41,7 @@ export default function ActionsDropdown({
     return (
       <Button variant="secondary" to="#" className={fullWidth && "w-full"}>
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          操作 <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );
@@ -132,10 +132,10 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
           <Button
             type="button"
             variant="secondary"
-            aria-label="Actions Trigger"
+            aria-label="操作菜单"
           >
             <span className="flex items-center gap-2">
-              Actions <ChevronRight className="chev" />
+              操作 <ChevronRight className="chev" />
             </span>
           </Button>
         </DropdownMenuTrigger>
@@ -147,10 +147,10 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
           className="actions-dropdown md:hidden"
           width="full"
           onClick={() => setOpen(true)}
-          aria-label="Actions Trigger"
+          aria-label="操作菜单"
         >
           <span className="flex items-center gap-2">
-            Actions <ChevronRight className="chev" />
+            操作 <ChevronRight className="chev" />
           </span>
         </Button>
 
@@ -180,10 +180,10 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
                     width="full"
                     onClick={() => setOpen(false)}
                     disabled={disableReleaseForSelfService}
-                    aria-label="Release Custody"
+                    aria-label="解除保管"
                   >
                     <span className="flex items-center gap-1">
-                      <Icon icon="release-custody" /> Release custody
+                      <Icon icon="release-custody" /> 解除保管
                     </span>
                   </Button>
                 ) : (
@@ -195,11 +195,11 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
                     width="full"
                     onClick={() => setOpen(false)}
                     disabled={assignCustodyDisabled}
-                    aria-label="Assign/Take Custody"
+                    aria-label="分配或接管保管"
                   >
                     <span className="flex items-center gap-2">
                       <Icon icon="assign-custody" />{" "}
-                      {assignsSelfOnly ? "Take" : "Assign"} custody
+                      {assignsSelfOnly ? "接管" : "分配"}保管
                     </span>
                   </Button>
                 )}
@@ -226,7 +226,7 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
                   }}
                 >
                   <span className="flex items-center gap-2">
-                    <Icon icon="start-audit" /> Create audit
+                    <Icon icon="start-audit" /> 创建盘点
                   </span>
                 </Button>
               </DropdownMenuItem>
@@ -249,7 +249,7 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
                   onClick={() => setOpen(false)}
                 >
                   <span className="flex items-center gap-2">
-                    <MapPinIcon className="size-4" /> Update location
+                    <MapPinIcon className="size-4" /> 更新位置
                   </span>
                 </Button>
               </DropdownMenuItem>
@@ -268,7 +268,7 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
                 >
                   <span className="flex items-center gap-2">
                     <Icon icon="barcode" />
-                    Relink QR Code
+                    重新关联二维码
                   </span>
                 </Button>
               </DropdownMenuItem>
@@ -282,7 +282,7 @@ function ConditionalActionsDropdown({ fullWidth }: { fullWidth?: boolean }) {
                   width="full"
                 >
                   <span className="flex items-center gap-2">
-                    <Icon icon="pen" /> Edit
+                    <Icon icon="pen" /> 编辑
                   </span>
                 </Button>
               </DropdownMenuItem>

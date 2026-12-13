@@ -1691,8 +1691,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Booking deleted",
-        message: "Your booking has been deleted successfully",
+        title: "预约已删除",
+        message: "预约已成功删除。",
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });
@@ -1851,8 +1851,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking saved",
-          message: "Your booking has been saved successfully",
+          title: "预约已保存",
+          message: "预约已成功保存。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2014,8 +2014,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking checked-out",
-          message: "Your booking has been checked-out successfully",
+          title: "预约已借出",
+          message: "预约已成功借出。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2077,8 +2077,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking checked-in",
-          message: "Your booking has been checked-in successfully",
+          title: "预约已归还",
+          message: "预约已成功归还。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2154,8 +2154,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Asset removed",
-          message: "Your asset has been removed from the booking",
+          title: "设备已移除",
+          message: "设备已从预约中移除。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2168,8 +2168,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         await archiveBooking({ id, organizationId, userId: user.id });
 
         sendNotification({
-          title: "Booking archived",
-          message: "Your booking has been archived successfully",
+          title: "预约已归档",
+          message: "预约已成功归档。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2185,9 +2185,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Draft discarded",
+          title: "草稿已丢弃",
           message:
-            "Your draft has been archived. You can still find it under archived bookings.",
+            "草稿已归档，仍可在已归档预约中查看。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2284,8 +2284,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Kit removed",
-          message: "Your kit has been removed from the booking",
+          title: "套件已移除",
+          message: "套件已从预约中移除。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2320,8 +2320,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking approved",
-          message: "The booking request has been approved successfully",
+          title: "预约已审批",
+          message: "预约申请已成功通过。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2342,8 +2342,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Booking reverted",
-          message: "Your booking has been reverted back to draft successfully",
+          title: "预约已恢复",
+          message: "预约已成功恢复为草稿。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2431,8 +2431,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Notifications updated",
-          message: "Booking notification recipients have been updated.",
+          title: "通知设置已更新",
+          message: "预约通知接收人已更新。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -2532,7 +2532,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         // The selection can hold assets, kits, or both — the old hardcoded
-        // "Kit removed" toast was wrong for every selection that wasn't a
+        // "套件已移除" toast was wrong for every selection that wasn't a
         // lone kit, which read as "the assets weren't removed".
         const removedCount = standaloneAssets.length + kits.length;
         sendNotification({

@@ -169,13 +169,13 @@ export function BookingAssetsColumn() {
       isCompleted || isArchived || isCancelled || cantManageItems
         ? {
             reason: isCompleted
-              ? "Booking is completed. You cannot change the assets anymore"
+              ? "预约已完成，不能再修改设备"
               : isArchived
-              ? "Booking is archived. You cannot change the assets anymore"
+              ? "预约已归档，不能再修改设备"
               : isCancelled
-              ? "Booking is cancelled. You cannot change the assets anymore"
+              ? "预约已取消，不能再修改设备"
               : cantManageItems
-              ? "You are unable to add assets at this point because the booking is already reserved. Cancel this booking and create another one if you need to make changes."
+              ? "预约已预留，当前不能添加设备。如需修改，请取消该预约并重新创建。"
               : "You need to select a start and end date and save your booking before you can add assets to your booking",
           }
         : false,
@@ -337,25 +337,23 @@ export function BookingAssetsColumn() {
                     {shouldShowCheckoutColumns && (
                       <>
                         <Th className="whitespace-nowrap">
-                          Checked out on{" "}
+                          借出时间{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
                               <p>
-                                Shows the date when the asset was checked out
-                                via a partial check-out.
+                                显示设备通过部分借出借出的时间。
                               </p>
                             }
                           />
                         </Th>
                         <Th className="whitespace-nowrap">
-                          Checked out by{" "}
+                          借出人{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
                               <p>
-                                Shows the user who checked out the asset via a
-                                partial check-out.
+                                显示通过部分借出操作借出设备的用户。
                               </p>
                             }
                           />
@@ -365,25 +363,23 @@ export function BookingAssetsColumn() {
                     {shouldShowCheckinColumns && (
                       <>
                         <Th className="whitespace-nowrap">
-                          Checked in on{" "}
+                          归还时间{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
                               <p>
-                                Shows the date when the asset was checked in via
-                                a partial check-in.
+                                显示设备通过部分归还归还的时间。
                               </p>
                             }
                           />
                         </Th>
                         <Th className="whitespace-nowrap">
-                          Checked in by{" "}
+                          归还人{" "}
                           <InfoTooltip
                             iconClassName="size-4"
                             content={
                               <p>
-                                Shows the user who checked in the asset via a
-                                partial check-in.
+                                显示通过部分归还操作归还设备的用户。
                               </p>
                             }
                           />

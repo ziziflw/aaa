@@ -44,17 +44,17 @@ import { TrashIcon } from "../icons/library";
  */
 export function describeCategoryUsage(usage: CategoryUsage): string | null {
   const parts = [
-    [usage.assets, "asset", "assets"],
-    [usage.kits, "kit", "kits"],
-    [usage.customFields, "custom field", "custom fields"],
-    [usage.assetModelDefaults, "asset model", "asset models"],
+    [usage.assets, "台设备", "台设备"],
+    [usage.kits, "个套件", "个套件"],
+    [usage.customFields, "个自定义字段", "个自定义字段"],
+    [usage.assetModelDefaults, "个设备型号", "个设备型号"],
   ]
     .filter(([count]) => (count as number) > 0)
     .map(([count, one, many]) => `${count} ${count === 1 ? one : many}`);
 
   if (parts.length === 0) return null;
   if (parts.length === 1) return parts[0];
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+  return `${parts.slice(0, -1).join("、")}和${parts[parts.length - 1]}`;
 }
 
 /**
@@ -80,7 +80,7 @@ export const DeleteCategory = ({
       type="button"
       className="text-[12px]"
       icon={"trash"}
-      title={"Delete"}
+      title={"删除"}
       data-test-id="deleteCategoryButton"
     />
   );
@@ -128,15 +128,15 @@ function DeleteCategoryContent({
         <span className="flex size-12 items-center justify-center rounded-full bg-error-50 p-2 text-error-600">
           <TrashIcon />
         </span>
-        <AlertDialogTitle>Delete {category.name}</AlertDialogTitle>
+        <AlertDialogTitle>删除分类：{category.name}</AlertDialogTitle>
         <AlertDialogDescription>
           {usage
-            ? `This category is used by ${usage}. They are kept, without this category.${
+            ? `该分类正被 ${usage} 使用。删除后这些内容会保留，但不再带有该分类。${
                 counts?.customFields
-                  ? " A custom field limited to only this category will then show on every asset."
+                  ? "仅限此分类的自定义字段之后会显示在所有设备上。"
                   : ""
-              } This cannot be undone.`
-            : "This permanently deletes the category. This cannot be undone."}
+              }此操作不可撤销。`
+            : "此操作将永久删除该分类。此操作不可撤销。"}
         </AlertDialogDescription>
       </AlertDialogHeader>
 
@@ -164,7 +164,7 @@ function DeleteCategoryContent({
             data-test-id="confirmDeleteCategoryButton"
             disabled={disabled || (needsTypedConfirm && !confirm.isConfirmed)}
           >
-            {disabled ? "Deleting..." : "Delete"}
+            {disabled ? "正在删除…" : "删除"}
           </Button>
         </Form>
       </AlertDialogFooter>

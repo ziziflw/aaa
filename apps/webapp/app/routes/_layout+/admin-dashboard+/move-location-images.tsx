@@ -549,7 +549,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         : "";
 
     sendNotification({
-      title: "Location images migration completed",
+      title: "位置图片迁移已完成",
       message: successMsg + fixedMsg + warningMsg,
       icon: { name: "success", variant: "success" },
       senderId: userId,

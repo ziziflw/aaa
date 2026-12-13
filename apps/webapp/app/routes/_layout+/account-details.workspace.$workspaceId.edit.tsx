@@ -329,7 +329,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
+          title: "工作空间已更新",
           message: "Your workspace  has been updated successfully",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
@@ -362,7 +362,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
+          title: "工作空间已更新",
           message: "Your workspace  has been updated successfully",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
@@ -436,8 +436,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace has been updated successfully",
+          title: "工作空间已更新",
+          message: "工作空间已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

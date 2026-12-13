@@ -163,11 +163,11 @@ export default function ListTitle({
               onClick={clearSelectedItems}
               variant="secondary"
               className="p-[2px] text-[14px]"
-              aria-label="Clear selected items"
+              aria-label="清除已选项"
             >
               <X size={12} strokeWidth={3} className="text-gray-600" />
             </Button>
-            {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} selected
+            {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} 项已选择
             {!disableSelectAllItems &&
               !hasSelectedAllItems &&
               selectedBulkItemsCount < totalItems && (
@@ -176,7 +176,7 @@ export default function ListTitle({
                   onClick={handleSelectAllItems}
                   variant="block-link"
                 >
-                  Select all {totalItems} entries
+                  全选 {totalItems} 项
                 </Button>
               )}
           </div>

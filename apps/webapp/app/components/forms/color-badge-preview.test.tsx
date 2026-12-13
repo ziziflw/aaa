@@ -23,20 +23,20 @@ describe("ColorBadgePreview", () => {
 
   it("falls back to a placeholder while the name is blank", () => {
     render(<ColorBadgePreview name="   " color="#ba2e66" />);
-    expect(screen.getByText("Untitled")).toBeInTheDocument();
+    expect(screen.getByText("未命名")).toBeInTheDocument();
   });
 
   it("explains why the badge differs from the picked color", () => {
     render(<ColorBadgePreview name="Laptops" color="#ba2e66" />);
     expect(
-      screen.getByText(/light tint of your color with darker text/)
+      screen.getByText(/标签会使用所选颜色的浅色底和深色文字/)
     ).toBeInTheDocument();
   });
 
   it("shows the plain gray badge and no tint explanation when there is no color", () => {
     render(<ColorBadgePreview name="Spare" color={null} />);
     expect(screen.getByText("Spare")).not.toHaveAttribute("style");
-    expect(screen.queryByText(/light tint of your color/)).toBeNull();
+    expect(screen.queryByText(/标签会使用所选颜色/)).toBeNull();
   });
 });
 

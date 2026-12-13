@@ -105,8 +105,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Tag created",
-      message: "Your tag has been created successfully",
+      title: "标签已创建",
+      message: "标签已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

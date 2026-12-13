@@ -26,8 +26,8 @@ export function RolesHelpLink() {
       rel="noopener noreferrer"
       className="mt-1 inline-block text-sm font-semibold text-primary-700 hover:text-primary-800"
     >
-      Learn more about roles
-      <span className="sr-only"> (opens in a new tab)</span>
+      了解角色权限
+      <span className="sr-only">（在新标签页打开）</span>
     </a>
   );
 }

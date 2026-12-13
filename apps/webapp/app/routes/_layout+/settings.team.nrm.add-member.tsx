@@ -84,8 +84,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Successfully added a new team member",
-      message: "You are now able to give this team member custody over assets.",
+      title: "团队成员已添加",
+      message: "现在可以将设备保管分配給该成员。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

@@ -182,7 +182,7 @@ describe("WorkspaceScimTokensSection", () => {
       renderScimSection();
 
       // getByText throws if the element is absent — no additional assertion needed
-      screen.getByText("SCIM provisioning");
+      screen.getByText("SCIM 用户同步");
     });
 
     it("should not render when user is not owner", () => {
@@ -198,7 +198,7 @@ describe("WorkspaceScimTokensSection", () => {
 
       renderScimSection();
 
-      expect(screen.queryByText("SCIM provisioning")).toBeNull();
+      expect(screen.queryByText("SCIM 用户同步")).toBeNull();
     });
 
     it("should not render when SSO is disabled", () => {
@@ -208,7 +208,7 @@ describe("WorkspaceScimTokensSection", () => {
 
       renderScimSection();
 
-      expect(screen.queryByText("SCIM provisioning")).toBeNull();
+      expect(screen.queryByText("SCIM 用户同步")).toBeNull();
     });
 
     it("should not render when ssoDetails is null", () => {
@@ -216,7 +216,7 @@ describe("WorkspaceScimTokensSection", () => {
 
       renderScimSection();
 
-      expect(screen.queryByText("SCIM provisioning")).toBeNull();
+      expect(screen.queryByText("SCIM 用户同步")).toBeNull();
     });
 
     it("should not render when SCIM is disabled on the deployment", () => {
@@ -224,7 +224,7 @@ describe("WorkspaceScimTokensSection", () => {
       // fully SSO-configured workspace.
       renderScimSection(undefined, false);
 
-      expect(screen.queryByText("SCIM provisioning")).toBeNull();
+      expect(screen.queryByText("SCIM 用户同步")).toBeNull();
     });
 
     it("should not render when the host route omits scimEnabled", () => {
@@ -241,7 +241,7 @@ describe("WorkspaceScimTokensSection", () => {
         </TooltipProvider>
       );
 
-      expect(screen.queryByText("SCIM provisioning")).toBeNull();
+      expect(screen.queryByText("SCIM 用户同步")).toBeNull();
     });
   });
 
@@ -249,13 +249,13 @@ describe("WorkspaceScimTokensSection", () => {
     it("should show empty state when no tokens exist", () => {
       renderScimSection([]);
 
-      screen.getByText(/No active SCIM tokens/);
+      screen.getByText(/暂无有效的 SCIM 令牌/);
     });
 
     it("should show empty state when scimTokens is undefined", () => {
       renderScimSection(undefined);
 
-      screen.getByText(/No active SCIM tokens/);
+      screen.getByText(/暂无有效的 SCIM 令牌/);
     });
 
     it("should render token table with token data", () => {
@@ -271,15 +271,15 @@ describe("WorkspaceScimTokensSection", () => {
       renderScimSection(tokens);
 
       // Table headers
-      screen.getByText("Label");
-      screen.getByText("Last used");
+      screen.getByText("标签");
+      screen.getByText("最后使用");
 
       // Token data
       screen.getByText("Entra ID Production");
       screen.getByText("Staging Token");
 
-      // "Never" shown for null lastUsedAt
-      screen.getByText("Never");
+      // "从未" shown for null lastUsedAt
+      screen.getByText("从未");
     });
 
     it("should show a delete button for each token", () => {
@@ -290,7 +290,7 @@ describe("WorkspaceScimTokensSection", () => {
 
       renderScimSection(tokens);
 
-      const deleteButtons = screen.getAllByRole("button", { name: "Delete" });
+      const deleteButtons = screen.getAllByRole("button", { name: "删除" });
       expect(deleteButtons).toHaveLength(2);
     });
   });
@@ -299,8 +299,8 @@ describe("WorkspaceScimTokensSection", () => {
     it("should render label input and generate button", () => {
       renderScimSection();
 
-      screen.getByPlaceholderText(/Token label/);
-      screen.getByRole("button", { name: "Generate token" });
+      screen.getByPlaceholderText(/令牌标签/);
+      screen.getByRole("button", { name: "生成令牌" });
     });
   });
 
@@ -309,10 +309,10 @@ describe("WorkspaceScimTokensSection", () => {
       const user = userEvent.setup();
       renderScimSection([createToken({ label: "My Token" })]);
 
-      await user.click(screen.getByRole("button", { name: "Delete" }));
+      await user.click(screen.getByRole("button", { name: "删除" }));
 
-      screen.getByText("Delete SCIM token");
-      screen.getByText(/will stop working immediately/);
+      screen.getByText("删除 SCIM 令牌");
+      screen.getByText(/SCIM 集成会立即停止工作/);
       // Token label appears in both the table and dialog text
       const dialog = screen.getByRole("alertdialog");
       within(dialog).getByText(/My Token/);
@@ -322,11 +322,11 @@ describe("WorkspaceScimTokensSection", () => {
       const user = userEvent.setup();
       renderScimSection([createToken()]);
 
-      await user.click(screen.getByRole("button", { name: "Delete" }));
-      screen.getByText("Delete SCIM token");
+      await user.click(screen.getByRole("button", { name: "删除" }));
+      screen.getByText("删除 SCIM 令牌");
 
-      await user.click(screen.getByRole("button", { name: "Cancel" }));
-      expect(screen.queryByText("Delete SCIM token")).toBeNull();
+      await user.click(screen.getByRole("button", { name: "取消" }));
+      expect(screen.queryByText("删除 SCIM 令牌")).toBeNull();
     });
 
     it("should submit delete and close dialog when confirm is clicked", async () => {
@@ -336,11 +336,11 @@ describe("WorkspaceScimTokensSection", () => {
 
       renderScimSection([createToken({ id: "tok-42", label: "Old Token" })]);
 
-      await user.click(screen.getByRole("button", { name: "Delete" }));
+      await user.click(screen.getByRole("button", { name: "删除" }));
 
       // Click the delete confirmation button inside the dialog
       const dialog = screen.getByRole("alertdialog");
-      await user.click(within(dialog).getByRole("button", { name: "Delete" }));
+      await user.click(within(dialog).getByRole("button", { name: "删除" }));
 
       expect(mockSubmit).toHaveBeenCalledWith(
         { intent: "deleteScimToken", tokenId: "tok-42" },
@@ -357,8 +357,8 @@ describe("WorkspaceScimTokensSection", () => {
 
       renderScimSection();
 
-      screen.getByText("SCIM token generated");
-      screen.getByText(/will not be shown again/);
+      screen.getByText("SCIM 令牌已生成");
+      screen.getByText(/之后不会再次显示/);
       screen.getByText("shf_abc123secret");
     });
 
@@ -371,14 +371,14 @@ describe("WorkspaceScimTokensSection", () => {
       renderScimSection();
 
       await user.click(
-        screen.getByRole("button", { name: "Copy to clipboard" })
+        screen.getByRole("button", { name: "复制到剪贴板" })
       );
       // The component uses `void navigator.clipboard.writeText(...)` (fire-and-forget),
       // so flush the microtask queue to let the promise resolve
       await vi.waitFor(() => {
         expect(mockWriteText).toHaveBeenCalledWith("shf_copyme");
       });
-      screen.getByRole("button", { name: "Copied!" });
+      screen.getByRole("button", { name: "已复制！" });
     });
 
     it("should close dialog when Done is clicked", async () => {
@@ -389,11 +389,11 @@ describe("WorkspaceScimTokensSection", () => {
 
       renderScimSection();
 
-      screen.getByText("SCIM token generated");
+      screen.getByText("SCIM 令牌已生成");
 
-      await user.click(screen.getByRole("button", { name: "Done" }));
+      await user.click(screen.getByRole("button", { name: "完成" }));
 
-      expect(screen.queryByText("SCIM token generated")).toBeNull();
+      expect(screen.queryByText("SCIM 令牌已生成")).toBeNull();
     });
   });
 });
@@ -416,13 +416,13 @@ describe("Permissions card", () => {
     );
 
     screen.getByText(
-      "By default, Managers run bookings, custody and audits for everyone, but cannot change the catalogue."
+      "设备管理员默认负责预约、保管和盘点，但不能修改设备目录。"
     );
     screen.getByText(
-      "By default, Self service users book assets and check them out and in for themselves, and see only their own bookings and custody."
+      "自助用户默认可自行预约、借出和归还设备，只能看到自己的预约与保管。"
     );
     screen.getByText(
-      "By default, Base users request assets through bookings that an Administrator or Manager checks out, and see only their own bookings."
+      "普通用户默认通过预约申请设备，由管理员或设备管理员借出，只能看到自己的预约。"
     );
   });
 });
@@ -449,7 +449,7 @@ describe("General card autofocus", () => {
     renderScimSection();
     await nextFrame();
 
-    expect(document.activeElement).toBe(screen.getByLabelText("Name"));
+    expect(document.activeElement).toBe(screen.getByLabelText("名称"));
   });
 
   it("leaves focus alone when the page opens at a linked section", async () => {
@@ -466,6 +466,6 @@ describe("General card autofocus", () => {
     renderScimSection();
     await nextFrame();
 
-    expect(document.activeElement).not.toBe(screen.getByLabelText("Name"));
+    expect(document.activeElement).not.toBe(screen.getByLabelText("名称"));
   });
 });

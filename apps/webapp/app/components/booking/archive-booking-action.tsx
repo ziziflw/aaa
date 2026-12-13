@@ -60,7 +60,7 @@ export const ArchiveBookingAction = forwardRef<
       {...rest}
       ref={ref}
       variant={trigger}
-      label={discardDraft ? "Discard draft" : "Archive"}
+      label={discardDraft ? "丢弃草稿" : "归档"}
       icon={
         discardDraft ? (
           <ArchiveXIcon className="size-4" />

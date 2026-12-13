@@ -21,7 +21,7 @@ describe("DateFormatSelect", () => {
         onChange={vi.fn()}
       />
     );
-    expect(screen.getByText("Year / Month / Day")).toBeTruthy();
+    expect(screen.getByText("年 / 月 / 日")).toBeTruthy();
   });
 
   it("submits the current value via a hidden input", () => {

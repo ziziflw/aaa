@@ -237,8 +237,8 @@ export async function resolveRemindersActions({
       });
 
       sendNotification({
-        title: "Reminder updated",
-        message: "Your asset reminder has been updated successfully",
+        title: "提醒已更新",
+        message: "设备提醒已成功更新。",
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });
@@ -252,8 +252,8 @@ export async function resolveRemindersActions({
       await deleteAssetReminder({ id, organizationId });
 
       sendNotification({
-        title: "Reminder deleted",
-        message: "Your asset reminder has been deleted successfully",
+        title: "提醒已删除",
+        message: "设备提醒已成功删除。",
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });

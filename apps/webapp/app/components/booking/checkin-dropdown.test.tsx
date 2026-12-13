@@ -62,7 +62,7 @@ function renderDropdown() {
 /** The desktop menu trigger (the mobile one has no menu popup). */
 function menuTrigger() {
   return screen
-    .getAllByRole("button", { name: /Check-in/ })
+    .getAllByRole("button", { name: /归还/ })
     .find((button) => button.getAttribute("aria-haspopup") === "menu")!;
 }
 
@@ -111,13 +111,13 @@ describe("CheckinDropdown", () => {
     renderDropdown();
     openMenuByKeyboard();
 
-    const row = screen.getByRole("menuitem", { name: /Quick check-in/ });
+    const row = screen.getByRole("menuitem", { name: /快速归还/ });
     row.focus();
     fireEvent.keyDown(row, { key: "Enter" });
 
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("alertdialog", { name: "Check in booking" })
+      screen.getByRole("alertdialog", { name: "归还预约设备" })
     ).toBeInTheDocument();
   });
 
@@ -125,11 +125,11 @@ describe("CheckinDropdown", () => {
     renderDropdown();
     openMenuByKeyboard();
 
-    fireEvent.click(screen.getByRole("button", { name: /Quick check-in/ }));
+    fireEvent.click(screen.getByRole("button", { name: /快速归还/ }));
 
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("alertdialog", { name: "Check in booking" })
+      screen.getByRole("alertdialog", { name: "归还预约设备" })
     ).toBeInTheDocument();
   });
 
@@ -141,7 +141,7 @@ describe("CheckinDropdown", () => {
       renderDropdown();
       openMenuByKeyboard();
 
-      const row = screen.getByRole("menuitem", { name: /Quick check-in/ });
+      const row = screen.getByRole("menuitem", { name: /快速归还/ });
       expect(row).toHaveAttribute("aria-disabled", "true");
       row.focus();
       fireEvent.keyDown(row, { key: "Enter" });

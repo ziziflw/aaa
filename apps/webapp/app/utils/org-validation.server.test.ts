@@ -783,7 +783,7 @@ describe("assertAssetsAreNotArchived", () => {
     expect(err.status).toBe(400);
     // Several assets: the way out every role has is dropping them.
     expect(err.message).toBe(
-      '"Camera" and "Tripod" are archived. Remove them from the list and try again.'
+      '"Camera"、"Tripod" 已归档。请从列表中移除后重试。'
     );
     expect(err.additionalData).toEqual({
       organizationId: ORG,
@@ -800,7 +800,7 @@ describe("assertAssetsAreNotArchived", () => {
     ).catch((e) => e);
 
     expect(err.message).toBe(
-      '"Camera" is archived. Ask an admin to reinstate it.'
+      '"Camera" 已归档。请联系管理员恢复。'
     );
     expect(hasPermission).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -820,7 +820,7 @@ describe("assertAssetsAreNotArchived", () => {
     ).catch((e) => e);
 
     expect(err.message).toBe(
-      '"Camera" is archived. Reinstate it to make changes.'
+      '"Camera" 已归档。恢复设备后才能修改。'
     );
   });
 
@@ -836,7 +836,7 @@ describe("assertAssetsAreNotArchived", () => {
     ).catch((e) => e);
 
     expect(err.message).toBe(
-      '"Camera" is archived. Remove it from the booking or ask an admin to reinstate it.'
+      '"Camera" 已归档。请从预约中移除，或联系管理员恢复。'
     );
   });
 });

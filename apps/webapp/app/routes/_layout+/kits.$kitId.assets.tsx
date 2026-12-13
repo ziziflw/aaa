@@ -245,7 +245,7 @@ export default function KitAssets() {
                 to="../scan-assets"
                 width={"full"}
               >
-                Scan
+                扫码
               </Button>
               <Button
                 to="manage-assets?status=AVAILABLE"
@@ -253,7 +253,7 @@ export default function KitAssets() {
                 width="full"
                 className="whitespace-nowrap"
               >
-                Add assets
+                添加设备
               </Button>
             </div>
           </When>
@@ -263,21 +263,21 @@ export default function KitAssets() {
           ItemComponent={ListContent}
           titleContent={
             canViewArchivedAssets ? (
-              <ArchivedViewMenu plural="assets" />
+              <ArchivedViewMenu plural="设备" />
             ) : undefined
           }
           customEmptyStateContent={
             archivedView === "archived"
-              ? { title: "No archived assets in this kit", text: "" }
+              ? { title: "该套件没有已归档设备", text: "" }
               : {
-                  title: archivedHiddenState?.title ?? "No assets in this kit",
+                  title: archivedHiddenState?.title ?? "该套件还没有设备",
                   text:
                     archivedHiddenState?.text ??
                     (userRoleCanManageAssets
-                      ? "Start by adding your first asset."
+                      ? "从添加第一台设备开始。"
                       : ""),
                   newButtonContent: userRoleCanManageAssets
-                    ? "Add assets"
+                    ? "添加设备"
                     : undefined,
                   newButtonRoute: userRoleCanManageAssets
                     ? "manage-assets?status=AVAILABLE"
@@ -286,9 +286,9 @@ export default function KitAssets() {
           }
           headerChildren={
             <>
-              <Th>Category</Th>
-              <Th>Location</Th>
-              <Th>Tags</Th>
+              <Th>分类</Th>
+              <Th>位置</Th>
+              <Th>标签</Th>
             </>
           }
         />

@@ -19,7 +19,6 @@ import ActionsDropdown from "~/components/kits/actions-dropdown";
 import BookingActionsDropdown from "~/components/kits/booking-actions-dropdown";
 import KitImage from "~/components/kits/kit-image";
 import { KitStatusBadge } from "~/components/kits/kit-status-badge";
-import Header from "~/components/layout/header";
 import { RecordNavigation } from "~/components/layout/header/record-navigation";
 import type { HeaderData } from "~/components/layout/header/types";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
@@ -347,8 +346,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         await deleteKit({ id: kitId, organizationId, actorUserId: userId });
 
         sendNotification({
-          title: "Kit deleted",
-          message: "Your kit has been deleted successfully",
+          title: "套件已删除",
+          message: "套件已成功删除。",
           icon: { name: "trash", variant: "error" },
           senderId: authSession.userId,
         });
@@ -509,8 +508,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Asset removed",
-          message: "Your asset has been removed from the kit",
+          title: "设备已移除",
+          message: "设备已从套件中移除。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -551,7 +550,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           });
 
           sendNotification({
-            title: "Barcode added",
+            title: "条码已添加",
             message: "Barcode has been added to your kit successfully",
             icon: { name: "success", variant: "success" },
             senderId: authSession.userId,
@@ -594,7 +593,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "QR Relinked",
+          title: "二维码已重新关联",
           message: "A new qr code has been linked to your kit.",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
@@ -626,9 +625,9 @@ export default function KitDetails() {
   );
 
   const items = [
-    { to: "assets", content: "Assets" },
-    { to: "overview", content: "Overview" },
-    { to: "bookings", content: "Bookings" },
+    { to: "assets", content: "设备" },
+    { to: "overview", content: "概览" },
+    { to: "bookings", content: "预约" },
   ];
 
   const matches = useMatches();
@@ -650,40 +649,42 @@ export default function KitDetails() {
     <Outlet />
   ) : (
     <>
-      <Header
-        subHeading={
-          <KitStatusBadge
-            status={kit.status}
-            availableToBook={!kitHasUnavailableAssets}
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-4">
+          <KitImage
+            kit={{
+              kitId: kit.id,
+              image: kit.image,
+              imageExpiration: kit.imageExpiration,
+              alt: kit.name,
+            }}
+            className={tw("size-14 rounded border object-cover")}
+            withPreview
           />
-        }
-        slots={{
-          "left-of-title": (
-            <KitImage
-              kit={{
-                kitId: kit.id,
-                image: kit.image,
-                imageExpiration: kit.imageExpiration,
-                alt: kit.name,
-              }}
-              className={tw("mr-4 size-14 rounded border object-cover")}
-              withPreview
-            />
-          ),
-        }}
-      >
-        <When
-          truthy={userHasPermission({
-            roles,
-            entity: PermissionEntity.kit,
-            action: [PermissionAction.update, PermissionAction.custody],
-          })}
-        >
-          <ActionsDropdown />
-        </When>
-        <BookingActionsDropdown />
-        <RecordNavigation navigation={recordNavigation} />
-      </Header>
+          <div className="min-w-0">
+            <h1 className="truncate text-xl font-semibold">{kit.name}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <KitStatusBadge
+                status={kit.status}
+                availableToBook={!kitHasUnavailableAssets}
+              />
+              <RecordNavigation navigation={recordNavigation} />
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <When
+            truthy={userHasPermission({
+              roles,
+              entity: PermissionEntity.kit,
+              action: [PermissionAction.update, PermissionAction.custody],
+            })}
+          >
+            <ActionsDropdown />
+          </When>
+          <BookingActionsDropdown />
+        </div>
+      </div>
 
       <HorizontalTabs items={items} />
 

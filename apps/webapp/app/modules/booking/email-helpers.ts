@@ -426,7 +426,7 @@ export const bookingUpdatedEmailContent = (
   });
 
 /**
- * Sends a "Booking Updated" email to all resolved notification recipients.
+ * Sends a "预约已更新" email to all resolved notification recipients.
  *
  * Resolves recipients via `getBookingNotificationRecipients()` with the
  * `UPDATE` event type, which excludes the editing user from the list.

@@ -58,7 +58,7 @@ describe("TransferOwnershipButton", () => {
     renderButton(createLayoutLoaderData({ roles: [OrganizationRoles.OWNER] }));
 
     expect(
-      screen.getByRole("link", { name: /transfer ownership/i })
+      screen.getByRole("link", { name: /转移所有权/ })
     ).toHaveAttribute("href", "/settings/general#transfer-ownership");
   });
 
@@ -71,7 +71,7 @@ describe("TransferOwnershipButton", () => {
     );
 
     expect(
-      screen.getByRole("link", { name: /transfer ownership/i })
+      screen.getByRole("link", { name: /转移所有权/ })
     ).toHaveAttribute("href", "/settings/general#transfer-ownership");
   });
 
@@ -81,9 +81,9 @@ describe("TransferOwnershipButton", () => {
 
     // No link for non-owners — only an inert button
     expect(
-      screen.queryByRole("link", { name: /transfer ownership/i })
+      screen.queryByRole("link", { name: /转移所有权/ })
     ).not.toBeInTheDocument();
-    const button = screen.getByRole("button", { name: /transfer ownership/i });
+    const button = screen.getByRole("button", { name: /转移所有权/ });
 
     // why: disabled-with-reason buttons render without the `disabled`
     // attribute (a HoverCard wrapper prevents the click instead), so we
@@ -92,7 +92,7 @@ describe("TransferOwnershipButton", () => {
     await user.hover(button);
     expect(
       await screen.findAllByText(
-        new RegExp(`only the workspace owner \\(${OWNER_EMAIL}\\)`, "i")
+        new RegExp(`只有工作空间所有者 \\(${OWNER_EMAIL}\\)`, "i")
       )
     ).not.toHaveLength(0);
 
@@ -106,13 +106,13 @@ describe("TransferOwnershipButton", () => {
       createLayoutLoaderData({ roles: [OrganizationRoles.ADMIN], owner: null })
     );
 
-    const button = screen.getByRole("button", { name: /transfer ownership/i });
+    const button = screen.getByRole("button", { name: /转移所有权/ });
 
     // No stray "()" where the email would have gone
     expect(
       document.getElementById(button.getAttribute("aria-describedby") as string)
     ).toHaveTextContent(
-      /^only the workspace owner can transfer ownership of this workspace\.$/i
+      /^只有工作空间所有者可以转移此工作空间的所有权。$/
     );
   });
 });

@@ -63,12 +63,12 @@ describe("explicit requirement copy matches the role policy", () => {
       OrganizationRoles.ADMIN,
       OrganizationRoles.MANAGER,
     ]);
-    expect(EXPLICIT_REQUIREMENT_ROLE_LABELS.ADMIN).toBe("Admins and Managers");
+    expect(EXPLICIT_REQUIREMENT_ROLE_LABELS.ADMIN).toBe("管理员与设备管理员");
     expect(rolesReading("selfService")).toEqual([
       OrganizationRoles.SELF_SERVICE,
     ]);
     expect(EXPLICIT_REQUIREMENT_ROLE_LABELS.SELF_SERVICE).toBe(
-      "Self Service users"
+      "自助用户"
     );
   });
 
@@ -90,7 +90,7 @@ describe("explicit requirement copy matches the role policy", () => {
       ).toBe(true);
     }
     expect(EXPLICIT_REQUIREMENT_LABELS.CHECKIN.EXEMPTION).toMatch(
-      /workspace owner is never restricted/
+      /所有者不受限制/
     );
   });
 
@@ -109,10 +109,10 @@ describe("explicit requirement copy matches the role policy", () => {
       ).toBe(false);
     }
     expect(EXPLICIT_REQUIREMENT_LABELS.CHECKIN.EXEMPTION).toMatch(
-      /Base users cannot check in/
+      /普通用户不能归还/
     );
     expect(EXPLICIT_REQUIREMENT_LABELS.CHECKOUT.EXEMPTION).toMatch(
-      /Base users cannot check out/
+      /普通用户不能借出/
     );
   });
 });

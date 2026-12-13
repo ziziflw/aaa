@@ -184,8 +184,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         await updateUser(updateUserPayload);
 
         sendNotification({
-          title: "User updated",
-          message: "Your settings have been updated successfully",
+          title: "用户已更新",
+          message: "设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -222,8 +222,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Display name updated",
-          message: "Your display name has been updated successfully",
+          title: "显示名称已更新",
+          message: "显示名称已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -243,9 +243,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Preferences updated",
+          title: "偏好设置已更新",
           message:
-            "Your language & region settings have been updated successfully",
+            "语言与地区设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -273,8 +273,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         await updateUserContact(updateUserContactPayload);
 
         sendNotification({
-          title: "Contact details updated",
-          message: "Your contact information has been updated successfully",
+          title: "联系方式已更新",
+          message: "联系方式已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -319,9 +319,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Account deletion request",
+          title: "账号删除申请",
           message:
-            "Your request has been sent to the admin and will be processed within 24 hours. You will receive an email confirmation.",
+            "申请已发送给管理员，将在 24 小时内处理，并会收到确认邮件。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -395,8 +395,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Email update initiated",
-          message: "Please check your email for a confirmation code",
+          title: "邮箱更新已发起",
+          message: "请查收邮件中的确认码。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -456,8 +456,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         );
 
         sendNotification({
-          title: "Email updated",
-          message: "Your email has been successfully updated",
+          title: "邮箱已更新",
+          message: "邮箱已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

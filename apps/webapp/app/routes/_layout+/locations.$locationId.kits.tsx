@@ -205,7 +205,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Kit removed",
+          title: "套件已移除",
           message: "Kit and its assets have been removed from this location",
           icon: { name: "success", variant: "success" },
           senderId: userId,
@@ -251,7 +251,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Kits removed",
+          title: "套件已移除",
           message: `${resolvedKitIds.length} kit(s) and their assets removed from this location`,
           icon: { name: "success", variant: "success" },
           senderId: userId,

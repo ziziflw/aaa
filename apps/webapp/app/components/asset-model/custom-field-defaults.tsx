@@ -65,20 +65,18 @@ export function AssetModelCustomFieldDefaults({
 
   return (
     <div className="border-t pt-4">
-      <h3 className="text-[16px] font-semibold">Default custom field values</h3>
+      <h3 className="text-[16px] font-semibold">默认自定义字段值</h3>
       <p className="mb-2 text-[14px] text-gray-600">
-        When an asset joins this model, these fill its empty fields. Values the
-        asset already has are never replaced, and the asset can change them
-        afterwards. Yes/no fields can't have a default.
+        设备加入该型号时，这些值会填充其空字段。设备已有的值不会被覆盖，之后仍可修改。是/否字段不能设置默认值。
       </p>
       {fields.map((field) => {
         const name = `cf-${field.id}`;
         const error = errors[name];
         const scope =
           field.categories.length > 0
-            ? `Only for assets in: ${field.categories
+            ? `仅用于以下分类的设备：${field.categories
                 .map((category) => category.name)
-                .join(", ")}.`
+                .join("、")}。`
             : undefined;
         const subHeading = [field.helpText, scope].filter(Boolean).join(" ");
 

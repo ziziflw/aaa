@@ -1,7 +1,7 @@
 /**
  * Tests for {@link CheckoutDropdown}: which check-out entry points a booking
  * header offers, that the explicit check-out requirement removes both
- * quick options ("Check out" and "Check out remaining") in favour of the
+ * quick options ("借出" and "借出剩余设备") in favour of the
  * scanner, that each quick option asks once before it submits, and that the
  * menu's dialog keeps its "From location" picker usable with a mouse.
  *
@@ -133,7 +133,7 @@ describe("CheckoutDropdown", () => {
     });
 
     expect(
-      screen.getByRole("link", { name: /scan to check out/i })
+      screen.getByRole("link", { name: /扫码借出/ })
     ).toHaveAttribute("href", SCAN_PAGE);
     expect(quickCheckoutSubmits(container)).toHaveLength(0);
     // No dropdown trigger either: the scanner is the whole control.
@@ -151,15 +151,15 @@ describe("CheckoutDropdown", () => {
     });
 
     expect(
-      screen.getByRole("link", { name: /scan to check out/i })
+      screen.getByRole("link", { name: /扫码借出/ })
     ).toHaveAttribute("href", SCAN_PAGE);
     expect(quickCheckoutSubmits(container)).toHaveLength(0);
-    expect(screen.queryByText(/check out remaining/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/借出剩余设备/)).not.toBeInTheDocument();
   });
 
   it("offers nothing at all when explicit check-out is required and there is nothing to scan", () => {
     // A reserved booking whose Booked bucket reads empty would otherwise get
-    // the lone quick "Check out" button, which the server would refuse; a
+    // the lone quick "借出" button, which the server would refuse; a
     // scanner with nothing to scan is no better, so the control disappears.
     const { container } = renderDropdown({
       canFullCheckOut: true,
@@ -170,7 +170,7 @@ describe("CheckoutDropdown", () => {
 
     expect(quickCheckoutSubmits(container)).toHaveLength(0);
     expect(
-      screen.queryByRole("link", { name: /scan to check out/i })
+      screen.queryByRole("link", { name: /扫码借出/ })
     ).not.toBeInTheDocument();
   });
 
@@ -182,22 +182,22 @@ describe("CheckoutDropdown", () => {
     });
 
     expect(
-      screen.queryByRole("link", { name: /scan to check out/i })
+      screen.queryByRole("link", { name: /扫码借出/ })
     ).not.toBeInTheDocument();
     // The trigger opens the dialog; only the dialog's button submits.
     expect(quickCheckoutSubmits(container)).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: "Check out" }));
+    fireEvent.click(screen.getByRole("button", { name: "借出" }));
 
     expect(
-      screen.getByRole("alertdialog", { name: "Check out booking" })
+      screen.getByRole("alertdialog", { name: "借出预约设备" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/This checks out every asset of/)
+      screen.getByText(/将借出以下预约的全部设备/)
     ).toBeInTheDocument();
     const submits = quickCheckoutSubmits(document.body);
     expect(submits).toHaveLength(1);
     expect(submits[0]).toHaveAttribute("value", "checkOut");
-    expect(submits[0]).toHaveTextContent("Check out");
+    expect(submits[0]).toHaveTextContent("借出");
   });
 
   it("asks before Check out remaining in the menu, with its own wording", () => {
@@ -210,14 +210,14 @@ describe("CheckoutDropdown", () => {
 
     expect(quickCheckoutSubmits(document.body)).toHaveLength(0);
     fireEvent.click(
-      screen.getByRole("button", { name: /check out remaining/i })
+      screen.getByRole("button", { name: /借出剩余设备/ })
     );
 
     expect(
-      screen.getByRole("alertdialog", { name: "Check out booking" })
+      screen.getByRole("alertdialog", { name: "借出预约设备" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/This checks out the remaining assets of/)
+      screen.getByText(/将借出以下预约的剩余设备/)
     ).toBeInTheDocument();
     const submits = quickCheckoutSubmits(document.body);
     expect(submits).toHaveLength(1);
@@ -240,7 +240,7 @@ describe("CheckoutDropdown", () => {
       fireEvent.keyDown(row, { key });
 
       expect(
-        screen.getByRole("alertdialog", { name: "Check out booking" })
+        screen.getByRole("alertdialog", { name: "借出预约设备" })
       ).toBeInTheDocument();
       expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     }
@@ -331,7 +331,7 @@ describe("CheckoutDropdown", () => {
 
     fireEvent.click(
       within(screen.getByRole("menu")).getByRole("button", {
-        name: "Check out",
+        name: "借出",
       })
     );
     fireEvent.click(screen.getByRole("button", { name: /Light bulbs/ }));

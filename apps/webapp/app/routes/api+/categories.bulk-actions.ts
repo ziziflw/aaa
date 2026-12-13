@@ -53,8 +53,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Categories deleted",
-          message: "Your categories has been deleted successfully",
+          title: "分类已删除",
+          message: "分类已成功删除。",
           icon: { name: "trash", variant: "error" },
           senderId: userId,
         });

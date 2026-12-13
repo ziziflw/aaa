@@ -59,7 +59,7 @@ export const DeleteBooking = ({
           className="justify-start rounded-sm px-2 py-1.5 text-sm font-medium text-gray-700 outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 hover:bg-slate-100 hover:text-gray-700"
           width="full"
         >
-          Delete
+          删除
         </Button>
       </AlertDialogTrigger>
 
@@ -70,7 +70,7 @@ export const DeleteBooking = ({
               <TrashIcon />
             </span>
           </div>
-          <AlertDialogTitle>Delete {booking.name}</AlertDialogTitle>
+          <AlertDialogTitle>删除预约：{booking.name}</AlertDialogTitle>
           <AlertDialogDescription>
             {DELETE_CONSEQUENCE_LABELS.BOOKING}
           </AlertDialogDescription>
@@ -87,7 +87,7 @@ export const DeleteBooking = ({
           <div className="flex justify-center gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={disabled}>
-                Cancel
+                取消
               </Button>
             </AlertDialogCancel>
 
@@ -102,7 +102,7 @@ export const DeleteBooking = ({
                 value="delete"
                 disabled={disabled || !confirm.isConfirmed}
               >
-                {disabled ? "Deleting..." : "Delete"}
+                {disabled ? "正在删除…" : "删除"}
               </Button>
             </Form>
           </div>

@@ -677,7 +677,7 @@ describe("PartialCheckoutDrawer", () => {
    * A pool reads IN_CUSTODY while ANY of its units is held. The server
    * exempts it from the custody refusal and caps it by its units left on this
    * booking, so the scanned row must stay usable: quantity input, no
-   * "In custody" badge, no blocker, and the asset in the submission.
+   * "保管中" badge, no blocker, and the asset in the submission.
    */
   it("lets a quantity-tracked pool with some units in custody go out", () => {
     const sandbag: ScannedAssetFixture = {
@@ -698,7 +698,7 @@ describe("PartialCheckoutDrawer", () => {
     renderDrawer(store);
 
     expect(screen.getByText("Sandbag")).toBeInTheDocument();
-    expect(screen.queryByText("In custody")).not.toBeInTheDocument();
+    expect(screen.queryByText("保管中")).not.toBeInTheDocument();
     expect(
       screen.queryByText(/release custody first/i)
     ).not.toBeInTheDocument();
@@ -715,7 +715,7 @@ describe("PartialCheckoutDrawer", () => {
         ?.value
     ).toBe("sandbag-id");
     expect(
-      screen.getByRole("button", { name: "Check out assets" })
+      screen.getByRole("button", { name: "借出设备" })
     ).not.toBeDisabled();
   });
 
@@ -731,10 +731,10 @@ describe("PartialCheckoutDrawer", () => {
     const store = seedStore({ "qr-camera": scannedAsset(camera) });
     renderDrawer(store);
 
-    expect(screen.getByText("In custody")).toBeInTheDocument();
+    expect(screen.getByText("保管中")).toBeInTheDocument();
     expect(screen.getByText(/release custody first/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Check out assets" })
+      screen.getByRole("button", { name: "借出设备" })
     ).toBeDisabled();
   });
 
@@ -809,7 +809,7 @@ describe("PartialCheckoutDrawer", () => {
       );
 
       expect(
-        screen.queryByRole("button", { name: /check out without scanning/i })
+        screen.queryByRole("button", { name: /无需扫码借出/ })
       ).not.toBeInTheDocument();
     });
 
@@ -893,9 +893,9 @@ describe("PartialCheckoutDrawer", () => {
       expect(postedAssetIds()).toEqual([]);
       expect(postedCheckouts()).toBeNull();
       // Nothing of it goes out, so it does not count towards the progress.
-      expect(screen.getByText(/0\/1 Assets/)).toBeInTheDocument();
+      expect(screen.getByText(/0\/1 台设备/)).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Check out assets" })
+        screen.getByRole("button", { name: "借出设备" })
       ).toBeDisabled();
     });
   });
@@ -931,7 +931,7 @@ describe("PartialCheckoutDrawer", () => {
     renderDrawer(store);
 
     const buttons = screen.queryAllByRole("button", {
-      name: /check out without scanning/i,
+      name: /无需扫码借出/,
     });
     // Exactly one — the qty-tracked pending row.
     expect(buttons).toHaveLength(1);
@@ -969,7 +969,7 @@ describe("PartialCheckoutDrawer", () => {
     expect(Object.keys(store.get(scannedItemsAtom))).toHaveLength(0);
 
     const button = screen.getByRole("button", {
-      name: /check out without scanning/i,
+      name: /无需扫码借出/,
     });
     const user = userEvent.setup();
     await user.click(button);
@@ -1015,7 +1015,7 @@ describe("PartialCheckoutDrawer", () => {
 
     // Both slices render their own button — independent rows.
     expect(
-      screen.getAllByRole("button", { name: /check out without scanning/i })
+      screen.getAllByRole("button", { name: /无需扫码借出/ })
     ).toHaveLength(2);
 
     const user = userEvent.setup();
@@ -1024,11 +1024,11 @@ describe("PartialCheckoutDrawer", () => {
     // second.
     await user.click(
       screen.getAllByRole("button", {
-        name: /check out without scanning/i,
+        name: /无需扫码借出/,
       })[0]
     );
     await user.click(
-      screen.getByRole("button", { name: /check out without scanning/i })
+      screen.getByRole("button", { name: /无需扫码借出/ })
     );
 
     const keys = Object.keys(store.get(scannedItemsAtom)).sort();

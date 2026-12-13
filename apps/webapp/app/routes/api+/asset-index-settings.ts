@@ -103,9 +103,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Successfully updated columns",
+          title: "列设置已更新",
           message:
-            "The columns have been successfully updated. The changes will be reflected in the asset index.",
+            "列设置已成功更新，设备列表会显示新设置。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

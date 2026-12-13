@@ -89,7 +89,7 @@ describe("CheckinDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: /Quick check-in/ }));
 
     const dialog = screen.getByRole("alertdialog", {
-      name: "Check in booking",
+      name: "归还预约设备",
     });
     expect(dialog).toContainElement(screen.getByRole("alert"));
   });
@@ -104,14 +104,14 @@ describe("CheckinDialog", () => {
 
     expect(submissions).toHaveLength(0);
     expect(
-      screen.getByRole("alertdialog", { name: "Check in booking" })
+      screen.getByRole("alertdialog", { name: "归还预约设备" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/This checks in every asset of/)
+      screen.getByText(/全部设备/)
     ).toBeInTheDocument();
     expect(screen.getByText("Studio shoot")).toBeInTheDocument();
     expect(
-      screen.queryByText(/more than 15 minutes before the end date/)
+      screen.queryByText(/当前距离预约结束时间超过 15 分钟/)
     ).not.toBeInTheDocument();
   });
 
@@ -119,7 +119,7 @@ describe("CheckinDialog", () => {
     const { submissions } = renderInForm();
 
     fireEvent.click(screen.getByRole("button", { name: /Quick check-in/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Check in" }));
+    fireEvent.click(screen.getByRole("button", { name: "归还" }));
 
     expect(submissions).toHaveLength(1);
     expect(submissions[0]).toContainEqual(["intent", "checkIn"]);
@@ -132,7 +132,7 @@ describe("CheckinDialog", () => {
     const { submissions } = renderInForm();
 
     fireEvent.click(screen.getByRole("button", { name: /Quick check-in/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "取消" }));
 
     expect(submissions).toHaveLength(0);
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
@@ -144,14 +144,14 @@ describe("CheckinDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: /Quick check-in/ }));
 
     expect(
-      screen.getByText(/more than 15 minutes before the end date/)
+      screen.getByText(/当前距离预约结束时间超过 15 分钟/)
     ).toBeInTheDocument();
     // Both buttons proceed, so the copy ties the date change to "Adjust Date".
     expect(
-      screen.getByText(/Adjust Date moves the end date to now/)
+      screen.getByText(/调整时间会将结束时间改为现在/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/If you proceed/)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Adjust Date" }));
+    fireEvent.click(screen.getByRole("button", { name: "调整时间" }));
 
     expect(submissions).toHaveLength(1);
     expect(submissions[0]).toContainEqual(["intent", "checkIn"]);
@@ -169,6 +169,6 @@ describe("CheckinDialog", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Quick check-in/ }));
 
-    expect(screen.getByText(/This checks in 2 assets of/)).toBeInTheDocument();
+    expect(screen.getByText(/2 台设备/)).toBeInTheDocument();
   });
 });

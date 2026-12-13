@@ -381,7 +381,7 @@ const SidebarTrigger = forwardRef<
       <MenuIcon
         className={tw("block size-6 text-gray-500 md:hidden", iconClassName)}
       />
-      <span className="sr-only">Toggle Sidebar</span>
+      <span className="sr-only">切换侧边栏</span>
     </Button>
   );
 });
@@ -395,10 +395,10 @@ const SidebarRail = forwardRef<HTMLButtonElement, ComponentProps<"button">>(
       <button
         ref={ref}
         data-sidebar="rail"
-        aria-label="Toggle Sidebar"
+        aria-label="切换侧边栏"
         tabIndex={-1}
         onClick={toggleSidebar}
-        title="Toggle Sidebar"
+        title="切换侧边栏"
         className={tw(
           "absolute inset-y-0 z-50 hidden w-4 -translate-x-1/2 transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] group-data-[side=left]:-right-4 group-data-[side=right]:left-0 hover:after:bg-sidebar-border sm:flex",
           "[[data-side=left]_&]:cursor-w-resize [[data-side=right]_&]:cursor-e-resize",

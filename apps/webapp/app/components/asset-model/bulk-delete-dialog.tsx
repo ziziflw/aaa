@@ -34,12 +34,10 @@ export default function AssetModelBulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "asset model" : "asset models";
+    const noun = "个设备型号";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun}. Their assets are kept but lose the model, and every booking reservation made by ${
-        count === 1 ? "this model" : "these models"
-      } is removed. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} ${noun}。型号内设备会保留，但失去型号，该型号产生的预约预留也会移除。此操作不可撤销。`,
     };
   };
 

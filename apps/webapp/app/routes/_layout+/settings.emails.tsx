@@ -128,7 +128,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Settings updated",
+      title: "设置已更新",
       message: "邮件页脚已更新",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
@@ -415,7 +415,7 @@ function Email预览({
                 2026-01-15 09:00
               </p>
               <p style={{ fontSize: "16px", color: "#344054" }}>
-                <span style={{ color: "#101828", fontWeight: "600" }}>To:</span>{" "}
+                <span style={{ color: "#101828", fontWeight: "600" }}>收件人：</span>{" "}
                 2026-01-17 17:00
               </p>
             </div>

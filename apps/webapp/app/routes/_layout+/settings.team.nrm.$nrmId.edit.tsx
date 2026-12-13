@@ -89,10 +89,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     await renameNrm({ nrmId, organizationId, name: name.trim() });
 
     sendNotification({
-      title: "Success",
+      title: "成功",
       icon: { name: "success", variant: "success" },
       senderId: userId,
-      message: "Name of team member is edited successfully",
+      message: "团队成员名称已成功修改。",
     });
 
     return redirect("/settings/team/nrm");

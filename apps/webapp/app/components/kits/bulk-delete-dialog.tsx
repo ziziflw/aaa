@@ -30,10 +30,10 @@ export default function BulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "kit" : "kits";
+    const noun = "个套件";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun}. Their assets stay in your workspace and keep their location, but leave the draft and reserved bookings the kits were on. Kit custody is released and kit QR codes are unlinked. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} ${noun}。套件内设备会保留在工作空间和原位置，但会从套件所在的草稿和已预留预约中移除。套件保管解除，二维码关联也会解除。此操作不可撤销。`,
     };
   };
 

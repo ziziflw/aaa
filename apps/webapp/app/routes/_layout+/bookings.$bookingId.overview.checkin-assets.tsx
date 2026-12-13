@@ -425,7 +425,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     }
     const expectedKits = [...kitMap.values()];
 
-    const title = `Scan assets to check in | ${booking.name}`;
+    const title = `扫码归还 | ${booking.name}`;
     const header: HeaderData = {
       title,
     };
@@ -507,7 +507,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Scan QR codes to check in",
+  breadcrumb: () => "扫码归还设备",
   name: "booking.overview.checkin-assets",
 };
 
@@ -564,7 +564,7 @@ export default function CheckinAssetsFromBooking() {
         <CodeScanner
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Booking"
+          backButtonText="预约"
           // backButtonUrl={`/bookings/${booking.id}?state=${AssetStatus.CHECKED_OUT}`}
           allowNonShelfCodes
           paused={false}

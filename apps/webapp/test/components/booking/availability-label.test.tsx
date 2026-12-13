@@ -105,7 +105,7 @@ describe("AvailabilityLabel", () => {
     );
 
     const user = userEvent.setup();
-    await user.hover(await screen.findByText("Already booked"));
+    await user.hover(await screen.findByText("已被预订"));
 
     const links = await screen.findAllByRole("link", {
       name: "New Booking",
@@ -150,7 +150,7 @@ describe("AvailabilityLabel", () => {
     );
 
     const user = userEvent.setup();
-    await user.hover(await screen.findByText("Already booked"));
+    await user.hover(await screen.findByText("已被预订"));
 
     const links = await screen.findAllByRole("link", {
       name: "Other Booking",

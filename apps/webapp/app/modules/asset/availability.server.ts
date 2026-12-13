@@ -880,7 +880,7 @@ export async function getAssetAvailabilityBatch(
         total: 0,
         standalone: 0,
       };
-      // #2790 ③: DISPLAYED "Checked out" is the FULL count (kit + standalone);
+      // #2790 ③: DISPLAYED "已借出" is the FULL count (kit + standalone);
       // `physicalAvailable` below subtracts only the STANDALONE portion so
       // kit-driven checked-out units aren't double-counted against `inKits`.
       const checkedOut = checkedOutBreakdown.total;
@@ -961,7 +961,7 @@ export type CheckedOutBreakdown = { total: number; standalone: number };
  *
  * Returns per asset BOTH figures (#2790 ③):
  *   - `total`     — every checked-out unit (kit + standalone); the DISPLAYED
- *                   "Checked out" number, byte-identical to the pre-split math.
+ *                   "已借出" number, byte-identical to the pre-split math.
  *   - `standalone`— only units checked out via standalone
  *                   (`assetKitId IS NULL`) slices; what `physicalAvailable`
  *                   subtracts so kit-driven checked-out units aren't

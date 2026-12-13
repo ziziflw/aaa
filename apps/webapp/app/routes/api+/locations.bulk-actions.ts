@@ -53,8 +53,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Locations deleted",
-          message: "Your locations has been deleted successfully",
+          title: "位置已删除",
+          message: "位置已成功删除。",
           icon: { name: "trash", variant: "error" },
           senderId: userId,
         });

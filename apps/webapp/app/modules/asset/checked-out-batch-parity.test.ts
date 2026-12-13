@@ -576,7 +576,7 @@ describe("getAssetAvailabilityBatch vs computeCheckedOutForAsset (real implement
     });
 
     const a1 = batch.get("a1");
-    // Displayed "Checked out" is the FULL count (kit + standalone), unchanged.
+    // Displayed "已借出" is the FULL count (kit + standalone), unchanged.
     expect(real).toBe(10);
     expect(a1?.checkedOut).toBe(10);
     // physicalAvailable = 10 − 0(custody) − 10(inKits) − 0(standaloneCheckedOut)

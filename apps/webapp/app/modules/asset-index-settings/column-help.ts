@@ -68,7 +68,7 @@ export const COLUMN_HELP: Partial<Record<ColumnLabelKey, ColumnHelp>> = {
       { label: "Total quantity" },
       { op: "−", label: "In custody" },
       { op: "−", label: "In kits" },
-      { op: "−", label: "Checked out" },
+      { op: "−", label: "已借出" },
       { op: "=", label: "Free now", isResult: true },
     ],
     note: "Units promised to a future booking are still on the shelf, so they are NOT subtracted here. That is why a row can read 10 free now and still be Short. Units inside a kit count under In kits, even while the kit is in custody or out on a booking.",

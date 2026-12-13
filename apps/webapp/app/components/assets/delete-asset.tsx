@@ -67,7 +67,7 @@ export const DeleteAsset = forwardRef<HTMLButtonElement, DeleteAssetProps>(
                 <TrashIcon />
               </span>
             </div>
-            <AlertDialogTitle>Delete {asset.title}</AlertDialogTitle>
+            <AlertDialogTitle>删除设备：{asset.title}</AlertDialogTitle>
             <AlertDialogDescription>
               {DELETE_CONSEQUENCE_LABELS.ASSET}
             </AlertDialogDescription>
@@ -97,7 +97,7 @@ export const DeleteAsset = forwardRef<HTMLButtonElement, DeleteAssetProps>(
                   data-test-id="confirmdeleteAssetButton"
                   disabled={disabled || !confirm.isConfirmed}
                 >
-                  {disabled ? "Deleting..." : "Delete"}
+                  {disabled ? "正在删除…" : "删除"}
                 </Button>
               </Form>
             </div>

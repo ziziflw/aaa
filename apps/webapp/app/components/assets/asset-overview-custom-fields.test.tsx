@@ -3,7 +3,7 @@
  * route uses (`buildAssetOverviewCustomFields`).
  *
  * Link fields are rows of the one card, in name order with every other
- * field: a set one shows its link as a chip, and an empty one reads "Not set"
+ * field: a set one shows its link as a chip, and an empty one reads "未设置"
  * for an editor and stays hidden from a member who cannot edit, like a plain
  * field. Only editors can name a link from its chip.
  *
@@ -127,7 +127,7 @@ describe("asset overview custom fields card", () => {
       "Manual",
       "Serial number",
     ]);
-    expect(screen.queryByText("Not set")).toBeNull();
+    expect(screen.queryByText("未设置")).toBeNull();
     expect(screen.queryByRole("button", { name: /^Edit / })).toBeNull();
     expect(screen.queryByRole("button", { name: "Name this link" })).toBeNull();
   });
@@ -136,9 +136,9 @@ describe("asset overview custom fields card", () => {
     renderCard({ canEditAsset: true });
 
     expect(await cardRows()).toEqual([
-      { label: "Calibration certificate", value: "Not set" },
+      { label: "Calibration certificate", value: "未设置" },
       { label: "Manual", value: "PDFSharePoint" },
-      { label: "Notes", value: "Not set" },
+      { label: "Notes", value: "未设置" },
       { label: "Serial number", value: "ABC-123" },
     ]);
     expect(

@@ -40,7 +40,7 @@ describe("FormRowErrors", () => {
     expect(screen.getByLabelText("Name")).toHaveAccessibleDescription(
       "Name is required"
     );
-    expect(screen.getByLabelText("Color")).toHaveAccessibleDescription(
+    expect(screen.getByLabelText("颜色")).toHaveAccessibleDescription(
       "Enter a hex color"
     );
   });

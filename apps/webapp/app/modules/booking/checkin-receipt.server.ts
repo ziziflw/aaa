@@ -92,7 +92,7 @@ export type CheckinReceiptDbResult = {
    * `BookingAsset.checkedOutAt` holds a slice's CURRENT departure (sending a
    * returned slice out again overwrites it), so on a re-dispatched booking this
    * is the earliest departure still on record, not the first one that ever
-   * happened. The sheet labels it "Checked out" for that reason. `null` when no
+   * happened. The sheet labels it "已借出" for that reason. `null` when no
    * slice names its dispatcher.
    */
   checkedOutAt: Date | null;

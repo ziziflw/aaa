@@ -90,7 +90,7 @@ describe("LocationNotes", () => {
     render(<LocationNotes />);
 
     expect(useFetcherMock).toHaveBeenCalled();
-    const link = screen.getByRole("link", { name: "Export activity CSV" });
+    const link = screen.getByRole("link", { name: "导出活动 CSV" });
     expect(link).toHaveAttribute("download");
     expect(link).toHaveAttribute("href", "/locations/loc-1/activity.csv");
   });
@@ -126,7 +126,7 @@ describe("LocationNotes", () => {
     render(<LocationNotes />);
 
     expect(
-      screen.queryByRole("link", { name: "Export activity CSV" })
+      screen.queryByRole("link", { name: "导出活动 CSV" })
     ).not.toBeInTheDocument();
   });
 });

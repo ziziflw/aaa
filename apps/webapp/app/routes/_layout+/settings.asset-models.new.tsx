@@ -158,8 +158,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     }
 
     sendNotification({
-      title: "Asset model created",
-      message: "Your asset model has been created successfully",
+      title: "设备型号已创建",
+      message: "设备型号已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

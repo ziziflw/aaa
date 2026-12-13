@@ -623,7 +623,7 @@ function StatusColumn({
     /**
      * The `_all` figures on purpose. The badge picks a WORD, and for a member
      * of a kit that is in custody or out on a booking the right word is still
-     * "In custody" / "Checked out", those units left with the kit. The
+     * "In custody" / "已借出", those units left with the kit. The
      * arithmetic figures (`inCustody`, `checkedOut`) exclude kit-driven units
      * so `Free now` counts them once; using them here would label such a row
      * "Available" beside a `Free now` of 0. This mirrors what the asset page

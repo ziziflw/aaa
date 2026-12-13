@@ -203,7 +203,7 @@ export function NewBookingForm({ booking, action }: NewBookingFormData) {
               <Card className="field-card m-0 overflow-visible">
                 <NotificationRecipientsField
                   disabled={disabled}
-                  creatorName="You"
+                  creatorName="你"
                 />
               </Card>
             </div>

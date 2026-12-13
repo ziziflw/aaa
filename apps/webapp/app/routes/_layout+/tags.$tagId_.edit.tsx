@@ -115,8 +115,8 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Tag Updated",
-      message: "Your tag has been updated successfully",
+      title: "标签已更新",
+      message: "标签已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

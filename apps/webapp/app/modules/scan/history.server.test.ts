@@ -29,12 +29,12 @@ function scannerIn(organizationId: string) {
 
 describe("toScanHistoryRow", () => {
   it.each([
-    ["QR_LINK", "QR link"],
-    ["WEB_SCANNER", "Web scanner"],
-    ["WEB_DRAWER", "Scanner list"],
-    ["COMPANION", "Companion app"],
-    ["AUDIT", "Audit"],
-    ["GPS_UPDATE", "GPS update"],
+    ["QR_LINK", "二维码链接"],
+    ["WEB_SCANNER", "网页扫码"],
+    ["WEB_DRAWER", "扫码列表"],
+    ["COMPANION", "手机应用"],
+    ["AUDIT", "盘点"],
+    ["GPS_UPDATE", "GPS 更新"],
   ] as const)("labels a %s scan as %s", (source, label) => {
     expect(toScanHistoryRow(createScanWithRelations({ source })).source).toBe(
       label
@@ -44,7 +44,7 @@ describe("toScanHistoryRow", () => {
   it("says the source was not recorded for a row written before sources were tracked", () => {
     expect(
       toScanHistoryRow(createScanWithRelations({ source: null })).source
-    ).toBe("Not recorded");
+    ).toBe("未记录");
   });
 
   it("names a manual GPS update as what it is, not as a QR scan", () => {
@@ -56,8 +56,8 @@ describe("toScanHistoryRow", () => {
       })
     );
 
-    expect(row.code).toBe("Manual GPS update");
-    expect(row.source).toBe("GPS update");
+    expect(row.code).toBe("手动更新 GPS");
+    expect(row.source).toBe("GPS 更新");
   });
 
   it("labels an older manual GPS update, written before sources were tracked, as a GPS update", () => {
@@ -65,7 +65,7 @@ describe("toScanHistoryRow", () => {
       createScanWithRelations({ source: null, manuallyGenerated: true })
     );
 
-    expect(row.source).toBe("GPS update");
+    expect(row.source).toBe("GPS 更新");
   });
 
   it("names the code: a QR without its id, a barcode or SAM ID with its value", () => {
@@ -73,17 +73,17 @@ describe("toScanHistoryRow", () => {
       toScanHistoryRow(
         createScanWithRelations({ codeType: "QR", code: "qr-1" })
       ).code
-    ).toBe("QR code");
+    ).toBe("二维码");
     expect(
       toScanHistoryRow(
         createScanWithRelations({ codeType: "BARCODE", code: "BC-0042" })
       ).code
-    ).toBe("Barcode: BC-0042");
+    ).toBe("条码：BC-0042");
     expect(
       toScanHistoryRow(
         createScanWithRelations({ codeType: "SAM_ID", code: "SAM-0007" })
       ).code
-    ).toBe("SAM ID: SAM-0007");
+    ).toBe("设备编号：SAM-0007");
   });
 
   it("names a member of the scan's workspace", () => {

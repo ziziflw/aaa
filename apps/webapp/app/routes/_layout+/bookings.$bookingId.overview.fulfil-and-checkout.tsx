@@ -363,7 +363,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Checked out",
+      title: "已借出",
       message:
         remainingAssetCount > 0
           ? `The scanned units are checked out. ${remainingAssetCount} more ${

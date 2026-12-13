@@ -1309,7 +1309,7 @@ export default function PartialCheckinDrawer({
             "Scanned this session" card. */}
         {scannedCount > 0 ? (
           <ScanItemGroup
-            label="Scanned this session"
+            label="本次已扫描"
             count={scannedCount}
             tone="active"
             openWhenCountGrows
@@ -1366,7 +1366,7 @@ export default function PartialCheckinDrawer({
          * drawer can reuse it under `mode="checkout"`.
          */}
         {pendingCount > 0 ? (
-          <ScanItemGroup label="Pending" count={pendingCount} tone="muted">
+          <ScanItemGroup label="待处理" count={pendingCount} tone="muted">
             <PendingItemsList
               mode="checkin"
               pendingIndividuals={pendingIndividuals}
@@ -1381,7 +1381,7 @@ export default function PartialCheckinDrawer({
             operator usually only cares about what is still outstanding. */}
         {alreadyReconciled.length > 0 ? (
           <ScanItemGroup
-            label="Already checked in"
+            label="已归还"
             count={alreadyReconciled.length}
             tone="done"
             defaultOpen={false}
@@ -1408,8 +1408,8 @@ export default function PartialCheckinDrawer({
     <div className="text-right">
       <span className="block text-gray-600">
         {progress.denom > 0
-          ? `${progress.num}/${progress.denom} units checked in`
-          : "No assets in this booking"}
+          ? `${progress.num}/${progress.denom} 台设备已归还`
+          : "该预约没有设备"}
       </span>
       <span className="flex h-5 flex-col justify-center font-medium text-gray-900">
         <Progress
@@ -1619,7 +1619,7 @@ function ReconciledKitGroup({
                   </span>
                 </span>
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className={assetTypePillClass}>kit</span>
+                  <span className={assetTypePillClass}>套件</span>
                   <AvailabilityBadge
                     badgeText="Checked in"
                     tooltipTitle="Already checked in"
@@ -1654,7 +1654,7 @@ function ReconciledKitGroup({
                         {asset.title}
                       </span>
                       <div className="flex flex-wrap items-center gap-1">
-                        <span className={assetTypePillClass}>asset</span>
+                        <span className={assetTypePillClass}>设备</span>
                         <AvailabilityBadge
                           badgeText="Checked in"
                           tooltipTitle="Already checked in"
@@ -1712,7 +1712,7 @@ function ReconciledQtySummary({
           <div className="flex flex-col gap-1 text-xs">
             <div className="font-semibold text-gray-900">
               {remaining === 0
-                ? "All units checked in"
+                ? "全部设备已归还"
                 : "Partially checked in"}
             </div>
             <div className="flex items-center justify-between gap-3">
@@ -1792,7 +1792,7 @@ function renderAlreadyReconciledAsset(asset: BookingExpectedAsset): ReactNode {
                 {asset.title}
               </span>
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>设备</span>
                 <AvailabilityBadge
                   badgeText="Checked in"
                   tooltipTitle="Already checked in"
@@ -1893,7 +1893,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
     // Custom preset for already checked in assets
     {
       condition: isAlreadyCheckedIn && isInBooking,
-      badgeText: "Already checked in",
+      badgeText: "已归还",
       tooltipTitle: "Asset already checked in",
       tooltipContent:
         "This asset has already been checked in for this booking and cannot be checked in again.",
@@ -1912,8 +1912,8 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
     // Custom preset for kit assets - different message based on whether it's the last one
     {
       condition: !!assetKitId && !isRedundant, // Only show if not redundant
-      badgeText: "Part of kit",
-      tooltipTitle: "Asset is part of a kit",
+      badgeText: "套件成员",
+      tooltipTitle: "设备属于套件",
       tooltipContent: isLastKitAssetInBooking
         ? "This is the last asset from this kit in the booking. Checking it in will also mark the entire kit as available."
         : "This asset belongs to a kit. Checking in this asset individually will not affect the kit status or other kit assets.",
@@ -1929,9 +1929,9 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
     {
       condition:
         isInBooking && !isRedundant && !isAlreadyCheckedIn && !isQuickCheckin,
-      badgeText: "Scanned",
-      tooltipTitle: "Scanned",
-      tooltipContent: "This asset has been scanned in this check-in session.",
+      badgeText: "已扫描",
+      tooltipTitle: "已扫描",
+      tooltipContent: "该设备已在本次归还中扫描。",
       priority: 50,
       className: "bg-green-50 border-green-200 text-green-700",
     },
@@ -1977,7 +1977,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         </p>
 
         <div className="flex flex-wrap items-center gap-1">
-          <span className={assetTypePillClass}>asset</span>
+          <span className={assetTypePillClass}>设备</span>
           <AssetAvailabilityLabels />
         </div>
       </div>
@@ -2227,7 +2227,7 @@ function ScannedKitQtyMemberRow({ asset }: { asset: QtyExpectedAsset }) {
               {asset.title}
             </span>
             <div className="flex flex-wrap items-center gap-1">
-              <span className={assetTypePillClass}>asset</span>
+              <span className={assetTypePillClass}>设备</span>
               <AvailabilityBadge
                 badgeText="From kit"
                 tooltipTitle="Quantity-tracked kit member"
@@ -2299,7 +2299,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
     // Custom preset for "already checked in" kits (highest priority - blocking issue)
     {
       condition: allKitAssetsInBookingAreCheckedIn,
-      badgeText: "Already checked in",
+      badgeText: "已归还",
       tooltipTitle: "Kit already checked in",
       tooltipContent:
         "All assets from this kit have already been checked in for this booking and cannot be checked in again.",
@@ -2355,7 +2355,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
       </p>
 
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className={assetTypePillClass}>kit</span>
+        <span className={assetTypePillClass}>套件</span>
         <KitAvailabilityLabels />
       </div>
     </div>
@@ -2427,7 +2427,7 @@ const CustomForm = ({
 
         {/* Cancel button */}
         <Button type="button" variant="secondary" to=".." className="ml-auto">
-          Cancel
+          取消
         </Button>
 
         {/* Submit button - conditional based on early check-in */}
@@ -2446,7 +2446,7 @@ const CustomForm = ({
               to: booking.to,
               from: booking.from,
             }}
-            label="Check in assets"
+            label="归还设备"
             variant="default"
             disabled={
               isLoading || hasBlockers || assetIdsForCheckin.length === 0
@@ -2463,7 +2463,7 @@ const CustomForm = ({
             }
             className="w-auto"
           >
-            Check in assets
+            归还设备
           </Button>
         )}
       </div>

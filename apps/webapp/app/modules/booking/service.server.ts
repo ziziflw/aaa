@@ -21499,11 +21499,11 @@ export async function checkinAssets({
   const plural = touchedCount === 1 ? "" : "s";
 
   const notificationMessage = result.isComplete
-    ? `Successfully checked in ${touchedCount} asset${plural} and completed the booking.`
-    : `Successfully checked in ${touchedCount} asset${plural} from booking.`;
+    ? `已归还 ${touchedCount} 台设备并完成预约。`
+    : `已从预约归还 ${touchedCount} 台设备。`;
 
   sendNotification({
-    title: result.isComplete ? "Booking completed" : "Assets checked in",
+    title: result.isComplete ? "预约已完成" : "设备已归还",
     message: notificationMessage,
     icon: { name: "success", variant: "success" },
     senderId: authSession.userId,
@@ -21513,7 +21513,7 @@ export async function checkinAssets({
   if (returnJson) {
     return payload({
       success: true,
-      message: `Successfully checked in ${touchedCount} asset${plural}`,
+      message: `已归还 ${touchedCount} 台设备`,
     });
   }
 
@@ -21804,15 +21804,11 @@ function respondToPartialCheckout({
 }) {
   const count = result.checkedOutAssetCount;
   const notificationMessage = result.isComplete
-    ? `Successfully checked out ${count} asset${
-        count > 1 ? "s" : ""
-      } and checked out the booking.`
-    : `Successfully checked out ${count} asset${
-        count > 1 ? "s" : ""
-      } from booking.`;
+    ? `已借出 ${count} 台设备并开始预约。`
+    : `已从预约借出 ${count} 台设备。`;
 
   sendNotification({
-    title: result.isComplete ? "Booking checked out" : "Assets checked out",
+    title: result.isComplete ? "预约已借出" : "设备已借出",
     message: notificationMessage,
     icon: { name: "success", variant: "success" },
     senderId: authSession.userId,
@@ -21822,7 +21818,7 @@ function respondToPartialCheckout({
   if (returnJson) {
     return payload({
       success: true,
-      message: `Successfully checked out ${count} asset${count > 1 ? "s" : ""}`,
+      message: `已借出 ${count} 台设备`
     });
   }
 

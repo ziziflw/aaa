@@ -125,14 +125,14 @@ describe.each(DIALOGS)("bulk delete of $name", (entry) => {
     const user = userEvent.setup();
     const dialog = await renderOpen(entry, THREE_ROWS);
     const deleteButton = within(dialog).getByRole("button", {
-      name: /^delete$/i,
+      name: /^删除$/,
     });
     const field = within(dialog).getByRole("textbox", {
-      name: "Confirmation",
+      name: "确认文本",
     });
 
-    expect(dialog).toHaveTextContent("To confirm, type 3 below.");
-    expect(dialog).toHaveTextContent("cannot be undone");
+    expect(dialog).toHaveTextContent("请在下方输入 3 以确认。");
+    expect(dialog).toHaveTextContent("不可撤销");
     expect(deleteButton).toBeDisabled();
 
     await user.type(field, "2");
@@ -151,7 +151,7 @@ describe.each(DIALOGS)("bulk delete of $name", (entry) => {
       { id: ALL_SELECTED_KEY } as ListItemData,
     ]);
 
-    expect(dialog).toHaveTextContent(`To confirm, type ${TOTAL_ITEMS} below.`);
+    expect(dialog).toHaveTextContent(`请在下方输入 ${TOTAL_ITEMS} 以确认。`);
   });
 });
 
@@ -160,7 +160,7 @@ describe("a select all the server counts differently", () => {
     hoisted.fetcherData = {
       error: {
         message:
-          "Nothing was deleted. Your selection matches 45 kits, not 42. Type 45 to delete them.",
+          "未删除任何内容。所选项目实际为 45 个，而不是 42 个。请输入 45 以删除。",
         additionalData: { expectedConfirmation: 45 },
       },
     };
@@ -169,15 +169,15 @@ describe("a select all the server counts differently", () => {
       { id: ALL_SELECTED_KEY } as ListItemData,
     ]);
     const deleteButton = within(dialog).getByRole("button", {
-      name: /^delete$/i,
+      name: /^删除$/,
     });
     const field = within(dialog).getByRole("textbox", {
-      name: "Confirmation",
+      name: "确认文本",
     });
 
-    expect(dialog).toHaveTextContent("To confirm, type 45 below.");
+    expect(dialog).toHaveTextContent("请在下方输入 45 以确认。");
     expect(within(dialog).getByRole("alert")).toHaveTextContent(
-      "matches 45 kits, not 42"
+      "实际为 45 个，而不是 42 个"
     );
 
     // The number the dialog first showed no longer unlocks it.
@@ -205,9 +205,9 @@ describe.each(DIALOGS)(
       ]);
       const heading = within(dialog).getByRole("heading", { level: 4 });
 
-      expect(heading).toHaveTextContent(/^Delete 45 /);
+      expect(heading).toHaveTextContent(/^删除 45 /);
       expect(heading).not.toHaveTextContent(String(TOTAL_ITEMS));
-      expect(heading.nextElementSibling).toHaveTextContent(/deletes 45 /);
+      expect(heading.nextElementSibling).toHaveTextContent(/删除 45 /);
     });
   }
 );

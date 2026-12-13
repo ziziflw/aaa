@@ -36,26 +36,26 @@ function renderBar(state: UnsavedChangesState) {
 describe("UnsavedChangesBar", () => {
   it("renders nothing on a clean form", () => {
     renderBar({ status: "clean" });
-    expect(screen.queryByText("Unsaved changes")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+    expect(screen.queryByText("未保存的更改")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "保存" })).toBeNull();
   });
 
   it("saves and discards through its callbacks", async () => {
     const { onDiscard, onSave } = renderBar({ status: "dirty" });
-    await screen.findByText("Unsaved changes");
+    await screen.findByText("未保存的更改");
 
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "保存" }));
     expect(onSave).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    fireEvent.click(screen.getByRole("button", { name: "放弃" }));
     expect(onDiscard).toHaveBeenCalledTimes(1);
   });
 
   it("reads Saving... and disables both buttons while submitting", async () => {
     renderBar({ status: "submitting" });
-    expect(await screen.findAllByText("Saving...")).not.toHaveLength(0);
-    expect(screen.getByRole("button", { name: "Discard" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Saving..." })).toBeDisabled();
+    expect(await screen.findAllByText("正在保存…")).not.toHaveLength(0);
+    expect(screen.getByRole("button", { name: "放弃" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "正在保存…" })).toBeDisabled();
   });
 
   it("asks before leaving when a navigation is blocked", async () => {
@@ -64,12 +64,12 @@ describe("UnsavedChangesBar", () => {
     renderBar({ status: "blocked", proceed, stay });
 
     await screen.findByText(
-      "You have changes that are not saved. Leave this page and lose them?"
+      "有未保存的更改。确定离开并放弃这些更改吗？"
     );
-    fireEvent.click(screen.getByRole("button", { name: "Stay" }));
+    fireEvent.click(screen.getByRole("button", { name: "留在页面" }));
     expect(stay).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: "Leave page" }));
+    fireEvent.click(screen.getByRole("button", { name: "离开页面" }));
     expect(proceed).toHaveBeenCalledTimes(1);
   });
 
@@ -78,7 +78,7 @@ describe("UnsavedChangesBar", () => {
     const stay = vi.fn();
     renderBar({ status: "blocked", proceed, stay });
 
-    fireEvent.click(await screen.findByRole("button", { name: "Leave page" }));
+    fireEvent.click(await screen.findByRole("button", { name: "离开页面" }));
 
     expect(proceed).toHaveBeenCalledTimes(1);
     expect(stay).not.toHaveBeenCalled();
@@ -149,7 +149,7 @@ async function editName(rafSpy: { mock: { calls: unknown[] } }) {
   fireEvent.change(name, { target: { value: "Field day 2" } });
   return screen.findByRole(
     "region",
-    { name: "Unsaved changes" },
+    { name: "未保存的更改" },
     {
       timeout: 3000,
     }
@@ -161,7 +161,7 @@ describe("UnsavedChangesGuard", () => {
     const { action, rafSpy } = renderGuard(false);
     const bar = await editName(rafSpy);
 
-    fireEvent.click(within(bar).getByRole("button", { name: "Save" }));
+    fireEvent.click(within(bar).getByRole("button", { name: "保存" }));
 
     await waitFor(() =>
       expect(screen.getByTestId("intent")).toHaveTextContent("save")
@@ -173,7 +173,7 @@ describe("UnsavedChangesGuard", () => {
     const { action, rafSpy } = renderGuard(true);
     const bar = await editName(rafSpy);
 
-    const save = within(bar).getByRole("button", { name: "Save" });
+    const save = within(bar).getByRole("button", { name: "保存" });
     expect(save).toBeDisabled();
     fireEvent.click(save);
     expect(action).not.toHaveBeenCalled();

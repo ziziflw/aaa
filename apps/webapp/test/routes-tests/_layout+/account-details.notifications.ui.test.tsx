@@ -71,22 +71,22 @@ describe("notifications tab", () => {
   it("shows a labelled, described switch for each setting", async () => {
     renderTab(accept);
 
-    const bookings = await screen.findByRole("switch", { name: "Bookings" });
+    const bookings = await screen.findByRole("switch", { name: "预约" });
     expect(bookings).toHaveAttribute("aria-checked", "true");
-    expect(bookings).toHaveAccessibleDescription(/custodian/);
-    expect(screen.getByRole("switch", { name: "Audits" })).toHaveAttribute(
+    expect(bookings).toHaveAccessibleDescription(/保管/);
+    expect(screen.getByRole("switch", { name: "盘点" })).toHaveAttribute(
       "aria-checked",
       "false"
     );
     expect(
-      screen.getByRole("switch", { name: "Push notifications" })
+      screen.getByRole("switch", { name: "推送通知" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("switch", { name: "Stock and reminders" })
+      screen.getByRole("switch", { name: "库存与提醒" })
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Push arrives on phones where you are signed in to the Shelf app."
+        "推送会发送到已登录菠萝应用的手机。"
       )
     ).toBeInTheDocument();
   });
@@ -99,7 +99,7 @@ describe("notifications tab", () => {
     });
 
     await userEvent.click(
-      await screen.findByRole("switch", { name: "Bookings" })
+      await screen.findByRole("switch", { name: "预约" })
     );
 
     await waitFor(() =>
@@ -117,7 +117,7 @@ describe("notifications tab", () => {
       });
       return accept();
     });
-    const bookings = await screen.findByRole("switch", { name: "Bookings" });
+    const bookings = await screen.findByRole("switch", { name: "预约" });
 
     await userEvent.click(bookings);
     await waitFor(() => expect(bookings).toHaveAttribute("aria-busy", "true"));
@@ -137,7 +137,7 @@ describe("notifications tab", () => {
     });
 
     await userEvent.click(
-      await screen.findByRole("switch", { name: "Bookings" })
+      await screen.findByRole("switch", { name: "预约" })
     );
     await waitFor(() => expect(submissions).toHaveLength(1));
 
@@ -154,7 +154,7 @@ describe("notifications tab", () => {
 
     expect(
       await screen.findByText(
-        "Push notifications are not included in your workspaces' plans."
+        "当前工作空间套餐不包含推送通知。"
       )
     ).toBeInTheDocument();
   });
@@ -165,11 +165,11 @@ describe("notifications tab", () => {
       submissions.push(submitted);
       return accept();
     });
-    await screen.findByRole("switch", { name: "Push notifications" });
+    await screen.findByRole("switch", { name: "推送通知" });
 
     await userEvent.tab();
     expect(
-      screen.getByRole("switch", { name: "Push notifications" })
+      screen.getByRole("switch", { name: "推送通知" })
     ).toHaveFocus();
     await userEvent.keyboard(" ");
 
@@ -187,7 +187,7 @@ describe("notifications tab", () => {
         { status: 500 }
       )
     );
-    const bookings = await screen.findByRole("switch", { name: "Bookings" });
+    const bookings = await screen.findByRole("switch", { name: "预约" });
 
     await userEvent.click(bookings);
 

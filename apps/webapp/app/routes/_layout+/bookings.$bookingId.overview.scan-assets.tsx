@@ -349,7 +349,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
     if (addedCount > 0) {
       sendNotification({
-        title: "Assets added",
+        title: "设备已添加",
         message: `${
           addedCount === 1
             ? "The scanned asset was added to the booking."
@@ -360,7 +360,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
     } else if (claimedCount > 0) {
       sendNotification({
-        title: "Reservation updated",
+        title: "预留已更新",
         message:
           claimedCount === 1
             ? "That asset was already on the booking. It now counts toward a reservation."
@@ -370,8 +370,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
     } else {
       sendNotification({
-        title: "Nothing to add",
-        message: "Every scanned item is already on this booking.",
+        title: "没有可添加的内容",
+        message: "扫描到的内容都已在该预约中。",
         icon: { name: "scan", variant: "gray" },
         senderId: authSession.userId,
       });

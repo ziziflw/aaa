@@ -42,12 +42,12 @@ export default function TransferOwnershipButton() {
       type="button"
       variant="secondary"
       disabled={{
-        reason: `Only the workspace owner${
+        reason: `只有工作空间所有者${
           ownerEmail ? ` (${ownerEmail})` : ""
-        } can transfer ownership of this workspace.`,
+        }可以转移此工作空间的所有权。`,
       }}
     >
-      <span className="whitespace-nowrap">Transfer ownership</span>
+      <span className="whitespace-nowrap">转移所有权</span>
     </Button>
   );
 }

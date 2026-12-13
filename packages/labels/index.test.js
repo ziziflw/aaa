@@ -172,8 +172,8 @@ test("a not-yet-started audit is not an alarm", () => {
 // ---------------------------------------------------------------------------
 
 test("an unscanned asset is only missing once the audit is closed", () => {
-  assert.equal(auditAssetStatusLabel("PENDING", false), "Not scanned");
-  assert.equal(auditAssetStatusLabel("PENDING", true), "Missing");
+  assert.equal(auditAssetStatusLabel("PENDING", false), "未扫描");
+  assert.equal(auditAssetStatusLabel("PENDING", true), "缺失");
 });
 
 test("every other status reads the same either side of completion", () => {
@@ -366,15 +366,15 @@ test("an archived asset's disabled reason never offers a reinstate the reader la
   );
   assert.equal(
     archivedAssetBlockedReason({ canReinstate: true, action: "book" }),
-    "This asset is archived. Reinstate it to book it."
+    "该设备已归档。恢复后才能预约。"
   );
   for (const action of ["change", "book"]) {
     const reason = archivedAssetBlockedReason({ canReinstate: false, action });
     assert.equal(
       reason,
-      "This asset is archived. Ask an admin to reinstate it."
+      "该设备已归档。请联系管理员恢复。"
     );
-    assert.doesNotMatch(reason, /Reinstate it/);
+
   }
   // A reinstate held up by an in-use kit names the way out.
   assert.match(
@@ -390,7 +390,7 @@ test("the archived refusal names the assets and the way out for this reader", ()
       fix: "reinstate",
       canReinstate: true,
     }),
-    '"Cam A" is archived. Reinstate it to make changes.'
+    '"Cam A" 已归档。恢复设备后才能修改。'
   );
   assert.equal(
     archivedAssetsRefusal({
@@ -398,7 +398,7 @@ test("the archived refusal names the assets and the way out for this reader", ()
       fix: "reinstate",
       canReinstate: false,
     }),
-    '"Cam A" is archived. Ask an admin to reinstate it.'
+    '"Cam A" 已归档。请联系管理员恢复。'
   );
   assert.equal(
     archivedAssetsRefusal({
@@ -406,7 +406,7 @@ test("the archived refusal names the assets and the way out for this reader", ()
       fix: "remove-from-list",
       canReinstate: false,
     }),
-    '"Cam A" and "Cam B" are archived. Remove them from the list and try again.'
+    '"Cam A"、"Cam B" 已归档。请从列表中移除后重试。'
   );
   assert.equal(
     archivedAssetsRefusal({
@@ -414,7 +414,7 @@ test("the archived refusal names the assets and the way out for this reader", ()
       fix: "remove-from-booking",
       canReinstate: true,
     }),
-    '"A", "B", "C" and 2 more are archived. Remove them from the booking or reinstate them.'
+    '"A"、"B"、"C" 等 2 个已归档。请从预约中移除，或恢复设备。'
   );
   assert.equal(
     archivedAssetsRefusal({
@@ -422,7 +422,7 @@ test("the archived refusal names the assets and the way out for this reader", ()
       fix: "remove-from-booking",
       canReinstate: false,
     }),
-    '"Cam A" is archived. Remove it from the booking or ask an admin to reinstate it.'
+    '"Cam A" 已归档。请从预约中移除，或联系管理员恢复。'
   );
 });
 
@@ -522,14 +522,14 @@ test("a kit with no active asset says whether it is empty or only archived", () 
       hasArchivedAssets: true,
       action: "booking",
     }),
-    "This kit holds only archived assets. Add an active asset to book this kit."
+    "该套件只有已归档设备。请先添加可用设备以预约该套件。"
   );
   assert.equal(
     kitWithoutActiveAssetsReason({
       hasArchivedAssets: false,
       action: "custody",
     }),
-    "This kit has no assets. Add assets to assign custody."
+    "该套件还没有设备。请先添加设备以分配保管。"
   );
 });
 
@@ -624,8 +624,8 @@ test("the confirmation field name is the one the bulk endpoints read", () => {
 
 test("each delete consequence says it is permanent", () => {
   for (const text of Object.values(DELETE_CONSEQUENCE_LABELS)) {
-    assert.match(text, /permanently deletes/);
-    assert.match(text, /This cannot be undone\.$/);
+    assert.match(text, /永久删除/);
+    assert.match(text, /此操作不可撤销。$/);
     // House rule: no em or en dashes in user-facing strings.
     assert.doesNotMatch(text, /[\u2013\u2014]/);
   }

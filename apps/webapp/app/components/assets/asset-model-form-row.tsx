@@ -67,8 +67,7 @@ export function AssetModelFormRow({
       required={required}
       subHeading={
         <p>
-          Assign a model to group similar assets together. When an asset joins a
-          model, the model's defaults fill its empty fields.{" "}
+          可将设备归入型号，便于分组管理。设备加入型号后，型号的默认值会填充其空字段。{" "}
           {canCreateAssetModel ? (
             <Button
               to="/settings/asset-models/new"

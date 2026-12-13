@@ -52,9 +52,9 @@ export function AvailabilityLabel({
   if (isAlreadyAdded) {
     return (
       <AvailabilityBadge
-        badgeText="Already added to this booking"
-        tooltipTitle="Asset is part of booking"
-        tooltipContent="This asset is already added to the current booking."
+        badgeText="已添加到此预约"
+        tooltipTitle="设备已在预约中"
+        tooltipContent="此设备已添加到当前预约。"
       />
     );
   }
@@ -66,10 +66,10 @@ export function AvailabilityLabel({
   if (!asset.availableToBook) {
     return (
       <AvailabilityBadge
-        badgeText={"Unavailable"}
-        tooltipTitle={"Asset is unavailable for bookings"}
+        badgeText={"不可预约"}
+        tooltipTitle={"设备不可预约"}
         tooltipContent={
-          "This asset is marked as unavailable for bookings by an administrator."
+          "管理员已将该设备标记为不可预约。"
         }
       />
     );
@@ -81,9 +81,9 @@ export function AvailabilityLabel({
   if (isPartOfKit && showKitStatus) {
     return (
       <AvailabilityBadge
-        badgeText="Part of kit"
-        tooltipTitle="Asset is part of a kit"
-        tooltipContent="Remove the asset from the kit to add it individually."
+        badgeText="套件成员"
+        tooltipTitle="设备属于套件"
+        tooltipContent="从套件中移除此设备后即可单独添加。"
       />
     );
   }
@@ -99,10 +99,10 @@ export function AvailabilityLabel({
   ) {
     return (
       <AvailabilityBadge
-        badgeText={"In custody"}
-        tooltipTitle={"Asset is in custody"}
+        badgeText={"保管中"}
+        tooltipTitle={"设备处于保管中"}
         tooltipContent={
-          "This asset is in custody of a team member making it currently unavailable for bookings."
+          "该设备由团队成员保管，当前无法预约。"
         }
       />
     );
@@ -132,12 +132,12 @@ export function AvailabilityLabel({
       })[0];
     return (
       <AvailabilityBadge
-        badgeText={"Already booked"}
-        tooltipTitle={"Asset is already part of a booking"}
+        badgeText={"已被预订"}
+        tooltipTitle={"设备已在其他预约中"}
         tooltipContent={
           conflictingBooking ? (
             <span>
-              This asset is added to a booking (
+              此设备已加入预约（
               <Button
                 to={`/bookings/${conflictingBooking.id}`}
                 target="_blank"
@@ -146,10 +146,10 @@ export function AvailabilityLabel({
               >
                 {conflictingBooking?.name}
               </Button>
-              ) that is overlapping the selected time period.
+              ），该预约与所选时间段重叠。
             </span>
           ) : (
-            "This asset is added to a booking that is overlapping the selected time period."
+            "此设备已加入与所选时间段重叠的预约。"
           )
         }
       />
@@ -165,7 +165,7 @@ export function AvailabilityLabel({
    * still having free units elsewhere). But `AvailabilityLabel` is also
    * mounted from other surfaces (asset pickers, drawers) where the
    * upstream `isCheckedOut` value may still leak in for a QT asset.
-   * Belt-and-suspenders: skip the "Checked out" badge for QT regardless
+   * Belt-and-suspenders: skip the "已借出" badge for QT regardless
    * of caller — the dedicated `InsufficientStockBadge` + status badge
    * already communicate the relevant state.
    */
@@ -190,8 +190,8 @@ export function AvailabilityLabel({
 
     return (
       <AvailabilityBadge
-        badgeText={"Checked out"}
-        tooltipTitle={"Asset is currently checked out"}
+        badgeText={"已借出"}
+        tooltipTitle={"设备当前已借出"}
         tooltipContent={
           conflictingBooking ? (
             <span>
@@ -206,7 +206,7 @@ export function AvailabilityLabel({
               ) and should be available for your selected date range period
             </span>
           ) : (
-            "This asset is currently checked out as part of another booking and should be available for your selected date range period"
+            "此设备已作为另一预约的一部分借出，在所选时间段内应可用。"
           )
         }
       />
@@ -222,9 +222,9 @@ export function AvailabilityLabel({
   if (asset.modelReservedElsewhere) {
     return (
       <AvailabilityBadge
-        badgeText="Reserved by model"
-        tooltipTitle="Model is reserved for this period"
-        tooltipContent="Other bookings reserved every free unit of this asset's model for the selected dates. Change the dates, or pick an asset of another model."
+        badgeText="型号已预留"
+        tooltipTitle="该型号在本时段被预留"
+        tooltipContent="其他预约已预留该型号在所选日期的全部可用数量。请调整日期，或选择其他型号的设备。"
       />
     );
   }
@@ -235,9 +235,9 @@ export function AvailabilityLabel({
   if (isAddedThroughKit) {
     return (
       <AvailabilityBadge
-        badgeText="Added through kit"
-        tooltipTitle="Asset was added through a kit"
-        tooltipContent="Remove the asset from the kit to add it individually."
+        badgeText="通过套件添加"
+        tooltipTitle="设备通过套件添加"
+        tooltipContent="从套件中移除此设备后即可单独添加。"
       />
     );
   }
@@ -329,7 +329,7 @@ export function AvailabilityBadge({
  * units elsewhere in the workspace.
  *
  * NEVER renders for INDIVIDUAL assets — they have their own
- * "Already booked" / "Checked out" paths via `AvailabilityLabel`. Callers
+ * "Already booked" / "已借出" paths via `AvailabilityLabel`. Callers
  * must gate on `isQuantityTracked` before mounting this component.
  *
  * @param bookedQuantity - units this booking reserves of the asset
@@ -361,7 +361,7 @@ export function InsufficientStockBadge({
  *
  * Amber (`variant="warning"`, the default) because this is a SOFT signal,
  * not a blocker — those units are expected back before this booking starts.
- * Mirrors the tone of the existing INDIVIDUAL-asset "Checked out" badge
+ * Mirrors the tone of the existing INDIVIDUAL-asset "已借出" badge
  * above (`AvailabilityLabel`, ~line 199: "...and should be available for
  * your selected date range period") for QUANTITY_TRACKED rows, which are
  * exempted from that badge (a QT asset can be checked out elsewhere while
@@ -508,7 +508,7 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
   if (isCheckedOut) {
     return (
       <AvailabilityBadge
-        badgeText="Checked out"
+        badgeText="已借出"
         tooltipTitle="Kit is checked out"
         tooltipContent={
           isCheckedOutInANonConflictingBooking
@@ -542,7 +542,7 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
   if (someAssetHasUnavailableBooking) {
     return (
       <AvailabilityBadge
-        badgeText="Already booked"
+        badgeText="已被预订"
         tooltipTitle="Kit is already part of a booking"
         tooltipContent="This kit is already added to another booking."
       />

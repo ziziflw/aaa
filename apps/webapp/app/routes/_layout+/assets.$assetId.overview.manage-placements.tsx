@@ -236,8 +236,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Placements updated",
-      message: "The asset's placements have been updated.",
+      title: "存放位置已更新",
+      message: "设备的存放位置已更新。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

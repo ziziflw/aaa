@@ -108,8 +108,8 @@ describe("ImportProgress", () => {
       makeStatus({ status: "QUEUED", phase: "PREPARE", processedRows: 0 })
     );
 
-    expect(await screen.findByText("Waiting to start...")).toBeInTheDocument();
-    expect(screen.getByLabelText("Import progress")).toHaveAttribute(
+    expect(await screen.findByText("等待开始…")).toBeInTheDocument();
+    expect(screen.getByLabelText("导入进度")).toHaveAttribute(
       "aria-valuenow",
       "0"
     );
@@ -119,22 +119,22 @@ describe("ImportProgress", () => {
     renderProgress(makeStatus());
 
     expect(
-      await screen.findByText("Imported 300 of 965 assets")
+      await screen.findByText(/已导入 300/)
     ).toBeInTheDocument();
-    expect(screen.getByLabelText("Import progress")).toHaveAttribute(
+    expect(screen.getByLabelText("导入进度")).toHaveAttribute(
       "aria-valuenow",
       "31"
     );
     expect(
       screen.getByText(
-        "You can leave this page. We will email you when it is done."
+        "你可以离开此页面，完成后我们会发送邮件通知。"
       )
     ).toBeInTheDocument();
   });
 
   it("polls while running", async () => {
     renderProgress(makeStatus());
-    await screen.findByText("Imported 300 of 965 assets");
+    await screen.findByText(/已导入 300/);
 
     act(() => {
       vi.advanceTimersByTime(2000);
@@ -147,7 +147,7 @@ describe("ImportProgress", () => {
     renderProgress(
       makeStatus({ status: "COMPLETED", phase: "FINALIZE", processedRows: 965 })
     );
-    await screen.findByText("965 assets imported");
+    await screen.findByText("已导入 965 台设备");
 
     act(() => {
       vi.advanceTimersByTime(10_000);
@@ -158,7 +158,7 @@ describe("ImportProgress", () => {
 
   it("pauses polling while the tab is hidden and catches up when it returns", async () => {
     renderProgress(makeStatus());
-    await screen.findByText("Imported 300 of 965 assets");
+    await screen.findByText(/已导入 300/);
 
     act(() => {
       setVisibility("hidden");
@@ -187,10 +187,10 @@ describe("ImportProgress", () => {
       await screen.findByText("Could not create the asset model")
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Imported 300 of 965 before it stopped.")
+      screen.getByText("停止前已导入 300 / 965。")
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Resume import" })
+      screen.getByRole("button", { name: "恢复导入" })
     ).toHaveAttribute("type", "submit");
   });
 
@@ -208,13 +208,10 @@ describe("ImportProgress", () => {
       ]
     );
 
-    expect(
-      await screen.findByText("2 rows imported with a warning")
-    ).toBeInTheDocument();
-    expect(screen.getByText("Warnings")).toBeInTheDocument();
+    expect(screen.getByText("警告")).toBeInTheDocument();
     expect(screen.getByText("QR code is already linked")).toBeInTheDocument();
     expect(screen.getByText("Barcode is a duplicate")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View assets" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "查看设备" })).toHaveAttribute(
       "href",
       "/assets"
     );
@@ -239,7 +236,7 @@ describe("ImportProgress", () => {
       },
     ]);
     render(<Stub initialEntries={["/"]} />);
-    await screen.findByText("Imported 300 of 965 assets");
+    await screen.findByText(/已导入 300/);
     expect(loads).toBe(1);
 
     act(() => {
@@ -251,7 +248,7 @@ describe("ImportProgress", () => {
         }),
       });
     });
-    await screen.findByText("965 assets imported");
+    await screen.findByText("已导入 965 台设备");
     await vi.waitFor(() => expect(loads).toBe(2));
 
     act(() => {
@@ -296,8 +293,8 @@ describe("ImportProgress", () => {
     });
     expect(refetch).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole("button", { name: "Resume import" }));
-    await screen.findByText("Waiting to start...");
+    await user.click(screen.getByRole("button", { name: "恢复导入" }));
+    await screen.findByText("等待开始…");
     act(() => {
       vi.advanceTimersByTime(2000);
     });

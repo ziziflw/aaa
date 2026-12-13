@@ -150,8 +150,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     await deleteTag({ id, organizationId });
 
     sendNotification({
-      title: "Tag deleted",
-      message: "Your tag has been deleted successfully",
+      title: "标签已删除",
+      message: "标签已成功删除。",
       icon: { name: "trash", variant: "error" },
       senderId: userId,
     });

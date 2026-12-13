@@ -41,8 +41,7 @@ export function TagsRequiredSettings({
             rowLabel="预约必须添加标签"
             subHeading={
               <div>
-                When enabled, users must add at least one tag to their bookings.
-                This helps with categorization and organization of bookings.
+                启用后，用户必须为预约添加至少一个标签，便于分类和管理。
               </div>
             }
             className="border-b-0 pb-[10px] pt-0"

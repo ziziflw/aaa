@@ -178,7 +178,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Quantity updated",
+      title: "数量已更新",
       message: `Booked quantity for "${bookingAsset.asset.title}" set to ${quantity}.`,
       icon: { name: "success", variant: "success" },
       senderId: userId,

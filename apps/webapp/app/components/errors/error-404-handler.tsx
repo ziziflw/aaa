@@ -55,21 +55,30 @@ export default function Error404Handler({
       case "audit":
       case "customField": {
         const modelLabel = getModelLabelForEnumValue(additionalData.model);
+        const modelLabelsZh: Record<string, string> = {
+          asset: "设备",
+          kit: "套件",
+          location: "位置",
+          booking: "预约",
+          audit: "盘点",
+          customField: "自定义字段",
+        };
+        const modelLabelZh =
+          modelLabelsZh[additionalData.model] ?? modelLabel;
 
         return (
           <div className="flex flex-col items-center text-center">
             <div className="w-full md:max-w-screen-sm">
               <h2 className="mb-2">
-                <span className="capitalize">{modelLabel}</span> belongs to
-                another workspace.
+                <span className="capitalize">{modelLabelZh}</span>
+                属于其他工作空间。
               </h2>
               <p className="mb-4">
-                The {modelLabel} you are trying to view belongs to a different
-                workspace you are part of. Would you like to switch to workspace{" "}
+                你尝试查看的{modelLabelZh}属于你所在的另一个工作空间。是否切换到工作空间{" "}
                 <span className="font-bold">
-                  "{additionalData.organization.organization.name}"
+                  “{additionalData.organization.organization.name}”
                 </span>{" "}
-                to view the {modelLabel}?
+                查看该{modelLabelZh}？
               </p>
               <Form
                 action={CHANGE_CURRENT_ORGANIZATION_ACTION}
@@ -88,7 +97,7 @@ export default function Error404Handler({
                   value={additionalData.redirectTo}
                 />
                 <Button type="submit" disabled={disabled}>
-                  Switch workspace
+                  切换工作空间
                 </Button>
               </Form>
             </div>
@@ -105,13 +114,10 @@ export default function Error404Handler({
           <div className="flex flex-col items-center text-center">
             <div className="w-full md:max-w-screen-sm">
               <h2 className="mb-2">
-                <span className="capitalize">Team Member</span> belongs to
-                another workspace(s).
+                <span className="capitalize">团队成员</span> 属于其他工作空间。
               </h2>
               <p className="mb-4">
-                The team member you are trying to view belongs to one/some of
-                your different workspace you are part of. Would you like to
-                switch to workspace to view the team member?
+                你尝试查看的团队成员属于你所在的其他工作空间。是否切换到对应工作空间查看？
               </p>
               <Form
                 action={CHANGE_CURRENT_ORGANIZATION_ACTION}
@@ -127,7 +133,7 @@ export default function Error404Handler({
                   onValueChange={setSelectedOrganizationId}
                 >
                   <SelectTrigger className="mb-4 max-w-80 px-3.5 py-2 text-left text-gray-500">
-                    <SelectValue placeholder="Select workspace to switch" />
+                    <SelectValue placeholder="选择要切换的工作空间" />
                   </SelectTrigger>
                   <SelectContent
                     position="popper"
@@ -154,7 +160,7 @@ export default function Error404Handler({
                   type="submit"
                   disabled={disabled || !selectedOrganizationId}
                 >
-                  Switch workspace
+                  切换工作空间
                 </Button>
               </Form>
             </div>

@@ -72,8 +72,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Audits archived",
-          message: "Your audits have been archived successfully",
+          title: "盘点已归档",
+          message: "盘点已成功归档。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

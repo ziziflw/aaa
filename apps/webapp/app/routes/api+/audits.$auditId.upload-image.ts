@@ -89,8 +89,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: "Image uploaded",
-      message: "Your audit image has been uploaded",
+      title: "图片已上传",
+      message: "盘点图片已上传。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

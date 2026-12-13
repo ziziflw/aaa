@@ -246,16 +246,13 @@ export default function AuditsIndexPage() {
                     iconClassName="size-3.5"
                     content={
                       <p className="text-sm text-gray-600">
-                        Expected assets that have not been scanned. Once an
-                        audit is completed these are reported as &ldquo;
-                        {AUDIT_ASSET_STATUS_LABELS.MISSING}&rdquo; on its
-                        overview page.
+                        尚未扫描的应有设备。盘点完成后，这些设备会在盘点概览中显示为“{AUDIT_ASSET_STATUS_LABELS.MISSING}”。
                       </p>
                     }
                   />
                 </span>
               </Th>
-              <Th className="text-right">Unexpected</Th>
+              <Th className="text-right">异常</Th>
             </>
           }
         />
@@ -400,7 +397,7 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           count={item.expectedAssetCount}
           auditId={item.id}
           filter="EXPECTED"
-          label={`View the expected assets of ${item.name}`}
+          label={`查看 ${item.name} 的应有设备`}
         />
       </Td>
 
@@ -409,7 +406,7 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           count={item.foundAssetCount}
           auditId={item.id}
           filter="FOUND"
-          label={`View the found assets of ${item.name}`}
+          label={`查看 ${item.name} 的已找到设备`}
         />
       </Td>
 
@@ -427,10 +424,10 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           count={item.missingAssetCount}
           auditId={item.id}
           filter="MISSING"
-          label={`View the ${auditAssetStatusLabel(
+          label={`查看 ${item.name} 的${auditAssetStatusLabel(
             "PENDING",
             isAuditCompleted(item)
-          ).toLowerCase()} assets of ${item.name}`}
+          )}设备`}
         />
       </Td>
 
@@ -439,7 +436,7 @@ const ListItemContent = ({ item }: { item: AuditListItem }) => {
           count={item.unexpectedAssetCount}
           auditId={item.id}
           filter="UNEXPECTED"
-          label={`View the unexpected assets of ${item.name}`}
+          label={`查看 ${item.name} 的异常设备`}
         />
       </Td>
     </>

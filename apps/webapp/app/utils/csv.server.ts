@@ -1531,9 +1531,9 @@ export const buildCsvExportDataFromBookings = (
     description: "Description", // string
     tags: "Tags",
     asset: "Assets", // asset title (per row)
-    assetCheckinStatus: "Item check-in status", // "Checked in" / "Checked out" (per asset)
+    assetCheckinStatus: "Item check-in status", // "Checked in" / "已借出" (per asset)
     assetCheckinDate: "Check-in date", // when the asset was checked in (per asset)
-    checkedInCount: "Checked in", // assets returned for this booking (per booking)
+    checkedInCount: "已归还", // assets returned for this booking (per booking)
     totalAssets: "Total assets", // assets on this booking (per booking)
   };
 

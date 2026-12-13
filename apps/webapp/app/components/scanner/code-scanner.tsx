@@ -145,7 +145,7 @@ type Mode = "camera" | "scanner";
 
 export const CodeScanner = ({
   onCodeDetectionSuccess,
-  backButtonText = "Back",
+  backButtonText = "返回",
   backButtonUrl = "..",
   allowNonShelfCodes = false,
   hideBackButtonText = false,
@@ -282,10 +282,10 @@ export const CodeScanner = ({
                 >
                   <TabsList>
                     <TabsTrigger value="scanner" disabled={isLoading || paused}>
-                      <ScanQrCode className="mr-2 size-5" /> Scanner
+                      <ScanQrCode className="mr-2 size-5" /> 扫描器
                     </TabsTrigger>
                     <TabsTrigger value="camera" disabled={isLoading || paused}>
-                      <CameraIcon className="mr-2 size-5" /> Camera
+                      <CameraIcon className="mr-2 size-5" /> 摄像头
                     </TabsTrigger>
                   </TabsList>
                   {/* Empty TabsContent elements required for ARIA compliance.

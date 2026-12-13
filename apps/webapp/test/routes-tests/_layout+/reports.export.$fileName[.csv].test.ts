@@ -631,9 +631,9 @@ describe("app/routes/_layout+/reports.export.$fileName[.csv] loader", () => {
         "Audit ID,Name,Status,Expected,Found,Missing,Unexpected,Accuracy,Created By,Started,Due Date,Completed"
       );
       expect(rows[1]).toBe(
-        "audit-1,Q3 Warehouse,Completed,10,8,2,1,80%,Jane Doe,,,"
+        "audit-1,Q3 Warehouse,已完成,10,8,2,1,80%,Jane Doe,,,"
       );
-      expect(rows[2]).toBe("audit-2,Q4 Office,Active,10,8,,1,,Jane Doe,,,");
+      expect(rows[2]).toBe("audit-2,Q4 Office,进行中,10,8,,1,,Jane Doe,,,");
     });
   });
 
@@ -795,7 +795,7 @@ describe("app/routes/_layout+/reports.export.$fileName[.csv] loader", () => {
       );
       // No change, no references: those cells stay empty.
       expect(lines[2]).toBe(
-        '"08/19/2026, 8:00 AM",classet2,,,Pallet 18,Asset created,Asset created,,,System'
+        '"08/19/2026, 8:00 AM",classet2,,,Pallet 18,设备已创建,设备已创建,,,System'
       );
       expect(lines).toHaveLength(3);
     });

@@ -56,12 +56,12 @@ export function ScanBookingHeader({
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5 text-gray-600">
-        <span className="sr-only">From</span>
+        <span className="sr-only">开始</span>
         <span className="font-medium text-gray-900">
           <DateS date={booking.from} includeTime />
         </span>
         <span aria-hidden="true">→</span>
-        <span className="sr-only">to</span>
+        <span className="sr-only">结束</span>
         <span className="font-medium text-gray-900">
           <DateS date={booking.to} includeTime />
         </span>

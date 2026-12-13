@@ -38,9 +38,9 @@ export const UpdateGpsCoordinatesForm = ({
           // Error function
           () => {
             sendNotification({
-              title: "Location permissions blocked",
+              title: "定位权限被拒绝",
               message:
-                "Please give your browser permission to access GPS coordinates.",
+                "请在浏览器中允许访问定位坐标。",
               icon: { name: "trash", variant: "error" },
             });
             reject();
@@ -94,7 +94,7 @@ export const UpdateGpsCoordinatesForm = ({
       onClick={handleSubmit}
     >
       <span className="flex items-center gap-2">
-        <Icon icon="gps" /> Update GPS coordinates
+        <Icon icon="gps" /> 更新 GPS 坐标
       </span>
     </Button>
   );

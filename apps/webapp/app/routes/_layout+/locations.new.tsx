@@ -1,12 +1,10 @@
-import { useAtomValue } from "jotai";
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
 import { data, redirect, redirectDocument } from "react-router";
-import { dynamicTitleAtom } from "~/atoms/dynamic-title-atom";
-import Header from "~/components/layout/header";
+import ContentSection from "~/components/pineapple/layout/content-section";
 import {
   LocationForm,
   NewLocationFormSchema,
@@ -27,7 +25,7 @@ import {
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
-const title = "新建位置";
+const title = "新增位置";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -62,7 +60,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => <span>{title}</span>,
+  breadcrumb: () => <span>新增位置</span>,
   name: "locations.new",
 };
 
@@ -130,8 +128,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
       })) ?? location;
 
     sendNotification({
-      title: "Location created",
-      message: "Your location has been created successfully",
+      title: "位置已创建",
+      message: "位置已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -153,14 +151,13 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export default function NewLocationPage() {
-  const title = useAtomValue(dynamicTitleAtom);
-
   return (
-    <div className="relative">
-      <Header title={title ? title : "未命名位置"} />
-      <div>
-        <LocationForm />
-      </div>
-    </div>
+    <ContentSection
+      wide
+      title="新增位置"
+      desc="登记存放位置、地址与图片。"
+    >
+      <LocationForm headerActionsInline />
+    </ContentSection>
   );
 }

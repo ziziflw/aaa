@@ -22,7 +22,7 @@ describe("QrLabel", () => {
   it("shows Shelf branding by default", () => {
     render(<QrLabel {...(baseProps as any)} />);
 
-    expect(screen.getByText(/Powered by/i)).toBeInTheDocument();
+    expect(screen.getByText("shelf.nu")).toBeInTheDocument();
   });
 
   it("hides Shelf branding when requested", () => {
@@ -35,7 +35,7 @@ describe("QrLabel", () => {
       />
     );
 
-    expect(screen.queryByText(/Powered by/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("shelf.nu")).not.toBeInTheDocument();
   });
 });
 
@@ -51,7 +51,7 @@ describe("BarcodeLabel", () => {
   it("shows Shelf branding by default", () => {
     render(<BarcodeLabel {...(baseProps as any)} />);
 
-    expect(screen.getByText(/Powered by/i)).toBeInTheDocument();
+    expect(screen.getByText("shelf.nu")).toBeInTheDocument();
   });
 
   it("hides Shelf branding when requested", () => {
@@ -64,6 +64,6 @@ describe("BarcodeLabel", () => {
       />
     );
 
-    expect(screen.queryByText(/Powered by/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("shelf.nu")).not.toBeInTheDocument();
   });
 });

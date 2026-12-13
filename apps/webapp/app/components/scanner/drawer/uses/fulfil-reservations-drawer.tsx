@@ -583,7 +583,7 @@ export default function FulfilReservationsDrawer({
     (!session.checksOutScannedOnly && session.alreadyIncluded.length > 0);
   const shouldDisableSubmit = Boolean(isLoading) || !hasSomethingToCheckOut;
   const notice = !hasSomethingToCheckOut
-    ? "Scan at least one item to check out"
+    ? "至少扫描一件设备才能借出"
     : pendingUnitCount > 0
     ? `${pendingUnitCount} reserved unit${
         pendingUnitCount === 1 ? "" : "s"
@@ -600,7 +600,7 @@ export default function FulfilReservationsDrawer({
       schema={fulfilAndCheckoutSchema}
       items={items}
       onClearItems={clearList}
-      title="Fulfil reservations & check out"
+      title="完成预留并借出"
       isLoading={isLoading}
       renderGroups={renderGroups}
       // Render body even when nothing has been scanned yet — pending
@@ -784,7 +784,7 @@ function ScannedAssetRowBody({
           scannedCode={scannedCode}
         />
         <div className="flex flex-wrap items-center gap-1">
-          <span className={assetTypePillClass}>asset</span>
+          <span className={assetTypePillClass}>设备</span>
           {bucket === "matched" ? (
             <Badge
               color={BADGE_COLORS.green.bg}
@@ -824,7 +824,7 @@ function ScannedAssetRowBody({
               textColor={BADGE_COLORS.green.text}
               withDot={false}
             >
-              Ready to check out
+              可以借出
             </Badge>
           ) : bucket === "duplicate" ? (
             <Badge
@@ -842,7 +842,7 @@ function ScannedAssetRowBody({
               withDot={false}
               className="max-w-full"
             >
-              Will be added to booking and checked out
+              将加入预约并借出
             </Badge>
           )}
         </div>
@@ -882,7 +882,7 @@ function ScannedKitRowBody({
         </span>
       </span>
       <div className="flex flex-wrap items-center gap-1">
-        <span className={assetTypePillClass}>kit</span>
+        <span className={assetTypePillClass}>套件</span>
         {matchedMemberCount > 0 ? (
           <Badge
             color={BADGE_COLORS.green.bg}
@@ -901,7 +901,7 @@ function ScannedKitRowBody({
             withDot={false}
             className="max-w-full"
           >
-            Will be added to booking and checked out
+            将加入预约并借出
           </Badge>
         )}
       </div>
@@ -952,7 +952,7 @@ function AlreadyIncludedRows({
                     ) : null}
                   </span>
                   <div className="flex flex-wrap items-center gap-1">
-                    <span className={assetTypePillClass}>asset</span>
+                    <span className={assetTypePillClass}>设备</span>
                     <Badge
                       color={BADGE_COLORS.green.bg}
                       textColor={BADGE_COLORS.green.text}
@@ -1081,7 +1081,7 @@ function FulfilCheckoutForm({
         ) : null}
 
         <Button type="button" variant="secondary" to="..">
-          Cancel
+          取消
         </Button>
 
         <CheckoutDialog

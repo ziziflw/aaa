@@ -326,7 +326,7 @@ function AssetStatusBadge({ status }: { status: string }) {
   const labels: Record<string, string> = {
     AVAILABLE: "Available",
     IN_CUSTODY: "In custody",
-    CHECKED_OUT: "Checked out",
+    CHECKED_OUT: "已借出",
   };
 
   const colors: Record<string, string> = {

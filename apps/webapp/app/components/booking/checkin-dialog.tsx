@@ -103,7 +103,7 @@ export default function CheckinDialog({
   portalContainer,
   formId,
   intent = "checkIn",
-  label = "Check-in",
+  label = "归还设备",
   variant = "default",
   icon,
   specificAssetIds,
@@ -137,8 +137,8 @@ export default function CheckinDialog({
   const assetCount = specificAssetIds?.length ?? 0;
   const scopeLabel =
     assetCount > 0
-      ? `${assetCount} asset${assetCount !== 1 ? "s" : ""}`
-      : "every asset";
+      ? `${assetCount} 台设备`
+      : "全部设备";
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -180,38 +180,33 @@ export default function CheckinDialog({
         }}
       >
         <AlertDialogHeader>
-          <AlertDialogTitle>Check in booking</AlertDialogTitle>
+          <AlertDialogTitle>归还预约设备</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription>
-          This checks in {scopeLabel} of{" "}
-          <span className="font-bold text-gray-700">{booking.name}</span> and
-          completes the booking.
+          将归还 <span className="font-bold text-gray-700">{booking.name}</span> 的 {scopeLabel}，并完成该预约。
           {isEarlyCheckin ? (
             <>
               <br />
               <br />
               {currentTimeIsBeforeFrom ? (
                 <>
-                  You are checking in the booking more than 15 minutes before
-                  the end date, however you are not allowed to adjust the end
-                  date because the current time(
+                  当前距离预约结束时间超过 15 分钟，但由于当前时间（
                   <span className="font-bold text-gray-700">
                     <DateS date={new Date()} includeTime />
                   </span>
-                  ) is before the start date(
+                  ）早于预约开始时间（
                   <span className="font-bold text-gray-700">
                     <DateS date={booking.from} includeTime />
                   </span>
-                  ) of the booking.
+                  ），无法调整结束时间。
                 </>
               ) : (
                 <>
-                  You are checking in the booking more than 15 minutes before
-                  the end date. Adjust Date moves the end date to now (
+                  当前距离预约结束时间超过 15 分钟。调整时间会将结束时间改为现在（
                   <span className="font-bold text-gray-700">
                     <DateS date={new Date()} includeTime />
                   </span>
-                  ). Don't Adjust Date keeps the original end date.
+                  ）。不调整则保留原结束时间。
                 </>
               )}
             </>
@@ -228,7 +223,7 @@ export default function CheckinDialog({
               type="button"
               className={asksDateChoice ? "" : "flex-1"}
             >
-              Cancel
+              取消
             </Button>
           </AlertDialogCancel>
 
@@ -256,7 +251,7 @@ export default function CheckinDialog({
                 name="checkinIntentChoice"
                 value={CheckinIntentEnum["without-adjusted-date"]}
               >
-                Don't Adjust Date
+                不调整时间
               </Button>
               <Button
                 disabled={isDisabled}
@@ -267,7 +262,7 @@ export default function CheckinDialog({
                 name="checkinIntentChoice"
                 value={CheckinIntentEnum["with-adjusted-date"]}
               >
-                Adjust Date
+                调整时间
               </Button>
             </>
           ) : (
@@ -284,7 +279,7 @@ export default function CheckinDialog({
                 value: CheckinIntentEnum["without-adjusted-date"],
               })}
             >
-              Check in
+              归还
             </Button>
           )}
         </AlertDialogFooter>

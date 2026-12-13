@@ -75,6 +75,8 @@ interface Props {
   parentId?: Location["parentId"];
   referer?: string | null;
   excludeLocationId?: Location["id"];
+  /** 新增页使用，把顶部操作按钮放进卡片内，避免覆盖表单内容。 */
+  headerActionsInline?: boolean;
 }
 
 /**
@@ -119,6 +121,7 @@ const LocationFormInner = ({
   onCancel,
   onDiscard,
   autoFocusName = true,
+  headerActionsInline = false,
 }: Props & {
   /** Resets the form to the loaded values (remounts it). Page form only. */
   onDiscard?: () => void;
@@ -212,7 +215,15 @@ const LocationFormInner = ({
           referer={referer}
         />
 
-        {hasOnSuccessFunc ? null : (
+        {hasOnSuccessFunc ? null : headerActionsInline ? (
+          <div className="flex justify-end gap-2 pb-3">
+            <Actions
+              disabled={disabled}
+              referer={referer}
+              onCancel={onCancel}
+            />
+          </div>
+        ) : (
           <AbsolutePositionedHeaderActions className="hidden md:flex">
             <Actions
               disabled={disabled}
@@ -361,8 +372,7 @@ const LocationFormInner = ({
               rowLabel="描述"
               subHeading={
                 <p>
-                  This is the initial object description. It will be shown on
-                  the location page. You can always change it.
+                  这是位置的初始描述，将显示在位置页面，之后可随时修改。
                 </p>
               }
               required={zodFieldIsRequired(

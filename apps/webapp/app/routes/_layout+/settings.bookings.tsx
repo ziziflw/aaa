@@ -253,8 +253,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Booking time restrictions have been updated successfully",
+          title: "设置已更新",
+          message: "预约时间限制已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -280,8 +280,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Tags requirement setting has been updated successfully",
+          title: "设置已更新",
+          message: "标签必填设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -315,7 +315,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
           requireApprovalForSelfService ? "Self service" : null,
         ].filter(Boolean);
         sendNotification({
-          title: "Settings updated",
+          title: "设置已更新",
           message:
             gated.length > 0
               ? `New reservations by ${gated.join(
@@ -347,8 +347,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Auto-archive setting has been updated successfully",
+          title: "设置已更新",
+          message: "自动归档设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -403,8 +403,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         }
 
         sendNotification({
-          title: "Settings updated",
-          message: "Auto-archive setting has been updated successfully",
+          title: "设置已更新",
+          message: "自动归档设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -426,8 +426,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Auto-archive days setting has been updated successfully",
+          title: "设置已更新",
+          message: "自动归档天数已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -447,8 +447,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace has been updated successfully",
+          title: "工作空间已更新",
+          message: "工作空间已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -491,8 +491,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Schedule updated",
-          message: "Your weekly schedule has been updated successfully",
+          title: "工作时间已更新",
+          message: "每周工作时间已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -516,8 +516,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Override created",
-          message: "Working hours override has been created successfully",
+          title: "例外时间已创建",
+          message: "工作时间例外已成功创建。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -540,8 +540,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         await deleteWorkingHoursOverride(overrideId, organizationId);
 
         sendNotification({
-          title: "Override deleted",
-          message: "Your working hours override has been deleted successfully",
+          title: "例外时间已删除",
+          message: "工作时间例外已成功删除。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -560,9 +560,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
+          title: "设置已更新",
           message:
-            "Booking creator notification setting has been updated successfully",
+            "预约创建人通知设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -582,8 +582,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Admin notification setting has been updated successfully",
+          title: "设置已更新",
+          message: "管理员通知设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -607,8 +607,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Always-notify users have been updated successfully",
+          title: "设置已更新",
+          message: "始终通知的用户已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -648,8 +648,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Explicit check-in settings have been updated successfully",
+          title: "设置已更新",
+          message: "逐项归还设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -689,8 +689,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
-          message: "Explicit check-out settings have been updated successfully",
+          title: "设置已更新",
+          message: "逐项借出设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -717,9 +717,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Settings updated",
+          title: "设置已更新",
           message:
-            "Progressive check-in counting setting has been updated successfully",
+            "渐进归还计数设置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -733,7 +733,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
         const template = await createPdfTemplate({ organizationId, name });
         sendNotification({
-          title: "Template added",
+          title: "模板已添加",
           message: `"${template.name}" is ready to set up.`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
@@ -752,7 +752,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
           config,
         });
         sendNotification({
-          title: "Template saved",
+          title: "模板已保存",
           message: `"${name}" prints with the new settings.`,
           icon: { name: "success", variant: "success" },
           senderId: userId,

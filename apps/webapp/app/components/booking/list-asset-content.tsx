@@ -120,7 +120,7 @@ export default function ListAssetContent({
 
   /**
    * Whether the asset is checked out in a booking different than the
-   * current one. Drives the legacy amber "Checked out" badge in
+   * current one. Drives the legacy amber "已借出" badge in
    * `AvailabilityLabel`.
    *
    * Short-circuits to `false` for QT assets: a fungible-units asset can
@@ -527,7 +527,7 @@ export default function ListAssetContent({
             // when ALL booked units are out (25/25), the asset status is
             // already CHECKED_OUT and the row falls through to the plain
             // booked-total display below — paired with the violet
-            // "Checked out" status badge above.
+            // "已借出" status badge above.
             <TooltipProvider delayDuration={150}>
               <Tooltip>
                 <TooltipTrigger asChild>

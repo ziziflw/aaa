@@ -54,7 +54,7 @@ export const DeleteAssetModel = ({
       type="button"
       className="text-[12px]"
       icon={"trash"}
-      title={"Delete"}
+      title={"删除"}
     />
   );
 
@@ -73,10 +73,9 @@ export const DeleteAssetModel = ({
           <span className="flex size-12 items-center justify-center rounded-full bg-error-50 p-2 text-error-600">
             <TrashIcon />
           </span>
-          <AlertDialogTitle>Delete {assetModel.name}</AlertDialogTitle>
+          <AlertDialogTitle>删除设备型号：{assetModel.name}</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes the asset model. Every booking reservation
-            made by this model is removed with it. This cannot be undone.
+            此操作将永久删除该设备型号，并移除该型号产生的所有预约预留。此操作不可撤销。
           </AlertDialogDescription>
           {assetCount > 0 ? (
             <div className="rounded-md border border-warning-200 bg-warning-25 p-3 text-sm text-warning-700">
@@ -112,7 +111,7 @@ export const DeleteAssetModel = ({
               type="submit"
               disabled={disabled || !confirm.isConfirmed}
             >
-              {disabled ? "Deleting..." : "Delete"}
+              {disabled ? "正在删除…" : "删除"}
             </Button>
           </fetcher.Form>
         </AlertDialogFooter>

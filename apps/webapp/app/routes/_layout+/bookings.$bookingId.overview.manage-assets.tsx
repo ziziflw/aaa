@@ -548,8 +548,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       });
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
 
     // Items can be changed while the booking is open; roles whose policy does
@@ -1627,7 +1627,7 @@ export default function AddAssetsToNewBooking() {
           <TabsTrigger
             className="flex-1 gap-x-2"
             value="assets"
-            aria-label={`Assets tab${
+            aria-label={`设备标签页${
               selectedBulkItemsCount > 0
                 ? ` (${
                     hasSelectedAllItems ? totalItems : selectedBulkItemsCount
@@ -1635,7 +1635,7 @@ export default function AddAssetsToNewBooking() {
                 : ""
             }`}
           >
-            Assets{" "}
+            设备{" "}
             {selectedBulkItemsCount > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {hasSelectedAllItems ? totalItems : selectedBulkItemsCount}
@@ -1645,13 +1645,13 @@ export default function AddAssetsToNewBooking() {
           <TabsTrigger
             className="flex-1 gap-x-2"
             value="kits"
-            aria-label={`Kits tab${
+            aria-label={`套件标签页${
               bookingKitIds.length > 0
-                ? ` (${bookingKitIds.length} selected)`
+                ? `（已选 ${bookingKitIds.length}）`
                 : ""
             }`}
           >
-            Kits
+            套件
             {bookingKitIds.length > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {bookingKitIds.length}
@@ -1662,13 +1662,13 @@ export default function AddAssetsToNewBooking() {
             <TabsTrigger
               className="flex-1 gap-x-2"
               value="models"
-              aria-label={`Models tab${
+              aria-label={`型号标签页${
                 totalModelRequestUnits > 0
-                  ? ` (${totalModelRequestUnits} reserved)`
+                  ? `（已预留 ${totalModelRequestUnits}）`
                   : ""
               }`}
             >
-              Models
+              型号
               {totalModelRequestUnits > 0 ? (
                 <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                   {totalModelRequestUnits}
@@ -1703,36 +1703,36 @@ export default function AddAssetsToNewBooking() {
             <DynamicDropdown
               trigger={
                 <div className="flex h-6 cursor-pointer items-center gap-2">
-                  Categories{" "}
+                  分类{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "category", queryKey: "name" }}
-              label="Filter by category"
-              placeholder="Search categories"
+              label="按分类筛选"
+              placeholder="搜索分类"
               initialDataKey="categories"
               countKey="totalCategories"
             />
             <DynamicDropdown
               trigger={
                 <div className="flex h-6 cursor-pointer items-center gap-2">
-                  Tags <ChevronRight className="hidden rotate-90 md:inline" />
+                  标签 <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "tag", queryKey: "name" }}
-              label="Filter by tag"
+              label="按标签筛选"
               initialDataKey="tags"
               countKey="totalTags"
             />
             <DynamicDropdown
               trigger={
                 <div className="flex h-6 cursor-pointer items-center gap-2">
-                  Locations{" "}
+                  位置{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "location", queryKey: "name" }}
-              label="Filter by location"
+              label="按位置筛选"
               initialDataKey="locations"
               countKey="totalLocations"
               renderItem={({ metadata }) => (
@@ -1801,9 +1801,9 @@ export default function AddAssetsToNewBooking() {
           disableSelectAllItems
           headerChildren={
             <>
-              <Th>Category</Th>
-              <Th>Tags</Th>
-              <Th>Location</Th>
+              <Th>分类</Th>
+              <Th>标签</Th>
+              <Th>位置</Th>
             </>
           }
         />
@@ -1848,8 +1848,7 @@ export default function AddAssetsToNewBooking() {
         {activeTab === "assets" ? (
           <div className="min-w-0 pr-3">
             <p>
-              {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} assets
-              selected
+              {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} 项设备已选择
             </p>
             {/* `role="alert"` is what makes a submit-time rejection audible —
                 the message appears after the user has already pressed Confirm,
@@ -1864,7 +1863,7 @@ export default function AddAssetsToNewBooking() {
 
         <div className="flex gap-3">
           <Button variant="secondary" to={".."}>
-            Close
+            关闭
           </Button>
           <Form method="post" ref={formRef}>
             {/* We create inputs for both the removed and selected assets, so we can compare and easily add/remove */}
@@ -1902,7 +1901,7 @@ export default function AddAssetsToNewBooking() {
                 value="addAssets"
                 disabled={isSearching}
               >
-                Confirm
+                确认
               </Button>
             ) : null}
           </Form>

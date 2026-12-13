@@ -97,8 +97,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Kits deleted",
-          message: "Your kits has been deleted successfully",
+          title: "套件已删除",
+          message: "套件已成功删除。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -157,9 +157,9 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: `Kits are now in custody of ${custodian.name}`,
+          title: `套件已交由 ${custodian.name} 保管`,
           message:
-            "Remember, these kits will be unavailable until it is manually checked in.",
+            "这些套件在手动归还前不可用。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -183,8 +183,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Kits are no longer in custody",
-          message: "These kits are available again.",
+          title: "套件已解除保管",
+          message: "这些套件已恢复可用。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -207,8 +207,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Kits location updated",
-          message: "These kits location has been updated successfully.",
+          title: "套件位置已更新",
+          message: "套件位置已成功更新。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

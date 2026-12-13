@@ -132,7 +132,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     if (!kit.assetKits.some((ak) => !ak.asset.archivedAt)) {
       sendNotification({
-        title: "Cannot assign custody at this time.",
+        title: "当前无法分配保管。",
         message: kitWithoutActiveAssetsReason({
           hasArchivedAssets: kit.assetKits.length > 0,
           action: "custody",
@@ -159,7 +159,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     );
     if (someUnavailableAsset) {
       sendNotification({
-        title: "Cannot assign custody at this time.",
+        title: "当前无法分配保管。",
         message: "One of the asset in kit is not available",
         icon: { name: "trash", variant: "error" },
         senderId: userId,
@@ -200,7 +200,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     // crash the modal.
     if (access.custody.assign === "self" && teamMembers.length === 0) {
       sendNotification({
-        title: "Cannot take custody",
+        title: "无法接管保管",
         message:
           "You don't have a team member profile in this workspace, so custody can't be assigned to you. Please contact your workspace admin.",
         icon: { name: "x", variant: "error" },
@@ -459,7 +459,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: `‘${kit.name}’ is now in custody of ${custodianName}`,
+      title: `套件“${kit.name}”已交由 ${custodianName} 保管`,
       message:
         "Remember, this kit will be unavailable until it is manually checked in.",
       icon: { name: "success", variant: "success" },

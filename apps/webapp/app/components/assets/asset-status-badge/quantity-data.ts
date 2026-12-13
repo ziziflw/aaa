@@ -133,13 +133,13 @@ export function getNextReservationExpiry(
  * On those rows `quantity` MUST be the units of this asset still off the shelf
  * on that booking: what went out, minus what came back or was used up
  * (RETURN / CONSUME / LOSS / DAMAGE). It is NOT the raw `BookingAsset.quantity`
- * pivot snapshot, which is the units booked and over-reports "Checked out".
+ * pivot snapshot, which is the units booked and over-reports "已借出".
  *
  * The loader does that netting before feeding rows in, through
  * `toStillOutBookingRows` in `~/modules/asset/quantity-breakdown.server`, which
  * reads `computeCheckedOutByBookingForAsset` in
  * `~/modules/booking/checked-out.server`, the same figures as the asset
- * overview's "Checked out" tile. A surface that cannot net its rows must not
+ * overview's "已借出" tile. A surface that cannot net its rows must not
  * hand them to this helper as `bookingAssets`: ship the netted rows as
  * `stillOutBookingAssets` (built by `getStillOutBookingRowsByAsset`), or leave
  * both off and let the badge fetch `/api/assets/:id/quantity-breakdown`.
@@ -275,7 +275,7 @@ export function getQuantityBadgeLabelAndColor(data: QuantityBreakdown): {
    *
    * The bug that reached users: a pool of 10 with 5 units out on a booking and
    * 5 reserved for next month drove `available` to zero, so the badge read
-   * "Checked out" while five units sat on the shelf. One checkout plus one
+   * "已借出" while five units sat on the shelf. One checkout plus one
    * future booking is all it takes. It also made the badge contradict the
    * `Free now` column on the same row, which correctly said 5.
    *

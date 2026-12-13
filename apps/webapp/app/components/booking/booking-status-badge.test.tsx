@@ -39,7 +39,7 @@ describe("BookingStatusBadge", () => {
         to={new Date(NOW - 60_000)}
       />
     );
-    expect(screen.getByText("EXPIRED")).toBeInTheDocument();
+    expect(screen.getByText("已过期")).toBeInTheDocument();
   });
 
   it("turns to Expired once the end passes on a page left open", () => {
@@ -50,19 +50,19 @@ describe("BookingStatusBadge", () => {
         to={new Date(NOW + 60_000)}
       />
     );
-    expect(screen.getByText("RESERVED")).toBeInTheDocument();
+    expect(screen.getByText("已预留")).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(2 * 60_000);
     });
 
-    expect(screen.getByText("EXPIRED")).toBeInTheDocument();
+    expect(screen.getByText("已过期")).toBeInTheDocument();
   });
 
   it("keeps the stored status when no end date is passed", () => {
     render(
       <BookingStatusBadge status="RESERVED" custodianUserId={undefined} />
     );
-    expect(screen.getByText("RESERVED")).toBeInTheDocument();
+    expect(screen.getByText("已预留")).toBeInTheDocument();
   });
 });

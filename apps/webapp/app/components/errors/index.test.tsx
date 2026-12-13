@@ -206,7 +206,7 @@ describe("ErrorContent report-an-issue", () => {
   it("shows the report button for authenticated layout errors", () => {
     renderErrorContent();
     expect(
-      screen.getByRole("button", { name: /report this issue/i })
+      screen.getByRole("button", { name: /报告问题/ })
     ).toBeTruthy();
   });
 
@@ -214,7 +214,7 @@ describe("ErrorContent report-an-issue", () => {
     mockUser = undefined;
     renderErrorContent();
     expect(
-      screen.queryByRole("button", { name: /report this issue/i })
+      screen.queryByRole("button", { name: /报告问题/ })
     ).toBeNull();
     expect(mockFeedbackModal).not.toHaveBeenCalled();
   });
@@ -226,7 +226,7 @@ describe("ErrorContent report-an-issue", () => {
     // and its hooks off every error render)
     expect(mockFeedbackModal).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: /report this issue/i }));
+    fireEvent.click(screen.getByRole("button", { name: /报告问题/ }));
 
     await waitFor(() => expect(mockFeedbackModal).toHaveBeenCalled());
     const props = mockFeedbackModal.mock.calls.at(-1)?.[0];
@@ -259,11 +259,11 @@ describe("ErrorContent report-an-issue", () => {
     });
 
     renderErrorContent();
-    fireEvent.click(screen.getByRole("button", { name: /report this issue/i }));
+    fireEvent.click(screen.getByRole("button", { name: /报告问题/ }));
 
     await waitFor(() =>
       expect(
-        screen.queryByRole("button", { name: /report this issue/i })
+        screen.queryByRole("button", { name: /报告问题/ })
       ).toBeNull()
     );
     // The error page itself survives
@@ -295,7 +295,7 @@ describe("ErrorContent not-found screen", () => {
     // Only "Back to home" is offered — no Reload/Report actions
     expect(screen.queryByRole("link", { name: /reload page/i })).toBeNull();
     expect(
-      screen.queryByRole("button", { name: /report this issue/i })
+      screen.queryByRole("button", { name: /报告问题/ })
     ).toBeNull();
   });
 
@@ -314,7 +314,7 @@ describe("ErrorContent not-found screen", () => {
     // Only "Back to home" is offered — no Reload/Report actions
     expect(screen.queryByRole("link", { name: /reload page/i })).toBeNull();
     expect(
-      screen.queryByRole("button", { name: /report this issue/i })
+      screen.queryByRole("button", { name: /报告问题/ })
     ).toBeNull();
   });
 
@@ -355,7 +355,7 @@ describe("ErrorContent rate-limited screen", () => {
     // Only "Back to home" is offered — no Reload/Report actions
     expect(screen.queryByRole("link", { name: /reload page/i })).toBeNull();
     expect(
-      screen.queryByRole("button", { name: /report this issue/i })
+      screen.queryByRole("button", { name: /报告问题/ })
     ).toBeNull();
   });
 

@@ -648,8 +648,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Asset availability status updated successfully",
-        message: "Your asset's availability for booking has been updated",
+        title: "设备可预约状态已更新",
+        message: "设备的可预约状态已更新。",
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
       });
@@ -785,8 +785,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       }
 
       sendNotification({
-        title: "Asset updated",
-        message: "Your asset has been updated successfully",
+        title: "设备已更新",
+        message: "设备已成功更新。",
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
       });
@@ -1034,7 +1034,7 @@ export default function AssetOverview() {
             <ul className="item-information">
               <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                 <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                  ID
+                  编号
                 </span>
                 <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                   {asset?.id}
@@ -1053,7 +1053,7 @@ export default function AssetOverview() {
               {QR_FEATURES_ENABLED && asset?.qrCodes?.[0] ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    二维码 ID
+                    二维码编号
                   </span>
                   <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                     {asset.qrCodes[0].id}
@@ -1239,7 +1239,7 @@ export default function AssetOverview() {
                         titles={linkTitles}
                       />
                     ) : (
-                      "No description"
+                      "暂无描述"
                     )}
                   </div>
                 )}

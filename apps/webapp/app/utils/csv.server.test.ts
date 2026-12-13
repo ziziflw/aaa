@@ -888,7 +888,7 @@ describe("quantity and unit of measure in the index export", () => {
       '"QR ID"',
       '"QR URL"',
       '"Status"',
-      '"Free now"',
+      '"当前可用"',
       '"Total quantity"',
       '"Unit of measure"',
       '"Reserved"',
@@ -1030,7 +1030,7 @@ describe("buildCsvExportDataFromBookings", () => {
       "Assets",
       "Item check-in status",
       "Check-in date",
-      "Checked in",
+      "已归还",
       "Total assets",
     ]);
 
@@ -1100,14 +1100,14 @@ describe("buildCsvExportDataFromBookings", () => {
 
     // Main row carries the first (returned) asset + booking-level rollup.
     expect(mainRow[11]).toBe('"Returned Camera"');
-    expect(mainRow[12]).toBe('"Checked in"');
+    expect(mainRow[12]).toBe('"已归还"');
     expect(mainRow[13]).not.toBe('""'); // a formatted check-in date is present
     expect(mainRow[14]).toBe('"1"'); // checked in
     expect(mainRow[15]).toBe('"2"'); // total assets
 
     // Trailing asset row carries the still-out asset; booking-level columns blank.
     expect(assetRow[11]).toBe('"Still-Out Tripod"');
-    expect(assetRow[12]).toBe('"Checked out"');
+    expect(assetRow[12]).toBe('"已借出"');
     expect(assetRow[13]).toBe('""'); // no check-in date for an item still out
     expect(assetRow[14]).toBe('""'); // booking rollup not repeated on asset rows
     expect(assetRow[15]).toBe('""');

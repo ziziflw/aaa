@@ -72,11 +72,11 @@ export function assertBulkDeleteConfirmed({
 
   throw new ShelfError({
     cause: null,
-    title: "Nothing was deleted",
+    title: "未删除任何内容",
     message:
       selectAll && typed
-        ? `Nothing was deleted. Your selection matches ${expected} ${name}, not ${typed}. Type ${expected} to delete them.`
-        : `Nothing was deleted. Type the number of selected ${noun.many} (${expected}) to confirm.`,
+        ? `未删除任何内容。所选项目实际为 ${expected} 个，而不是 ${typed} 个。请输入 ${expected} 以删除。`
+        : `未删除任何内容。请输入所选项目的数量（${expected}）以确认。`,
     additionalData: { [EXPECTED_CONFIRMATION_KEY]: expected, selectAll },
     label,
     status: 400,
@@ -113,10 +113,11 @@ export function assertDeleteConfirmed({
 
   throw new ShelfError({
     cause: null,
-    title: "Nothing was deleted",
-    message: `Nothing was deleted. Type "${deleteConfirmationTarget(
-      expected
-    )}" to confirm.`,
+    title: "未删除任何内容",
+    message: `未删除任何内容。请输入“${(() => {
+      const target = deleteConfirmationTarget(expected);
+      return target === "delete" ? "删除" : target;
+    })()}”以确认。`,
     label,
     status: 400,
     shouldBeCaptured: false,

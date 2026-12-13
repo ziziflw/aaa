@@ -515,8 +515,9 @@ export default function HomePage() {
 
   const money = new Intl.NumberFormat("zh-CN", {
     style: "currency",
-    currency: currency || "USD",
-    maximumFractionDigits: 0,
+    currency: currency || "CNY",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(totalValuation ?? 0);
 
   return (
@@ -799,7 +800,7 @@ const STATUS_LABELS: Record<string, string> = {
   IN_CUSTODY: "保管中",
   "In custody": "保管中",
   CHECKED_OUT: "已借出",
-  "Checked out": "已借出",
+  "已借出": "已借出",
 };
 
 function BookingStatusBadge({ status }: { status: string }) {

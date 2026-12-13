@@ -51,6 +51,14 @@ const ACTION_CONFIGS = [
 // Create a type from the array values
 export type ActionType = (typeof ACTION_CONFIGS)[number]["id"];
 
+/** 内部 action id 保持不变，界面只显示中文标签。 */
+const ACTION_LABELS: Record<ActionType, string> = {
+  "View asset": "查看设备",
+  "Assign custody": "分配保管",
+  "Release custody": "解除保管",
+  "Update location": "更新位置",
+};
+
 /**
  * The scanner actions the signed-in user's role may use, in menu order.
  *
@@ -90,7 +98,7 @@ export function ActionSwitcher() {
     if (!searchQuery) return availableActions;
 
     return availableActions.filter((action) =>
-      action.toLowerCase().includes(searchQuery.toLowerCase())
+      ACTION_LABELS[action].includes(searchQuery)
     );
   }, [searchQuery, availableActions]);
 
@@ -167,7 +175,7 @@ export function ActionSwitcher() {
             )}
           >
             <ChevronRight className="ml-[2px] inline-block rotate-90" />
-            <span className="ml-2">Action: {action.toLowerCase()}</span>
+            <span className="ml-2">操作：{ACTION_LABELS[action]}</span>
           </Button>
         </PopoverTrigger>
         <PopoverPortal>
@@ -181,7 +189,7 @@ export function ActionSwitcher() {
               <Search className="ml-4 size-4 text-gray-500" />
               <input
                 ref={searchInputRef}
-                placeholder="Search action..."
+                placeholder="搜索操作..."
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={handleSearch}
@@ -212,7 +220,7 @@ export function ActionSwitcher() {
                 onClick={() => changeAction(action)}
                 onKeyDown={handleActivationKeyPress(() => changeAction(action))}
               >
-                <span className="font-medium">{action}</span>
+                <span className="font-medium">{ACTION_LABELS[action]}</span>
                 <span className="ml-2 font-normal text-gray-500">
                   {getActionScope(action)}
                 </span>
@@ -220,7 +228,7 @@ export function ActionSwitcher() {
             ))}
             {filteredActions.length === 0 && (
               <div className="px-4 py-2 text-[14px] text-gray-500">
-                No columns found
+                没有匹配的操作
               </div>
             )}
           </PopoverContent>
@@ -236,10 +244,10 @@ export function ActionSwitcher() {
 function getActionScope(action: ActionType) {
   switch (action) {
     case "View asset":
-      return "single";
+      return "单台";
     case "Assign custody":
     case "Release custody":
     case "Update location":
-      return "bulk";
+      return "批量";
   }
 }

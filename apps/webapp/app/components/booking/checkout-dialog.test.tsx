@@ -140,10 +140,10 @@ describe("CheckoutDialog confirmation", () => {
   it("shows a notice it is handed inside the open dialog", () => {
     renderInForm({ notice: <p role="alert">The save took too long</p> });
 
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     const dialog = screen.getByRole("alertdialog", {
-      name: "Check out booking",
+      name: "借出预约设备",
     });
     expect(dialog).toContainElement(screen.getByRole("alert"));
   });
@@ -151,26 +151,26 @@ describe("CheckoutDialog confirmation", () => {
   it("opens a confirmation instead of submitting for a booking that is not early", () => {
     const { submissions } = renderInForm();
 
-    const trigger = screen.getByRole("button", { name: "Check Out" });
+    const trigger = screen.getByRole("button", { name: /借出/ });
     expect(trigger).toHaveAttribute("type", "button");
     fireEvent.click(trigger);
 
     expect(submissions).toHaveLength(0);
     expect(
-      screen.getByRole("alertdialog", { name: "Check out booking" })
+      screen.getByRole("alertdialog", { name: "借出预约设备" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/This checks out every asset of/)
+      screen.getByText(/将借出以下预约的全部设备/)
     ).toBeInTheDocument();
     expect(screen.getByText("Studio shoot")).toBeInTheDocument();
-    expect(screen.getByText(/and starts the booking\./)).toBeInTheDocument();
+    expect(screen.getByText(/并开始该预约/)).toBeInTheDocument();
   });
 
   it("submits intent=checkOut to the form once confirmed", () => {
     const { submissions } = renderInForm();
 
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
-    const submit = screen.getByRole("button", { name: "Check out" });
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
+    const submit = screen.getByRole("button", { name: /借出/ });
     expect(submit).toHaveAttribute("form", "edit-booking-form");
     fireEvent.click(submit);
 
@@ -184,8 +184,8 @@ describe("CheckoutDialog confirmation", () => {
   it("submits nothing when cancelled", () => {
     const { submissions } = renderInForm();
 
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
+    fireEvent.click(screen.getByRole("button", { name: "取消" }));
 
     expect(submissions).toHaveLength(0);
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
@@ -194,37 +194,37 @@ describe("CheckoutDialog confirmation", () => {
   it("names the remaining assets for Check out remaining", () => {
     const { submissions } = renderInForm({
       intent: "checkOutRemaining",
-      label: "Check out remaining",
+      label: "借出剩余设备",
       suppressEarlyCheckoutPrompt: true,
     });
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Check out remaining" })
+      screen.getByRole("button", { name: "借出剩余设备" })
     );
 
     expect(
-      screen.getByText(/This checks out the remaining assets of/)
+      screen.getByText(/将借出以下预约的剩余设备/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/starts the booking/)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Check out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
     expect(submissions[0]).toContainEqual(["intent", "checkOutRemaining"]);
   });
 
   it("keeps the early warning and the date choice for an early check-out", () => {
     const { submissions } = renderInForm({ booking: earlyBooking });
 
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     expect(
-      screen.getByRole("alertdialog", { name: "Early Check-Out Warning" })
+      screen.getByRole("alertdialog", { name: "提前借出提醒" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/more than 15 minutes before the start date/)
+      screen.getByText(/当前距离预约开始时间超过 15 分钟/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/This checks out/)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Adjust Date" }));
+    fireEvent.click(screen.getByRole("button", { name: "调整时间" }));
     expect(submissions).toHaveLength(1);
     expect(submissions[0]).toContainEqual(["intent", "checkOut"]);
     expect(submissions[0]).toContainEqual([
@@ -236,7 +236,7 @@ describe("CheckoutDialog confirmation", () => {
   it("submits directly when an embedding caller turns the confirmation off", () => {
     const { submissions } = renderInForm({ confirm: false });
 
-    const button = screen.getByRole("button", { name: "Check Out" });
+    const button = screen.getByRole("button", { name: /借出/ });
     expect(button).toHaveAttribute("type", "submit");
     expect(button).toHaveAttribute("value", "checkOut");
     fireEvent.click(button);
@@ -252,11 +252,11 @@ describe("CheckoutDialog confirmation", () => {
       confirm: false,
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     expect(submissions).toHaveLength(0);
     expect(
-      screen.getByRole("alertdialog", { name: "Early Check-Out Warning" })
+      screen.getByRole("alertdialog", { name: "提前借出提醒" })
     ).toBeInTheDocument();
   });
 
@@ -265,8 +265,8 @@ describe("CheckoutDialog confirmation", () => {
     try {
       const { submissions } = renderInForm();
 
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
-      fireEvent.click(screen.getByRole("button", { name: "Check out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
       // The submitter lives in the dialog: it must still be mounted when the
       // browser runs the submission that follows the click.
@@ -309,8 +309,8 @@ describe("CheckoutDialog confirmation", () => {
         </form>
       );
 
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
-      fireEvent.click(screen.getByRole("button", { name: "Check out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
       // First the deferred close commits, then Radix's focus scope runs its
       // own close timer, which is where the form reports.
       act(() => {
@@ -328,7 +328,7 @@ describe("CheckoutDialog confirmation", () => {
       // trigger over the field the browser just pointed at.
       expect(dialogMountedAtReport).toEqual([false]);
       expect(document.activeElement).not.toBe(
-        screen.getByRole("button", { name: "Check Out" })
+        screen.getByRole("button", { name: /借出/ })
       );
     } finally {
       reportValidity.mockRestore();
@@ -339,10 +339,10 @@ describe("CheckoutDialog confirmation", () => {
   it("names neither every asset nor the booking start for any other intent", () => {
     renderInForm({ intent: "partial-checkout" });
 
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     expect(
-      screen.getByText(/This checks out the selected assets of/)
+      screen.getByText(/将借出以下预约的已选设备/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/every asset/)).not.toBeInTheDocument();
     expect(screen.queryByText(/starts the booking/)).not.toBeInTheDocument();
@@ -398,7 +398,7 @@ describe("CheckoutDialog opened from outside", () => {
 
     // The caller opened it, so it must show a dialog, not a bare submit.
     expect(
-      screen.getByRole("alertdialog", { name: "Check out booking" })
+      screen.getByRole("alertdialog", { name: "借出预约设备" })
     ).toBeInTheDocument();
   });
 
@@ -408,20 +408,20 @@ describe("CheckoutDialog opened from outside", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Open from menu" }));
-    fireEvent.change(screen.getByLabelText("New end date"), {
+    fireEvent.change(screen.getByLabelText("新结束时间"), {
       target: { value: "" },
     });
     fireEvent.click(
-      screen.getByRole("button", { name: "Check out with new end date" })
+      screen.getByRole("button", { name: "设置新结束时间并借出" })
     );
     expect(screen.getByRole("alert")).toHaveTextContent("Pick a new end date");
 
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "取消" }));
     fireEvent.click(screen.getByRole("button", { name: "Open from menu" }));
 
     // A fresh opening starts clean, even though it was opened from outside.
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("New end date")).not.toHaveAttribute(
+    expect(screen.getByLabelText("新结束时间")).not.toHaveAttribute(
       "aria-invalid"
     );
   });
@@ -437,7 +437,7 @@ describe("CheckoutDialog opened from outside", () => {
     const reportValidity = vi.spyOn(form, "reportValidity");
 
     fireEvent.click(screen.getByRole("button", { name: "Open from menu" }));
-    fireEvent.click(screen.getByRole("button", { name: "Check out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     await waitFor(() =>
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
@@ -452,7 +452,7 @@ describe("CheckoutDialog opened from outside", () => {
     render(<ControlledHarness returnFocus />);
 
     expect(
-      screen.queryByRole("button", { name: "Check Out" })
+      screen.queryByRole("button", { name: /借出/ })
     ).not.toBeInTheDocument();
   });
 
@@ -460,7 +460,7 @@ describe("CheckoutDialog opened from outside", () => {
     render(<ControlledHarness returnFocus />);
 
     fireEvent.click(screen.getByRole("button", { name: "Open from menu" }));
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "取消" }));
 
     // Radix restores focus on the task after the dialog unmounts.
     await waitFor(() =>
@@ -480,14 +480,14 @@ describe("CheckoutDialog while a submission is in flight", () => {
     vi.mocked(useNavigation).mockReturnValue({ state: "submitting" } as never);
     renderInForm();
 
-    expect(screen.getByRole("button", { name: "Check Out" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /借出/ })).toBeDisabled();
   });
 
   it("disables the direct submit when the confirmation is off", () => {
     vi.mocked(useNavigation).mockReturnValue({ state: "submitting" } as never);
     renderInForm({ confirm: false });
 
-    expect(screen.getByRole("button", { name: "Check Out" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /借出/ })).toBeDisabled();
   });
 });
 
@@ -495,7 +495,7 @@ describe("CheckoutDialog From location question", () => {
   it("adds no select when no pool asks", () => {
     const { container } = renderInForm({ sourceQuestions: [] });
 
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
     expect(
       container.ownerDocument.querySelector('[aria-haspopup="listbox"]')
     ).toBeNull();
@@ -503,7 +503,7 @@ describe("CheckoutDialog From location question", () => {
 
   it("posts nothing when the operator re-chooses the pre-selected location", () => {
     renderInForm({ sourceQuestions: [QUESTION] });
-    fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+    fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
     fireEvent.click(screen.getByRole("button", { name: /AA Batteries/ }));
     fireEvent.click(
@@ -517,13 +517,13 @@ describe("CheckoutDialog From location question", () => {
   it("asks where each pool's units leave from before checking out", () => {
     renderInForm({ sourceQuestions: [QUESTION] });
 
-    const trigger = screen.getByRole("button", { name: "Check Out" });
+    const trigger = screen.getByRole("button", { name: /借出/ });
     // The trigger no longer submits; it opens the question.
     expect(trigger).toHaveAttribute("type", "button");
     fireEvent.click(trigger);
 
     expect(
-      screen.getByRole("heading", { name: "Where do the units come from?" })
+      screen.getByRole("heading", { name: "这些数量从哪里出库？" })
     ).toBeInTheDocument();
     // The trigger is named by its label, the pool's title.
     const picker = screen.getByRole("button", { name: /AA Batteries/ });
@@ -546,7 +546,7 @@ describe("CheckoutDialog From location question", () => {
     expect(answer?.getAttribute("form")).toBe("edit-booking-form");
     expect(picker).toHaveTextContent("Studio · 40 pcs");
 
-    const submit = screen.getByRole("button", { name: "Check out" });
+    const submit = screen.getByRole("button", { name: /借出/ });
     expect(submit).toHaveAttribute("type", "submit");
     expect(submit).toHaveAttribute("value", "checkOut");
   });
@@ -558,28 +558,28 @@ describe("CheckoutDialog From location question", () => {
         allowNewEndDate: true,
       });
 
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
       expect(submissions).toHaveLength(0);
       expect(
         screen.getByRole("alertdialog", {
-          name: "Reservation dates have passed",
+          name: "预约时间已过",
         })
       ).toBeInTheDocument();
-      expect(screen.getByText(/reserved period ended on/)).toBeInTheDocument();
+      expect(screen.getByText(/预留时间已于/)).toBeInTheDocument();
       // Not the plain sentence, and not the early warning: those are other
       // situations, and this one is neither.
       expect(screen.queryByText(/This checks out/)).not.toBeInTheDocument();
       expect(
-        screen.queryByText(/more than 15 minutes/)
+        screen.queryByText(/超过 15 分钟/)
       ).not.toBeInTheDocument();
     });
 
     it("proposes now plus the planned length as the new end date", () => {
       renderInForm({ booking: expiredBooking, allowNewEndDate: true });
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
-      const input = screen.getByLabelText("New end date") as HTMLInputElement;
+      const input = screen.getByLabelText("新结束时间") as HTMLInputElement;
       expect(input.type).toBe("datetime-local");
       expect(input.name).toBe("expiredCheckoutNewTo");
       expect(input.getAttribute("form")).toBe("edit-booking-form");
@@ -600,12 +600,12 @@ describe("CheckoutDialog From location question", () => {
         booking: expiredBooking,
         allowNewEndDate: true,
       });
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
-      const input = screen.getByLabelText("New end date") as HTMLInputElement;
+      const input = screen.getByLabelText("新结束时间") as HTMLInputElement;
       fireEvent.change(input, { target: { value: "2030-01-02T10:30" } });
       fireEvent.click(
-        screen.getByRole("button", { name: "Check out with new end date" })
+        screen.getByRole("button", { name: "设置新结束时间并借出" })
       );
 
       expect(submissions).toHaveLength(1);
@@ -625,9 +625,9 @@ describe("CheckoutDialog From location question", () => {
         booking: expiredBooking,
         allowNewEndDate: true,
       });
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
       fireEvent.click(
-        screen.getByRole("button", { name: "Check out as overdue" })
+        screen.getByRole("button", { name: "按已逾期借出" })
       );
 
       expect(submissions).toHaveLength(1);
@@ -642,12 +642,12 @@ describe("CheckoutDialog From location question", () => {
         booking: expiredBooking,
         allowNewEndDate: true,
       });
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
-      const input = screen.getByLabelText("New end date") as HTMLInputElement;
+      const input = screen.getByLabelText("新结束时间") as HTMLInputElement;
       fireEvent.change(input, { target: { value: "" } });
       fireEvent.click(
-        screen.getByRole("button", { name: "Check out with new end date" })
+        screen.getByRole("button", { name: "设置新结束时间并借出" })
       );
 
       expect(submissions).toHaveLength(0);
@@ -664,13 +664,13 @@ describe("CheckoutDialog From location question", () => {
         booking: expiredBooking,
         allowNewEndDate: true,
       });
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
-      fireEvent.change(screen.getByLabelText("New end date"), {
+      fireEvent.change(screen.getByLabelText("新结束时间"), {
         target: { value: "" },
       });
       fireEvent.click(
-        screen.getByRole("button", { name: "Check out as overdue" })
+        screen.getByRole("button", { name: "按已逾期借出" })
       );
 
       expect(submissions).toHaveLength(1);
@@ -684,17 +684,17 @@ describe("CheckoutDialog From location question", () => {
       // why: a scan or a selected batch judges only its own items; the
       // whole booking's new window is the header's Check out.
       renderInForm({ booking: expiredBooking, intent: "partial-checkout" });
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
       expect(
-        screen.getByText(/use Check out on the booking page/)
+        screen.getByText(/或在预约页面借出/)
       ).toBeInTheDocument();
-      expect(screen.queryByLabelText("New end date")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("新结束时间")).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: "Check out with new end date" })
+        screen.queryByRole("button", { name: "设置新结束时间并借出" })
       ).not.toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Check out as overdue" })
+        screen.getByRole("button", { name: "按已逾期借出" })
       ).toBeInTheDocument();
     });
 
@@ -707,13 +707,13 @@ describe("CheckoutDialog From location question", () => {
         expiredRescheduleHint:
           "To change its dates, revert it to draft from the Actions menu.",
       });
-      fireEvent.click(screen.getByRole("button", { name: "Check Out" }));
+      fireEvent.click(screen.getByRole("button", { name: /借出/ }));
 
       expect(
         screen.getByText(/revert it to draft from the Actions menu/)
       ).toBeInTheDocument();
       expect(
-        screen.queryByText(/use Check out on the booking page/)
+        screen.queryByText(/或在预约页面借出/)
       ).not.toBeInTheDocument();
     });
 
@@ -723,19 +723,19 @@ describe("CheckoutDialog From location question", () => {
       renderInForm({
         booking: { ...expiredBooking, status: "OVERDUE" },
         intent: "checkOutRemaining",
-        label: "Check out remaining",
+        label: "借出剩余设备",
         suppressEarlyCheckoutPrompt: true,
       });
       fireEvent.click(
-        screen.getByRole("button", { name: "Check out remaining" })
+        screen.getByRole("button", { name: "借出剩余设备" })
       );
 
       expect(
         screen.queryByRole("alertdialog", {
-          name: "Reservation dates have passed",
+          name: "预约时间已过",
         })
       ).not.toBeInTheDocument();
-      expect(screen.queryByLabelText("New end date")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("新结束时间")).not.toBeInTheDocument();
     });
   });
 });

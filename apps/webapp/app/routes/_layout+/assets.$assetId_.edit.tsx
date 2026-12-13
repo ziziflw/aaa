@@ -116,7 +116,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     // Say so before the form is filled in, and send the user back to the asset.
     if (asset.archivedAt) {
       sendNotification({
-        title: "Asset is archived",
+        title: "设备已归档",
         message: archivedAssetBlockedReason({
           canReinstate: await userCanReinstateAssets({
             userId,
@@ -377,8 +377,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Asset updated",
-      message: "Your asset has been updated successfully",
+      title: "设备已更新",
+      message: "设备已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

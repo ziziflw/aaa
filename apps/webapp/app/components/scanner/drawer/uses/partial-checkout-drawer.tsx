@@ -809,7 +809,7 @@ export default function PartialCheckoutDrawer({
       <>
         {scannedCount > 0 ? (
           <ScanItemGroup
-            label="Scanned this session"
+            label="本次已扫描"
             count={scannedCount}
             tone="active"
             openWhenCountGrows
@@ -842,7 +842,7 @@ export default function PartialCheckoutDrawer({
         {/* Pending rows are grouped by each entry's OWN `kitId`; the
             renderer is shared with check-in through `mode`. */}
         {pendingCount > 0 ? (
-          <ScanItemGroup label="Pending" count={pendingCount} tone="muted">
+          <ScanItemGroup label="待处理" count={pendingCount} tone="muted">
             <PendingItemsList
               mode="checkout"
               pendingIndividuals={buckets.pendingIndividuals}
@@ -1012,7 +1012,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
     // Custom preset for redundant assets (highest priority - blocking issue)
     {
       condition: isRedundant && isInBooking,
-      badgeText: "Already covered by kit QR",
+      badgeText: "已由套件二维码覆盖",
       tooltipTitle: "Asset already covered",
       tooltipContent:
         "This asset is already covered by the scanned kit QR code. Remove this individual asset scan.",
@@ -1028,7 +1028,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         isAlreadyCheckedOut &&
         isInBooking &&
         asset.type === AssetType.QUANTITY_TRACKED,
-      badgeText: "No units remaining",
+      badgeText: "没有剩余数量",
       tooltipTitle: "All booked units already checked out",
       tooltipContent:
         "Every unit of this quantity-tracked asset has already been checked out for this booking. Nothing left to scan.",
@@ -1042,16 +1042,16 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         isAlreadyCheckedOut &&
         isInBooking &&
         asset.type !== AssetType.QUANTITY_TRACKED,
-      badgeText: "Already checked out",
-      tooltipTitle: "Asset already checked out",
+      badgeText: "已借出",
+      tooltipTitle: "设备已借出",
       tooltipContent:
-        "This asset has already been checked out for this booking and cannot be checked out again.",
+        "该设备已在本预约借出，不能再次借出。",
       priority: 85, // High priority - blocking issue
     },
     // Custom preset for assets in custody
     {
       condition: isInCustody && isInBooking,
-      badgeText: "In custody",
+      badgeText: "保管中",
       tooltipTitle: "Asset in custody",
       tooltipContent:
         "This asset is currently in custody. Release the custody before checking it out.",
@@ -1060,18 +1060,18 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
     // Custom preset for "not in this booking"
     {
       condition: !isInBooking,
-      badgeText: "Not in this booking",
+      badgeText: "不在该预约中",
       tooltipTitle: "Asset not part of booking",
       tooltipContent:
-        "This asset is not part of the current booking and cannot be checked out.",
+        "该设备不属于当前预约，不能借出。",
       priority: 80,
       // Uses default warning colors (appropriate for blocking issue)
     },
     // Custom preset for kit assets - different message based on whether it's the last one
     {
       condition: !!assetKitId && !isRedundant, // Only show if not redundant
-      badgeText: "Part of kit",
-      tooltipTitle: "Asset is part of a kit",
+      badgeText: "套件成员",
+      tooltipTitle: "设备属于套件",
       tooltipContent: isLastKitAssetInBooking
         ? "This is the last asset from this kit in the booking. Checking it out will also mark the entire kit as checked out."
         : "This asset belongs to a kit. Checking out this asset individually will not affect the kit status or other kit assets.",
@@ -1093,7 +1093,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         !isAlreadyCheckedOut &&
         !isInCustody &&
         isQuickCheckout,
-      badgeText: "Checked out without scan",
+      badgeText: "未扫码借出",
       tooltipTitle: "Marked out without scanning",
       tooltipContent:
         "This quantity-tracked asset was added via the Check out without scanning button — no QR scan required.",
@@ -1160,7 +1160,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
               "text-xs text-gray-700"
             )}
           >
-            asset
+            设备
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -1334,7 +1334,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
     // Custom preset for "already checked out" kits (highest priority - blocking issue)
     {
       condition: allKitAssetsInBookingAreCheckedOut,
-      badgeText: "Already checked out",
+      badgeText: "已借出",
       tooltipTitle: "Kit already checked out",
       tooltipContent:
         "All assets from this kit have already been checked out for this booking and cannot be checked out again.",
@@ -1347,7 +1347,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
     // Custom preset for "not in booking"
     {
       condition: noKitAssetsInBooking,
-      badgeText: "Not in this booking",
+      badgeText: "不在该预约中",
       tooltipTitle: "Kit not part of booking",
       tooltipContent:
         "None of this kit's assets are part of the current booking.",
@@ -1356,7 +1356,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
     // Custom preset for "partially in booking" - informational only
     {
       condition: !allKitAssetsInBooking && !noKitAssetsInBooking,
-      badgeText: `${kitAssetsInBooking.length}/${kitAssetsAll.length} assets in booking`,
+      badgeText: `预约中 ${kitAssetsInBooking.length}/${kitAssetsAll.length} 台设备`,
       tooltipTitle: "Kit partially in booking",
       tooltipContent:
         "Only some of this kit's assets are part of the current booking.",
@@ -1479,7 +1479,7 @@ const CustomForm = ({
 
         {/* Cancel button */}
         <Button type="button" variant="secondary" to=".." className="ml-auto">
-          Cancel
+          取消
         </Button>
 
         {/* Submit button - a prompting CheckoutDialog for an early or an

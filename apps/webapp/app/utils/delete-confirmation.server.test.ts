@@ -72,9 +72,9 @@ describe("assertBulkDeleteConfirmed: explicit selection", () => {
     expect(refusal).toMatchObject({
       status: 400,
       shouldBeCaptured: false,
-      title: "Nothing was deleted",
+      title: "未删除任何内容",
       message:
-        "Nothing was deleted. Type the number of selected kits (2) to confirm.",
+        "未删除任何内容。请输入所选项目的数量（2）以确认。",
       additionalData: { expectedConfirmation: 2, selectAll: false },
     });
   });
@@ -125,7 +125,7 @@ describe("assertBulkDeleteConfirmed: select all", () => {
     expect(refusal).toMatchObject({
       status: 400,
       message:
-        "Nothing was deleted. Your selection matches 15 kits, not 12. Type 15 to delete them.",
+        "未删除任何内容。所选项目实际为 15 个，而不是 12 个。请输入 15 以删除。",
       additionalData: { expectedConfirmation: 15 },
     });
   });
@@ -138,7 +138,7 @@ describe("assertBulkDeleteConfirmed: select all", () => {
         matchedCount: 1,
       })?.message
     ).toBe(
-      "Nothing was deleted. Your selection matches 1 kit, not 2. Type 1 to delete them."
+      "未删除任何内容。所选项目实际为 1 个，而不是 2 个。请输入 1 以删除。"
     );
   });
 
@@ -178,7 +178,7 @@ describe("assertDeleteConfirmed", () => {
         expect.objectContaining({
           status: 400,
           shouldBeCaptured: false,
-          message: 'Nothing was deleted. Type "Demo Camera" to confirm.',
+          message: '未删除任何内容。请输入“Demo Camera”以确认。',
         })
       );
     }
@@ -199,7 +199,7 @@ describe("assertDeleteConfirmed", () => {
       ).toThrow(
         expect.objectContaining({
           status: 400,
-          message: 'Nothing was deleted. Type "delete" to confirm.',
+          message: '未删除任何内容。请输入“删除”以确认。',
         })
       );
     }

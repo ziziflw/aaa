@@ -60,7 +60,7 @@ export default function BookingActionsDropdown() {
       <GenericBookActionsDropdown
         links={links}
         key={"kit"}
-        label={"Book"}
+        label={"预约"}
         disabledTrigger={disabledTrigger}
       />
     </div>

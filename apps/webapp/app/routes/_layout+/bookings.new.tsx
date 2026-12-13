@@ -78,9 +78,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (isPersonalOrg(currentOrganization)) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
+        title: "无法创建预约",
         message:
-          "You can't create bookings for personal workspaces. Please create a Team workspace to create bookings.",
+          "个人空间不能创建预约，请在左上角切换到团队工作空间后再试。",
         label: "Booking",
         status: 403,
         shouldBeCaptured: false,
@@ -161,9 +161,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
     if (isPersonalOrg(currentOrganization)) {
       throw new ShelfError({
         cause: null,
-        title: "Not allowed",
+        title: "无法创建预约",
         message:
-          "You can't create bookings for personal workspaces. Please create a Team workspace to create bookings.",
+          "个人空间不能创建预约，请在左上角切换到团队工作空间后再试。",
         label: "Booking",
         status: 403,
         shouldBeCaptured: false,
@@ -348,7 +348,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: "Draft created",
+      title: "草稿已创建",
       message: `${DRAFT_CREATED_MESSAGE}${
         archivedMembersLeftOut > 0
           ? ` ${archivedAssetsLeftOut(archivedMembersLeftOut)}`

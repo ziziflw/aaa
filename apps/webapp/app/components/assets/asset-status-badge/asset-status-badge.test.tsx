@@ -168,7 +168,7 @@ describe("AssetStatusBadge", () => {
         />
       );
 
-      expect(screen.getByText("Available")).toBeInTheDocument();
+      expect(screen.getByText("可借出")).toBeInTheDocument();
       expect(screen.queryByText(/partial custody/i)).not.toBeInTheDocument();
       expect(
         screen.queryByText(/partially checked out/i)
@@ -192,7 +192,7 @@ describe("AssetStatusBadge", () => {
         />
       );
 
-      expect(screen.getByText("Partially checked out")).toBeInTheDocument();
+      expect(screen.getByText("部分借出")).toBeInTheDocument();
     });
 
     it("preserves the qty-aware hover-card branch when suppressQtyAware is left at its default (false)", () => {
@@ -210,7 +210,7 @@ describe("AssetStatusBadge", () => {
         />
       );
 
-      expect(screen.getByText("Partial custody")).toBeInTheDocument();
+      expect(screen.getByText("部分保管")).toBeInTheDocument();
       expect(screen.queryByText("Available")).not.toBeInTheDocument();
     });
 
@@ -269,7 +269,7 @@ describe("AssetStatusBadge", () => {
           asset={individualAsset}
         />
       );
-      expect(screen.getByText("Available")).toBeInTheDocument();
+      expect(screen.getByText("可借出")).toBeInTheDocument();
 
       // Flip the flag — output must stay identical.
       rerender(
@@ -281,7 +281,7 @@ describe("AssetStatusBadge", () => {
           asset={individualAsset}
         />
       );
-      expect(screen.getByText("Available")).toBeInTheDocument();
+      expect(screen.getByText("可借出")).toBeInTheDocument();
     });
   });
 
@@ -445,14 +445,14 @@ describe("AssetStatusBadge", () => {
           />
         </MemoryRouter>
       );
-      expect(screen.getByText("Reserved")).toBeInTheDocument();
+      expect(screen.getByText("已预留")).toBeInTheDocument();
 
       act(() => {
         vi.advanceTimersByTime(2 * 60_000);
       });
 
       expect(screen.queryByText("Reserved")).not.toBeInTheDocument();
-      expect(screen.getByText("Available")).toBeInTheDocument();
+      expect(screen.getByText("可借出")).toBeInTheDocument();
     });
   });
 
@@ -506,7 +506,7 @@ describe("AssetStatusBadge", () => {
 
       renderCheckedOut();
 
-      expect(screen.getByText("Checked out")).toBeInTheDocument();
+      expect(screen.getByText("已借出")).toBeInTheDocument();
       expect(screen.queryByRole("link")).not.toBeInTheDocument();
     });
   });

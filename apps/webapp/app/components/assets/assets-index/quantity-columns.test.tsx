@@ -53,7 +53,7 @@ describe("QuantityColumn", () => {
   it("shows the empty-value dash for an individual asset", () => {
     renderInRow(<QuantityColumn item={DRILL} />);
 
-    expect(screen.getByLabelText("No data")).toBeInTheDocument();
+    expect(screen.getByLabelText("暂无数据")).toBeInTheDocument();
   });
 });
 
@@ -69,12 +69,12 @@ describe("UnitOfMeasureColumn", () => {
       <UnitOfMeasureColumn item={{ ...GLOVES, unitOfMeasure: null }} />
     );
 
-    expect(screen.getByLabelText("No data")).toBeInTheDocument();
+    expect(screen.getByLabelText("暂无数据")).toBeInTheDocument();
   });
 
   it("shows the empty-value dash for an individual asset", () => {
     renderInRow(<UnitOfMeasureColumn item={DRILL} />);
 
-    expect(screen.getByLabelText("No data")).toBeInTheDocument();
+    expect(screen.getByLabelText("暂无数据")).toBeInTheDocument();
   });
 });

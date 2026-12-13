@@ -58,7 +58,7 @@ export default function DeleteKit({ kit, trigger }: DeleteKitProps) {
             className="justify-start rounded-sm px-4 py-3 text-sm font-semibold text-gray-700 outline-none  hover:bg-slate-100 hover:text-gray-700"
             width="full"
           >
-            Delete
+            删除
           </Button>
         )}
       </AlertDialogTrigger>
@@ -70,12 +70,9 @@ export default function DeleteKit({ kit, trigger }: DeleteKitProps) {
               <TrashIcon />
             </span>
           </div>
-          <AlertDialogTitle>Delete {kit.name}</AlertDialogTitle>
+          <AlertDialogTitle>删除套件：{kit.name}</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes the kit. Its assets stay in your workspace
-            and keep their location, but leave the draft and reserved bookings
-            the kit was on. Custody of the kit is released and its QR code is
-            unlinked. This cannot be undone.
+            此操作将永久删除该套件。套件内设备会保留在工作空间和原位置，但会从该套件所在的草稿和已预留预约中移除。套件保管会解除，二维码关联也会解除。此操作不可撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -101,7 +98,7 @@ export default function DeleteKit({ kit, trigger }: DeleteKitProps) {
                 className="border-error-600 bg-error-600 hover:border-error-800 hover:bg-error-800"
                 disabled={disabled || !confirm.isConfirmed}
               >
-                {disabled ? "Deleting..." : "Delete"}
+                {disabled ? "正在删除…" : "删除"}
               </Button>
             </Form>
           </div>

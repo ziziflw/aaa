@@ -221,7 +221,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
      *  - Units still out per active booking. The header `AssetStatusBadge`
      *    tooltip reads `asset.bookingAssets`, so ONGOING / OVERDUE rows carry
      *    these units through the same `toStillOutBookingRows` the lazy-fetch
-     *    endpoint uses, and agree with the overview's "Checked out" figure.
+     *    endpoint uses, and agree with the overview's "已借出" figure.
      *  - Team members, so the QuantityCustodyDialog in the actions dropdown
      *    has initial data.
      *  - Where the asset's units can come from, for the Assign and Adjust
@@ -406,8 +406,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         await deleteAsset({ organizationId, id, actorUserId: userId });
 
         sendNotification({
-          title: "Asset deleted",
-          message: "Your asset has been deleted successfully",
+          title: "设备已删除",
+          message: "设备已成功删除。",
           icon: { name: "trash", variant: "error" },
           senderId: authSession.userId,
         });
@@ -426,7 +426,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Asset archived",
+          title: "设备已归档",
           message: `The asset is hidden from your lists and can't be booked. You can reinstate it any time.${draftBookingsNote(
             draftBookings
           )}`,
@@ -445,7 +445,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Asset reinstated",
+          title: "设备已恢复",
           // Archiving never changed availability, so an asset marked
           // unavailable before it was archived is still unavailable now.
           message: availableToBook
@@ -472,8 +472,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "QR Relinked",
-          message: "A new qr code has been linked to your asset.",
+          title: "二维码已重新关联",
+          message: "新的二维码已关联到该设备。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -528,8 +528,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Reminder created",
-          message: "A reminder for you asset has been created successfully.",
+          title: "提醒已创建",
+          message: "设备的提醒已成功创建。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -570,8 +570,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           });
 
           sendNotification({
-            title: "Barcode added",
-            message: "Barcode has been added to your asset successfully",
+            title: "条码已添加",
+            message: "条码已成功添加到设备。",
             icon: { name: "success", variant: "success" },
             senderId: authSession.userId,
           });

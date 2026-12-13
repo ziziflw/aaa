@@ -110,7 +110,7 @@ vi.mock("~/components/booking/checkout-dialog", () => ({
       data-unassigned={JSON.stringify(unassignedUnits ?? [])}
       data-confirm={String(confirm ?? true)}
     >
-      Check out
+      借出设备
     </button>
   ),
   CheckoutIntentEnum: {
@@ -311,7 +311,7 @@ describe("FulfilReservationsDrawer layout", () => {
     // push it out of view with no way back to it.
     renderDrawer(40);
 
-    const checkoutButton = screen.getByRole("button", { name: "Check out" });
+    const checkoutButton = screen.getByRole("button", { name: "借出设备" });
 
     expect(checkoutButton).toBeTruthy();
     expect(getScrollingList().contains(checkoutButton)).toBe(false);
@@ -320,7 +320,7 @@ describe("FulfilReservationsDrawer layout", () => {
   it("does not ask for a second confirmation, since the drawer is the confirm step", () => {
     renderDrawer(40);
 
-    expect(screen.getByRole("button", { name: "Check out" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "借出设备" })).toHaveAttribute(
       "data-confirm",
       "false"
     );
@@ -424,7 +424,7 @@ describe("FulfilReservationsDrawer check-out rule", () => {
     // tripod, and the whole booking goes out.
     renderDrawer(2, { alreadyIncluded: [ALREADY_ON_BOOKING] });
 
-    const checkoutButton = screen.getByRole("button", { name: "Check out" });
+    const checkoutButton = screen.getByRole("button", { name: "借出设备" });
 
     expect(checkoutButton).toBeEnabled();
     expect(screen.getByText("8 reserved units still unassigned")).toBeTruthy();
@@ -438,9 +438,9 @@ describe("FulfilReservationsDrawer check-out rule", () => {
   it("keeps check-out disabled while nothing would go out", () => {
     renderDrawer(2);
 
-    expect(screen.getByRole("button", { name: "Check out" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "借出设备" })).toBeDisabled();
     expect(
-      screen.getByText("Scan at least one item to check out")
+      screen.getByText("至少扫描一件设备才能借出")
     ).toBeTruthy();
   });
 
@@ -450,7 +450,7 @@ describe("FulfilReservationsDrawer check-out rule", () => {
       checksOutScannedOnly: true,
     });
 
-    expect(screen.getByRole("button", { name: "Check out" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "借出设备" })).toBeDisabled();
   });
 
   it("checks out an item already on the booking by scanning it, when only scanned items go out", () => {
@@ -469,8 +469,8 @@ describe("FulfilReservationsDrawer check-out rule", () => {
       },
     });
 
-    expect(screen.getByRole("button", { name: "Check out" })).toBeEnabled();
-    expect(screen.getByText("Ready to check out")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "借出设备" })).toBeEnabled();
+    expect(screen.getByText("可以借出")).toBeTruthy();
     expect(document.querySelector('input[name="assetIds[0]"]')).toHaveAttribute(
       "value",
       "asset-tripod"
@@ -629,7 +629,7 @@ describe("FulfilReservationsDrawer kit scans", () => {
     expect(getModelsToggle()).toHaveTextContent("1 / 4");
     expect(screen.getByText("3 reserved units still unassigned")).toBeTruthy();
 
-    expect(screen.getByRole("button", { name: "Check out" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "借出设备" })).toBeEnabled();
     expect(submittedValues("kitIds")).toEqual(["kit-grip"]);
     // The server resolves the kit into kit-driven rows. A member sent as a
     // loose id as well would land on the booking twice.
@@ -674,7 +674,7 @@ describe("FulfilReservationsDrawer kit scans", () => {
     expect(screen.getByText(/belongs to a kit/i)).toBeInTheDocument();
     // Sending one member out alone would answer the reservation and check the
     // booking out with the kit split, so submit is refused until it is removed.
-    expect(screen.getByRole("button", { name: /check out/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /借出/ })).toBeDisabled();
   });
 
   it("does not block the member when its kit is scanned too", () => {
@@ -728,12 +728,12 @@ describe("FulfilReservationsDrawer kit scans", () => {
 
     expect(screen.getByText("Cable Kit")).toBeTruthy();
     expect(
-      screen.getByText("Will be added to booking and checked out")
+      screen.getByText("将加入预约并借出")
     ).toBeTruthy();
     expect(getModelsToggle()).toHaveTextContent("0 / 4");
 
     // Matching nothing is not an error — the kit still goes out.
-    expect(screen.getByRole("button", { name: "Check out" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "借出设备" })).toBeEnabled();
     expect(submittedValues("kitIds")).toEqual(["kit-cable"]);
   });
 

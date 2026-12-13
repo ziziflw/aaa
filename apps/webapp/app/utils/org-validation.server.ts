@@ -294,7 +294,7 @@ export async function assertAssetsAreNotArchived(
 
   throw new ShelfError({
     cause: null,
-    title: "Asset is archived",
+    title: "设备已归档",
     message: archivedAssetsRefusal({
       titles: archivedAssetTitles,
       fix: fix ?? (uniqueIds.length > 1 ? "remove-from-list" : "reinstate"),

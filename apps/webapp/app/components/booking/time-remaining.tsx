@@ -61,18 +61,18 @@ export function TimeRemaining({
         <div className="flex items-center text-sm text-gray-600 md:ml-4 [&_span]:whitespace-nowrap">
           <Clock className="mr-1 size-4 text-gray-400" />
           <span className="font-medium text-gray-900">
-            Overdue by {overdueDays} days
+            已超期 {overdueDays} 天
           </span>
           {overdueHours > 0 && (
             <>
               <span className="mx-1">·</span>
-              <span>{overdueHours} hours</span>
+              <span>{overdueHours} 小时</span>
             </>
           )}
           {overdueMinutes > 0 && (
             <>
               <span className="mx-1">·</span>
-              <span>{overdueMinutes} minutes</span>
+              <span>{overdueMinutes} 分钟</span>
             </>
           )}
         </div>

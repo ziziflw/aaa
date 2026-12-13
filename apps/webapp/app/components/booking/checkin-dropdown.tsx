@@ -90,7 +90,7 @@ export default function CheckinDropdown({
         size="sm"
         to={`/bookings/${booking.id}/overview/checkin-assets`}
       >
-        Check-in
+        归还
       </Button>
     );
   }
@@ -106,7 +106,7 @@ export default function CheckinDropdown({
         disabled={disabled}
         portalContainer={portalContainer}
         formId={formId}
-        label="Quick check-in"
+        label="快速归还"
         open={checkinDialogOpen}
         onOpenChange={setCheckinDialogOpen}
         returnFocusTo={visibleMenuTrigger}
@@ -127,7 +127,7 @@ export default function CheckinDropdown({
             size="sm"
           >
             <span className="flex items-center gap-2">
-              Check-in <ChevronRightIcon className="chev size-4 rotate-90" />
+              归还 <ChevronRightIcon className="chev size-4 rotate-90" />
             </span>
           </Button>
         </DropdownMenuTrigger>
@@ -142,7 +142,7 @@ export default function CheckinDropdown({
           size="sm"
         >
           <span className="flex items-center gap-2">
-            Check-in <ChevronRightIcon className="chev size-4" />
+            归还 <ChevronRightIcon className="chev size-4" />
           </span>
         </Button>
 
@@ -177,7 +177,7 @@ export default function CheckinDropdown({
                 disabled={quickCheckinBlocked}
               >
                 <span className="flex items-center gap-2">
-                  <Zap className="size-4" /> Quick check-in
+                  <Zap className="size-4" /> 快速归还
                 </span>
               </Button>
             </DropdownMenuItem>
@@ -193,7 +193,7 @@ export default function CheckinDropdown({
                 to={`/bookings/${booking.id}/overview/checkin-assets`}
               >
                 <span className="flex items-center gap-2">
-                  <ListChecks className="size-4" /> Explicit check-in
+                  <ListChecks className="size-4" /> 扫码归还
                 </span>
               </Button>
             </DropdownMenuItem>

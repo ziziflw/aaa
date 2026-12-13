@@ -122,8 +122,8 @@ export async function action({ params, request, context }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Location updated",
-      message: "Your kit's location has been updated successfully",
+      title: "位置已更新",
+      message: "套件位置已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

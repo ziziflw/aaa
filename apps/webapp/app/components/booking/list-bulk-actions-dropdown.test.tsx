@@ -119,7 +119,7 @@ function setup({
 }
 
 /** The menu renders two triggers (desktop + mobile); presence is what matters. */
-const menuIsRendered = () => screen.queryAllByText("Actions").length > 0;
+const menuIsRendered = () => screen.queryAllByText("操作").length > 0;
 
 describe("ListBulkActionsDropdown role gating", () => {
   beforeEach(() => {

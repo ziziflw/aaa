@@ -88,7 +88,7 @@ export function BulkDeleteConfirmation({
           disabled={disabled}
           onClick={onCancel}
         >
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -98,7 +98,7 @@ export function BulkDeleteConfirmation({
           className="border-error-600 bg-error-600 hover:border-error-800 hover:bg-error-800"
           data-test-id="confirm-bulk-delete-button"
         >
-          {disabled ? "Deleting..." : "Delete"}
+          {disabled ? "正在删除…" : "删除"}
         </Button>
       </div>
     </>

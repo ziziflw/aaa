@@ -54,8 +54,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Non-registered members deleted",
-          message: "Your non-registered members has been deleted successfully",
+          title: "非注册成员已删除",
+          message: "非注册成员已成功删除。",
           icon: { name: "trash", variant: "error" },
           senderId: userId,
         });

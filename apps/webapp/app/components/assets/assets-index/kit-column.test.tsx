@@ -74,7 +74,7 @@ describe("KitColumn", () => {
   it("renders the empty placeholder when kits is an empty array", () => {
     renderCell([]);
 
-    expect(screen.getByLabelText("No data")).toBeInTheDocument();
+    expect(screen.getByLabelText("暂无数据")).toBeInTheDocument();
     expect(screen.queryByTestId("kit-more-chip")).not.toBeInTheDocument();
   });
 

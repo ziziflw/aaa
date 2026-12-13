@@ -842,7 +842,7 @@ function formatAssetStatus(status: string): string {
   const labels: Record<string, string> = {
     AVAILABLE: "Available",
     IN_CUSTODY: "In custody",
-    CHECKED_OUT: "Checked out",
+    CHECKED_OUT: "已借出",
   };
   return labels[status] || status;
 }
@@ -852,11 +852,11 @@ function formatAssetStatus(status: string): string {
  */
 function formatActivityType(type: AssetActivityType): string {
   const labels: Record<AssetActivityType, string> = {
-    CREATED: "Asset created",
-    UPDATED: "Asset updated",
+    CREATED: "设备已创建",
+    UPDATED: "设备已更新",
     CUSTODY_ASSIGNED: "Custody assigned",
     CUSTODY_RELEASED: "Custody released",
-    BOOKING_CHECKED_OUT: "Checked out",
+    BOOKING_CHECKED_OUT: "已借出",
     BOOKING_CHECKED_IN: "Checked in",
     LOCATION_CHANGED: "Location changed",
     CATEGORY_CHANGED: "Category changed",

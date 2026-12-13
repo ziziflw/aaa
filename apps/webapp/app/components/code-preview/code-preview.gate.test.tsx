@@ -63,7 +63,7 @@ describe("CodePreview: Add code button", () => {
     (roles) => {
       renderAs([...roles]);
       expect(
-        screen.getByRole("button", { name: /add code/i })
+        screen.getByRole("button", { name: /为设备添加编码/ })
       ).toBeInTheDocument();
     }
   );
@@ -73,7 +73,7 @@ describe("CodePreview: Add code button", () => {
     (roles) => {
       renderAs([...roles]);
       expect(
-        screen.queryByRole("button", { name: /add code/i })
+        screen.queryByRole("button", { name: /为设备添加编码/ })
       ).not.toBeInTheDocument();
     }
   );
@@ -81,7 +81,7 @@ describe("CodePreview: Add code button", () => {
   it("is not offered while the membership is still loading", () => {
     renderAs(undefined);
     expect(
-      screen.queryByRole("button", { name: /add code/i })
+      screen.queryByRole("button", { name: /为设备添加编码/ })
     ).not.toBeInTheDocument();
   });
 });

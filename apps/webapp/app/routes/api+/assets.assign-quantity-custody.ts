@@ -110,8 +110,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: `${quantity} unit(s) assigned to ${teamMember.name}`,
-      message: "The quantity has been checked out successfully.",
+      title: `已将 ${quantity} 个数量分配给 ${teamMember.name}`,
+      message: "数量已成功借出。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

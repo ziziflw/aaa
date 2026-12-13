@@ -158,7 +158,7 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
       });
 
       sendNotification({
-        title: "Empty fields filled",
+        title: "空字段已填充",
         message:
           assetsFilled === 1
             ? "1 asset was filled from this model's defaults."
@@ -217,8 +217,8 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Asset model updated",
-      message: "Your asset model has been updated successfully",
+      title: "设备型号已更新",
+      message: "设备型号已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

@@ -47,7 +47,7 @@ async function openSettings(url: string) {
       Component: SettingsPage,
       loader: () => ({
         header: { title: "Settings" },
-        tabs: [{ to: "bookings", content: "Bookings" }],
+        tabs: [{ to: "bookings", content: "预约" }],
       }),
       children: [{ path: "bookings", Component: BookingsTab }],
     },

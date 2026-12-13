@@ -24,38 +24,38 @@ interface AuditFilterMetadata {
 
 const FILTER_METADATA: Record<AuditFilterType, AuditFilterMetadata> = {
   ALL: {
-    label: "All Assets",
+    label: "全部设备",
     emptyState: {
-      title: "No assets",
-      text: "This audit has no assets.",
+      title: "暂无设备",
+      text: "该盘点没有设备。",
     },
   },
   EXPECTED: {
-    label: "Expected Assets",
+    label: "应有设备",
     emptyState: {
-      title: "No expected assets",
-      text: "This audit has no assets assigned to it.",
+      title: "没有应有设备",
+      text: "该盘点尚未分配设备。",
     },
   },
   FOUND: {
-    label: "Found Assets",
+    label: "已找到设备",
     emptyState: {
-      title: "No found assets",
-      text: "No assets have been scanned yet. Start scanning to see found assets here.",
+      title: "暂无已找到设备",
+      text: "还没有扫描任何设备。开始扫描后可在此查看。",
     },
   },
   MISSING: {
-    label: `${AUDIT_ASSET_STATUS_LABELS.MISSING} Assets`,
+    label: `${AUDIT_ASSET_STATUS_LABELS.MISSING}设备`,
     emptyState: {
-      title: "No missing assets",
-      text: "All expected assets have been found. Great job!",
+      title: "没有缺失设备",
+      text: "所有应有设备均已找到。",
     },
   },
   UNEXPECTED: {
-    label: "Unexpected Assets",
+    label: "异常设备",
     emptyState: {
-      title: "No unexpected assets",
-      text: "No unexpected assets were scanned during this audit.",
+      title: "没有异常设备",
+      text: "本次盘点未扫描到异常设备。",
     },
   },
 };
@@ -80,10 +80,10 @@ export function getAuditFilterMetadata(
   // links keep working.
   if (normalizedFilter === "MISSING" && !isAuditCompleted) {
     return {
-      label: `${AUDIT_ASSET_STATUS_LABELS.PENDING} Assets`,
+      label: `${AUDIT_ASSET_STATUS_LABELS.PENDING}设备`,
       emptyState: {
-        title: "Nothing left to scan",
-        text: "Every expected asset has been found. Great job!",
+        title: "没有待扫描设备",
+        text: "所有应有设备均已找到。",
       },
     };
   }

@@ -51,4 +51,4 @@ export const AUDIT_ANY_PERFORMER_SENTENCE = `${AUDIT_ANY_PERFORMER_AUDIENCE.char
   0
 ).toUpperCase()}${AUDIT_ANY_PERFORMER_AUDIENCE.slice(
   1
-)} can perform any audit.`;
+)}可以执行任何盘点。`;

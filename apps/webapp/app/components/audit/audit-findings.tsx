@@ -102,15 +102,12 @@ export function AuditFindings({
     <div className="flex min-w-0 flex-col">
       <div className="mb-4 flex items-center gap-2">
         <h2 className="flex items-center gap-1 text-lg font-semibold">
-          Findings
+          发现
           <InfoTooltip
             iconClassName="size-4"
             content={
               <p className="mb-3 text-sm text-gray-600">
-                The condition notes and photos people recorded while auditing,
-                grouped by the asset they were recorded against. Notes about the
-                audit itself, such as a completion note, appear first. System
-                activity lives on the Activity tab.
+                盘点时记录的状况备注和照片，按设备分组显示；盘点本身的备注（如完成备注）会排在最前。系统活动在“动态”标签中。
               </p>
             }
           />
@@ -135,7 +132,7 @@ export function AuditFindings({
             />
           ) : (
             <div className="flex flex-1 items-center justify-center px-4 py-6 text-center text-sm text-gray-500">
-              Nothing was recorded during this audit
+              本次盘点没有记录
             </div>
           )}
         </div>
@@ -267,7 +264,7 @@ function ExpandedFindingsSheet({
       </SheetTrigger>
       <SheetContent className="flex w-full flex-col gap-0 bg-white p-0 sm:max-w-2xl">
         <SheetHeader className="border-b px-6 py-4 pr-12">
-          <SheetTitle>Findings</SheetTitle>
+          <SheetTitle>发现</SheetTitle>
           <SheetDescription className="text-sm text-gray-600">
             {totalFindings > 0
               ? `${assetCountLabel(
@@ -408,7 +405,7 @@ function NextPageFooter({
       {isLoading ? (
         <>
           <Spinner className="size-4" />
-          <span className="text-gray-500">Loading more findings</span>
+          <span className="text-gray-500">正在加载更多发现</span>
         </>
       ) : failed ? (
         <>

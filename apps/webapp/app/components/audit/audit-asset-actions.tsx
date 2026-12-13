@@ -112,12 +112,12 @@ export function AuditAssetActions({
           variant="secondary"
           size="xs"
           className="relative"
-          title="Add comment"
+          title="添加备注"
           to={`${auditAssetId}/details`}
         >
           <span className="flex items-center gap-1">
             <MessageSquarePlus className="inline-block size-4" />
-            <span>Add comment</span>
+            <span>添加备注</span>
             {totalCount > 0 && (
               <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full bg-gray-300 text-[10px] font-medium text-gray-800">
                 {totalCount}
@@ -131,12 +131,12 @@ export function AuditAssetActions({
           variant="secondary"
           size="xs"
           className="relative"
-          title="Add comment"
+          title="添加备注"
           disabled
         >
           <span className="flex items-center gap-1">
             <MessageSquarePlus className="inline-block size-4" />
-            <span>Add comment</span>
+            <span>添加备注</span>
           </span>
         </Button>
       )}
@@ -149,7 +149,7 @@ export function AuditAssetActions({
         disabled={isUploading}
         onClick={handleQuickImageUpload}
         className={tw("relative", hasError && "border border-error-500")}
-        title="Add image"
+        title="添加图片"
       >
         <span className="flex items-center gap-1">
           {isUploading ? (
@@ -157,7 +157,7 @@ export function AuditAssetActions({
           ) : (
             <ImagePlus className="size-4" />
           )}
-          Add image
+          添加图片
         </span>
       </Button>
     </div>

@@ -77,8 +77,7 @@ export function ProgressiveCheckinSettings({
             rowLabel="每个套件按一个单位计数"
             subHeading={
               <div>
-                When visualising the state of a booking, treat each kit as one
-                unit rather than counting the assets inside it.
+                统计预约状态时，将每个套件视为一个整体，而不是计算套件内的设备数量。
               </div>
             }
             className="border-b-0 pb-[10px] pt-0"

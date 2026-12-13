@@ -165,7 +165,7 @@ export async function action({ request, context, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Audit duplicated",
+      title: "盘点已复制",
       senderId: userId,
       icon: { name: "success", variant: "success" },
       message: `Audit "${newSession.name}" has been created.`,

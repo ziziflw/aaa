@@ -148,7 +148,7 @@ function CustomFieldRow({
             )}
           </div>
         ) : (
-          <span className="text-gray-400">Not set</span>
+          <span className="text-gray-400">未设置</span>
         )
       }
       renderEditor={() => {

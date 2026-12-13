@@ -287,7 +287,7 @@ export const action = async ({
         }
 
         sendNotification({
-          title: "Tier updated",
+          title: "套餐等级已更新",
           message: `The user's tier has been updated successfully to ${user.tierId}`,
           icon: { name: "check", variant: "success" },
           senderId: userId,
@@ -344,8 +344,8 @@ export const action = async ({
           await softDeleteUser(shelfUserId);
 
           sendNotification({
-            title: "User deleted",
-            message: "The user has been deleted successfully",
+            title: "用户已删除",
+            message: "用户已成功删除。",
             icon: { name: "trash", variant: "error" },
             senderId: userId,
           });
@@ -384,7 +384,7 @@ export const action = async ({
         });
 
         sendNotification({
-          title: "Subscription check updated",
+          title: "订阅检查已更新",
           message: `The user's subscription check has been ${
             skipSubscriptionCheck ? "disabled" : "enabled"
           } successfully`,
@@ -409,7 +409,7 @@ export const action = async ({
         });
 
         sendNotification({
-          title: "Field updated",
+          title: "字段已更新",
           message: `${fieldName} has been set to ${fieldValue}`,
           icon: { name: "check", variant: "success" },
           senderId: userId,

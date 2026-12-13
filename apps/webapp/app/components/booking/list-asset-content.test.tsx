@@ -72,7 +72,7 @@ vi.mock("./asset-row-actions-dropdown", () => ({
 }));
 
 // why: exercising the REAL `AvailabilityLabel` + `InsufficientStockBadge`
-// from this module so the QT-aware "Checked out" / "In custody" guards
+// from this module so the QT-aware "已借出" / "保管中" guards
 // (which short-circuit for QUANTITY_TRACKED) and the red insufficient-stock
 // badge can be observed by these tests. No mock — the originals are pure
 // and only depend on `useLoaderData` (already mocked) + shared utils.
@@ -417,13 +417,13 @@ describe("ListAssetContent", () => {
   });
 
   // QT booking-row badge cleanup: QUANTITY_TRACKED rows must not surface the
-  // global-status amber "Checked out" / "In custody" badges that
+  // global-status amber "已借出" / "保管中" badges that
   // `AvailabilityLabel` shows for INDIVIDUAL assets — for QT the asset can be
   // checked out / in-custody elsewhere while still having free units to book.
   // The status badge + dedicated `InsufficientStockBadge` carry that signal
   // instead. These tests pin the QT-only short-circuits and the per-row
   // insufficient-stock branch, plus a regression guard that INDIVIDUAL
-  // surfaces the amber "Checked out" badge unchanged.
+  // surfaces the amber "已借出" badge unchanged.
   describe("QT availability badges", () => {
     /**
      * QT asset that is CHECKED_OUT globally (e.g. some other booking has its
@@ -461,8 +461,8 @@ describe("ListAssetContent", () => {
      * No `bookingAssets` entry for any OTHER booking — that would make
      * `hasAssetBookingConflicts` return true and steer the label into the
      * "Already booked" branch (a separate signal). Test (d) is specifically
-     * pinning the "Checked out" branch: asset is globally CHECKED_OUT with
-     * no overlapping reservation, which surfaces the amber "Checked out"
+     * pinning the "已借出" branch: asset is globally CHECKED_OUT with
+     * no overlapping reservation, which surfaces the amber "已借出"
      * `AvailabilityBadge`.
      */
     const individualCheckedOutAsset = {
@@ -474,7 +474,7 @@ describe("ListAssetContent", () => {
     } as unknown as AssetWithBooking;
 
     it("renders only the AVAILABLE status badge for a QT row whose asset is CHECKED_OUT elsewhere on a DRAFT booking", () => {
-      // (a) — QT short-circuits the amber "Checked out" branch in
+      // (a) — QT short-circuits the amber "已借出" branch in
       // `AvailabilityLabel`, and there's no separate "Partial custody" badge.
       // The status badge resolves to AVAILABLE (no qty disposition/checkout
       // activity on this row).
@@ -506,8 +506,8 @@ describe("ListAssetContent", () => {
       expect(assetStatusBadgeMock).toHaveBeenCalledWith(
         expect.objectContaining({ status: "AVAILABLE" })
       );
-      // No amber "Checked out" availability badge for QT rows.
-      expect(screen.queryByText("Checked out")).not.toBeInTheDocument();
+      // No amber "已借出" availability badge for QT rows.
+      expect(screen.queryByText("已借出")).not.toBeInTheDocument();
       // No blue "Partial custody" badge exists for QT in this surface.
       expect(screen.queryByText(/partial custody/i)).not.toBeInTheDocument();
       // And no "Insufficient stock" since the loader didn't ship availability.
@@ -515,7 +515,7 @@ describe("ListAssetContent", () => {
     });
 
     it("renders only the AVAILABLE status badge for a QT row with global custody on a RESERVED booking", () => {
-      // (b) — QT short-circuits the "In custody" branch in
+      // (b) — QT short-circuits the "保管中" branch in
       // `AvailabilityLabel` even when a custody row exists on the asset.
       mockUseLoaderData.mockReturnValue({
         booking: {
@@ -545,8 +545,8 @@ describe("ListAssetContent", () => {
       expect(assetStatusBadgeMock).toHaveBeenCalledWith(
         expect.objectContaining({ status: "AVAILABLE" })
       );
-      expect(screen.queryByText("In custody")).not.toBeInTheDocument();
-      expect(screen.queryByText("Checked out")).not.toBeInTheDocument();
+      expect(screen.queryByText("保管中")).not.toBeInTheDocument();
+      expect(screen.queryByText("已借出")).not.toBeInTheDocument();
     });
 
     it("renders the red InsufficientStockBadge when bookedQuantity exceeds availableUnitsByAsset on an ONGOING booking", async () => {
@@ -648,7 +648,7 @@ describe("ListAssetContent", () => {
     it("still renders the amber 'Checked out' AvailabilityBadge for an INDIVIDUAL row whose asset is checked out elsewhere", () => {
       // (d) — Regression guard: the QT short-circuits MUST NOT affect the
       // INDIVIDUAL path. An INDIVIDUAL asset with global CHECKED_OUT status
-      // still surfaces the amber "Checked out" availability badge on a DRAFT
+      // still surfaces the amber "已借出" availability badge on a DRAFT
       // booking exactly as it did before this cleanup.
       mockUseLoaderData.mockReturnValue({
         booking: {
@@ -675,7 +675,7 @@ describe("ListAssetContent", () => {
         </table>
       );
 
-      const badge = screen.getByText("Checked out");
+      const badge = screen.getByText("已借出");
       expect(badge).toBeInTheDocument();
       // Amber default variant — `bg-warning-50` is the warning-amber background
       // applied by `AvailabilityBadge` when `variant` is omitted / "warning".

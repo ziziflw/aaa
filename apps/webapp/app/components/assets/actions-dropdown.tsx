@@ -98,7 +98,7 @@ const ConditionalActionsDropdown = () => {
     entity: PermissionEntity.asset,
     action: PermissionAction.delete,
   });
-  /** Reminders are their own entity, so "Set reminder" is gated on its grant. */
+  /** Reminders are their own entity, so "设置提醒" is gated on its grant. */
   const canSetReminder = userHasPermission({
     roles,
     entity: PermissionEntity.assetReminders,
@@ -154,14 +154,14 @@ const ConditionalActionsDropdown = () => {
    * guard in `archiveAsset` so the UI explains the disabled state up-front.
    */
   const archiveDisabledReason: { reason: string } | false = isQtyTracked
-    ? { reason: "Quantity-tracked assets can't be archived yet." }
+    ? { reason: "按数量跟踪的设备暂不能归档。" }
     : assetIsCheckedOut || assetCanBeReleased
     ? {
         reason:
-          "Check the asset in and release any custody before archiving it.",
+          "归档前请先归还设备并解除保管。",
       }
     : assetIsPartOfUnavailableKit
-    ? { reason: "This asset is part of a kit that's currently in use." }
+    ? { reason: "该设备属于正在使用中的套件。" }
     : false;
 
   /**
@@ -300,7 +300,7 @@ const ConditionalActionsDropdown = () => {
                     >
                       <span className="flex items-center gap-2">
                         <Icon icon="assign-custody" />{" "}
-                        {assignsSelfOnly ? "Take" : "Assign"} custody
+                        {assignsSelfOnly ? "接管" : "分配"}保管
                       </span>
                     </Button>
                   ) : assetCanBeReleased ? (
@@ -319,7 +319,7 @@ const ConditionalActionsDropdown = () => {
                       }
                     >
                       <span className="flex items-center gap-1">
-                        <Icon icon="release-custody" /> Release custody
+                        <Icon icon="release-custody" /> 解除保管
                       </span>
                     </Button>
                   ) : (
@@ -340,7 +340,7 @@ const ConditionalActionsDropdown = () => {
                     >
                       <span className="flex items-center gap-2">
                         <Icon icon="assign-custody" />{" "}
-                        {assignsSelfOnly ? "Take" : "Assign"} custody
+                        {assignsSelfOnly ? "接管" : "分配"}保管
                       </span>
                     </Button>
                   )}
@@ -351,7 +351,7 @@ const ConditionalActionsDropdown = () => {
                 <div className="px-0 py-1 md:p-0">
                   {/*
                     QUANTITY_TRACKED assets route to the multi-row
-                    "Manage placements" dialog instead of the single-
+                    "管理存放位置" dialog instead of the single-
                     location quick-set dialog — placements are the
                     asset's primary location concept once multiple
                     slices are possible. INDIVIDUAL assets keep the
@@ -390,7 +390,7 @@ const ConditionalActionsDropdown = () => {
                   >
                     <span className="flex items-center gap-2">
                       <Icon icon="location" />{" "}
-                      {isQtyTracked ? "Manage placements" : "Update location"}
+                      {isQtyTracked ? "管理存放位置" : "更新位置"}
                     </span>
                   </Button>
                 </div>
@@ -417,7 +417,7 @@ const ConditionalActionsDropdown = () => {
                   >
                     <span className="flex items-center gap-2">
                       <Icon icon="barcode" />
-                      Relink QR Code
+                      重新关联二维码
                     </span>
                   </Button>
                 </div>
@@ -440,7 +440,7 @@ const ConditionalActionsDropdown = () => {
                   >
                     <span className="flex items-center gap-2">
                       <AlarmClockIcon className="size-5" />
-                      Set reminder
+                      设置提醒
                     </span>
                   </Button>
                 </div>
@@ -457,7 +457,7 @@ const ConditionalActionsDropdown = () => {
                     disabled={archivedActionDisabled}
                   >
                     <span className="flex items-center gap-2">
-                      <Icon icon="pen" /> Edit
+                      <Icon icon="pen" /> 编辑
                     </span>
                   </Button>
                 </div>
@@ -472,7 +472,7 @@ const ConditionalActionsDropdown = () => {
                     disabled={archivedActionDisabled}
                   >
                     <span className="flex items-center gap-2">
-                      <Icon icon="duplicate" /> Duplicate
+                      <Icon icon="duplicate" /> 复制
                     </span>
                   </Button>
                 </div>
@@ -512,7 +512,7 @@ const ConditionalActionsDropdown = () => {
                         ) : (
                           <ArchiveIcon className="size-5" />
                         )}
-                        {isArchived ? "Reinstate" : "Archive"}
+                        {isArchived ? "恢复" : "归档"}
                       </span>
                     </Button>
                   </div>
@@ -540,7 +540,7 @@ const ConditionalActionsDropdown = () => {
                             assetIsCheckedOut || assetIsPartOfUnavailableKit
                           }
                         >
-                          Delete
+                          删除
                         </Button>
                       }
                     />
@@ -559,18 +559,17 @@ const ConditionalActionsDropdown = () => {
                   width="full"
                   onClick={handleMenuClose}
                 >
-                  Close
+                  关闭
                 </Button>
               </div>
               {assetIsCheckedOut ? (
                 <div className=" border-t p-2 text-left text-xs">
-                  Some actions are disabled due to the asset being checked out.
+                  设备已借出，部分操作不可用。
                 </div>
               ) : null}
               {assetIsPartOfUnavailableKit ? (
                 <div className=" border-t p-2 text-left text-xs">
-                  Some actions are disabled due to the asset being part of a
-                  kit.
+                  设备属于套件，部分操作不可用。
                 </div>
               ) : null}
             </div>

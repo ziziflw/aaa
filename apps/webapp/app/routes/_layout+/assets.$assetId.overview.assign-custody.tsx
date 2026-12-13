@@ -194,7 +194,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     // crash the modal.
     if (access.custody.assign === "self" && teamMembers.length === 0) {
       sendNotification({
-        title: "Cannot take custody",
+        title: "无法接管保管",
         message:
           "You don't have a team member profile in this workspace, so custody can't be assigned to you. Please contact your workspace admin.",
         icon: { name: "x", variant: "error" },
@@ -401,7 +401,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           if (blocked?.archivedAt) {
             throw new ShelfError({
               cause: null,
-              title: "Asset is archived",
+              title: "设备已归档",
               message: `"${
                 blocked.title
               }" was archived before custody could be assigned. ${
@@ -525,7 +525,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: `‘${asset.title}’ is now in custody of ${custodianDisplayName}`,
+      title: `设备“${asset.title}”已交由 ${custodianDisplayName} 保管`,
       message:
         "Remember, this asset will be unavailable until custody is manually released.",
       icon: { name: "success", variant: "success" },

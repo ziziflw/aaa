@@ -43,9 +43,9 @@ export default function UnsavedChangesAlert({
   onCancel,
   onYes,
   children,
-  title = "Unsaved changes",
-  cancelLabel = "No, discard changes",
-  confirmLabel = "Yes, confirm change",
+  title = "未保存的更改",
+  cancelLabel = "不，放弃更改",
+  confirmLabel = "是，确认更改",
 }: UnsavedChangesAlertProps) {
   const disabled = useDisabled();
   return (

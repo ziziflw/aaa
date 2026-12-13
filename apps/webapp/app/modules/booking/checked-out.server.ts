@@ -29,7 +29,7 @@ import {
  * {@link computeCheckedOutBreakdownForAsset} for the rule and
  * {@link computeUnitsStillOutBySlice} for the per-slice arithmetic.
  *
- * This is the "Checked out" tile on the asset overview and the equivalent
+ * This is the "已借出" tile on the asset overview and the equivalent
  * field of the public quantity API endpoint.
  *
  * Scoped to `ONGOING` + `OVERDUE`: RESERVED bookings have sent nothing out yet
@@ -70,7 +70,7 @@ export async function computeCheckedOutForAsset(
  *
  * The physical-now headline (`total − inCustody − inKits − checkedOut`) must
  * subtract only the STANDALONE units: kit-driven units are already inside
- * `inKits`. The displayed "Checked out" figure is the FULL count. This helper
+ * `inKits`. The displayed "已借出" figure is the FULL count. This helper
  * returns both:
  *
  *   - `total`     - every unit of this asset still off the shelf across active

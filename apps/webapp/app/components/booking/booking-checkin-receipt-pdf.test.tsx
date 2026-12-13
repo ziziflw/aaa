@@ -408,7 +408,7 @@ function renderEntry(
 /** The desktop copy of the menu entry. */
 function entryButton() {
   return screen.getAllByRole("button", {
-    name: /Generate check-in receipt/,
+    name: /生成归还回执/,
   })[0];
 }
 
@@ -472,7 +472,7 @@ describe("booking check-in receipt — when the entry is offered", () => {
 
     expect(entryButton()).toHaveAttribute("aria-disabled", "true");
     expect(
-      screen.getAllByText("This booking was never checked out.").length
+      screen.getAllByText("该预约从未借出。").length
     ).toBeGreaterThan(0);
   });
 

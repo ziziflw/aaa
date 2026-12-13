@@ -755,7 +755,7 @@ describe("duplicateAsset", () => {
       })
     ).rejects.toMatchObject({
       status: 400,
-      message: expect.stringContaining('"Boxes" is archived.'),
+      message: expect.stringContaining('"Boxes" 已归档。'),
       additionalData: expect.objectContaining({
         archivedAssetIds: ["asset-src"],
       }),
@@ -3378,7 +3378,7 @@ describe("updateAsset archived freeze (issue #382)", () => {
         mainImage: "https://signed/new",
         mainImageExpiration: new Date(),
       } as any)
-    ).rejects.toMatchObject({ title: "Asset is archived", status: 400 });
+    ).rejects.toMatchObject({ title: "设备已归档", status: 400 });
   });
 
   it("refuses to relink a QR code to an archived asset, from any route", async () => {
@@ -3393,7 +3393,7 @@ describe("updateAsset archived freeze (issue #382)", () => {
         organizationId: "org-1",
         userId: "user-1",
       })
-    ).rejects.toMatchObject({ title: "Asset is archived", status: 400 });
+    ).rejects.toMatchObject({ title: "设备已归档", status: 400 });
     expect(db.asset.update).not.toHaveBeenCalled();
   });
 
@@ -3409,7 +3409,7 @@ describe("updateAsset archived freeze (issue #382)", () => {
         userId: "user-1",
         organizationId: "org-1",
       })
-    ).rejects.toMatchObject({ title: "Asset is archived", status: 400 });
+    ).rejects.toMatchObject({ title: "设备已归档", status: 400 });
 
     // Refused before the upload: no image was signed, none was stored.
     expect(createSignedUrl).not.toHaveBeenCalled();
@@ -3433,7 +3433,7 @@ describe("updateAsset archived freeze (issue #382)", () => {
       (cause: unknown) => cause
     );
 
-    expect(outcome).not.toMatchObject({ title: "Asset is archived" });
+    expect(outcome).not.toMatchObject({ title: "设备已归档" });
     expect(mockCount).toHaveBeenCalledWith({
       where: {
         id: { in: ["asset-1"] },
@@ -8339,7 +8339,7 @@ describe("availability writes on archived assets (issue #382)", () => {
         availableToBook: false,
         userId: "user-1",
       })
-    ).rejects.toMatchObject({ title: "Asset is archived", status: 400 });
+    ).rejects.toMatchObject({ title: "设备已归档", status: 400 });
   });
 
   it("does not call a P2025 'archived' when the asset is not archived", async () => {
@@ -8363,7 +8363,7 @@ describe("availability writes on archived assets (issue #382)", () => {
         availableToBook: false,
         userId: "user-1",
       })
-    ).rejects.not.toMatchObject({ title: "Asset is archived" });
+    ).rejects.not.toMatchObject({ title: "设备已归档" });
   });
 
   it("skips assets archived after the bulk check", async () => {

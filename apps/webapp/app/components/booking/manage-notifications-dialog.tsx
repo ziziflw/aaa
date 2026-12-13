@@ -180,7 +180,7 @@ export default function ManageNotificationsDialog() {
         width="full"
         onClick={handleOpen}
       >
-        Manage notifications
+        管理通知
       </Button>
 
       <DialogPortal>
@@ -197,9 +197,9 @@ export default function ManageNotificationsDialog() {
           }
         >
           <div className="px-6 pb-4">
-            <h3 className="mb-1">Manage notifications</h3>
+            <h3 className="mb-1">管理通知</h3>
             <p className="mb-4 text-sm text-gray-600">
-              Choose who receives email notifications for this booking.
+              选择接收该预约邮件通知的人员。
             </p>
 
             <fetcher.Form method="POST">

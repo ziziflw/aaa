@@ -21363,7 +21363,7 @@ describe("addScannedAssetsToBooking", () => {
       ],
     });
 
-    // Nothing is reported as added, so the route answers "Nothing to add".
+    // Nothing is reported as added, so the route answers "没有可添加的内容".
     expect(result.addedAssetIds).toEqual([]);
 
     // No booking row is written a second time.

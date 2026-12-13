@@ -217,8 +217,7 @@ function KitsFormInner({
           rowLabel="描述"
           subHeading={
             <p>
-              Briefly describe what is included and/or what is will be used for.
-              It will be shown on the kit’s overview page.
+              简要说明套件包含的内容或用途，将显示在套件概览页。
             </p>
           }
           className="border-b-0"

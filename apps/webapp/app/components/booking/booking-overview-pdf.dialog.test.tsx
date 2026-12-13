@@ -88,7 +88,7 @@ function renderDialog(
     },
   ]);
   render(<Stub initialEntries={[url]} />);
-  fireEvent.click(screen.getAllByRole("button", { name: "Generate PDF" })[0]);
+  fireEvent.click(screen.getAllByRole("button", { name: "生成 PDF" })[0]);
   return requested;
 }
 
@@ -110,12 +110,12 @@ describe("Generate PDF dialog", () => {
         name: "Checklist - Campaign Shoot",
       })
     ).toBeInTheDocument();
-    expect(screen.getByText("Generate PDF for Campaign Shoot")).toBeVisible();
-    expect(screen.getByText("Template")).toBeVisible();
+    expect(screen.getByText("为“Campaign Shoot”生成 PDF")).toBeVisible();
+    expect(screen.getByText("模板")).toBeVisible();
     expect(screen.getByRole("combobox")).toHaveTextContent(
-      "Checklist (default)"
+      "清单（默认）"
     );
-    expect(screen.getByRole("button", { name: "Download PDF" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "下载 PDF" })).toBeVisible();
   });
 
   it("offers no choice to a workspace without PDF templates and prints the page it always has", async () => {
@@ -132,9 +132,9 @@ describe("Generate PDF dialog", () => {
         name: "Booking checklist for Campaign Shoot",
       })
     ).toBeInTheDocument();
-    expect(screen.queryByText("Template")).not.toBeInTheDocument();
+    expect(screen.queryByText("模板")).not.toBeInTheDocument();
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Download PDF" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "下载 PDF" })).toBeVisible();
   });
 
   it("shows a refusal in the dialog and loads the templates again on request", async () => {
@@ -163,14 +163,14 @@ describe("Generate PDF dialog", () => {
       "This template does not exist in your workspace."
     );
     expect(
-      screen.queryByRole("button", { name: "Download PDF" })
+      screen.queryByRole("button", { name: "下载 PDF" })
     ).not.toBeInTheDocument();
 
     refuse = false;
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
 
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Download PDF" })).toBeVisible()
+      expect(screen.getByRole("button", { name: "下载 PDF" })).toBeVisible()
     );
     expect(new URL(requested.at(-1)!).searchParams.has("template")).toBe(false);
   });

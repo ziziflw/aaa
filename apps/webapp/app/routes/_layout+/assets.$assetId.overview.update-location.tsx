@@ -153,8 +153,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Location updated",
-      message: "Your asset's location has been updated successfully",
+      title: "位置已更新",
+      message: "设备位置已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

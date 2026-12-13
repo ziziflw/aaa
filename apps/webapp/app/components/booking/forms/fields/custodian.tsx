@@ -78,8 +78,7 @@ export function CustodianField({
 
       {error ? <div className="text-sm text-error-500">{error}</div> : null}
       <p className="mt-2 text-[14px] text-gray-600">
-        The person that will be in custody of or responsible for the assets
-        during the duration of the booking period.
+        在预约期间负责保管设备的人。
       </p>
     </FormRow>
   );

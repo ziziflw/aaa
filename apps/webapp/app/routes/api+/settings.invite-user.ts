@@ -92,9 +92,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: "Successfully invited user",
+      title: "邀请已发送",
       message:
-        "They will receive an email in which they can complete their registration.",
+        "他们将收到一封邮件以完成注册。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

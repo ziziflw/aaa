@@ -42,9 +42,9 @@ import { tw } from "~/utils/tw";
  * @param props.text - The row's plain-words description
  */
 const DESCRIPTION_LABELS: Record<string, string> = {
-  "Asset created": "设备创建",
-  "Asset updated": "设备更新",
-  "Checked out": "已借出",
+  "设备已创建": "设备创建",
+  "设备已更新": "设备更新",
+  "已借出": "已借出",
   "Checked in": "已归还",
   "Location changed": "位置变更",
   "Category changed": "分类变更",

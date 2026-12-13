@@ -144,7 +144,7 @@ const ConditionalActionsDropdown = () => {
             className="actions-dropdown hidden md:flex"
           >
             <span className="flex items-center gap-2">
-              Actions <ChevronRight className="chev" />
+              操作 <ChevronRight className="chev" />
             </span>
           </Button>
         </PopoverTrigger>
@@ -158,7 +158,7 @@ const ConditionalActionsDropdown = () => {
           onClick={() => setOpen(true)}
         >
           <span className="flex items-center gap-2">
-            Actions <ChevronRight className="chev" />
+            操作 <ChevronRight className="chev" />
           </span>
         </Button>
 
@@ -191,7 +191,7 @@ const ConditionalActionsDropdown = () => {
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      Edit details
+                      编辑详情
                     </span>
                   </Button>
                 </div>
@@ -210,7 +210,7 @@ const ConditionalActionsDropdown = () => {
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      Cancel audit
+                      取消盘点
                     </span>
                   </Button>
                 </div>
@@ -228,7 +228,7 @@ const ConditionalActionsDropdown = () => {
                       dispatchDialog({ type: "open", dialog: "archive" });
                     }}
                   >
-                    Archive
+                    归档
                   </Button>
                 </div>
               </When>
@@ -243,7 +243,7 @@ const ConditionalActionsDropdown = () => {
                     onClick={handleMenuClose}
                   >
                     <span className="flex items-center gap-2">
-                      Duplicate audit
+                      复制盘点
                     </span>
                   </Button>
                 </div>
@@ -261,7 +261,7 @@ const ConditionalActionsDropdown = () => {
                       dispatchDialog({ type: "open", dialog: "delete" });
                     }}
                   >
-                    Delete
+                    删除
                   </Button>
                 </div>
               </When>
@@ -279,7 +279,7 @@ const ConditionalActionsDropdown = () => {
                   }}
                 >
                   <span className="flex items-center gap-2">
-                    Download Receipt
+                    下载回执
                   </span>
                 </Button>
               </div>
@@ -293,7 +293,7 @@ const ConditionalActionsDropdown = () => {
                   width="full"
                   onClick={handleMenuClose}
                 >
-                  Close
+                  关闭
                 </Button>
               </div>
             </div>
@@ -351,7 +351,7 @@ export const ActionsDropdown = () => {
     return (
       <Button variant="secondary" to="#" data-test-id="auditActionsButton">
         <span className="flex items-center gap-2">
-          Actions <ChevronRight className="chev rotate-90" />
+          操作 <ChevronRight className="chev rotate-90" />
         </span>
       </Button>
     );

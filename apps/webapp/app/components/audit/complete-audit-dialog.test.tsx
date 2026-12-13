@@ -46,7 +46,7 @@ const STATS = {
 
 function openDialog() {
   render(<CompleteAuditDialog auditName="ZZ Test Audit" stats={STATS} />);
-  fireEvent.click(screen.getByRole("button", { name: "Complete Audit" }));
+  fireEvent.click(screen.getByRole("button", { name: "完成盘点" }));
   return screen.getByRole("alertdialog");
 }
 
@@ -88,7 +88,7 @@ describe("CompleteAuditDialog", () => {
         intentInActionUrl
       />
     );
-    fireEvent.click(screen.getByRole("button", { name: "Complete Audit" }));
+    fireEvent.click(screen.getByRole("button", { name: "完成盘点" }));
 
     const form = screen.getByRole("alertdialog").querySelector("form");
     expect(form?.getAttribute("action")).toBe("?intent=complete-audit");
@@ -118,7 +118,7 @@ describe("CompleteAuditDialog", () => {
     const { rerender } = render(
       <CompleteAuditDialog auditName="ZZ Test Audit" stats={STATS} />
     );
-    fireEvent.click(screen.getByRole("button", { name: "Complete Audit" }));
+    fireEvent.click(screen.getByRole("button", { name: "完成盘点" }));
     const dialog = screen.getByRole("alertdialog");
     const submit = () =>
       [...dialog.querySelectorAll("button")].find(

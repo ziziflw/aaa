@@ -725,7 +725,7 @@ describe("getAssetAvailability", () => {
       });
 
       // Old model: reservedTotal was the raw sum (14) — bb1's 7 units counted
-      // in BOTH "Checked out" (7) AND "Reserved" (14). New model: the
+      // in BOTH "已借出" (7) AND "Reserved" (14). New model: the
       // informational "Reserved (bookings)" counts UPCOMING (RESERVED) bookings
       // only, so only bb2's still-just-reserved 7 units show up here — disjoint
       // from the "Checked out 7" headline.

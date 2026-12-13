@@ -71,8 +71,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Category created",
-      message: "Your category has been created successfully",
+      title: "分类已创建",
+      message: "分类已成功创建。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

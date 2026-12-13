@@ -836,10 +836,9 @@ const WorkspaceScimTokensSection = ({
         className={tw("my-0", className)}
       >
         <div className="border-b pb-5">
-          <CardTitle as="h2">SCIM provisioning</CardTitle>
+          <CardTitle as="h2">SCIM 用户同步</CardTitle>
           <p className="text-sm text-gray-600">
-            Manage bearer tokens for SCIM user provisioning (e.g. Microsoft
-            Entra ID).
+            管理用于 SCIM 用户同步的访问令牌（例如 Microsoft Entra ID）。
           </p>
         </div>
 
@@ -849,10 +848,10 @@ const WorkspaceScimTokensSection = ({
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs text-gray-500">
-                  <th className="pb-2 font-medium">Label</th>
-                  <th className="pb-2 font-medium">Created</th>
-                  <th className="pb-2 font-medium">Last used</th>
-                  <th className="pb-2 text-right font-medium">Actions</th>
+                  <th className="pb-2 font-medium">标签</th>
+                  <th className="pb-2 font-medium">创建时间</th>
+                  <th className="pb-2 font-medium">最后使用</th>
+                  <th className="pb-2 text-right font-medium">操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -866,7 +865,7 @@ const WorkspaceScimTokensSection = ({
                       {token.lastUsedAt ? (
                         <DateS date={token.lastUsedAt} />
                       ) : (
-                        <span className="text-gray-400">Never</span>
+                        <span className="text-gray-400">从未</span>
                       )}
                     </td>
                     <td className="py-3 text-right">
@@ -876,7 +875,7 @@ const WorkspaceScimTokensSection = ({
                         className="text-error-500 hover:text-error-600"
                         onClick={() => setTokenToDelete(token)}
                       >
-                        Delete
+                        删除
                       </Button>
                     </td>
                   </tr>
@@ -886,7 +885,7 @@ const WorkspaceScimTokensSection = ({
           </div>
         ) : (
           <p className="mt-4 text-sm text-gray-500">
-            No active SCIM tokens. Generate one to enable SCIM provisioning.
+            暂无有效的 SCIM 令牌。生成一个令牌以启用 SCIM 用户同步。
           </p>
         )}
 
@@ -894,10 +893,10 @@ const WorkspaceScimTokensSection = ({
         <generateFetcher.Form method="post" className="mt-4 flex gap-2">
           <Input
             ref={labelInputRef}
-            label="Token label"
+            label="令牌标签"
             hideLabel
             name="label"
-            placeholder="Token label (e.g. Entra ID Production)"
+            placeholder="令牌标签（例如 Entra ID 生产环境）"
             className="flex-1"
             required
           />
@@ -907,7 +906,7 @@ const WorkspaceScimTokensSection = ({
             value="generateScimToken"
             disabled={generateDisabled}
           >
-            {generateDisabled ? <Spinner /> : "Generate token"}
+            {generateDisabled ? <Spinner /> : "生成令牌"}
           </Button>
         </generateFetcher.Form>
       </Card>
@@ -921,11 +920,10 @@ const WorkspaceScimTokensSection = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete SCIM token</AlertDialogTitle>
+            <AlertDialogTitle>删除 SCIM 令牌</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete the token &ldquo;
-              {tokenToDelete?.label}&rdquo;? Any SCIM integration using this
-              token will stop working immediately.
+              确定要删除令牌“{tokenToDelete?.label}”吗？使用该令牌的
+              SCIM 集成会立即停止工作。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -934,7 +932,7 @@ const WorkspaceScimTokensSection = ({
               variant="secondary"
               onClick={() => setTokenToDelete(null)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -950,7 +948,7 @@ const WorkspaceScimTokensSection = ({
                 }
               }}
             >
-              Delete
+              删除
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -968,9 +966,9 @@ const WorkspaceScimTokensSection = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>SCIM token generated</AlertDialogTitle>
+            <AlertDialogTitle>SCIM 令牌已生成</AlertDialogTitle>
             <AlertDialogDescription>
-              Copy this token now. It will not be shown again.
+              请立即复制此令牌，之后不会再次显示。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="my-2">
@@ -980,7 +978,7 @@ const WorkspaceScimTokensSection = ({
           </div>
           <AlertDialogFooter>
             <Button type="button" variant="secondary" onClick={handleCopy}>
-              {copied ? "Copied!" : "Copy to clipboard"}
+              {copied ? "已复制！" : "复制到剪贴板"}
             </Button>
             <Button
               type="button"
@@ -989,7 +987,7 @@ const WorkspaceScimTokensSection = ({
                 setRevealedToken(null);
               }}
             >
-              Done
+              完成
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -82,10 +82,9 @@ export function DeleteAuditDialog({
           <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-error-50 p-2 text-error-600 md:mx-0">
             <TrashIcon />
           </div>
-          <AlertDialogTitle>Delete "{auditName}"</AlertDialogTitle>
+          <AlertDialogTitle>删除盘点：“{auditName}”</AlertDialogTitle>
           <AlertDialogDescription>
-            This will permanently delete this audit and all its data (scans,
-            notes, and images). This action cannot be undone.
+            此操作将永久删除该盘点及其所有数据（扫描、备注和图片）。此操作不可撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -114,7 +113,7 @@ export function DeleteAuditDialog({
                 type="submit"
                 disabled={disabled || !confirm.isConfirmed}
               >
-                {disabled ? "Deleting..." : "Delete"}
+                {disabled ? "正在删除…" : "删除"}
               </Button>
             </div>
           </AlertDialogFooter>

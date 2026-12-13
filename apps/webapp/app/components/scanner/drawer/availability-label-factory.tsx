@@ -92,7 +92,7 @@ export const assetLabelPresets = {
   archived: (isArchived: boolean = false): AvailabilityLabelConfig => ({
     condition: isArchived,
     badgeText: "Archived",
-    tooltipTitle: "Asset is archived",
+    tooltipTitle: "设备已归档",
     tooltipContent:
       "Archived assets are read-only. Remove it from the list to continue.",
     priority: 120,
@@ -106,7 +106,7 @@ export const assetLabelPresets = {
   archivedInAudit: (isArchived: boolean = false): AvailabilityLabelConfig => ({
     condition: isArchived,
     badgeText: "Archived",
-    tooltipTitle: "Asset is archived",
+    tooltipTitle: "设备已归档",
     tooltipContent:
       "This asset is archived and out of service, but it still counts in this audit.",
     priority: 120,
@@ -122,7 +122,7 @@ export const assetLabelPresets = {
   ): AvailabilityLabelConfig => ({
     condition: isArchived,
     badgeText: "Archived",
-    tooltipTitle: "Asset is archived",
+    tooltipTitle: "设备已归档",
     tooltipContent:
       "This asset is archived and out of service. It can still be returned.",
     priority: 120,
@@ -139,7 +139,7 @@ export const assetLabelPresets = {
 
   checkedOut: (isCheckedOut: boolean = false): AvailabilityLabelConfig => ({
     condition: isCheckedOut,
-    badgeText: "Checked out",
+    badgeText: "已借出",
     tooltipTitle: "Asset is checked out",
     tooltipContent:
       "This asset is already checked out. You need to check it in before assigning it custody.",
@@ -205,7 +205,7 @@ export const kitLabelPresets = {
 
   checkedOut: (isCheckedOut: boolean = false): AvailabilityLabelConfig => ({
     condition: isCheckedOut,
-    badgeText: "Checked out",
+    badgeText: "已借出",
     tooltipTitle: "Kit is checked out",
     tooltipContent:
       "This kit is already checked out. You need to check it in before assigning it custody.",

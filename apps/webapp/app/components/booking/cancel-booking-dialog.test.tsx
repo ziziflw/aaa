@@ -45,7 +45,7 @@ function renderOpen() {
   const utils = render(
     <CancelBookingDialog booking={{ id: "b1", name: "Studio shoot" }} />
   );
-  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  fireEvent.click(screen.getByRole("button", { name: "取消预约" }));
   return utils;
 }
 

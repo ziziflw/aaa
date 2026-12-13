@@ -78,29 +78,25 @@ type ModeCopy = {
 
 const COPY_BY_MODE: Record<PendingItemsListMode, ModeCopy> = {
   checkin: {
-    quickActionButton: "Check in without scanning",
-    needsTooltipTitle: "Remaining units",
+    quickActionButton: "无需扫码归还",
+    needsTooltipTitle: "剩余数量",
     needsTooltipBody: (remaining) =>
-      `${remaining} unit${
-        remaining === 1 ? "" : "s"
-      } still to be reconciled on this booking.`,
+      `该预约还有 ${remaining} 台设备待核对。`,
     pendingQtyTooltipBody:
-      "This quantity-tracked asset still has units to reconcile on this booking.",
+      "该按数量跟踪的设备仍有待归还数量。",
     pendingKitTooltipBody:
-      "This kit's assets are still outstanding. Scan the kit QR (or check in individual quantity-tracked members below).",
+      "该套件的设备尚未归还。请扫描套件二维码，或在下方逐项归还按数量跟踪的成员。",
     keyPrefix: "pending-checkin",
   },
   checkout: {
-    quickActionButton: "Check out without scanning",
-    needsTooltipTitle: "Remaining units",
+    quickActionButton: "无需扫码借出",
+    needsTooltipTitle: "剩余数量",
     needsTooltipBody: (remaining) =>
-      `${remaining} unit${
-        remaining === 1 ? "" : "s"
-      } still to check out on this booking.`,
+      `该预约还有 ${remaining} 台设备待借出。`,
     pendingQtyTooltipBody:
-      "This quantity-tracked asset still has units to check out on this booking.",
+      "该按数量跟踪的设备仍有待借出数量。",
     pendingKitTooltipBody:
-      "This kit's assets are still outstanding. Scan the kit QR (or check out individual quantity-tracked members below).",
+      "该套件的设备尚未借出。请扫描套件二维码，或在下方逐项借出按数量跟踪的成员。",
     keyPrefix: "pending-checkout",
   },
 };
@@ -179,9 +175,9 @@ function PendingKitGroup({
                   </span>
                 </span>
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className={assetTypePillClass}>kit</span>
+                  <span className={assetTypePillClass}>套件</span>
                   <AvailabilityBadge
-                    badgeText="Pending"
+                    badgeText="待处理"
                     tooltipTitle="Pending kit"
                     tooltipContent={copy.pendingKitTooltipBody}
                     className="border-gray-200 bg-gray-50 text-gray-600"
@@ -225,7 +221,7 @@ function PendingKitGroup({
                           {asset.title}
                         </span>
                         <div className="flex flex-wrap items-center gap-1">
-                          <span className={assetTypePillClass}>asset</span>
+                          <span className={assetTypePillClass}>设备</span>
                         </div>
                       </div>
                     </div>
@@ -278,7 +274,7 @@ function PendingKitQtyChild({
                 {asset.title}
               </span>
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>设备</span>
                 {isPartial ? (
                   <AvailabilityBadge
                     badgeText={`${reconciled}/${asset.booked} reconciled`}
@@ -288,8 +284,8 @@ function PendingKitQtyChild({
                   />
                 ) : (
                   <AvailabilityBadge
-                    badgeText="Pending"
-                    tooltipTitle="Pending check-in"
+                    badgeText="待处理"
+                    tooltipTitle="待处理归还"
                     tooltipContent={copy.pendingQtyTooltipBody}
                     className="border-gray-200 bg-gray-50 text-gray-600"
                   />
@@ -353,9 +349,9 @@ function renderPendingIndividualAsset(
                 </span>
               ) : null}
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>设备</span>
                 <AvailabilityBadge
-                  badgeText="Pending"
+                  badgeText="待处理"
                   tooltipTitle="Pending scan"
                   tooltipContent="This asset is part of the booking but has not been scanned yet."
                   className="border-gray-200 bg-gray-50 text-gray-600"
@@ -419,7 +415,7 @@ function renderPendingQtyAsset(
                 </span>
               ) : null}
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>asset</span>
+                <span className={assetTypePillClass}>设备</span>
 
                 {isPartial ? (
                   <AvailabilityBadge
@@ -430,8 +426,8 @@ function renderPendingQtyAsset(
                   />
                 ) : (
                   <AvailabilityBadge
-                    badgeText="Pending"
-                    tooltipTitle="Pending check-in"
+                    badgeText="待处理"
+                    tooltipTitle="待处理归还"
                     tooltipContent={copy.pendingQtyTooltipBody}
                     className="border-gray-200 bg-gray-50 text-gray-600"
                   />

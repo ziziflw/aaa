@@ -46,19 +46,19 @@ describe("PDF templates card", () => {
 
     const rows = await screen.findAllByRole("listitem");
     expect(rows.map((row) => row.textContent)).toEqual([
-      expect.stringContaining("ChecklistDefault template"),
-      expect.stringContaining("Check-out receipt"),
+      expect.stringContaining("清单默认模板"),
+      expect.stringContaining("借出回执"),
     ]);
     expect(
-      within(rows[1]).getByRole("button", { name: "Make default" })
+      within(rows[1]).getByRole("button", { name: "设为默认" })
     ).toBeVisible();
-    expect(screen.getByRole("button", { name: "Add template" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "添加模板" })).toBeVisible();
   });
 
   /** Opens the edit dialog of the first template. */
   async function openEditor(user: ReturnType<typeof userEvent.setup>) {
     const rows = await screen.findAllByRole("listitem");
-    await user.click(within(rows[0]).getByRole("button", { name: "Edit" }));
+    await user.click(within(rows[0]).getByRole("button", { name: "编辑" }));
   }
 
   const FIELDS = [
@@ -71,10 +71,10 @@ describe("PDF templates card", () => {
     renderCard({ templates: TEMPLATES, customFields: [...FIELDS] });
     await openEditor(user);
 
-    await user.click(screen.getByRole("button", { name: /Custom field 1/ }));
+    await user.click(screen.getByRole("button", { name: /自定义字段 1/ }));
 
     expect(screen.getByRole("option", { name: /Serial number/ })).toBeVisible();
-    expect(screen.getByRole("option", { name: /None/ })).toBeVisible();
+    expect(screen.getByRole("option", { name: /无/ })).toBeVisible();
     expect(screen.queryByRole("option", { name: /Old tag/ })).toBeNull();
   });
 
@@ -91,9 +91,9 @@ describe("PDF templates card", () => {
     });
     await openEditor(user);
 
-    const slot = screen.getByRole("button", { name: /Custom field 1/ });
+    const slot = screen.getByRole("button", { name: /自定义字段 1/ });
     expect(slot).toHaveTextContent("Old tag");
-    expect(slot).toHaveTextContent("inactive");
+    expect(slot).toHaveTextContent("已停用");
   });
 
   it("sorts and groups through plain selects without search", async () => {
@@ -101,7 +101,7 @@ describe("PDF templates card", () => {
     renderCard({ templates: TEMPLATES, customFields: [] });
     await openEditor(user);
 
-    await user.click(screen.getByRole("button", { name: /Group by/ }));
+    await user.click(screen.getByRole("button", { name: /分组方式/ }));
     expect(screen.getByRole("listbox")).toBeVisible();
     expect(screen.queryByRole("combobox")).toBeNull();
   });

@@ -108,8 +108,8 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
     });
 
     sendNotification({
-      title: "Category Updated",
-      message: "Your category has been updated successfully",
+      title: "分类已更新",
+      message: "分类已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });

@@ -56,7 +56,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: count === 1 ? "Tag deleted" : "Tags deleted",
+          title: count === 1 ? "标签已删除" : "Tags deleted",
           message: `${count} ${
             count === 1 ? "tag has" : "tags have"
           } been deleted successfully`,

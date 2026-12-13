@@ -86,8 +86,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Custom fields activated",
-          message: "Your custom fields have been activated successfully",
+          title: "自定义字段已启用",
+          message: "自定义字段已成功启用。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -114,8 +114,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Custom fields deactivated",
-          message: "Your custom fields have been deactivated successfully",
+          title: "自定义字段已停用",
+          message: "自定义字段已成功停用。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

@@ -190,7 +190,7 @@ describe("bookings/$bookingId/overview/scan-assets action", () => {
 
   /**
    * A scan can add rows, claim existing ones toward a reservation, or do
-   * neither. Reporting "Assets added" for all three tells an operator the
+   * neither. Reporting "设备已添加" for all three tells an operator the
    * hand-over happened when nothing moved, which is the failure the branch
    * exists to prevent. Each outcome is pinned here because nothing else
    * distinguishes them: all three redirect the same way.
@@ -226,18 +226,18 @@ describe("bookings/$bookingId/overview/scan-assets action", () => {
         claimedAssetIds: [],
       });
 
-      expect(notification).toMatchObject({ title: "Assets added" });
+      expect(notification).toMatchObject({ title: "设备已添加" });
     });
 
     // The headline case: nothing new joins the booking, but an asset already
-    // on it now answers a reserved unit. "Assets added" would be false here.
+    // on it now answers a reserved unit. "设备已添加" would be false here.
     it("reports a reservation claim when no row was created", async () => {
       const notification = await runWith({
         addedAssetIds: [],
         claimedAssetIds: ["asset-123"],
       });
 
-      expect(notification).toMatchObject({ title: "Reservation updated" });
+      expect(notification).toMatchObject({ title: "预留已更新" });
     });
 
     // Added wins when a scan does both, because the new rows are the larger
@@ -248,7 +248,7 @@ describe("bookings/$bookingId/overview/scan-assets action", () => {
         claimedAssetIds: ["asset-456"],
       });
 
-      expect(notification).toMatchObject({ title: "Assets added" });
+      expect(notification).toMatchObject({ title: "设备已添加" });
     });
 
     it("says nothing changed when a scan neither adds nor claims", async () => {
@@ -258,7 +258,7 @@ describe("bookings/$bookingId/overview/scan-assets action", () => {
       });
 
       expect(notification).toMatchObject({
-        title: "Nothing to add",
+        title: "没有可添加的内容",
         icon: { name: "scan", variant: "gray" },
       });
     });

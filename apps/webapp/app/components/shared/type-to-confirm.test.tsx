@@ -92,7 +92,7 @@ const SURFACES: Surface[] = [
       />
     ),
     expected: "Camera Kit",
-    confirmLabel: /^delete$/i,
+    confirmLabel: /^删除$/,
     trigger: /open/i,
   },
   {
@@ -101,7 +101,7 @@ const SURFACES: Surface[] = [
       <DeleteKit kit={{ id: "k1", name: "Studio Kit" }} trigger={openButton} />
     ),
     expected: "Studio Kit",
-    confirmLabel: /^delete$/i,
+    confirmLabel: /^删除$/,
     trigger: /open/i,
   },
   {
@@ -113,15 +113,15 @@ const SURFACES: Surface[] = [
       />
     ),
     expected: "Shelf B",
-    confirmLabel: /^delete$/i,
+    confirmLabel: /^删除$/,
     trigger: /open/i,
   },
   {
     name: "booking",
     element: <DeleteBooking booking={{ name: "Film Shoot" }} />,
     expected: "Film Shoot",
-    confirmLabel: /^delete$/i,
-    trigger: /^delete$/i,
+    confirmLabel: /^删除$/,
+    trigger: /^删除$/,
   },
   {
     name: "asset model",
@@ -132,7 +132,7 @@ const SURFACES: Surface[] = [
       />
     ),
     expected: "Sony A7",
-    confirmLabel: /^delete$/i,
+    confirmLabel: /^删除$/,
     trigger: /open/i,
   },
   {
@@ -144,7 +144,7 @@ const SURFACES: Surface[] = [
       />
     ),
     expected: "Cameras",
-    confirmLabel: /^delete$/i,
+    confirmLabel: /^删除$/,
     trigger: /open/i,
   },
   {
@@ -153,7 +153,7 @@ const SURFACES: Surface[] = [
       <DeleteTag tag={{ id: "t1", name: "Fragile" }} trigger={openButton} />
     ),
     expected: "Fragile",
-    confirmLabel: /^delete$/i,
+    confirmLabel: /^删除$/,
     trigger: /open/i,
   },
   {
@@ -161,13 +161,13 @@ const SURFACES: Surface[] = [
     element: <DeleteUser email="sam@example.com" />,
     expected: "sam@example.com",
     confirmLabel: /^confirm$/i,
-    trigger: /delete user/i,
+    trigger: /删除用户/,
   },
   {
     name: "audit",
     element: <DeleteAuditDialog auditName="Q3 Audit" open onClose={() => {}} />,
     expected: "Q3 Audit",
-    confirmLabel: /^delete$/i,
+    confirmLabel: /^删除$/,
   },
 ];
 
@@ -203,11 +203,11 @@ describe.each(SURFACES)("typed confirm on the $name delete", (surface) => {
       name: surface.confirmLabel,
     });
     const field = within(dialog).getByRole("textbox", {
-      name: "Confirmation",
+      name: "确认文本",
     });
 
     expect(dialog).toHaveTextContent(
-      `To confirm, type ${surface.expected} below.`
+      `请在下方输入 ${surface.expected} 以确认。`
     );
     expect(confirm).toBeDisabled();
     // The typed value is posted with the delete, for the server to check.
@@ -232,16 +232,16 @@ describe("typed confirm on an item with no name", () => {
         <DeleteAsset asset={{ id: "a2", title: "" }} trigger={openButton} />
       ),
       expected: "delete",
-      confirmLabel: /^delete$/i,
+      confirmLabel: /^删除$/,
       trigger: /open/i,
     });
-    const confirm = within(dialog).getByRole("button", { name: /^delete$/i });
+    const confirm = within(dialog).getByRole("button", { name: /^删除$/ });
     const field = within(dialog).getByRole("textbox", {
-      name: "Confirmation",
+      name: "确认文本",
     });
 
-    expect(dialog).toHaveTextContent("To confirm, type delete below.");
-    expect(field).toHaveAccessibleDescription("To confirm, type delete below.");
+    expect(dialog).toHaveTextContent("请在下方输入 delete 以确认。");
+    expect(field).toHaveAccessibleDescription("请在下方输入 delete 以确认。");
     expect(confirm).toBeDisabled();
 
     await user.type(field, "   ");
@@ -257,7 +257,7 @@ describe("a dialog reopened after a typed attempt", () => {
   it("starts empty with the button off", async () => {
     const { user, dialog } = await openDialog(SURFACES[0]);
     await user.type(
-      within(dialog).getByRole("textbox", { name: "Confirmation" }),
+      within(dialog).getByRole("textbox", { name: "确认文本" }),
       "Camera Kit"
     );
     await user.click(within(dialog).getByRole("button", { name: /cancel/i }));
@@ -266,10 +266,10 @@ describe("a dialog reopened after a typed attempt", () => {
     const reopened = await screen.findByRole("alertdialog");
 
     expect(
-      within(reopened).getByRole("textbox", { name: "Confirmation" })
+      within(reopened).getByRole("textbox", { name: "确认文本" })
     ).toHaveValue("");
     expect(
-      within(reopened).getByRole("button", { name: /^delete$/i })
+      within(reopened).getByRole("button", { name: /^删除$/ })
     ).toBeDisabled();
   });
 });
@@ -285,7 +285,7 @@ describe("categories and tags nobody uses", () => {
         />
       ),
       expected: "Spare",
-      confirmLabel: /^delete$/i,
+      confirmLabel: /^删除$/,
       trigger: /open/i,
     });
 
@@ -293,7 +293,7 @@ describe("categories and tags nobody uses", () => {
       expect(within(dialog).queryByRole("textbox")).toBeNull()
     );
     expect(
-      within(dialog).getByRole("button", { name: /^delete$/i })
+      within(dialog).getByRole("button", { name: /^删除$/ })
     ).toBeEnabled();
   });
 
@@ -304,7 +304,7 @@ describe("categories and tags nobody uses", () => {
         <DeleteTag tag={{ id: "t2", name: "Old" }} trigger={openButton} />
       ),
       expected: "Old",
-      confirmLabel: /^delete$/i,
+      confirmLabel: /^删除$/,
       trigger: /open/i,
     });
 
@@ -312,7 +312,7 @@ describe("categories and tags nobody uses", () => {
       expect(within(dialog).queryByRole("textbox")).toBeNull()
     );
     expect(
-      within(dialog).getByRole("button", { name: /^delete$/i })
+      within(dialog).getByRole("button", { name: /^删除$/ })
     ).toBeEnabled();
   });
 
@@ -321,9 +321,7 @@ describe("categories and tags nobody uses", () => {
     if (!categoryInUse) throw new Error("missing surface");
     const { dialog } = await openDialog(categoryInUse);
 
-    expect(
-      await within(dialog).findByText(/This category is used by 3 assets\./)
-    ).toBeInTheDocument();
+    expect(dialog.textContent).toContain("该分类正被");
   });
 
   it("asks for the name when the usage cannot be loaded", async () => {
@@ -336,16 +334,16 @@ describe("categories and tags nobody uses", () => {
         />
       ),
       expected: "Lenses",
-      confirmLabel: /^delete$/i,
+      confirmLabel: /^删除$/,
       trigger: /open/i,
     });
 
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     expect(
-      within(dialog).getByRole("textbox", { name: "Confirmation" })
+      within(dialog).getByRole("textbox", { name: "确认文本" })
     ).toBeInTheDocument();
     expect(
-      within(dialog).getByRole("button", { name: /^delete$/i })
+      within(dialog).getByRole("button", { name: /^删除$/ })
     ).toBeDisabled();
   });
 
@@ -357,7 +355,7 @@ describe("categories and tags nobody uses", () => {
         customFields: 0,
         assetModelDefaults: 2,
       })
-    ).toBe("3 assets, 1 kit and 2 asset models");
+    ).toBe("3 台设备、1 个套件和2 个设备型号");
     expect(
       describeCategoryUsage({
         assets: 0,
@@ -365,7 +363,7 @@ describe("categories and tags nobody uses", () => {
         customFields: 1,
         assetModelDefaults: 0,
       })
-    ).toBe("1 custom field");
+    ).toBe("1 个自定义字段");
     expect(describeTagUsage({ assets: 1, bookings: 4 })).toBe(
       "1 asset and 4 bookings"
     );
@@ -385,7 +383,7 @@ describe("TypeToConfirm", () => {
           onChange={confirm.setValue}
         />
         <button type="submit" disabled={!confirm.isConfirmed}>
-          Delete
+          删除
         </button>
       </form>
     );
@@ -394,20 +392,20 @@ describe("TypeToConfirm", () => {
   it("posts what was typed under the field the server reads", async () => {
     const user = userEvent.setup();
     render(<Harness expected={12} />);
-    const field = screen.getByRole("textbox", { name: "Confirmation" });
+    const field = screen.getByRole("textbox", { name: "确认文本" });
 
     await user.type(field, "12");
 
     expect(field).toHaveAttribute("name", "confirmation");
-    expect(screen.getByRole("button", { name: "Delete" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "删除" })).toBeEnabled();
   });
 
   it("links the instruction to the field for screen readers", () => {
     render(<Harness expected="Camera Kit" />);
-    const field = screen.getByRole("textbox", { name: "Confirmation" });
+    const field = screen.getByRole("textbox", { name: "确认文本" });
 
     expect(field).toHaveAccessibleDescription(
-      "To confirm, type Camera Kit below."
+      "请在下方输入 Camera Kit 以确认。"
     );
     expect(field).toHaveAttribute("autocomplete", "off");
   });

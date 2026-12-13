@@ -255,7 +255,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     const addonLinkFailed = auditLinkFailed || barcodeLinkFailed;
 
     sendNotification({
-      title: "Workspace created",
+      title: "工作空间已创建",
       message: addonLinkFailed
         ? "Your workspace was created, but we couldn't activate some add-ons. An admin will contact you shortly to resolve this."
         : "Your workspace has been created successfully",

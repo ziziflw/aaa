@@ -442,7 +442,7 @@ function AssetTitleAndStatus({
     qtyCheckedOut > 0 &&
     // Upper guard: ONLY when SOME but not all booked units are out — the
     // service flips `asset.status = CHECKED_OUT` when all are out, so the
-    // row falls through to the base status (violet "Checked out") instead
+    // row falls through to the base status (violet "已借出") instead
     // of being shadowed by the amber pending-return badge.
     qtyCheckedOut < qtyBooked &&
     qtyDispositioned === 0 &&

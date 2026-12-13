@@ -86,7 +86,7 @@ describe("ChangeRoleDialog role options", () => {
       expect(option).toHaveAttribute("aria-describedby", description.id);
     }
     expect(
-      screen.getByRole("link", { name: /learn more about roles/i })
+      screen.getByRole("link", { name: /了解角色权限/ })
     ).toHaveAttribute("href", ROLES_HELP_URL);
   });
 

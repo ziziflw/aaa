@@ -280,7 +280,7 @@ export default function AssetCustomFields({
           )}
           {optionalFields.length > 0 && (
             <div className="border-t pt-4">
-              <h5>Optional Fields</h5>
+              <h5>可选字段</h5>
               {optionalFields.map((field, index) => (
                 <FormRow
                   key={field.id + index}

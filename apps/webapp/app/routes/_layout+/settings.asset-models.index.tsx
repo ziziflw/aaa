@@ -74,13 +74,13 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalAssetModels / perPage);
 
     const header: HeaderData = {
-      title: "Asset Models",
+      title: "设备型号",
       subHeading:
-        "Asset models are templates for grouping similar assets. Use them to define default values and track groups of identical items like laptop models or equipment types.",
+        "设备型号用于归组同类设备，可统一设置默认值，并按笔记本型号、设备类型等分组管理。",
     };
     const modelName = {
-      singular: "asset model",
-      plural: "asset models",
+      singular: "设备型号",
+      plural: "设备型号",
     };
 
     return data(

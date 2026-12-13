@@ -101,10 +101,9 @@ export const AuditNotes = () => {
               alt="Graphic for no notes"
               className="mb-6 w-[172px]"
             />
-            <h4>No Activity</h4>
+            <h4>暂无动态</h4>
             <p>
-              Your audit `{session?.name}` has no activity <br />
-              recorded yet.
+              盘点“{session?.name}”还没有<br />记录任何动态。
             </p>
           </div>
         </div>

@@ -79,7 +79,7 @@ describe("BookingNotes", () => {
     render(<BookingNotes />);
 
     expect(useFetcherMock).toHaveBeenCalled();
-    const link = screen.getByRole("link", { name: "Export activity CSV" });
+    const link = screen.getByRole("link", { name: "导出活动 CSV" });
     expect(link).toHaveAttribute("download");
     expect(link).toHaveAttribute("href", "/bookings/booking-42/activity.csv");
   });

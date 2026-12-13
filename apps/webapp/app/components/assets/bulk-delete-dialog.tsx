@@ -29,10 +29,10 @@ export default function BulkDeleteDialog() {
 
   /** The dialog's words for `count` items, re-read after a refused count. */
   const describe = (count: number) => {
-    const noun = count === 1 ? "asset" : "assets";
+    const noun = "台设备";
     return {
-      title: `Delete ${count} ${noun}`,
-      description: `This permanently deletes ${count} ${noun} with their notes, custody, reminders and custom field values, and removes them from every booking, kit and audit. Their QR codes are unlinked. This cannot be undone.`,
+      title: `删除 ${count} ${noun}`,
+      description: `此操作将永久删除 ${count} ${noun}及其备注、保管、提醒和自定义字段值，并从所有预约、套件和盘点中移除。二维码关联也会解除。此操作不可撤销。`,
     };
   };
 

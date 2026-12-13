@@ -632,7 +632,7 @@ export default function AuditSessionRoute() {
       >
         <CodeScanner
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Audit"
+          backButtonText="盘点"
           allowNonShelfCodes
           paused={!auditSession}
           setPaused={() => {}}

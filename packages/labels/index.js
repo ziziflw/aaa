@@ -115,9 +115,9 @@ export const BOOKING_PSEUDO_STATUS_LABELS = Object.freeze({
 
 // Audit session status enum (AuditStatus in the Prisma schema).
 export const AUDIT_STATUS_LABELS = Object.freeze({
-  PENDING: "Pending",
-  ACTIVE: "Active",
-  COMPLETED: "Completed",
+  PENDING: "待开始",
+  ACTIVE: "进行中",
+  COMPLETED: "已完成",
   CANCELLED: "已取消",
   ARCHIVED: "已归档",
 });
@@ -150,10 +150,10 @@ export const AUDIT_UNASSIGNED_LABELS = Object.freeze({
 // PENDING's label. `auditAssetStatusLabel` below encodes that rule; call it
 // instead of indexing this map directly.
 export const AUDIT_ASSET_STATUS_LABELS = Object.freeze({
-  PENDING: "Not scanned",
-  FOUND: "Found",
-  MISSING: "Missing",
-  UNEXPECTED: "Unexpected",
+  PENDING: "未扫描",
+  FOUND: "已找到",
+  MISSING: "缺失",
+  UNEXPECTED: "异常",
 });
 
 /**
@@ -406,9 +406,9 @@ function quotedNameList(names) {
     .slice(0, NAMED_IN_ARCHIVED_REFUSAL)
     .map((name) => `"${name}"`);
   const rest = names.length - named.length;
-  if (rest > 0) return `${named.join(", ")} and ${rest} more`;
+  if (rest > 0) return `${named.join("、")} 等 ${rest} 个`;
   if (named.length === 1) return named[0];
-  return `${named.slice(0, -1).join(", ")} and ${named[named.length - 1]}`;
+  return `${named.slice(0, -1).join("、")}、${named[named.length - 1]}`;
 }
 
 /**
@@ -423,11 +423,11 @@ export function archivedAssetBlockedReason({
   action = "change",
 }) {
   if (!canReinstate) {
-    return "This asset is archived. Ask an admin to reinstate it.";
+    return "该设备已归档。请联系管理员恢复。";
   }
   return action === "book"
-    ? "This asset is archived. Reinstate it to book it."
-    : "This asset is archived. Reinstate it to make changes.";
+    ? "该设备已归档。恢复后才能预约。"
+    : "该设备已归档。恢复后才能修改。";
 }
 
 /**
@@ -444,23 +444,23 @@ export function archivedAssetBlockedReason({
  */
 export function archivedAssetsRefusal({ titles, fix, canReinstate }) {
   const count = titles.length;
-  const them = count === 1 ? "it" : "them";
+  const them = "";
   const subject =
     count === 0
-      ? "Some of these assets are archived."
-      : `${quotedNameList(titles)} ${count === 1 ? "is" : "are"} archived.`;
+      ? "部分设备已归档。"
+      : `${quotedNameList(titles)} 已归档。`;
 
   switch (fix) {
     case "remove-from-list":
-      return `${subject} Remove ${them} from the list and try again.`;
+      return `${subject}请从列表中移除后重试。`;
     case "remove-from-booking":
       return canReinstate
-        ? `${subject} Remove ${them} from the booking or reinstate ${them}.`
-        : `${subject} Remove ${them} from the booking or ask an admin to reinstate ${them}.`;
+        ? `${subject}请从预约中移除，或恢复设备。`
+        : `${subject}请从预约中移除，或联系管理员恢复。`;
     default:
       return canReinstate
-        ? `${subject} Reinstate ${them} to make changes.`
-        : `${subject} Ask an admin to reinstate ${them}.`;
+        ? `${subject}恢复设备后才能修改。`
+        : `${subject}请联系管理员恢复。`;
   }
 }
 
@@ -582,10 +582,10 @@ export function kitsWithoutActiveAssetsRefusal({ kits, action }) {
  * @returns {string}
  */
 export function kitWithoutActiveAssetsReason({ hasArchivedAssets, action }) {
-  const goal = action === "custody" ? "assign custody" : "book this kit";
+  const goal = action === "custody" ? "分配保管" : "预约该套件";
   return hasArchivedAssets
-    ? `This kit holds only archived assets. Add an active asset to ${goal}.`
-    : `This kit has no assets. Add assets to ${goal}.`;
+    ? `该套件只有已归档设备。请先添加可用设备以${goal}。`
+    : `该套件还没有设备。请先添加设备以${goal}。`;
 }
 
 /**
@@ -663,8 +663,8 @@ export const ASSET_TYPE_LABELS = Object.freeze({
  * have to arrive at the same place.
  */
 export const CONSUMPTION_TYPE_LABELS = Object.freeze({
-  ONE_WAY: "Used up (one-way)",
-  TWO_WAY: "Returnable (two-way)",
+  ONE_WAY: "一次性消耗（单向）",
+  TWO_WAY: "可归还（双向）",
 });
 
 /**
@@ -672,8 +672,8 @@ export const CONSUMPTION_TYPE_LABELS = Object.freeze({
  * label. Kept apart from the label so a surface can show the name alone.
  */
 export const CONSUMPTION_TYPE_DESCRIPTIONS = Object.freeze({
-  ONE_WAY: "consumed and not returned",
-  TWO_WAY: "checked out and returned",
+  ONE_WAY: "使用后不归还",
+  TWO_WAY: "借出后归还",
 });
 
 /**
@@ -891,9 +891,9 @@ export function deleteConfirmationMatches(typed, expected) {
  */
 export const DELETE_CONSEQUENCE_LABELS = Object.freeze({
   ASSET:
-    "This permanently deletes the asset and everything recorded on it: notes, custody, reminders and custom field values. It is removed from every booking, kit and audit it was part of, past and upcoming, and its QR code is unlinked. This cannot be undone.",
+    "此操作将永久删除该设备及其所有记录：备注、保管、提醒和自定义字段值。它会从所有过去和未来的预约、套件和盘点中移除，并解除二维码关联。此操作不可撤销。",
   BOOKING:
-    "This permanently deletes the booking with its notes, model reservations and check-in and check-out history. If it is ongoing or overdue, its assets become available. This cannot be undone.",
+    "此操作将永久删除该预约及其备注、型号预留和借还记录。若预约正在进行或已逾期，其设备将恢复可用。此操作不可撤销。",
 });
 
 /**

@@ -89,8 +89,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
       });
 
       sendNotification({
-        title: "Asset models deleted",
-        message: "Selected asset models have been deleted successfully",
+        title: "设备型号已删除",
+        message: "所选设备型号已成功删除。",
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });
@@ -117,8 +117,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     await deleteAssetModel({ id, organizationId, userId });
 
     sendNotification({
-      title: "Asset model deleted",
-      message: "Your asset model has been deleted successfully",
+      title: "设备型号已删除",
+      message: "设备型号已成功删除。",
       icon: { name: "trash", variant: "error" },
       senderId: userId,
     });

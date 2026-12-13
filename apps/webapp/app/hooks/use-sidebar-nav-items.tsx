@@ -148,70 +148,70 @@ export function useSidebarNavItems() {
   const topMenuItems: NavItem[] = [
     {
       type: "child",
-      title: "Admin Dashboard",
+      title: "管理后台",
       to: "/admin-dashboard/users",
       Icon: ChartLineIcon,
       hidden: !isAdmin,
     },
     {
       type: "label",
-      title: "Asset management",
+      title: "设备管理",
     },
     {
       type: "child",
-      title: "Home",
+      title: "总览",
       to: "/home",
       Icon: HomeIcon,
       hidden: !can("home"),
     },
     {
       type: "child",
-      title: "Assets",
+      title: "设备",
       to: withListFilters("/assets"),
       Icon: PackageOpenIcon,
     },
     {
       type: "child",
-      title: "Kits",
+      title: "套件",
       to: withListFilters("/kits"),
       Icon: Package,
     },
     {
       type: "child",
-      title: "Categories",
+      title: "设备分类",
       to: "/categories",
       Icon: BoxesIcon,
       hidden: !can("categories"),
     },
     {
       type: "child",
-      title: "Tags",
+      title: "标签",
       to: "/tags",
       Icon: TagsIcon,
       hidden: !can("tags"),
     },
     {
       type: "child",
-      title: "Locations",
+      title: "存放位置",
       to: "/locations",
       Icon: MapPinIcon,
       hidden: !can("locations"),
     },
     {
       type: "child",
-      title: "Audits",
+      title: "盘点",
       to: "/audits",
       Icon: ClipboardCheckIcon,
       hidden: !can("audits"),
     },
     {
       type: "parent",
-      title: "Bookings",
+      title: "预约",
       Icon: CalendarRangeIcon,
       disabled: bookingDisabled,
       children: [
         {
-          title: "View Bookings",
+          title: "预约管理",
           to: withListFilters("/bookings"),
           disabled: bookingDisabled,
           // Requests waiting for this viewer's decision; the layout loader
@@ -222,7 +222,7 @@ export function useSidebarNavItems() {
           },
         },
         {
-          title: "Calendar",
+          title: "预约日历",
           to: "/calendar",
           disabled: bookingDisabled,
         },
@@ -230,43 +230,43 @@ export function useSidebarNavItems() {
     },
     {
       type: "child",
-      title: "Reminders",
+      title: "提醒",
       Icon: AlarmClockIcon,
       hidden: !can("reminders"),
       to: "/reminders",
     },
     {
       type: "child",
-      title: "Reports",
+      title: "统计报表",
       Icon: FileBarChartIcon,
       hidden: !can("reports"),
       to: "/reports",
     },
     {
       type: "label",
-      title: "Organization",
+      title: "组织",
       hidden: !(showTeam || showWorkspaceSettings),
     },
     {
       type: "parent",
-      title: "Team",
+      title: "团队成员",
       Icon: UsersRoundIcon,
       hidden: !showTeam,
       children: [
         {
-          title: "Users",
+          title: "用户",
           to: "/settings/team/users",
           disabled: teamInviteDisabled,
           hidden: !teamTabsAnyWorkspace.includes("users"),
         },
         {
-          title: "Pending invites",
+          title: "待接受邀请",
           to: "/settings/team/invites",
           disabled: teamInviteDisabled,
           hidden: !teamTabsAnyWorkspace.includes("invites"),
         },
         {
-          title: "Non-registered members",
+          title: "非注册成员",
           to: "/settings/team/nrm",
           hidden: !teamTabsAnyWorkspace.includes("nrm"),
         },
@@ -274,28 +274,28 @@ export function useSidebarNavItems() {
     },
     {
       type: "parent",
-      title: "Workspace settings",
+      title: "工作空间设置",
       Icon: SettingsIcon,
       hidden: !showWorkspaceSettings,
       children: [
         {
-          title: "General",
+          title: "常规",
           to: "/settings/general",
           hidden: !settingsTabs.includes("general"),
         },
         {
-          title: "Bookings",
+          title: "预约",
           to: "/settings/bookings",
           // Team-workspace only: the tab list already drops it in a personal one.
           hidden: !settingsTabs.includes("bookings"),
         },
         {
-          title: "Custom fields",
+          title: "自定义字段",
           to: "/settings/custom-fields",
           hidden: !settingsTabs.includes("custom-fields"),
         },
         {
-          title: "Asset models",
+          title: "设备型号",
           to: "/settings/asset-models",
           hidden: !settingsTabs.includes("asset-models"),
         },
@@ -306,20 +306,20 @@ export function useSidebarNavItems() {
   const bottomMenuItems: NavItem[] = [
     {
       type: "child",
-      title: "Asset labels",
+      title: "设备标签",
       to: `https://store.shelf.nu/?ref=shelf_webapp_sidebar`,
       Icon: QrCodeIcon,
       target: "_blank",
     },
     {
       type: "child",
-      title: "QR Scanner",
+      title: "扫码借还",
       to: "/scanner",
       Icon: ScanBarcodeIcon,
     },
     {
       type: "button",
-      title: "Updates",
+      title: "更新",
       Icon: BellIcon,
       badge: {
         show: (unreadUpdatesCount || 0) > 0,
@@ -331,7 +331,7 @@ export function useSidebarNavItems() {
     },
     {
       type: "button",
-      title: "Questions/Feedback",
+      title: "问题与反馈",
       Icon: MessageCircleIcon,
       onClick: () => {
         // Handled by FeedbackNavItem in sidebar-nav.tsx

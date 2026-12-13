@@ -345,15 +345,13 @@ export const CodePreview = ({
               variant="secondary"
               size="sm"
               onClick={() => setIsAddBarcodeDialogOpen(true)}
-              aria-label="Add code to asset"
+              aria-label="为设备添加编码"
               disabled={
                 !canUseBarcodes
                   ? {
                       reason: isOwner ? (
                         <>
-                          Shelf QR codes are included in every plan. Adding
-                          other barcodes, like Code128 or a QR code from another
-                          system, needs the 备用条码 add-on.{" "}
+                          Shelf 二维码包含在所有方案中。若要添加 Code128 或其他系统的二维码等条码，需要启用备用条码插件。{" "}
                           <UnlockBarcodesModal
                             triggerVariant="link"
                             triggerLabel="了解更多"
@@ -361,16 +359,14 @@ export const CodePreview = ({
                         </>
                       ) : (
                         <>
-                          Shelf QR codes are included in every plan. Adding
-                          other barcodes needs the 备用条码 add-on: contact your
-                          workspace owner to enable it, or get in touch with{" "}
-                          <CrispButton variant="link">sales</CrispButton>.
+                          Shelf 二维码包含在所有方案中。添加其他条码需要启用备用条码插件：请联系工作空间所有者开启，或联系
+                          <CrispButton variant="link">销售</CrispButton>.
                         </>
                       ),
                     }
                   : false
               }
-              tooltip={canUseBarcodes ? "Add code to asset" : undefined}
+              tooltip={canUseBarcodes ? "为设备添加编码" : undefined}
               className="shrink-0"
             />
           </When>
@@ -410,7 +406,7 @@ export const CodePreview = ({
             variant="secondary"
             className="w-full"
           >
-            Download
+            下载
           </Button>
           <Button
             type="button"
@@ -419,7 +415,7 @@ export const CodePreview = ({
             className="w-full"
             onClick={printCode}
           >
-            Print
+            打印
           </Button>
         </div>
       </When>
@@ -476,8 +472,9 @@ export const QrLabel = React.forwardRef<HTMLDivElement, QrLabelProps>(
           </div>
           {showShelfBranding ? (
             <div>
-              Powered by{" "}
-              <span className="font-semibold text-black">shelf.nu</span>
+              由{" "}
+              <span className="font-semibold text-black">shelf.nu</span>{" "}
+              提供支持
             </div>
           ) : null}
         </div>
@@ -529,8 +526,9 @@ export const BarcodeLabel = React.forwardRef<HTMLDivElement, BarcodeLabelProps>(
           </div>
           {showShelfBranding ? (
             <div>
-              Powered by{" "}
-              <span className="font-semibold text-black">shelf.nu</span>
+              由{" "}
+              <span className="font-semibold text-black">shelf.nu</span>{" "}
+              提供支持
             </div>
           ) : null}
         </div>

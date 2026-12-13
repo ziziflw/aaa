@@ -6,7 +6,7 @@
  *
  * The reported counts are deliberately specific: a select-all can resolve to
  * a different set than the one on screen, and quantity-tracked assets are
- * skipped, so a flat "Assets updated" toast would hide both.
+ * skipped, so a flat "设备已更新" toast would hide both.
  *
  * @see {@link file://./../../components/assets/bulk-asset-model-update-dialog.tsx} assign dialog
  * @see {@link file://./../../components/assets/bulk-asset-model-remove-dialog.tsx} remove dialog
@@ -112,7 +112,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
           : "None of the selected assets were in an asset model.";
 
       sendNotification({
-        title: "No assets updated",
+        title: "未更新任何设备",
         message: `${reason}${skippedSuffix}`,
         icon: { name: "asset-model", variant: "gray" },
         senderId: userId,
@@ -138,7 +138,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
       // Branch on `linked`, never on `modelName`: the name is only a label.
       sendNotification({
-        title: "Assets grouped",
+        title: "设备已归入型号",
         message: `${updated} asset(s) were grouped into ${
           modelName || "the selected asset model"
         }.${movedSuffix}${filledSuffix}${skippedSuffix}`,
@@ -150,7 +150,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: "Assets updated",
+      title: "设备已更新",
       message: `${updated} asset(s) were removed from their asset model.`,
       icon: { name: "success", variant: "success" },
       senderId: userId,

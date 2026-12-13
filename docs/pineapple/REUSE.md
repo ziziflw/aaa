@@ -109,6 +109,10 @@
 - 报表子页：全部 12 个报表已关闭运行时翻译；共享导出/分页/空状态/时间范围/活动类型已中文，报表组件与模块测试 214 项通过
 - 盘点列表、工作空间邮件设置：`/audits`、`/settings/emails` 已关闭运行时翻译；表头、空状态、邮件页脚表单与邮件预览均已中文
 - 资产导入：`/assets/import` 已关闭运行时翻译；上传、列映射、目标字段、数量跟踪选择、预览网格、确认对话框、进度与错误表均已中文，导入相关测试 314 项通过
+- 全站收口：运行时 `legacy-i18n` 已删除；49 个主页面按真实渲染扫描无系统英文；资产/预约/套件/盘点操作菜单、删除确认、PDF 与通知对话框已中文化
+- 设备型号与自定义字段：`/settings/asset-models`、`/settings/custom-fields` 及其新建/编辑页已关闭运行时翻译；列表、计数、状态、默认字段值、保存提示均已中文，相关测试 182 项通过
+- 盘点详情：`/audits/:id/overview|activity|scan` 已关闭运行时翻译；自定义头部、统计、盘点信息、发现、设备列表、扫描页、完成盘点对话框均已中文，审计测试 590 项通过
+- 套件详情：`/kits/:id/assets|overview|bookings` 已关闭运行时翻译；自定义头部、操作/预约/扫码、概览字段、设备空状态、二维码与扫描卡片均已中文
 - 批量更新：`/assets/import-update` 已关闭运行时翻译；说明、上传、分析汇总、变更预览、失败/跳过/警告与结果页均已中文，差异测试 135 项通过
 - 资产弹窗：更新位置、分配保管、从设备创建预约已关闭运行时翻译；全局无障碍跳转链接（跳转到主要内容/导航）已中文化
 - 深层新增/详情页：`/kits/new`、`/bookings/new`、`/locations`、`/settings/team/nrm/add-member`、`/settings/team/nrm/import-members`、`/settings/team/users/:id`、`/settings/asset-models/new`、`/settings/custom-fields/new`、`/categories/new`、`/locations/new` 已关闭运行时翻译；表单标签、按钮与成员详情/备注已中文（通知、显式借还、计数、标签、自动归档、时间限制、工作时间、PDF 模板均已中文）
@@ -120,3 +124,18 @@
 
 - `apps/webapp/tailwind.config.ts` 增加 `background/foreground/card/popover/secondary/accent/destructive/border/input/muted-foreground` 等 token，`primary.foreground`。
 - `apps/webapp/app/styles/global.css` 增加 `:root` HSL 变量，保留 Shelf 原有 `primary` 橙色品牌色。
+
+## 币种（CNY）
+
+- 当前 7 个工作空间均已设为 `CNY`，新建工作空间表单默认人民币
+- 设备价值、型号默认价值、预约总价值、套件总价值、工作台总价值、报表、PDF 总价值、自定义字段“金额”均按工作空间币种显示
+- 币种切换只改变显示单位，不自动做汇率换算；存量金额需在切换前按汇率折算
+- 订阅套餐的 USD 定价属于 Shelf SaaS 计费，不属于工作空间资产金额
+
+## 二维码与扫码借还（已恢复）
+
+- 开启 `VITE_ENABLE_QR=true`；侧边栏恢复“扫码借还”，设备详情恢复二维码卡片，`/qr/:qrId` 正常跳转设备
+- 预约详情恢复“借出 / 归还”入口：扫码借出、扫码归还、部分借出/归还、借还进度
+- 归还与借出抽屉、过期/提前借出确认、归还确认、历史借还列（借出时间/借出人/归还时间/归还人）均已中文
+- 设备动态、预约动态、设备预约标签页分别承载设备使用记录与历史借还记录
+- 新增位置、新建设备页统一为居中宽表单；位置页标题固定为“新增位置”，顶部操作不再覆盖表单

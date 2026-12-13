@@ -182,7 +182,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
         : "";
 
     sendNotification({
-      title: "Assets are no longer in custody",
+      title: "设备已解除保管",
       message: `These assets are available again.${skippedNote}`,
       icon: { name: "success", variant: "success" },
       senderId: userId,

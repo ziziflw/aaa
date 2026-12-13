@@ -142,7 +142,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       updateBookingSchema,
       {
         additionalData: { userId },
-        message: "Please select a Booking",
+        message: "请选择预约",
         shouldBeCaptured: false,
       }
     );
@@ -189,7 +189,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     ) {
       throw new ShelfError({
         cause: null,
-        message: `The booking you have selected already contains the asset you are trying to add. Please select a different booking.`,
+        message: `所选预约已包含要添加的设备，请选择其他预约。`,
         status: 400,
         label: "Booking",
         shouldBeCaptured: false,
@@ -229,8 +229,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Booking Updated",
-      message: "Your booking has been updated successfully",
+      title: "预约已更新",
+      message: "预约已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -263,11 +263,9 @@ export default function ExistingBooking() {
           <CalendarCheck />
         </div>
         <div className="mb-5">
-          <h3>Add to Existing Booking</h3>
+          <h3>添加到已有预约</h3>
           <div>
-            You can add an asset to Draft, Reserved, Ongoing or Overdue
-            bookings. Assets added to an ongoing booking stay available until
-            you check them out.
+            可将设备添加到草稿、已预留、进行中或已逾期的预约。添加到进行中预约的设备，在借出前仍保持可用。
           </div>
         </div>
         {ids?.map((item, i) => (
@@ -290,10 +288,10 @@ export default function ExistingBooking() {
               status: ADDABLE_BOOKING_STATUSES.join(","),
             }}
             fieldName="bookingId"
-            contentLabel="Existing Bookings"
+            contentLabel="已有预约"
             initialDataKey="bookings"
             countKey="bookingCount"
-            placeholder="Select a Booking"
+            placeholder="选择预约"
             allowClear
             closeOnSelect
             required={true}
@@ -315,11 +313,10 @@ export default function ExistingBooking() {
             }
           />
           <div className="mt-2 text-gray-500">
-            <span className="font-medium text-gray-600">Draft</span>,{" "}
-            <span className="font-medium text-gray-600">Reserved</span>,{" "}
-            <span className="font-medium text-gray-600">Ongoing</span> and{" "}
-            <span className="font-medium text-gray-600">Overdue</span> bookings
-            are visible
+            <span className="font-medium text-gray-600">草稿</span>、{" "}
+            <span className="font-medium text-gray-600">已预留</span>、{" "}
+            <span className="font-medium text-gray-600">进行中</span>和{" "}
+            <span className="font-medium text-gray-600">已逾期</span>的预约可见
           </div>
         </div>
 
@@ -328,7 +325,7 @@ export default function ExistingBooking() {
             <Input
               name="quantity"
               type="number"
-              label={`Quantity (${unitLabel})`}
+              label={`数量（${unitLabel}）`}
               min={1}
               max={maxQuantity}
               step={1}
@@ -337,7 +334,7 @@ export default function ExistingBooking() {
             />
             {maxQuantity != null ? (
               <p className="mt-1 text-xs text-gray-500">
-                Max available: {maxQuantity} {unitLabel}
+                最大可用：{maxQuantity} {unitLabel}
               </p>
             ) : null}
           </div>
@@ -354,7 +351,7 @@ export default function ExistingBooking() {
         <div className="mb-8"></div>
         <div className="flex gap-3">
           <Button to=".." variant="secondary" width="full" disabled={disabled}>
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -362,7 +359,7 @@ export default function ExistingBooking() {
             width="full"
             disabled={disabled}
           >
-            Confirm
+            确认
           </Button>
         </div>
       </div>
