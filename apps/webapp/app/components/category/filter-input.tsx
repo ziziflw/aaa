@@ -14,8 +14,8 @@ export const FilterInput = ({
   return (
     <Input
       type="text"
-      label="Search categories"
-      placeholder="Search categories"
+      label="搜索分类"
+      placeholder="搜索分类"
       hideLabel
       className="mb-2 text-gray-500"
       icon="coins"

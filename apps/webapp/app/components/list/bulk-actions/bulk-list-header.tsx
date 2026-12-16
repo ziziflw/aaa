@@ -52,7 +52,7 @@ type BulkListHeaderProps = ThHTMLAttributes<HTMLTableCellElement> & {
 /**
  * The select-page checkbox in a list's header row.
  *
- * Ticked when every row on screen is selected or "Select all" is on (outside
+ * Ticked when every row on screen is selected or "全选" is on (outside
  * form-state screens), partial when some are, empty otherwise. Clicking it
  * clears a full selection and otherwise selects the rows on screen.
  *
@@ -79,7 +79,7 @@ export default function BulkListHeader({
   const selectedBulkItems = useAtomValue(selectedBulkItemsAtom);
   const selectionIsFormState = useAtomValue(selectionIsFormStateAtom);
 
-  // "Select all" ticks every row matching the filters, on every page, while
+  // "全选" ticks every row matching the filters, on every page, while
   // listing only the rows of the page it was clicked on. Under the marker the
   // header reads ticked, as the rows do (see BulkListItemCheckbox). On
   // manage-* screens the rows tick only when listed, so there the header

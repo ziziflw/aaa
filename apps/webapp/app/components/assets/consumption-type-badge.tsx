@@ -44,13 +44,13 @@ export function ConsumptionTypeBadge({
   if (!consumptionType) return null;
 
   const isReturnable = consumptionType === "TWO_WAY";
-  const label = isReturnable ? "Returnable" : "Consumable";
+  const label = isReturnable ? "可归还" : "一次性消耗";
   const tooltipTitle = isReturnable
-    ? "Returnable (two-way)"
-    : "Consumable (one-way)";
+    ? "可归还（双向）"
+    : "一次性消耗（单向）";
   const tooltipBody = isReturnable
-    ? "Units flow back to the pool on check-in. Useful for items like tools or hardware that come and go."
-    : "Units are used once and leave the pool. Useful for items like batteries, gloves, or adhesives.";
+    ? "数量会在归还时回到可用池，适合工具、硬件这类借出又归还的物品。"
+    : "数量使用后即离开库存，适合电池、手套、胶粘剂这类消耗品。";
 
   return (
     <TooltipProvider delayDuration={150}>

@@ -51,7 +51,7 @@ export default function NewestAssets() {
                     category: asset?.category
                       ? {
                           id: asset.category.id,
-                          name: asset.category?.name || "Uncategorized",
+                          name: asset.category?.name || "未分类",
                           color: asset.category?.color || "#575757",
                         }
                       : null,

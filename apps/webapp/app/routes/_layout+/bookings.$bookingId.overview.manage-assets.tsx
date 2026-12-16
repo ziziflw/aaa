@@ -284,7 +284,7 @@ export type AssetWithBooking = Asset & {
   modelReservedElsewhere?: boolean;
 };
 
-export const meta = () => [{ title: appendToMetaTitle("Manage assets") }];
+export const meta = () => [{ title: appendToMetaTitle("管理设备") }];
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];
 
@@ -567,8 +567,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         cause: null,
         label: "Booking",
         message: isNotAllowedStatus
-          ? "Changing of assets is not allowed for current status of booking."
-          : "You are unable to add assets at this point because the booking is already reserved. Cancel this booking and create another one if you need to make changes.",
+          ? "当前借用状态下不允许修改设备。"
+          : "该借用已预约，无法再添加设备。如需修改，请取消该借用后重新创建。",
         shouldBeCaptured: false,
         additionalData: { booking, userId, organizationId, role: access.role },
       });
@@ -688,7 +688,7 @@ const quantitiesSchema = z.record(
  * Saves the drawer's selection onto the booking.
  *
  * Adds the newly selected assets, removes the unselected ones and updates
- * changed quantities, then writes the activity notes. "Select all" resolves
+ * changed quantities, then writes the activity notes. "全选" resolves
  * its assets from the same URL filters the loader used, so it adds exactly
  * the set the list showed.
  *
@@ -887,7 +887,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           cause,
           label: "Booking",
           message:
-            "Booking not found. Are you sure it exists in the current workspace.",
+            "未找到借用。请确认它是否存在当前工作空间。",
         });
       });
 
@@ -911,8 +911,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         // The message names the rule that applies to this caller: members
         // held to DRAFT get the "already reserved" explanation.
         message: access.policy.bookings.manageItemsAfterDraft
-          ? "Changing of assets is not allowed for current status of booking."
-          : "You are unable to manage assets at this point because the booking is already reserved. Cancel this booking and create another one if you need to make changes.",
+          ? "当前借用状态下不允许修改设备。"
+          : "该借用已预约，无法再管理设备。如需修改，请取消该借用后重新创建。",
         shouldBeCaptured: false,
       });
     }
@@ -968,8 +968,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       throw new ShelfError({
         cause: null,
         label: "Booking",
-        title: "Not allowed. Assets already checked out",
-        message: `The following assets are already checked out and cannot be added to the booking: ${checkedOutAssets
+        title: "不允许操作：设备已借出",
+        message: `以下设备已借出，无法加入借用：${checkedOutAssets
           .map((asset) => asset.title)
           .join(", ")}`,
         additionalData: {
@@ -1307,13 +1307,13 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     // Send email to custodian about asset changes
     const assetChanges: string[] = [];
     if (newAssetIds.length > 0) {
-      assetChanges.push("Assets were added to the booking");
+      assetChanges.push("设备已加入借用");
     }
     if (removedAssetIds.length > 0) {
-      assetChanges.push("Assets were removed from the booking");
+      assetChanges.push("设备已从借用中移除");
     }
     if (assetChanges.length > 0) {
-      assetChanges.push("View booking activity for full details");
+      assetChanges.push("查看借用动态了解详情");
       void sendBookingUpdatedEmail({
         bookingId,
         organizationId,
@@ -1788,10 +1788,10 @@ export default function AddAssetsToNewBooking() {
           }}
           emptyStateClassName="py-10"
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "你还没有添加任何设备。",
+            text: "还在等什么？现在就创建你的第一台设备！",
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: "新建设备",
           }}
           extraItemComponentProps={{
             quantities,
@@ -1918,8 +1918,7 @@ export default function AddAssetsToNewBooking() {
           void submit(formRef.current);
         }}
       >
-        You have added some assets to the booking but haven't saved it yet. Do
-        you want to confirm adding those assets?
+        你已为借用添加了一些设备但尚未保存，确定要提交这些设备吗？
       </UnsavedChangesAlert>
     </Tabs>
   );
@@ -2001,8 +2000,8 @@ const RowComponent = ({
                       textColor={BADGE_COLORS.blue.text}
                       withDot={false}
                     >
-                      Qty tracked · {item.availableQuantity ?? item.quantity}{" "}
-                      available
+                      按数量跟踪 · 可用{" "}
+                      {item.availableQuantity ?? item.quantity}
                     </Badge>
                     <ConsumptionTypeBadge
                       consumptionType={item.consumptionType ?? null}
@@ -2048,7 +2047,7 @@ const RowComponent = ({
                 htmlFor={`qty-${item.id}`}
                 className="text-xs text-gray-500"
               >
-                Qty:
+                数量：
               </label>
               <input
                 id={`qty-${item.id}`}

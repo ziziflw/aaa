@@ -12,9 +12,24 @@ import {
 /** 状态筛选的显示文案；未知值回退到原枚举。 */
 const STATUS_FILTER_LABELS_ZH: Record<string, string> = {
   ALL: "全部",
+  DRAFT: "草稿",
+  RESERVED: "已预约",
+  ONGOING: "借用中",
+  OVERDUE: "已超期",
+  COMPLETE: "已完成",
+  CANCELLED: "已取消",
+  EXPIRED: "已过期",
+  PENDING_APPROVAL: "待审批",
+  PENDING: "待处理",
+  ACTIVE: "进行中",
+  COMPLETED: "已完成",
+  MISSING: "缺失",
+  FOUND: "已找到",
+  UNEXPECTED: "计划外",
   AVAILABLE: "可借出",
   CHECKED_OUT: "已借出",
   IN_CUSTODY: "保管中",
+  PARTIAL_CUSTODY: "部分保管",
   ARCHIVED: "已归档",
 };
 
@@ -81,10 +96,10 @@ export function StatusFilter(props: StatusFilterProps) {
         disabled={disabled}
       >
         <SelectTrigger
-          aria-label="Filter by status"
+          aria-label="按状态筛选"
           className="mt-2 px-3.5 py-2 text-left text-base text-gray-500 md:mt-0 md:max-w-fit"
         >
-          <SelectValue placeholder="Filter by status" />
+          <SelectValue placeholder="按状态筛选" />
         </SelectTrigger>
         <SelectContent
           position="popper"

@@ -96,7 +96,7 @@ describe("ExtendBookingDialog", () => {
     render(
       <ExtendBookingDialog booking={booking} nextReservations={horizonValue} />
     );
-    fireEvent.click(screen.getByRole("button", { name: "Change end date" }));
+    fireEvent.click(screen.getByRole("button", { name: "修改结束日期" }));
 
     const form = screen
       .getByRole("button", { name: "Submit" })
@@ -118,7 +118,7 @@ describe("ExtendBookingDialog", () => {
     render(<ExtendBookingDialog booking={booking} />);
     expect(load).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Change end date" }));
+    fireEvent.click(screen.getByRole("button", { name: "修改结束日期" }));
 
     expect(load).toHaveBeenCalledWith("/api/bookings/b1/next-reservations");
   });
@@ -127,7 +127,7 @@ describe("ExtendBookingDialog", () => {
     render(
       <ExtendBookingDialog booking={booking} nextReservations={horizonValue} />
     );
-    fireEvent.click(screen.getByRole("button", { name: "Change end date" }));
+    fireEvent.click(screen.getByRole("button", { name: "修改结束日期" }));
 
     expect(load).not.toHaveBeenCalled();
   });
@@ -135,7 +135,7 @@ describe("ExtendBookingDialog", () => {
   it("still shows the picker, enabled, when the horizon fetch answers with an error", () => {
     horizonResponse = { error: { message: "Booking not found." } };
     render(<ExtendBookingDialog booking={booking} />);
-    fireEvent.click(screen.getByRole("button", { name: "Change end date" }));
+    fireEvent.click(screen.getByRole("button", { name: "修改结束日期" }));
 
     expect(
       (screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement)

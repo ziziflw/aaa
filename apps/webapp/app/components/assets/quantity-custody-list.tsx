@@ -217,7 +217,7 @@ export function QuantityCustodyList({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <h3 className="text-[14px] font-semibold text-gray-900">
-          Custody Breakdown
+          保管明细
         </h3>
         {canCustody ? (
           <QuantityCustodyDialog
@@ -235,12 +235,12 @@ export function QuantityCustodyList({
                   noneAvailable
                     ? {
                         reason:
-                          "All units are currently in custody. Release some before assigning more.",
+                          "所有数量当前都处于保管中，请先释放一部分再分配。",
                       }
                     : false
                 }
               >
-                Assign
+                分配
               </Button>
             }
           />
@@ -267,17 +267,16 @@ export function QuantityCustodyList({
           </ul>
           {hiddenCount > 0 ? (
             <div className="border-t border-gray-100 px-4 py-3 text-[12px] text-gray-500">
-              +{hiddenCount} other {hiddenCount === 1 ? "person" : "people"}{" "}
-              also {hiddenCount === 1 ? "has" : "have"} custody of this asset.
+              另有 {hiddenCount} 人也保管着该设备。
             </div>
           ) : null}
         </>
       ) : (
         <div className="px-4 py-6 text-center text-sm text-gray-500">
-          No custody assigned.
+          暂无保管人。
           {availableQuantity != null ? (
             <span className="mt-1 block">
-              {availableQuantity} {unitLabel} available
+              {availableQuantity} {unitLabel} 可用
             </span>
           ) : null}
         </div>

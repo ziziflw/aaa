@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import { BookingStatus } from "@prisma/client";
-import {
-  BOOKING_PSEUDO_STATUS_LABELS,
-  BOOKING_STATUS_LABELS,
-} from "@shelf/labels";
+import { BOOKING_STATUS_LABELS as PINEAPPLE_BOOKING_STATUS_LABELS } from "~/components/pineapple/page-ui";
 import { useRerenderAt } from "~/hooks/use-rerender-at";
 import { useReservationIsRequest } from "~/hooks/use-reservation-is-request";
 import { useUserData } from "~/hooks/use-user-data";
@@ -71,7 +68,9 @@ export function BookingStatusBadge({
     custodianUserId === user?.id;
 
   const colors = isExpired ? BADGE_COLORS.gray : bookingStatusColorMap[status];
-  const label = isExpired ? "已过期" : BOOKING_STATUS_LABELS[status] ?? status;
+  const label = isExpired
+    ? "已过期"
+    : PINEAPPLE_BOOKING_STATUS_LABELS[status]?.label ?? status;
   const statusBadge = (
     <Badge color={colors.bg} textColor={colors.text} withDot={false}>
       {shouldShowExtraInfo ? (
@@ -98,13 +97,11 @@ export function BookingStatusBadge({
           <TooltipTrigger>
             <PendingApprovalChip />
           </TooltipTrigger>
-          <TooltipContent side="top" className="max-w-72">
-            <p>
-              This booking request is waiting for approval by an administrator
-              or manager. The items are held for the booking period, but they
-              cannot be checked out until the request is approved.
-            </p>
-          </TooltipContent>
+      <TooltipContent side="top" className="max-w-72">
+        <p>
+              该借用申请正在等待管理员或负责人审批。设备会为该借用时段预留，但在审批通过前无法借出。
+        </p>
+      </TooltipContent>
         </Tooltip>
       </TooltipProvider>
     </div>
@@ -124,7 +121,7 @@ export function PendingApprovalChip() {
       withDot={false}
     >
       <span className="block whitespace-nowrap">
-        {BOOKING_PSEUDO_STATUS_LABELS.PENDING_APPROVAL}
+        待审批
       </span>
     </Badge>
   );
@@ -135,13 +132,11 @@ function ExtraInfoTooltip({ children }: { children: ReactNode }) {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger>{children}</TooltipTrigger>
-        <TooltipContent side="top" className="max-w-72">
-          <p>
-            Your booking is currently reserved, however an administrator or
-            manager can choose to reject or close it at any point of time, if
-            there are conflicts with other bookings.
-          </p>
-        </TooltipContent>
+      <TooltipContent side="top" className="max-w-72">
+        <p>
+            你的借用当前处于已预约状态，但如果与其他借用冲突，管理员或负责人可以随时拒绝或关闭它。
+        </p>
+      </TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );

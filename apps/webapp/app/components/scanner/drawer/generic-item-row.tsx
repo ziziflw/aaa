@@ -70,7 +70,7 @@ type GenericItemRowProps<T> = {
    * Some drawers only support one item type (e.g. audits are asset-only —
    * kits have no `AuditAsset` record). When the resolved item matches this
    * type, it is stored with just an `error` instead of `data`/`type` — the
-   * same shape already used for "Failed to fetch item" and duplicate-scan
+   * same shape already used for "获取项目失败" and duplicate-scan
    * errors. This routes the row through `renderLoading` (an error row: no
    * detail link, no clickable content) instead of `renderItem`, and keeps
    * it out of `data`-driven persistence loops entirely.
@@ -212,7 +212,7 @@ export function GenericItemRow<T>({
       // it as still owed a lookup lets a scan draft hold on to it and try
       // again on the next visit, instead of dropping a good scan.
       item: {
-        error: "Failed to fetch item",
+        error: "获取项目失败",
         pendingLookup: true,
         codeType: codeTypeRef.current,
       },
@@ -234,7 +234,7 @@ export function GenericItemRow<T>({
 
   // Determine the current state for better loading UX
   const currentError =
-    item?.error || (fetchError ? "Failed to fetch item" : undefined);
+    item?.error || (fetchError ? "获取项目失败" : undefined);
 
   return (
     <Tr skipEntrance={hadDataOnMountRef.current} className={rowClassName}>
@@ -254,10 +254,10 @@ export function GenericItemRow<T>({
           onClick={() => onRemove(qrId)}
           aria-label={
             item?.data && "title" in item.data
-              ? `Remove scanned item: ${item.data.title}`
+              ? `移除已扫描项目：${item.data.title}`
               : item?.data && "name" in item.data
-              ? `Remove scanned item: ${item.data.name}`
-              : "Remove scanned item"
+              ? `移除已扫描项目：${item.data.name}`
+              : "移除已扫描项目"
           }
         />
       </Td>
@@ -338,13 +338,13 @@ export function DefaultLoadingState({
   return (
     <div className="max-w-full">
       <p>
-        Code: <span className="font-semibold">{qrId}</span>
+        编码：<span className="font-semibold">{qrId}</span>
       </p>{" "}
       {error ? (
         <p className="whitespace-normal text-[12px] text-error-500">{error}</p>
       ) : (
         <TextLoader
-          text="Fetching item"
+          text="正在获取项目…"
           className="text-[10px] text-gray-500"
         />
       )}

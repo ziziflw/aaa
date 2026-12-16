@@ -178,7 +178,7 @@ function PendingKitGroup({
                   <span className={assetTypePillClass}>套件</span>
                   <AvailabilityBadge
                     badgeText="待处理"
-                    tooltipTitle="Pending kit"
+                    tooltipTitle="待处理套装"
                     tooltipContent={copy.pendingKitTooltipBody}
                     className="border-gray-200 bg-gray-50 text-gray-600"
                   />
@@ -278,7 +278,7 @@ function PendingKitQtyChild({
                 {isPartial ? (
                   <AvailabilityBadge
                     badgeText={`${reconciled}/${asset.booked} reconciled`}
-                    tooltipTitle="Partially reconciled"
+                    tooltipTitle="部分已核对"
                     tooltipContent="Some units were already reconciled in a previous check-in. The remainder can still be checked in below."
                     className="border-amber-200 bg-amber-50 text-amber-700"
                   />
@@ -305,7 +305,7 @@ function PendingKitQtyChild({
             variant="secondary"
             size="xs"
             onClick={onQuickAction}
-            title="Skip scan — enter disposition inline below."
+            title="无需扫描 — 请在下方直接填写处理方式。"
             className="w-full sm:w-auto sm:shrink-0"
           >
             {copy.quickActionButton}
@@ -352,7 +352,7 @@ function renderPendingIndividualAsset(
                 <span className={assetTypePillClass}>设备</span>
                 <AvailabilityBadge
                   badgeText="待处理"
-                  tooltipTitle="Pending scan"
+                  tooltipTitle="待扫描"
                   tooltipContent="This asset is part of the booking but has not been scanned yet."
                   className="border-gray-200 bg-gray-50 text-gray-600"
                 />
@@ -420,7 +420,7 @@ function renderPendingQtyAsset(
                 {isPartial ? (
                   <AvailabilityBadge
                     badgeText={`${reconciled}/${asset.booked} reconciled`}
-                    tooltipTitle="Partially reconciled"
+                    tooltipTitle="部分已核对"
                     tooltipContent="Some units were already reconciled in a previous check-in. The remainder can still be checked in below."
                     className="border-amber-200 bg-amber-50 text-amber-700"
                   />
@@ -448,7 +448,7 @@ function renderPendingQtyAsset(
             variant="secondary"
             size="xs"
             onClick={onQuickAction}
-            title="Skip scan — enter disposition inline below."
+            title="无需扫描 — 请在下方直接填写处理方式。"
             className="w-full sm:w-auto sm:shrink-0"
           >
             {copy.quickActionButton}

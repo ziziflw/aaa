@@ -304,9 +304,9 @@ export function BookingAssetsColumn() {
                   // has reservations above but nothing in this table.
                   title:
                     booking.from && booking.to
-                      ? "No assets added yet"
-                      : "Start by defining a booking period",
-                  text: "Assets added to your booking will show up here. Scan tags or search for assets to add to your booking.",
+                      ? "还没有添加设备"
+                      : "请先设置借用开始和结束时间",
+                  text: "添加到预约的设备会显示在这里。你可以扫描标签，或搜索设备后添加到预约。",
                   newButtonRoute: manageAssetsUrl,
                   newButtonContent: "添加设备",
                   buttonProps: {

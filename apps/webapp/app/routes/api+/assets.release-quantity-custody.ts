@@ -167,16 +167,16 @@ export async function action({ context, request }: ActionFunctionArgs) {
     sendNotification({
       title:
         consumedUnits > 0 && returnedUnits > 0
-          ? `${consumedUnits} consumed, ${returnedUnits} returned`
+          ? `已消耗 ${consumedUnits} 件，已归还 ${returnedUnits} 件`
           : consumedUnits > 0
-          ? `${consumedUnits} unit(s) marked as consumed`
-          : `${returnedUnits} unit(s) released successfully`,
+          ? `已标记 ${consumedUnits} 件为已消耗`
+          : `已成功归还 ${returnedUnits} 件`,
       message:
         consumedUnits > 0 && returnedUnits > 0
-          ? "The consumed units were removed from stock; the rest are back in the available pool."
+          ? "已消耗的数量已从库存中扣除，其余数量已回到可用库存。"
           : consumedUnits > 0
-          ? "The units were used up and have been removed from stock."
-          : "The quantity has been returned to the available pool.",
+          ? "这些数量已被用完并从库存中扣除。"
+          : "这些数量已归还到可用库存。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

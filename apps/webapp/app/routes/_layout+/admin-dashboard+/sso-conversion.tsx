@@ -326,11 +326,11 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
         sendNotification({
           title: requireSsoLogin
-            ? "Require SSO login is on"
-            : "Require SSO login is off",
+            ? "已开启强制 SSO 登录"
+            : "已关闭强制 SSO 登录",
           message: requireSsoLogin
-            ? `Unconverted accounts on ${domain} must sign in with SSO, except owners of the linked workspace.`
-            : `Unconverted accounts on ${domain} can sign in with a password while every linked workspace has it off.`,
+            ? `域名 ${domain} 下未转换的账号必须使用 SSO 登录，关联工作空间的所有者除外。`
+            : `在所有关联工作空间都关闭该选项时，域名 ${domain} 下未转换的账号可以使用密码登录。`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

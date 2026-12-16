@@ -52,7 +52,7 @@ describe("PreferredBarcodeSelector", () => {
     // /ALPHA/i would also match the AssetCodeBadge chip's aria-label that
     // contains the barcode value, causing "multiple elements" errors.
     expect(
-      screen.getByRole("radio", { name: /^Workspace default/i })
+      screen.getByRole("radio", { name: /^工作空间默认/ })
     ).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: /^ALPHA/i })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: /^BETA/i })).toBeInTheDocument();
@@ -72,7 +72,7 @@ describe("PreferredBarcodeSelector", () => {
     );
 
     const workspaceRadio = screen.getByRole("radio", {
-      name: /^Workspace default/i,
+      name: /^工作空间默认/,
     }) as HTMLInputElement;
     expect(workspaceRadio.checked).toBe(true);
   });
@@ -108,7 +108,7 @@ describe("PreferredBarcodeSelector", () => {
     );
 
     expect(
-      screen.getByText(/This asset has no barcodes yet/i)
+      screen.getByText(/该设备还没有条码/)
     ).toBeInTheDocument();
   });
 });

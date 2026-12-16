@@ -34,8 +34,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     if (!first) {
       throw new ShelfError({
         cause: null,
-        title: "Unauthorized",
-        message: "You have no permission to perform this action",
+        title: "无权访问",
+        message: "你没有权限执行此操作",
         additionalData: { userId },
         status: 403,
         label: "Permission",

@@ -151,7 +151,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
     sendNotification({
       title: "设备已复制",
-      message: `${asset.title} has been duplicated.`,
+      message: `设备「${asset.title}」已复制。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

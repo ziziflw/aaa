@@ -63,10 +63,10 @@ export function MarkdownNoteForm({
   editingAtom,
   action,
   formId,
-  placeholder = "Leave a note",
-  submitLabel = "Create note",
-  cancelLabel = "Cancel",
-  editorLabel = "note",
+  placeholder = "写下备注…",
+  submitLabel = "添加备注",
+  cancelLabel = "取消",
+  editorLabel = "备注",
 }: MarkdownNoteFormProps) {
   const zo = useZorm(formId, MarkdownNoteSchema);
   const hasError = zo.errors.content()?.message;

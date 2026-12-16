@@ -102,9 +102,9 @@ describe("NextReservationBadge", () => {
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/bookings/b-2");
     expect(link).toHaveAccessibleName(
-      `Needed from ${LATER} by Shoot, open that booking`
+      `Shoot 从 ${LATER} 起需要，打开该借用`
     );
-    expect(screen.getByText(`Needed ${LATER}`)).toBeInTheDocument();
+    expect(screen.getByText(`需要于 ${LATER}`)).toBeInTheDocument();
   });
 
   it("is not a link when the reader may not see that booking", () => {
@@ -118,7 +118,7 @@ describe("NextReservationBadge", () => {
     render(<NextReservationBadge kind="asset" id="cam-1" />);
 
     expect(screen.queryByRole("link")).toBeNull();
-    expect(screen.getByText(`Needed ${LATER}`)).toBeInTheDocument();
+    expect(screen.getByText(`需要于 ${LATER}`)).toBeInTheDocument();
   });
 
   it("says since when for a reservation that already started", () => {
@@ -127,6 +127,6 @@ describe("NextReservationBadge", () => {
     );
     render(<NextReservationBadge kind="asset" id="cam-1" />);
 
-    expect(screen.getByText(`Needed since ${EARLIER}`)).toBeInTheDocument();
+    expect(screen.getByText(`自 ${EARLIER} 起需要`)).toBeInTheDocument();
   });
 });

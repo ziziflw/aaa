@@ -496,7 +496,7 @@ export default function FulfilReservationsDrawer({
   /**
    * Renders the list as foldable groups, each its own card, matching the other
    * booking scan drawers:
-   * - "Scanned this session" (reopens on a new scan), in the order the
+   * - "本次扫描" (reopens on a new scan), in the order the
    *   operator should read it: scans that assign reserved units (with the kits
    *   that do), members riding with their kit, items already on the booking,
    *   then the red "Already on this booking" rows above the yellow unmatched
@@ -528,7 +528,7 @@ export default function FulfilReservationsDrawer({
       <>
         {scannedCount > 0 ? (
           <ScanItemGroup
-            label="Scanned this session"
+            label="本次扫描"
             count={scannedCount}
             tone="active"
             openWhenCountGrows
@@ -546,7 +546,7 @@ export default function FulfilReservationsDrawer({
 
         {pendingModelRows.length > 0 ? (
           <ScanItemGroup
-            label="Pending"
+            label="待处理"
             count={pendingModelRows.length}
             tone="muted"
           >
@@ -561,7 +561,7 @@ export default function FulfilReservationsDrawer({
 
         {session.alreadyIncluded.length > 0 ? (
           <ScanItemGroup
-            label="Already included"
+            label="已包含"
             count={session.alreadyIncluded.length}
             tone="done"
             defaultOpen={false}
@@ -713,7 +713,7 @@ function PendingModelRow({ assetModelName }: { assetModelName: string }) {
                 {assetModelName}
               </span>
               <div className="flex flex-wrap items-center gap-1">
-                <span className={assetTypePillClass}>model</span>
+                <span className={assetTypePillClass}>型号</span>
                 <Badge
                   color={BADGE_COLORS.gray.bg}
                   textColor={BADGE_COLORS.gray.text}

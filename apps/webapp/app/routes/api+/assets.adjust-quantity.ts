@@ -144,7 +144,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     }
 
     sendNotification({
-      title: `Quantity adjusted: ${direction === "add" ? "+" : "-"}${quantity}`,
+      title: `数量已调整：${direction === "add" ? "+" : "-"}${quantity}`,
       message: "设备数量已成功更新。",
       icon: { name: "success", variant: "success" },
       senderId: userId,

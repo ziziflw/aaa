@@ -489,6 +489,24 @@ export function getCurrencyDecimalDigits(code: string): number {
 }
 
 /**
+ * 货币符号（人民币显示为 ¥，其他货币回退到 Intl 提供的符号）。
+ * 用于输入框前的前缀，避免直接显示 USD / CNY 这类代码。
+ */
+export function getCurrencySymbol(code: string, locale = "zh-CN"): string {
+  try {
+    const parts = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: code,
+    }).formatToParts(0);
+    const symbol = parts.find((p) => p.type === "currency")?.value;
+    if (symbol) return symbol;
+  } catch {
+    // 非法货币代码时回退为代码本身
+  }
+  return code;
+}
+
+/**
  * Check if a string is a valid ISO 4217 currency code
  */
 export function isValidCurrencyCode(code: string): code is Iso4217CurrencyCode {

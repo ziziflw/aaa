@@ -54,8 +54,8 @@ export default function MyAssets() {
       disableTeamMemberFilter
       disableBulkActions
       customEmptyStateContent={{
-        title: "No assets",
-        text: "You have not created any assets yet and no assets are assigned to you.",
+        title: "暂无设备",
+        text: "你还没有创建任何设备，也没有设备分配给你。",
       }}
     />
   );

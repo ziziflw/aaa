@@ -41,7 +41,7 @@ export function ScannedAssetIdentifiers({
     !!sequentialId && scannedCode.toUpperCase() === sequentialId.toUpperCase();
   const parts = [
     sequentialId ? { label: "ID", value: sequentialId } : null,
-    scannedTheId ? null : { label: "Scanned", value: scannedCode },
+    scannedTheId ? null : { label: "扫描码", value: scannedCode },
   ].filter((part) => part !== null);
 
   if (parts.length === 0) {

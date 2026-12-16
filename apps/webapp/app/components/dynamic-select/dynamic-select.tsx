@@ -36,6 +36,32 @@ const MODEL_NAME_ZH: Record<string, string> = {
   "asset models": "设备型号",
 };
 
+/** 下拉弹层标题/搜索框使用的英文标签 → 中文。 */
+const CONTENT_LABEL_ZH: Record<string, string> = {
+  "Team members": "团队成员",
+  "Team member": "团队成员",
+  Tags: "标签",
+  tags: "标签",
+  Categories: "分类",
+  Category: "分类",
+  Locations: "位置",
+  Location: "位置",
+  "Asset models": "设备型号",
+  "Asset model": "设备型号",
+  Custodian: "保管人",
+  Kit: "套装",
+  Booking: "预约",
+  Kits: "套装",
+  Assets: "设备",
+};
+
+function contentLabelZh(contentLabel: ReactNode): ReactNode {
+  if (typeof contentLabel === "string") {
+    return CONTENT_LABEL_ZH[contentLabel] ?? contentLabel;
+  }
+  return contentLabel;
+}
+
 const dedupeItems = (list: ModelFilterItem[]) => {
   const map = new Map<string, ModelFilterItem>();
   list.forEach((item) => {
@@ -434,7 +460,7 @@ export default function DynamicSelect({
             <PopoverContent
               className={tw(
                 popoverZIndexClassName ?? "z-[100]",
-                "flex flex-col overflow-y-auto rounded-md border border-gray-300 bg-white",
+                "pointer-events-auto flex flex-col overflow-y-auto rounded-md border border-gray-300 bg-white",
                 // Fit the room left on the side Radix placed it, so the footer
                 // and the create entry stay on screen: the option list is the
                 // part that shrinks. On phones the panel is pinned 20px from
@@ -475,7 +501,7 @@ export default function DynamicSelect({
             >
               <div className="flex items-center justify-between p-3">
                 <div className="text-xs font-semibold text-gray-700">
-                  {contentLabel}
+                  {contentLabelZh(contentLabel)}
                 </div>
                 <When truthy={selectedItems?.length > 0 && showSearch}>
                   <Button
@@ -488,7 +514,7 @@ export default function DynamicSelect({
                       clearFilters();
                     }}
                   >
-                    Clear selection
+                    清除选择
                   </Button>
                 </When>
               </div>
@@ -498,8 +524,8 @@ export default function DynamicSelect({
                   <Input
                     ref={searchInputRef}
                     type="text"
-                    label={`Search ${contentLabel}`}
-                    placeholder={`Search ${contentLabel}`}
+                    label={`搜索${contentLabelZh(contentLabel)}`}
+                    placeholder={`搜索${contentLabelZh(contentLabel)}`}
                     hideLabel
                     className="text-gray-500"
                     icon={searchIcon}
@@ -640,7 +666,7 @@ export default function DynamicSelect({
                       onClick={getAllEntries}
                       className=" flex w-full cursor-pointer select-none items-center justify-between px-6 py-3 text-sm font-medium text-gray-600 outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 hover:bg-gray-100 focus:bg-gray-100"
                     >
-                      Show all
+                      显示全部
                       <span>
                         {isSearching ? (
                           <Spinner className="size-4" />
@@ -654,8 +680,7 @@ export default function DynamicSelect({
 
               <When truthy={totalItems > 6}>
                 <div className="border-t p-3 text-gray-500">
-                  Showing {items.length} out of {totalItems}, type to search for
-                  more
+                  已显示 {items.length} / {totalItems}，输入可搜索更多
                 </div>
               </When>
 

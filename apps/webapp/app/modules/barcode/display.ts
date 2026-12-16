@@ -139,7 +139,7 @@ export type OrganizationForCodeResolution = Pick<
 export function labelForPreference(pref: QrIdDisplayPreference): string {
   switch (pref) {
     case "QR_ID":
-      return "QR Code ID";
+      return "二维码 ID";
     case "SAM_ID":
       return "SAM ID";
     case "Code128":
@@ -149,7 +149,7 @@ export function labelForPreference(pref: QrIdDisplayPreference): string {
     case "DataMatrix":
       return "DataMatrix";
     case "ExternalQR":
-      return "External QR";
+      return "外部二维码";
     case "EAN13":
       return "EAN-13";
   }
@@ -338,15 +338,15 @@ export function describeCodeFallback(
     resolved.workspacePreference === "SAM_ID"
   ) {
     return {
-      text: `Your workspace prefers ${preferredLabel}, which kits do not have. Showing the ${labelForPreference(
+      text: `你的工作空间首选 ${preferredLabel}，但套装没有这种编码，因此改为显示 ${labelForPreference(
         resolved.type
-      )} instead.`,
+      )}。`,
       fixable: false,
     };
   }
 
   return {
-    text: `Your workspace prefers ${preferredLabel} but this item has no ${preferredLabel}.`,
+    text: `你的工作空间首选 ${preferredLabel}，但此项没有 ${preferredLabel}。`,
     fixable: true,
   };
 }

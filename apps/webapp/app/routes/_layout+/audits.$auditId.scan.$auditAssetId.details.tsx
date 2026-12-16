@@ -1099,7 +1099,7 @@ export default function AuditAssetDetails() {
           </div>
 
           {localNotes.length === 0 ? (
-            <p className="text-sm text-gray-500">No notes yet</p>
+            <p className="text-sm text-gray-500">暂无备注</p>
           ) : (
             <div className="space-y-3">
               {localNotes.map((note) => (

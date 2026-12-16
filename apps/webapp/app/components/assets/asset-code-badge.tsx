@@ -102,24 +102,24 @@ function buildTooltipContent(
   });
   if (fallback) {
     return {
-      title: `${typeLabel}: ${value} (fallback)`,
+      title: `${typeLabel}：${value}（回退）`,
       // Advise adding the missing code only where the entity can carry one.
       // An instruction nobody can follow — "add a SAM ID" to a kit — reads as
       // the reader's fault rather than a product gap.
       body: fallback.fixable
-        ? `${fallback.text} Add one (or change the workspace setting) to fix.`
+        ? `${fallback.text} 添加一个编码（或更改工作空间设置）即可解决。`
         : fallback.text,
     };
   }
   if (type !== workspacePreference) {
     return {
-      title: `${typeLabel}: ${value}`,
-      body: `Per-asset override — overrides workspace's preferred ${wsLabel}.`,
+      title: `${typeLabel}：${value}`,
+      body: `单个设备覆盖 — 覆盖工作空间首选的 ${wsLabel}。`,
     };
   }
   return {
-    title: `${typeLabel}: ${value}`,
-    body: "Matches your workspace's preferred display code. Change in workspace settings.",
+    title: `${typeLabel}：${value}`,
+    body: "与工作空间首选的显示编码一致。可在工作空间设置中更改。",
   };
 }
 
@@ -163,7 +163,7 @@ export function AssetCodeBadge({
   // preference, determines what's displayed), so we collapse to a title-only
   // tooltip.
   const { title, body } = explicit
-    ? { title: `${labelForPreference(type)}: ${value}`, body: undefined }
+    ? { title: `${labelForPreference(type)}：${value}`, body: undefined }
     : buildTooltipContent(
         value,
         type,

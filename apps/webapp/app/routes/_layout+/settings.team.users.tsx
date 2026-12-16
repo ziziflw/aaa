@@ -89,8 +89,8 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     };
 
     const modelName = {
-      singular: "user",
-      plural: "users",
+      singular: "成员",
+      plural: "成员",
     };
 
     return {

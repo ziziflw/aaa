@@ -647,14 +647,14 @@ function EditBookingFormInner({
                         reason: archivedAssetsReason
                           ? archivedAssetsReason
                           : bookingFlags?.hasAssetsInCustody
-                          ? "Some assets in this booking are currently in custody. You need to resolve that before you can check-out"
+                          ? "部分设备当前处于保管中，解决后才能借出。"
                           : bookingFlags?.hasKitsInCustody
-                          ? "Some kits in this booking are currently in custody. Release their custody before you can check-out"
+                          ? "部分套装当前处于保管中，请先解除套装保管后再借出。"
                           : bookingFlags?.hasAlreadyBookedAssets
-                          ? "Your booking has assets that are already booked for the desired period. You need to resolve that before you can check-out"
+                          ? "预约中有设备在所选时间段内已被其他预约占用，请先解决后再借出。"
                           : isProcessing || isLoadingWorkingHours
                           ? undefined
-                          : "Some assets in this booking are not Available because they're part of an Ongoing or Overdue booking",
+                          : "部分设备当前不可借出，因为它们属于进行中或已超期的借用。",
                       }
                     : false;
 

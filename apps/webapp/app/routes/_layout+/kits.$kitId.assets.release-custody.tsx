@@ -122,7 +122,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
     sendNotification({
       title: `套件“${kit.name}”已解除 ${custodianName} 的保管`,
-      message: "This kit is available again.",
+      message: "此套装已恢复可用。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });
@@ -153,17 +153,19 @@ export default function ReleaseKitCustody() {
           <UserXIcon />
         </div>
         <div className="mb-5">
-          <h4>Release custody of kit</h4>
+          <h4>解除套装保管</h4>
           <p>
-            Are you sure you want to release{" "}
+            {"确定要解除"}
             {assignsSelfOnly ? (
-              "your"
+              "你"
             ) : (
               <span className="font-medium">
-                {resolveTeamMemberName(kit.custody.custodian)}’s
+                {resolveTeamMemberName(kit.custody.custodian)}
               </span>
-            )}{" "}
-            custody over <span className="font-medium">{kit.name}</span>?
+            )}
+            {"对 "}
+            <span className="font-medium">{kit.name}</span>
+            {" 的保管吗？"}
           </p>
         </div>
         <div className="">
@@ -179,7 +181,7 @@ export default function ReleaseKitCustody() {
               width="full"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="primary"
@@ -187,7 +189,7 @@ export default function ReleaseKitCustody() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              确认
             </Button>
           </Form>
         </div>

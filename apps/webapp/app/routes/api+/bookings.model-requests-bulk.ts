@@ -106,9 +106,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
     sendNotification({
       title: "型号已预留",
-      message: `Reserved units of ${requests.length} model${
-        requests.length === 1 ? "" : "s"
-      } on ${booking.name}.`,
+      message: `已在「${booking.name}」中为 ${requests.length} 个型号预留数量。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

@@ -94,7 +94,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
      */
     const skippedSuffix =
       skippedQuantityTracked > 0
-        ? ` ${skippedQuantityTracked} quantity-tracked asset(s) were skipped.`
+        ? `已跳过 ${skippedQuantityTracked} 台按数量跟踪的设备。`
         : "";
 
     /**
@@ -106,10 +106,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
     if (updated === 0) {
       const reason =
         resolved === 0
-          ? "Your filters no longer match any assets."
+          ? "当前筛选条件已不再匹配任何设备。"
           : linked
-          ? "The selected assets are already in this asset model."
-          : "None of the selected assets were in an asset model.";
+          ? "所选设备已属于该设备型号。"
+          : "所选设备均不在任何设备型号中。";
 
       sendNotification({
         title: "未更新任何设备",
@@ -129,19 +129,19 @@ export async function action({ context, request }: ActionFunctionArgs) {
        */
       const movedSuffix =
         moved > 0
-          ? ` ${moved} of them were moved from another asset model.`
+          ? `其中 ${moved} 台已从其他设备型号移入。`
           : "";
       const filledSuffix =
         filled > 0
-          ? ` The model's defaults filled empty fields on ${filled} of them.`
+          ? `已按型号默认值填充其中 ${filled} 台设备的空字段。`
           : "";
 
       // Branch on `linked`, never on `modelName`: the name is only a label.
       sendNotification({
         title: "设备已归入型号",
-        message: `${updated} asset(s) were grouped into ${
-          modelName || "the selected asset model"
-        }.${movedSuffix}${filledSuffix}${skippedSuffix}`,
+        message: `${updated} 台设备已归入型号「${
+          modelName || "所选设备型号"
+        }」。${movedSuffix}${filledSuffix}${skippedSuffix}`,
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });
@@ -151,7 +151,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
     sendNotification({
       title: "设备已更新",
-      message: `${updated} asset(s) were removed from their asset model.`,
+      message: `${updated} 台设备已从设备型号中移除。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

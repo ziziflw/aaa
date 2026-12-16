@@ -54,7 +54,7 @@ const ASSET_TABLE_COLUMNS = [
  * The same table with a Quantity column, used only when the audit holds a
  * quantity-tracked asset, so a receipt of individual assets keeps its layout.
  * The share comes from Name, Location and Status, whose text wraps on word
- * boundaries; Category keeps its share so "Uncategorized" fits on one line.
+ * boundaries; Category keeps its share so "未分类" fits on one line.
  */
 const ASSET_TABLE_COLUMNS_WITH_QUANTITY = [
   { name: "number", percent: 5 },
@@ -70,7 +70,7 @@ const ASSET_TABLE_COLUMNS_WITH_QUANTITY = [
 /**
  * Lets a badge in a narrow table cell wrap its words instead of running past
  * the cell's edge. The badges size to their text by default. The slimmer
- * padding keeps a common label such as "Uncategorized" on one line.
+ * padding keeps a common label such as "未分类" on one line.
  */
 const WRAPPING_BADGE_CLASS =
   "w-auto max-w-full px-1.5 [overflow-wrap:anywhere]";

@@ -257,8 +257,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     sendNotification({
       title: "工作空间已创建",
       message: addonLinkFailed
-        ? "Your workspace was created, but we couldn't activate some add-ons. An admin will contact you shortly to resolve this."
-        : "Your workspace has been created successfully",
+        ? "工作空间已创建，但部分附加功能未能激活。管理员会尽快联系你处理。"
+        : "工作空间已创建成功。",
       icon: addonLinkFailed
         ? { name: "trash", variant: "error" }
         : { name: "success", variant: "success" },

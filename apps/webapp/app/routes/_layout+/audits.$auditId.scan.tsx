@@ -96,7 +96,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Scan QR codes",
+  breadcrumb: () => "扫码盘点",
   name: "audit.scan",
 };
 

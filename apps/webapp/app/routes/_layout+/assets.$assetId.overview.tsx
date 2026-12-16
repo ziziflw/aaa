@@ -1105,7 +1105,7 @@ export default function AssetOverview() {
                  */
                 <li className="group/field w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Location
+                    存放位置
                   </span>
                   <div className="relative mt-1 flex items-start gap-2 md:mt-0 md:w-3/5">
                     <div className="min-w-0 flex-1">
@@ -1140,7 +1140,7 @@ export default function AssetOverview() {
                                           target="_blank"
                                           className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 no-underline hover:bg-blue-100 hover:text-blue-800"
                                         >
-                                          via kit
+                                          来自套装
                                         </Button>
                                       </TooltipTrigger>
                                       <TooltipContent
@@ -1151,17 +1151,14 @@ export default function AssetOverview() {
                                           {viaKit.name}
                                         </p>
                                         <p className="mt-1 text-xs text-gray-500">
-                                          These units are at this location
-                                          because the asset is in this kit.
-                                          Change the kit&apos;s location to move
-                                          them.
+                                          这些数量之所以在这个位置，是因为设备属于该套装。修改套装的位置即可移动它们。
                                         </p>
                                       </TooltipContent>
                                     </Tooltip>
                                   </TooltipProvider>
                                 ) : null}
                                 <span className="shrink-0 text-xs tabular-nums text-gray-500">
-                                  {al.quantity} {asset.unitOfMeasure || "units"}
+                                  {al.quantity} {asset.unitOfMeasure || "件"}
                                 </span>
                               </li>
                             );
@@ -1169,8 +1166,8 @@ export default function AssetOverview() {
                         </ul>
                       ) : (
                         <span className="text-gray-600">
-                          No locations · {asset.quantity ?? 0}{" "}
-                          {asset.unitOfMeasure || "units"} unplaced
+                          未设置位置 · {asset.quantity ?? 0}{" "}
+                          {asset.unitOfMeasure || "件"} 未放置
                         </span>
                       )}
                     </div>
@@ -1182,8 +1179,8 @@ export default function AssetOverview() {
                         // because it's mounted from the parent route.
                         to="manage-placements"
                         variant="link"
-                        aria-label="Manage placements"
-                        title="Manage placements"
+                        aria-label="管理摆放"
+                        title="管理摆放"
                         className="hidden shrink-0 rounded p-1 text-gray-500 transition-opacity hover:bg-gray-100 hover:text-gray-700 md:inline-flex md:opacity-0 md:group-hover/field:opacity-100 md:focus-visible:opacity-100"
                       >
                         <Icon icon="pen" />
@@ -1349,7 +1346,7 @@ export default function AssetOverview() {
                     return (
                       <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                         <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                          Total value
+                          总价值
                         </span>
                         <div className="mt-1 text-gray-600 md:mt-0 md:w-3/5">
                           {breakdown.total}
@@ -1368,7 +1365,7 @@ export default function AssetOverview() {
               {asset?.assetModel ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Asset Model
+                    设备型号
                   </span>
                   <div className="mt-1 text-gray-600 md:mt-0 md:w-3/5">
                     {userHasPermission({
@@ -1394,8 +1391,7 @@ export default function AssetOverview() {
                     */}
                     <When truthy={!asset.mainImage && !!assetModelImage}>
                       <div className="mt-1 text-[12px] text-gray-500">
-                        Image shown for this asset comes from its model. Upload
-                        an image on the asset to override it.
+                        该设备显示的图片来自型号。在设备上上传图片即可覆盖。
                       </div>
                     </When>
                   </div>
@@ -1415,21 +1411,20 @@ export default function AssetOverview() {
                   return (
                     <li className="w-full max-w-full p-4 last:border-b-0 md:block">
                       <span className="mb-3 flex items-center gap-1 text-[14px] font-medium text-gray-900">
-                        Barcodes ({assetWithBarcodes.barcodes.length})
+                        条码（{assetWithBarcodes.barcodes.length}）
                         <InfoTooltip
                           iconClassName="size-4"
                           content={
                             <>
-                              <h6>Barcodes support</h6>
+                              <h6>条码支持</h6>
                               <p>
-                                Want to know more about barcodes? Check out our
-                                knowledge base article on{" "}
+                                想了解更多条码相关内容？查看我们的知识库文章：
                                 <Button
                                   variant="link"
                                   target="_blank"
                                   to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
                                 >
-                                  barcode support
+                                  条码支持
                                 </Button>
                               </p>
                             </>
@@ -1459,7 +1454,7 @@ export default function AssetOverview() {
                         >
                           <div className="flex flex-col items-center gap-1 text-gray-400">
                             <Icon icon="lock" />
-                            <span className="text-xs">Hidden</span>
+                            <span className="text-xs">已隐藏</span>
                           </div>
                         </div>
                       ))}
@@ -1523,10 +1518,10 @@ export default function AssetOverview() {
                     required
                     title={
                       asset?.archivedAt
-                        ? "This asset is archived. Reinstate it to change availability."
+                        ? "该设备已归档，恢复后才能修改可预约状态。"
                         : !canUpdateAvailability
-                        ? "You do not have the permissions to change availability"
-                        : "Toggle availability"
+                        ? "你没有修改可预约状态的权限"
+                        : "切换可预约状态"
                     }
                   />
                   <input type="hidden" value="toggle" name="intent" />
@@ -1561,7 +1556,7 @@ export default function AssetOverview() {
               }));
             if (memberships.length === 0) return null;
             const isQty = isQuantityTracked(asset);
-            const unit = asset.unitOfMeasure || "units";
+            const unit = asset.unitOfMeasure || "件";
             return (
               <Card className="my-3 py-3 md:border">
                 <div className="flex items-start gap-3">
@@ -1574,8 +1569,8 @@ export default function AssetOverview() {
                   <div className="min-w-0 flex-1">
                     <h3 className="mb-1 text-sm font-semibold">
                       {memberships.length > 1
-                        ? "Included in kits"
-                        : "Included in kit"}
+                        ? "所属套装"
+                        : "所属套装"}
                     </h3>
                     <ul className="space-y-1">
                       {memberships.map((m) => (
@@ -1625,7 +1620,7 @@ export default function AssetOverview() {
                                     variant="link"
                                     className="text-xs font-normal text-gray-500 underline hover:text-gray-700"
                                   >
-                                    Move
+                                    移动
                                   </Button>
                                 }
                               />
@@ -1684,7 +1679,7 @@ export default function AssetOverview() {
               }));
             if (placements.length === 0) return null;
             const isQty = isQuantityTracked(asset);
-            const unit = asset.unitOfMeasure || "units";
+            const unit = asset.unitOfMeasure || "件";
             return (
               <Card className="my-3 py-3 md:border">
                 <div className="flex items-start gap-3">
@@ -1698,8 +1693,8 @@ export default function AssetOverview() {
                     <div className="mb-1 flex items-center justify-between gap-2">
                       <h3 className="text-sm font-semibold">
                         {placements.length > 1
-                          ? "Placed at locations"
-                          : "Placed at location"}
+                          ? "存放位置"
+                          : "存放位置"}
                       </h3>
                       {isQty && canEditAsset ? (
                         <Button
@@ -1707,7 +1702,7 @@ export default function AssetOverview() {
                           variant="link"
                           className="shrink-0 text-xs font-normal text-gray-500 underline hover:text-gray-700"
                         >
-                          Edit placements
+                          编辑摆放
                         </Button>
                       ) : null}
                     </div>
@@ -1738,7 +1733,7 @@ export default function AssetOverview() {
                                       target="_blank"
                                       className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 no-underline hover:bg-blue-100 hover:text-blue-800"
                                     >
-                                      via kit
+                                      来自套装
                                     </Button>
                                   </TooltipTrigger>
                                   <TooltipContent
@@ -1749,9 +1744,7 @@ export default function AssetOverview() {
                                       {p.viaKit.name}
                                     </p>
                                     <p className="mt-1 text-xs text-gray-500">
-                                      These units are at this location because
-                                      the asset is in this kit. Change the
-                                      kit&apos;s location to move them.
+                                      这些数量之所以在这个位置，是因为设备属于该套装。修改套装的位置即可移动它们。
                                     </p>
                                   </TooltipContent>
                                 </Tooltip>
@@ -1804,7 +1797,7 @@ export default function AssetOverview() {
                                     variant="link"
                                     className="text-xs font-normal text-gray-500 underline hover:text-gray-700"
                                   >
-                                    Move
+                                    移动
                                   </Button>
                                 }
                               />
@@ -1871,9 +1864,9 @@ export default function AssetOverview() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-gray-600">
                   <span className="font-semibold text-gray-900">
-                    {unplacedQuantity} {asset.unitOfMeasure || "units"}
+                    {unplacedQuantity} {asset.unitOfMeasure || "件"}
                   </span>{" "}
-                  currently unplaced.
+                  当前尚未放置。
                 </p>
                 <MoveUnitsDialog
                   axis="place-unplaced"
@@ -1889,7 +1882,7 @@ export default function AssetOverview() {
                       variant="secondary"
                       className="py-1 text-xs"
                     >
-                      Place them
+                      放置
                     </Button>
                   }
                 />

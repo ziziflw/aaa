@@ -124,7 +124,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       });
     }
 
-    const title = `Scan assets for booking | ${booking.name}`;
+    const title = `扫码添加设备到预约 | ${booking.name}`;
     const header: HeaderData = {
       title,
     };
@@ -352,8 +352,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         title: "设备已添加",
         message: `${
           addedCount === 1
-            ? "The scanned asset was added to the booking."
-            : `${addedCount} scanned assets were added to the booking.`
+            ? "扫描到的设备已添加到预约。"
+            : `${addedCount} 台扫描到的设备已添加到预约。`
         }${leftOutNote}`,
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
@@ -363,8 +363,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         title: "预留已更新",
         message:
           claimedCount === 1
-            ? "That asset was already on the booking. It now counts toward a reservation."
-            : "Those assets were already on the booking. They now count toward reservations.",
+            ? "该设备已在预约中，现在计入预留数量。"
+            : "这些设备已在预约中，现在计入预留数量。",
         icon: { name: "success", variant: "success" },
         senderId: authSession.userId,
       });
@@ -397,7 +397,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Scan QR codes to add to booking",
+  breadcrumb: () => "扫码添加设备到预约",
   name: "booking.overview.scan-assets",
 };
 
@@ -442,7 +442,7 @@ export default function ScanAssetsForBookings() {
         <CodeScanner
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Booking"
+          backButtonText="预约"
           allowNonShelfCodes
           paused={false}
           setPaused={() => {}}

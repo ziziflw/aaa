@@ -246,7 +246,7 @@ export default function ManageNotificationsDialog() {
                   onSelectionChange={handleSelectionChange}
                   renderItem={renderItem}
                   label="Notification recipients"
-                  placeholder="Search team members..."
+                  placeholder="搜索团队成员…"
                 />
                 <p className="mt-1.5 text-[13px] text-gray-500">
                   Only {PICKABLE_RECIPIENT_AUDIENCE} can be added.

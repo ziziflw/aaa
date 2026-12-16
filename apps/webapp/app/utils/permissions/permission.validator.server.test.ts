@@ -199,7 +199,7 @@ describe("validatePermission", () => {
         entity: PermissionEntity.asset,
         action: PermissionAction.delete,
       })
-    ).rejects.toMatchObject({ status: 403, title: "Unauthorized" });
+    ).rejects.toMatchObject({ status: 403, title: "无权访问" });
   });
 
   it("keeps only the switches of a passed organization row in the refusal", async () => {

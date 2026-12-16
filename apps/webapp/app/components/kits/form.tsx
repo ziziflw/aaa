@@ -226,11 +226,11 @@ function KitsFormInner({
           <Input
             inputType="textarea"
             maxLength={1000}
-            label={"Description"}
+            label={"描述"}
             name={zo.fields.description()}
             defaultValue={description || ""}
             hideLabel
-            placeholder="Write your description here..."
+            placeholder="在此填写描述…"
             disabled={disabled}
             className="w-full"
             required={zodFieldIsRequired(NewKitFormSchema.shape.description)}
@@ -385,7 +385,7 @@ function KitsFormInner({
           <FormRow
             rowLabel={"Barcodes"}
             className="border-b-0"
-            subHeading="Add additional barcodes to this kit (Code 128, Code 39, or Data Matrix). Note: Each kit automatically gets a default Shelf QR code for tracking."
+            subHeading="为该套装添加额外条码（Code 128、Code 39 或 Data Matrix）。注意：每个套装都会自动生成一个默认的菠萝二维码用于追踪。"
           >
             <BarcodesInput
               ref={barcodesInputRef}

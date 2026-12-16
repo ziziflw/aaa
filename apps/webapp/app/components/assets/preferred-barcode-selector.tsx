@@ -64,7 +64,7 @@ function buildWorkspaceDefaultSecondary(
   barcodes: BarcodeChoice[]
 ): string {
   if (!workspacePreference) {
-    return "Follow the workspace's preferred display code setting.";
+    return "跟随工作空间的首选编码设置。";
   }
 
   const prefLabel = labelForPreference(workspacePreference);
@@ -72,7 +72,7 @@ function buildWorkspaceDefaultSecondary(
   // For QR_ID / SAM_ID, every asset has the necessary data (or sequentialId
   // falls back to QR automatically) — no warning needed.
   if (!isBarcodeTypePreference(workspacePreference)) {
-    return `Currently set to ${prefLabel} for this workspace.`;
+    return `当前工作空间设置为 ${prefLabel}。`;
   }
 
   // For barcode-type preferences, check whether this asset has one.
@@ -81,11 +81,11 @@ function buildWorkspaceDefaultSecondary(
   );
 
   if (assetHasMatchingBarcode) {
-    return `Currently set to ${prefLabel} — this asset has one, so that's what list views will show.`;
+    return `当前设置为 ${prefLabel} —— 该设备拥有此类条码，列表视图会显示它。`;
   }
 
   // Fallback case — most useful warning.
-  return `Currently set to ${prefLabel}, but this asset has no ${prefLabel} barcode. List views will fall back to its QR code (add a ${prefLabel} above to fix).`;
+  return `当前设置为 ${prefLabel}，但该设备没有 ${prefLabel} 条码。列表视图会回退到它的二维码（在上方添加一个 ${prefLabel} 即可修复）。`;
 }
 
 /**
@@ -147,9 +147,8 @@ export function PreferredBarcodeSelector({
     );
     return (
       <p className="text-sm text-gray-500">
-        This asset has no barcodes yet, so there's nothing to override.{" "}
-        {emptyStateSecondary} Add a barcode in the section above and save the
-        asset — it will become selectable here on your next edit.
+        该设备还没有条码，因此暂时无可覆盖的选项。{emptyStateSecondary}
+        在上方添加条码并保存设备后，下次编辑时即可在这里选择。
       </p>
     );
   }
@@ -175,14 +174,14 @@ export function PreferredBarcodeSelector({
     <div
       className="flex flex-col gap-2"
       role="radiogroup"
-      aria-label="Preferred display code for this asset"
+      aria-label="该设备的首选编码"
     >
       <Option
         name={name}
         value=""
         checked={selectedId === ""}
         onSelect={setSelectedId}
-        primary="Workspace default"
+        primary="工作空间默认"
         secondary={workspaceDefaultSecondary}
         preview={workspaceDefaultPreview}
       />
@@ -197,7 +196,7 @@ export function PreferredBarcodeSelector({
           primary={bc.value}
           secondary={`${labelForPreference(
             bc.type
-          )} — overrides the workspace default for this asset`}
+          )} —— 覆盖该设备的工作空间默认设置`}
           // Override rows: chip preview is unambiguous — it's literally the
           // barcode that will render. workspacePreference is passed so the
           // chip's tooltip can reflect "this is an override" wording.

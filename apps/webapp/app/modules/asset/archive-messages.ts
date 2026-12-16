@@ -27,16 +27,14 @@ const NAMED_DRAFTS = 2;
 export function draftBookingsNote(drafts: DraftBooking[], count = 1): string {
   if (drafts.length === 0) return "";
 
-  const subject = count === 1 ? "It is" : "Some are";
-  const them = count === 1 ? "it is" : "they are";
   const named = drafts.slice(0, NAMED_DRAFTS).map((d) => `"${d.name}"`);
   const rest = drafts.length - named.length;
   const list =
     rest > 0 ? `${named.join(", ")} and ${rest} more` : named.join(" and ");
 
   return drafts.length === 1
-    ? ` ${subject} still in the draft booking ${list}, which can't be reserved until ${them} removed.`
-    : ` ${subject} still in ${drafts.length} draft bookings (${list}), which can't be reserved until ${them} removed.`;
+    ? ` 有 ${count} 台设备仍在草稿预约 ${list} 中，移除前该借用无法提交预留。`
+    : ` 有 ${count} 台设备仍在 ${drafts.length} 个草稿预约（${list}）中，移除前这些借用无法提交预留。`;
 }
 
 /**
@@ -61,29 +59,27 @@ export function bulkArchiveResultMessage({
   skipped: number;
   draftBookings?: DraftBooking[];
 }): { title: string; message: string; success: boolean } {
-  const verb = action === "archive" ? "archived" : "reinstated";
+  const verb = action === "archive" ? "归档" : "恢复";
   const skipReason =
     action === "archive"
-      ? "checked out, in custody, in a reserved or checked-out booking, quantity-tracked, or already archived"
-      : "not archived, or in a kit that is in custody or checked out";
+      ? "已借出、处于保管中、在已预留或已借出的借用中、按数量跟踪，或已归档"
+      : "未归档，或所在套装处于保管/借出状态";
 
   if (changed === 0) {
     return {
-      title: `Nothing ${verb}`,
-      message: `None of the ${skipped} selected ${
-        skipped === 1 ? "asset" : "assets"
-      } could be ${verb} (${skipReason}).`,
+      title: action === "archive" ? "未归档任何设备" : "未恢复任何设备",
+      message: `所选 ${skipped} 台设备都无法${verb}（${skipReason}）。`,
       success: false,
     };
   }
 
   const counts =
     skipped > 0
-      ? `${changed} ${verb}, ${skipped} skipped (${skipReason}).`
-      : `${changed} ${changed === 1 ? "asset" : "assets"} ${verb}.`;
+      ? `${changed} 台已${verb}，${skipped} 台跳过（${skipReason}）。`
+      : `${changed} 台设备已${verb}。`;
 
   return {
-    title: action === "archive" ? "Assets archived" : "Assets reinstated",
+    title: action === "archive" ? "设备已归档" : "设备已恢复",
     message: `${counts}${
       action === "archive" ? draftBookingsNote(draftBookings, changed) : ""
     }`,

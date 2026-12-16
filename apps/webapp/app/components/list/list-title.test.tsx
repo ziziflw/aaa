@@ -44,7 +44,7 @@ describe("ListTitle count line", () => {
       />
     );
 
-    expect(screen.getByText(/out of 4/)).toBeTruthy();
+    expect(screen.getByText(/共 4 个/)).toBeTruthy();
   });
 
   it("omits the total suffix for a label that is itself the total", () => {
@@ -61,6 +61,6 @@ describe("ListTitle count line", () => {
     );
 
     expect(screen.getByText("3 asset models")).toBeTruthy();
-    expect(screen.queryByText(/out of/)).toBeNull();
+    expect(screen.queryByText(/共 4 个/)).toBeNull();
   });
 });

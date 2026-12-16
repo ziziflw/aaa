@@ -45,9 +45,9 @@ function statusItemsFor(
 }
 
 const BOOKING_SORTING_OPTIONS = {
-  from: "From Date",
-  to: "To Date",
-  name: "Name",
+  from: "开始日期",
+  to: "结束日期",
+  name: "名称",
 } as const;
 
 type BookingFiltersProps = {
@@ -125,12 +125,13 @@ export default function BookingFilters({
           </div>
         }
         model={{ name: "tag", queryKey: "name" }}
-        label="Filter by tag"
+        label="按标签筛选"
+        placeholder="搜索标签"
         initialDataKey="tags"
         countKey="totalTags"
         withoutValueItem={{
           id: "untagged",
-          name: "Without tag",
+          name: "无标签",
         }}
       />
     </Filters>

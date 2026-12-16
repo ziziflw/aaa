@@ -213,8 +213,8 @@ export async function resolveUserAction(
       });
 
       sendNotification({
-        title: `Access revoked`,
-        message: `User with email ${user.email} no longer has access to this organization`,
+        title: `访问权限已撤销`,
+        message: `邮箱为 ${user.email} 的用户不再拥有该工作空间的访问权限。`,
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });
@@ -489,7 +489,7 @@ export async function resolveUserAction(
 
       sendNotification({
         title: "角色已更新",
-        message: `User role has been changed to ${roleName}`,
+        message: `用户角色已更改为 ${roleName}。`,
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });
@@ -530,7 +530,7 @@ export async function resolveUserAction(
       sendNotification({
         title: "用户已退出登录",
         message:
-          "They have been signed out of Shelf on every device and must sign in again through your identity provider.",
+          "他们已在所有设备上退出 Shelf，需要重新通过你的身份提供商登录。",
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });

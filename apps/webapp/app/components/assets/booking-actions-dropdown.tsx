@@ -58,7 +58,7 @@ export default function BookingActionsDropdown() {
     : availableToBook
     ? false
     : {
-        reason: "This asset has been marked as unavailable for bookings.",
+        reason: "该设备已被标记为不可预约。",
       };
 
   const links = [
@@ -66,14 +66,14 @@ export default function BookingActionsDropdown() {
       indexType: "asset",
       id: asset.id,
       disabled,
-      label: "Create new booking",
+      label: "新建预约",
       icon: "bookings",
       to: "overview/create-new-booking",
     },
     {
       indexType: "asset",
       id: asset.id,
-      label: "Add to existing booking",
+      label: "加入已有预约",
       icon: "booking-exist",
       disabled,
       to: `overview/add-to-existing-booking`,

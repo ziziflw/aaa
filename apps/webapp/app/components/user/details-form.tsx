@@ -20,7 +20,7 @@ import { Card } from "../shared/card";
 export const UserDetailsFormSchema = z.object({
   email: z
     .string()
-    .email("Please enter a valid email.")
+    .email("请输入有效的邮箱地址")
     .transform((email) => email.toLowerCase()),
   username: z
     .string()
@@ -124,7 +124,7 @@ export function UserDetailsForm({
             autoComplete="email"
             icon="mail"
             hideLabel={true}
-            placeholder="zaans@huisje.com"
+            placeholder=""
             type="text"
             value={user?.email}
             className="w-full"

@@ -47,6 +47,8 @@ export const NAV_GROUPS: PineappleNavGroup[] = [
         title: "总览",
         href: "/home",
         icon: LayoutDashboard,
+        // 与权限矩阵一致：只有 Owner / Admin 拥有 dashboard:read
+        roles: ["OWNER", "ADMIN"],
       },
     ],
   },
@@ -58,7 +60,7 @@ export const NAV_GROUPS: PineappleNavGroup[] = [
         title: "设备分类",
         href: "/categories",
         icon: Tags,
-        roles: ["OWNER", "ADMIN", "MANAGER"],
+        roles: ["OWNER", "ADMIN"],
       },
       {
         title: "存放位置",
@@ -112,7 +114,7 @@ export const NAV_GROUPS: PineappleNavGroup[] = [
         title: "统计报表",
         href: "/reports",
         icon: BarChart3,
-        roles: ["OWNER", "ADMIN", "MANAGER"],
+        roles: ["OWNER", "ADMIN"],
       },
     ],
   },

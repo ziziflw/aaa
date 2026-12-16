@@ -129,7 +129,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: result.changed > 0 ? "Custom field set" : "Nothing to change",
+      title: result.changed > 0 ? "自定义字段已设置" : "无需更改",
       message: bulkCustomFieldMessage(result),
       // Only a change earns the success tick; a no-op reads as information.
       icon:

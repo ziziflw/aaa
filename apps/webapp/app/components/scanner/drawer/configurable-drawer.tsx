@@ -107,7 +107,7 @@ export default function ConfigurableDrawer<T>({
   renderItem,
   Blockers,
   disableSubmit = false,
-  submitButtonText = "Confirm",
+  submitButtonText = "确认",
   submitButtonClassName,
   defaultExpanded = false,
   onSubmit,
@@ -148,10 +148,10 @@ export default function ConfigurableDrawer<T>({
       <div>
         {expanded && (
           <div className="text-base font-semibold text-gray-900">
-            List is empty
+            列表为空
           </div>
         )}
-        <p className="text-sm text-gray-600">Fill list by scanning codes...</p>
+        <p className="text-sm text-gray-600">通过扫描编码添加项目…</p>
       </div>
     </>
   );
@@ -221,7 +221,7 @@ export default function ConfigurableDrawer<T>({
                     to={".."}
                     className={"ml-auto"}
                   >
-                    Cancel
+                    取消
                   </Button>
                   {/* Submit button */}
                   <Button
@@ -248,7 +248,7 @@ export default function ConfigurableDrawer<T>({
             renderGroups()
           ) : rowsInCard ? (
             <ScanItemGroup
-              label="Scanned this session"
+              label="本次扫描"
               count={itemsLength}
               tone="active"
               openWhenCountGrows

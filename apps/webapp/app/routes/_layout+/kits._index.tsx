@@ -292,7 +292,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         search,
         hasActiveFilters,
-        searchFieldLabel: "搜索套件",
+        searchFieldLabel: "搜索套装",
         teamMembers,
         totalTeamMembers,
         currentUserTeamMember,
@@ -393,8 +393,8 @@ export default function KitsIndexPage() {
                 // A read FILTER — the workspace custody override governs.
                 custodyPurpose: "custody-filter",
               }}
-              label="Filter by custodian"
-              placeholder="Search team members"
+              label="按保管人筛选"
+              placeholder="搜索团队成员"
               countKey="totalTeamMembers"
               initialDataKey="teamMembers"
               /*

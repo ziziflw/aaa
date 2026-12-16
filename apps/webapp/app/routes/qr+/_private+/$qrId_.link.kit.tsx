@@ -155,8 +155,8 @@ export const loader = async ({
     }
 
     const modelName = {
-      singular: "kit",
-      plural: "kits",
+      singular: "套装",
+      plural: "套装",
     };
 
     return payload({
@@ -173,7 +173,7 @@ export const loader = async ({
       perPage,
       totalPages,
       modelName,
-      searchFieldLabel: "Search kits",
+      searchFieldLabel: "搜索套装",
       searchFieldTooltip: {
         title: "Search your kits database",
         text: "Search kits based on name or description.",
@@ -275,8 +275,8 @@ export default function QrLinkExisting() {
                 // A read FILTER — the workspace custody override governs.
                 custodyPurpose: "custody-filter",
               }}
-              label="Filter by custodian"
-              placeholder="Search team members"
+              label="按保管人筛选"
+              placeholder="搜索团队成员"
               countKey="totalTeamMembers"
               initialDataKey="teamMembers"
               /*

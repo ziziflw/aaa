@@ -1,21 +1,15 @@
-/**
- * 菠萝中文后台外壳：侧边导航 + 顶栏 + 工作空间切换 + 用户菜单。
- *
- * 只替换展示层；路由、loader/action、权限与会话仍由 Shelf 原实现负责。
- */
-import type { ReactNode } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Building2,
   Check,
   ChevronDown,
   ChevronRight,
   LogOut,
-  Menu,
   Search,
   Settings,
-  ShieldCheck,
+  ShieldCheck
 } from "lucide-react";
+import type { ReactNode } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Link,
   NavLink,
@@ -24,7 +18,6 @@ import {
   useSubmit,
 } from "react-router";
 import { Badge } from "~/components/ui/badge";
-import { Button } from "~/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -384,7 +377,7 @@ export function PineappleShell({
   children,
 }: PineappleShellProps) {
   const role = useCurrentRole(roles);
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const title = pageTitleForPath(pathname);
@@ -451,7 +444,7 @@ export function PineappleShell({
 
         <div
           className="mx-auto w-full min-w-0 p-4 md:p-6"
-          key={pathname + search}
+          key={pathname}
         >
           {children}
         </div>

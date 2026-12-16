@@ -241,7 +241,7 @@ export const BOOKING_EMAIL_ASSETS_DISPLAY_LIMIT = 10;
  * for review and one who reserves directly.
  */
 export const DRAFT_CREATED_MESSAGE =
-  "Your booking is saved as a draft and holds nothing yet. Reserve it, or request a reservation, from the booking page when you are ready.";
+  "预约已保存为草稿，尚未占用任何设备。准备好后可在预约页面提交，或申请预留。";
 
 /** Common relations to include in a booking */
 export const BOOKING_COMMON_INCLUDE = {

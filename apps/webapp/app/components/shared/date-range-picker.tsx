@@ -26,6 +26,7 @@
 import { useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { CalendarIcon } from "lucide-react";
+import { zhCN } from "date-fns/locale";
 import type { DateRange, Matcher } from "react-day-picker";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
@@ -213,6 +214,7 @@ export function DateRangePicker({
               mode="range"
               numberOfMonths={2}
               captionLayout="dropdown"
+              locale={zhCN}
               {...calendarBounds()}
               selected={selected}
               onSelect={handleSelect}

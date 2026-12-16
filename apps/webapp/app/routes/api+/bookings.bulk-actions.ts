@@ -51,7 +51,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
         .and(CurrentSearchParamsSchema)
     );
 
-    // The list the dialog was opened on, which a "Select all" stands for. It
+    // The list the dialog was opened on, which a "全选" stands for. It
     // only narrows: the services AND it with the workspace and ownership scope.
     const list = parseData(formData, BookingsListSchema);
 

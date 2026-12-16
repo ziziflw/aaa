@@ -792,7 +792,7 @@ export function makeShelfError(
   // really should reach Sentry unless a caller explicitly opts out.
   return new ShelfError({
     cause,
-    message: "Sorry, something went wrong.",
+    message: "出错了，请稍后重试。",
     additionalData,
     label: "Unknown",
     shouldBeCaptured: shouldBeCaptured ?? true,

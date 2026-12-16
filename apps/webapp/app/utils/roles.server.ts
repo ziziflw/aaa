@@ -203,8 +203,8 @@ export async function requireAnyPermission({
   if (!granted) {
     throw new ShelfError({
       cause: null,
-      title: "Unauthorized",
-      message: "You have no permission to perform this action",
+      title: "无权访问",
+      message: "你没有权限执行此操作",
       additionalData: { userId, organizationId, anyOf },
       status: 403,
       label: "Permission",

@@ -58,8 +58,8 @@ export const loader = async ({
     // it into the `custody.custodian` structure the UI expects.
     assets = updateAssetsWithBookingCustodians(assets);
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
 
     return payload({
@@ -72,7 +72,7 @@ export const loader = async ({
       perPage,
       totalPages,
       modelName,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "搜索设备",
       searchFieldTooltip: {
         title: "Search your asset database",
         text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",

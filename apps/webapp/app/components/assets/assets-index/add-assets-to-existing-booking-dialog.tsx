@@ -274,8 +274,8 @@ export default function AddAssetsToExistingBookingDialog() {
       ref={zo.ref}
       type="booking-exist"
       arrayFieldId="assetsIds"
-      title="Add to existing booking"
-      description={`Add selected(${selectedAssets.length}) assets to existing booking.`}
+      title="加入已有预约"
+      description={`将选中的 ${selectedAssets.length} 台设备加入已有预约。`}
       actionUrl="/api/assets/add-to-booking"
       className="lg:w-[600px]"
       skipCloseOnSuccess

@@ -140,7 +140,7 @@ export const assetLabelPresets = {
   checkedOut: (isCheckedOut: boolean = false): AvailabilityLabelConfig => ({
     condition: isCheckedOut,
     badgeText: "已借出",
-    tooltipTitle: "Asset is checked out",
+    tooltipTitle: "设备已借出",
     tooltipContent:
       "This asset is already checked out. You need to check it in before assigning it custody.",
     priority: 90,
@@ -206,7 +206,7 @@ export const kitLabelPresets = {
   checkedOut: (isCheckedOut: boolean = false): AvailabilityLabelConfig => ({
     condition: isCheckedOut,
     badgeText: "已借出",
-    tooltipTitle: "Kit is checked out",
+    tooltipTitle: "套装已借出",
     tooltipContent:
       "This kit is already checked out. You need to check it in before assigning it custody.",
     priority: 90,

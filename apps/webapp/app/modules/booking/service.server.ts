@@ -15059,7 +15059,7 @@ export async function resolveCustodianScope({
  *
  * Which bookings the list holds is not decided here: the loaders build that
  * with {@link getBookingsListWhereParams} from the same URL params, so the
- * query and a "Select all" on it share one definition.
+ * query and a "全选" on it share one definition.
  *
  * @param params.request - The list page request (URL params and cookies)
  * @param params.userId - The viewer
@@ -15374,7 +15374,7 @@ export type BookingsWhereParams = {
  * default status set, the rule that a draft is visible to its creator only, and
  * any restriction the caller applies.
  *
- * {@link getBookings} queries and counts with it, and "Select all" on a
+ * {@link getBookings} queries and counts with it, and "全选" on a
  * bookings list resolves its selection with it (see
  * {@link getBulkBookingsWhereInput}), so a bulk action reaches exactly the rows
  * the list counted. Change which bookings a list holds here, never at a caller.
@@ -15631,7 +15631,7 @@ const BOOKINGS_TAB_DEFAULT_STATUSES: BookingStatus[] = [
  * filters, its default statuses, and its kit or asset.
  *
  * Each list's loader (`bookings._index`, `kits.$kitId.bookings`,
- * `assets.$assetId.bookings`) builds its rows with this, and "Select all" on
+ * `assets.$assetId.bookings`) builds its rows with this, and "全选" on
  * that list resolves its selection with it (see
  * {@link getBulkBookingsWhereInput}), so the two reach the same bookings.
  * Change what a list holds here.
@@ -17921,7 +17921,7 @@ async function getBookingsListWhere({
 }
 
 /**
- * Refuses a "Select all" whose list holds bookings the caller may not act on.
+ * Refuses a "全选" whose list holds bookings the caller may not act on.
  *
  * A restricted caller can be shown more bookings than they may write: the
  * workspace see-toggles widen what a list shows, never what its bulk actions

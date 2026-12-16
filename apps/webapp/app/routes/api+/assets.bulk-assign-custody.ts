@@ -196,12 +196,12 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
     const skippedNote =
       skippedQuantityTracked > 0
-        ? ` ${skippedQuantityTracked} quantity-tracked asset(s) were skipped. Assign custody individually.`
+        ? `已跳过 ${skippedQuantityTracked} 台按数量跟踪的设备，请逐台分配保管。`
         : "";
 
     sendNotification({
       title: `设备已交由 ${custodian.name} 保管`,
-      message: `Remember, these assets will be unavailable until custody is manually released.${skippedNote}`,
+      message: `请注意，这些设备在手动解除保管前将保持不可用。${skippedNote}`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

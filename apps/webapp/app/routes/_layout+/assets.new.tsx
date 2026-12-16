@@ -55,7 +55,7 @@ import {
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
 
-const title = "New asset";
+const title = "新建设备";
 const header = {
   title,
 };

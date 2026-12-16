@@ -153,7 +153,7 @@ function createOnboardingSchema({
         if (password !== confirmPassword) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Password and confirm password must match",
+            message: "两次输入的密码不一致",
             path: ["confirmPassword"],
           });
         }
@@ -644,7 +644,7 @@ export default function Onboarding() {
             <PasswordInput
               required
               label="Password"
-              placeholder="********"
+              placeholder=""
               data-test-id="password"
               name={zo.fields.password()}
               type="password"
@@ -661,7 +661,7 @@ export default function Onboarding() {
               required
               label="Confirm password"
               data-test-id="confirmPassword"
-              placeholder="********"
+              placeholder=""
               name={zo.fields.confirmPassword()}
               type="password"
               autoComplete="new-password"

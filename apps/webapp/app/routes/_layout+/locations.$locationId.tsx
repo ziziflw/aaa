@@ -202,10 +202,10 @@ export default function LocationPage() {
   });
 
   const items = [
-    { to: "overview", content: "Overview" },
-    { to: "assets", content: "Assets" },
-    { to: "kits", content: "Kits" },
-    ...(canReadActivity ? [{ to: "activity", content: "Activity" }] : []),
+    { to: "overview", content: "概览" },
+    { to: "assets", content: "设备" },
+    { to: "kits", content: "套装" },
+    ...(canReadActivity ? [{ to: "activity", content: "活动" }] : []),
   ];
 
   /**
@@ -277,10 +277,10 @@ export default function LocationPage() {
             </Card>
           ) : null}
 
-          <TextualDivider text="Details" className="my-8 lg:hidden" />
+          <TextualDivider text="详情" className="my-8 lg:hidden" />
 
           <div className="flex items-start justify-between gap-10 rounded border border-gray-200 bg-white px-4 py-5">
-            <span className=" text-xs font-medium text-gray-600">Address</span>
+            <span className=" text-xs font-medium text-gray-600">地址</span>
             <span className="font-medium">{location.address ?? "-"}</span>
           </div>
 
@@ -295,11 +295,11 @@ export default function LocationPage() {
                     target="_blank"
                     rel="nofollow noopener noreferrer"
                   >
-                    See in Google Maps
+                    在 Google 地图中查看
                   </Button>
                 </p>
                 <p className="mt-2 text-xs">
-                  Geocoding by{" "}
+                  地理编码由{" "}
                   <a
                     href="https://nominatim.openstreetmap.org/"
                     target="_blank"
@@ -316,8 +316,8 @@ export default function LocationPage() {
               <MapPlaceholder
                 description={
                   location.address
-                    ? "We couldn't geolocate your address. Please try formatting it differently."
-                    : "Add an address to see it on the map."
+                    ? "无法定位该地址，请尝试换一种格式。"
+                    : "添加地址后即可在地图上查看。"
                 }
               />
             </div>

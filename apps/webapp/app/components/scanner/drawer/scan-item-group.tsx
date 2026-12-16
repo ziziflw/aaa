@@ -23,7 +23,7 @@ import { tw } from "~/utils/tw";
 
 /** Props for {@link ScanItemGroup}. */
 export type ScanItemGroupProps = {
-  /** Group name, e.g. "Scanned this session". */
+  /** Group name, e.g. "本次扫描". */
   label: string;
   /** Number of items in the group, shown as a badge beside the label. */
   count: number;

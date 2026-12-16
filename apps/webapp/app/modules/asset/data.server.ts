@@ -524,7 +524,7 @@ export async function simpleModeLoader({
       modelName,
       hasActiveFilters,
       canImportAssets: canImport,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "搜索设备",
       searchFieldTooltip: {
         title: "Search your asset database",
         text: parseMarkdownToReact(searchFieldTooltipText),
@@ -1070,7 +1070,7 @@ export async function advancedModeLoader({
       modelName,
       hasActiveFilters,
       canImportAssets: advCanImport,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "搜索设备",
       searchFieldTooltip: {
         title: "Search your asset database",
         text: parseMarkdownToReact(searchFieldTooltipText),

@@ -483,7 +483,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Scan QR codes to check out",
+  breadcrumb: () => "扫码借出设备",
   name: "booking.overview.checkout-assets",
 };
 

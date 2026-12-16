@@ -52,7 +52,7 @@ type DisabledReasonHoverCardProps = {
  * @returns The control, wired to reveal its reason on hover, tap and to AT
  */
 export function DisabledReasonHoverCard({
-  title = "Action disabled",
+  title = "无法执行操作",
   reason,
   descriptionId,
   asChild,

@@ -68,7 +68,7 @@ describe("passwordSchema", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues[0].message).toBe(
-        "Your password is too short. Min 8 characters are required."
+        "密码太短，至少需要 8 个字符。"
       );
     }
   });

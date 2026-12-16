@@ -138,9 +138,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
       sendNotification({
         title: "型号预留已保存",
-        message: `Reserved ${quantity} unit${
-          quantity === 1 ? "" : "s"
-        } of this model on the booking.`,
+        message: `已在该预约中预留此型号 ${quantity} 件。`,
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });

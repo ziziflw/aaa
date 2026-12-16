@@ -205,7 +205,7 @@ export default function ScanAssetsKitsForLocation() {
         <CodeScanner
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Location"
+          backButtonText="存放位置"
           allowNonShelfCodes
           paused={false}
           setPaused={() => {}}

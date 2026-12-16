@@ -64,11 +64,9 @@ export default function CreateBookingDialog({
         >
           <div className="px-6 py-4">
             <div className="mb-5">
-              <h4>Create new booking</h4>
+              <h4>新建预约</h4>
               <p>
-                Choose a name for your booking, select a start and end time and
-                choose the custodian. Based on the selected information, asset
-                availability will be determined.
+                填写预约名称，选择开始与结束时间以及保管人。系统会根据这些信息判断设备的可用情况。
               </p>
             </div>
 

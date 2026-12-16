@@ -3447,7 +3447,7 @@ export function requireAuditAssigneeForScopedViewer({
     if (!isAssignee) {
       throw new ShelfError({
         cause: null,
-        title: "Unauthorized",
+        title: "无权访问",
         message: "You don't have permission to view this audit",
         additionalData: { auditId, userId },
         status: 403,

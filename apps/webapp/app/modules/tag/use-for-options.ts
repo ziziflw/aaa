@@ -11,8 +11,6 @@
  */
 import { TagUseFor } from "@prisma/client";
 
-import { formatEnum } from "~/utils/misc";
-
 /** One entry in the use-for picker. */
 export type TagUseForOption = {
   label: string;
@@ -26,7 +24,7 @@ export type TagUseForOption = {
  */
 export function tagUseForOptions(): TagUseForOption[] {
   return Object.values(TagUseFor).map((value) => ({
-    label: formatEnum(value),
+    label: tagUseForLabel(value),
     value,
   }));
 }
@@ -48,4 +46,17 @@ export function selectedTagUseForOptions(
   const stored = new Set<string>(useFor);
 
   return tagUseForOptions().filter((option) => stored.has(option.value));
+}
+/** 标签用途的中文显示；未收录的回退到枚举值。 */
+export function tagUseForLabel(value: string): string {
+  switch (value) {
+    case "ASSET":
+      return "设备";
+    case "BOOKING":
+      return "预约";
+    case "ALL":
+      return "全部";
+    default:
+      return value;
+  }
 }

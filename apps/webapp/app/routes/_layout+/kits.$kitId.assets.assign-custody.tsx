@@ -160,7 +160,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     if (someUnavailableAsset) {
       sendNotification({
         title: "当前无法分配保管。",
-        message: "One of the asset in kit is not available",
+        message: "套装中有设备当前不可用。",
         icon: { name: "trash", variant: "error" },
         senderId: userId,
       });
@@ -202,7 +202,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       sendNotification({
         title: "无法接管保管",
         message:
-          "You don't have a team member profile in this workspace, so custody can't be assigned to you. Please contact your workspace admin.",
+          "你在该工作空间中没有团队成员档案，因此无法将保管权分配给你。请联系工作空间管理员。",
         icon: { name: "x", variant: "error" },
         senderId: userId,
       });
@@ -461,7 +461,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     sendNotification({
       title: `套件“${kit.name}”已交由 ${custodianName} 保管`,
       message:
-        "Remember, this kit will be unavailable until it is manually checked in.",
+        "请注意，此套装将处于不可用状态，直到手动归还。",
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

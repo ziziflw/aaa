@@ -89,7 +89,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
     sendNotification({
       title: "自定义字段已删除",
-      message: `The custom field "${customField.name}" has been deleted. You can now create a new field with the same name if needed.`,
+      message: `自定义字段「${customField.name}」已删除。如有需要，可以重新创建同名字段。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

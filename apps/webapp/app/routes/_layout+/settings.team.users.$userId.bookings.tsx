@@ -143,8 +143,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       title: "Team member bookings",
     };
     const modelName = {
-      singular: "booking",
-      plural: "bookings",
+      singular: "预约",
+      plural: "预约",
     };
 
     return data(

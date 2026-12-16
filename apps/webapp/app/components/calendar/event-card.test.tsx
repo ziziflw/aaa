@@ -207,7 +207,7 @@ describe("EventCardContent — returned asset", () => {
     );
 
     const line = screen.getByTestId("event-card-returned");
-    expect(line).toHaveTextContent("Returned");
+    expect(line).toHaveTextContent("已归还");
     // The return instant is printed on the line with its full date and time.
     expect(within(line).getByTestId("date")).toHaveAttribute(
       "data-include-time",
@@ -251,7 +251,7 @@ describe("EventCardContent — returned asset", () => {
     );
 
     const prefix = screen.getByTestId("event-card-returned-prefix");
-    expect(prefix).toHaveTextContent("Returned");
+    expect(prefix).toHaveTextContent("已归还");
     expect(within(prefix).getByText("date")).toBeInTheDocument();
   });
 

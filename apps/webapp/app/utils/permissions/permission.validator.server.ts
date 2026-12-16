@@ -133,8 +133,8 @@ export const validatePermission = async (props: PermissionCheckProps) => {
   if (!res) {
     throw new ShelfError({
       cause: null,
-      title: "Unauthorized",
-      message: `You have no permission to perform this action`,
+      title: "无权访问",
+      message: `你没有权限执行此操作`,
       additionalData: describeCheck(props),
       status: 403,
       label: "Permission",

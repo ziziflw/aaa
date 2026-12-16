@@ -251,7 +251,7 @@ describe(makeShelfError.name, () => {
         shelfErrorFields(
           new ShelfError({
             cause,
-            message: "Sorry, something went wrong.",
+            message: "出错了，请稍后重试。",
             label: "Unknown",
             additionalData: {
               userId: "user-id",
@@ -268,7 +268,7 @@ describe(makeShelfError.name, () => {
         shelfErrorFields(
           new ShelfError({
             cause,
-            message: "Sorry, something went wrong.",
+            message: "出错了，请稍后重试。",
             label: "Unknown",
           })
         )
@@ -282,7 +282,7 @@ describe(makeShelfError.name, () => {
         shelfErrorFields(
           new ShelfError({
             cause,
-            message: "Sorry, something went wrong.",
+            message: "出错了，请稍后重试。",
             label: "Unknown",
           })
         )

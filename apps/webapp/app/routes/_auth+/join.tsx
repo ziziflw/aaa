@@ -98,7 +98,7 @@ const JoinFormSchema = z
       .string()
       .transform((email) => email.toLowerCase())
       .refine(validEmail, () => ({
-        message: "Please enter a valid email",
+        message: "请输入有效的邮箱地址",
       })),
     password: passwordSchema(),
     confirmPassword: passwordSchema(),
@@ -108,7 +108,7 @@ const JoinFormSchema = z
     if (password !== confirmPassword) {
       return ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Password and confirm password must match",
+        message: "两次输入的密码不一致",
         path: ["confirmPassword"],
       });
     }
@@ -136,7 +136,7 @@ export async function action({ request }: ActionFunctionArgs) {
         if (existingUser) {
           throw new ShelfError({
             cause: null,
-            message: "User with this Email already exits, login instead",
+            message: "该邮箱已注册，请直接登录",
             additionalData: {
               email,
             },
@@ -211,7 +211,7 @@ export default function Join() {
               ref={emailInputRef}
               data-test-id="email"
               label="邮箱"
-              placeholder="zaans@huisje.com"
+              placeholder=""
               required
               name={zo.fields.email()}
               type="email"
@@ -224,7 +224,7 @@ export default function Join() {
 
           <PasswordInput
             label="密码"
-            placeholder="**********"
+            placeholder=""
             required
             data-test-id="password"
             name={zo.fields.password()}
@@ -238,7 +238,7 @@ export default function Join() {
           />
           <PasswordInput
             label="确认密码"
-            placeholder="**********"
+            placeholder=""
             required
             data-test-id="confirmPassword"
             name={zo.fields.confirmPassword()}

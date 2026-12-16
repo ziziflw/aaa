@@ -48,7 +48,7 @@ import {
   parseData,
 } from "~/utils/http.server";
 import { getParamsValues } from "~/utils/list";
-import { formatEnum } from "~/utils/misc";
+import { tagUseForLabel } from "~/modules/tag/use-for-options";
 import {
   PermissionAction,
   PermissionEntity,
@@ -84,11 +84,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalTags / perPage);
 
     const header: HeaderData = {
-      title: "Tags",
+      title: "标签",
     };
     const modelName = {
-      singular: "tag",
-      plural: "tags",
+      singular: "标签",
+      plural: "标签",
     };
 
     return data(
@@ -164,7 +164,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/tags">Tags</Link>,
+  breadcrumb: () => <Link to="/tags">标签</Link>,
 };
 export const ErrorBoundary = () => <ErrorContent />;
 
@@ -183,10 +183,10 @@ export default function CategoriesPage() {
         <Button
           to="new"
           role="link"
-          aria-label={`new tag`}
+          aria-label="新建标签"
           data-test-id="createNewTag"
         >
-          New tag
+          新建标签
         </Button>
       </Header>
       <ListContentWrapper>
@@ -199,19 +199,19 @@ export default function CategoriesPage() {
         <List
           bulkActions={showBulkActions ? <BulkActionsDropdown /> : undefined}
           customEmptyStateContent={{
-            title: "No tags yet",
-            text: "Tags let you label assets with flexible keywords. Create tags to add custom metadata to your inventory.",
+            title: "暂无标签",
+            text: "标签可以用灵活的关键词标记设备。创建标签，为库存添加自定义信息。",
             newButtonRoute: "/tags/new",
-            newButtonContent: "Create your first tag",
+            newButtonContent: "创建第一个标签",
           }}
           ItemComponent={TagItem}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Use for</Th>
-              <Th>Assets</Th>
-              <Th>Bookings</Th>
-              <Th>Actions</Th>
+              <Th>描述</Th>
+              <Th>用途</Th>
+              <Th>设备</Th>
+              <Th>预约</Th>
+              <Th>操作</Th>
             </>
           }
         />
@@ -228,7 +228,7 @@ const TagItem = ({
   };
 }) => (
   <>
-    <Td className="w-1/4 text-left" title={`Tag: ${item.name}`}>
+    <Td className="w-1/4 text-left" title={`标签：${item.name}`}>
       <TagBadge color={item.color ?? undefined} withDot={false}>
         {item.name}
       </TagBadge>
@@ -247,10 +247,10 @@ const TagItem = ({
       <div className="flex min-w-32 items-center gap-2">
         {item.useFor && item.useFor.length > 0 ? (
           item.useFor.map((useFor) => (
-            <GrayBadge key={useFor}>{formatEnum(useFor)}</GrayBadge>
+            <GrayBadge key={useFor}>{tagUseForLabel(useFor)}</GrayBadge>
           ))
         ) : (
-          <GrayBadge>All</GrayBadge>
+          <GrayBadge>全部</GrayBadge>
         )}
       </div>
     </Td>
@@ -258,14 +258,14 @@ const TagItem = ({
       <CountLink
         count={item._count.assets}
         to={buildAssetsFilterHref({ tag: item.id })}
-        label={`View the assets tagged ${item.name}`}
+        label={`查看带有标签「${item.name}」的设备`}
       />
     </Td>
     <Td>
       <CountLink
         count={item._count.bookings}
         to={buildBookingsFilterHref({ tag: item.id })}
-        label={`View the bookings tagged ${item.name}`}
+        label={`查看带有标签「${item.name}」的预约`}
       />
     </Td>
     <Td className="text-left">

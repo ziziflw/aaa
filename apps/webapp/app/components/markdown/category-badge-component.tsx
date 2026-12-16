@@ -10,7 +10,7 @@ export function CategoryBadgeComponent({ name, color }: Props) {
     <CategoryBadge
       category={{
         id: "__note-category__",
-        name: name ?? "Uncategorized",
+        name: name ?? "未分类",
         color: color ?? "#575757",
       }}
       className="inline-flex"

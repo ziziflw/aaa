@@ -43,7 +43,7 @@ const ForgotPasswordSchema = z.object({
     .string()
     .transform((email) => email.toLowerCase())
     .refine(validEmail, () => ({
-      message: "Please enter a valid email",
+      message: "请输入有效的邮箱地址",
     })),
 });
 
@@ -60,7 +60,7 @@ const OtpSchema = z
     if (password !== confirmPassword) {
       return ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Password and confirm password must match",
+        message: "两次输入的密码不一致",
         path: ["confirmPassword"],
       });
     }
@@ -71,11 +71,11 @@ const OtpSchema = z
 export function loader({ context, request }: LoaderFunctionArgs) {
   const searchParams = getCurrentSearchParams(request);
 
-  const title = "Forgot password?";
+  const title = "忘记密码？";
   const subHeading =
     searchParams.has("email") && searchParams.get("email") !== ""
-      ? "Step 2 of 2: Enter OTP and your new password"
-      : "Step 1 of 2: Enter your email";
+      ? "第 2 步（共 2 步）：输入验证码和新密码"
+      : "第 1 步（共 2 步）：输入邮箱";
 
   if (context.isAuthenticated) {
     return redirect("/");
@@ -152,7 +152,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
             Logger.error(
               new ShelfError({
                 cause,
-                message: "Failed to send the password reset link",
+                message: "发送重置密码验证码失败",
                 // The USER ID, not the address. This endpoint is anonymous, so
                 // logging the email would put account addresses into the log
                 // stream and Sentry — a log-side version of the very leak this
@@ -189,7 +189,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
         if (verifyError || !otpData.user || !otpData.session) {
           throw new ShelfError({
             cause: verifyError,
-            message: "Invalid or expired verification code",
+            message: "验证码无效或已过期",
             // The OTP is deliberately NOT included. It is a live
             // account-takeover credential until it expires, and additionalData
             // is written straight to the log line.
@@ -281,20 +281,19 @@ export default function ForgotPassword() {
         email === "" ? (
           <div>
             <p className="mb-4 text-center">
-              Enter your email address and we'll send you a one-time code to
-              reset your password.
+              输入邮箱地址，我们会发送一次性验证码用于重置密码。
             </p>
             <Form ref={zo.ref} method="post" className="space-y-2" replace>
               <input type="hidden" name="intent" value="request-otp" />
               <div>
                 <Input
-                  label="Email address"
+                  label="邮箱地址"
                   data-test-id="email"
                   name={zo.fields.email()}
                   type="email"
                   autoComplete="email"
                   inputClassName="w-full"
-                  placeholder="zaans@huisje.com"
+                  placeholder=""
                   disabled={disabled}
                   error={emailError}
                 />
@@ -306,24 +305,24 @@ export default function ForgotPassword() {
                 type="submit"
                 disabled={disabled}
               >
-                {!disabled ? "Reset password" : "Sending code..."}
+                {!disabled ? "重置密码" : "正在发送验证码…"}
               </Button>
             </Form>
             <p className="mt-2 text-center text-gray-500">
-              Tip: Check your spam folder if you don't see the email within a
-              few minutes.
+              提示：如果几分钟内没有收到邮件，请检查垃圾邮件文件夹。
             </p>
           </div>
         ) : (
           <>
             <p className="mb-2">
-              We've sent a 6-digit code to{" "}
-              <span className="font-semibold">{email}</span>.
+              我们已向{" "}
+              <span className="font-semibold">{email}</span>{" "}
+              发送了 6 位验证码。
             </p>
             <ol className="mb-4 list-inside list-decimal">
-              <li>Enter the code from your email</li>
-              <li>Enter your new password</li>
-              <li>Confirm your new password</li>
+              <li>输入邮件中的验证码</li>
+              <li>输入新密码</li>
+              <li>确认新密码</li>
             </ol>
             <PasswordResetForm email={email} />
           </>
@@ -331,11 +330,11 @@ export default function ForgotPassword() {
         <div className="pt-4 text-center">
           {email ? (
             <Button variant="link" to={"/forgot-password"}>
-              Request new code
+              重新获取验证码
             </Button>
           ) : (
             <Button variant="link" to={"/login"}>
-              Back to login
+              返回登录
             </Button>
           )}
         </div>
@@ -361,13 +360,13 @@ function PasswordResetForm({ email }: { email: string }) {
   // Keep the form mounted for validation errors so field-level messages render;
   // only a hard error (e.g. invalid OTP) falls back to the generic message.
   return !email || email === "" || (actionData?.error && !validationErrors) ? (
-    <div>Something went wrong. Please refresh the page and try again.</div>
+    <div>出错了，请刷新页面后重试。</div>
   ) : (
     <Form method="post" ref={zoReset.ref} className="space-y-2">
       <ShelfOTP error={zoReset.errors.otp()?.message} />
 
       <PasswordInput
-        label="New password"
+        label="新密码"
         data-test-id="password"
         name={zoReset.fields.password()}
         type="password"
@@ -377,11 +376,11 @@ function PasswordResetForm({ email }: { email: string }) {
           validationErrors?.password?.message ||
           zoReset.errors.password()?.message
         }
-        placeholder="********"
+        placeholder=""
         required
       />
       <PasswordInput
-        label="Confirm new password"
+        label="确认新密码"
         data-test-id="confirmPassword"
         name={zoReset.fields.confirmPassword()}
         type="password"
@@ -391,7 +390,7 @@ function PasswordResetForm({ email }: { email: string }) {
           validationErrors?.confirmPassword?.message ||
           zoReset.errors.confirmPassword()?.message
         }
-        placeholder="********"
+        placeholder=""
         required
       />
 
@@ -404,7 +403,7 @@ function PasswordResetForm({ email }: { email: string }) {
         className="w-full "
         disabled={disabled}
       >
-        Confirm password reset
+        确认重置密码
       </Button>
     </Form>
   );

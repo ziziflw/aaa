@@ -203,7 +203,7 @@ export default function ScanAssetsForKit() {
         <CodeScanner
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Kit"
+          backButtonText="套装"
           allowNonShelfCodes
           paused={false}
           setPaused={() => {}}

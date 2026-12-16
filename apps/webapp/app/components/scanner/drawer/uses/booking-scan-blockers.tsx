@@ -212,7 +212,7 @@ export function buildAddToBookingBlockers({
       message: (count: number) => (
         <>
           <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          marked as <strong>unavailable</strong>.
+          marked as <strong>不可用</strong>.
         </>
       ),
       onResolve: () => removeAssetsFromList(unavailableAssetsIds),

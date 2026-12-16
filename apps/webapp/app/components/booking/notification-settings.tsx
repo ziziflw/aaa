@@ -260,7 +260,7 @@ export function NotificationSettings({
               onSelectionChange={setSelectedIds}
               renderItem={renderItem}
               label="Always notify"
-              placeholder="Search team members..."
+              placeholder="搜索团队成员…"
             />
 
             <p className="mt-1.5 text-[13px] text-gray-500">

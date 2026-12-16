@@ -66,14 +66,12 @@ export async function action({ context, request }: ActionFunctionArgs) {
     sendNotification({
       icon: { name: "success", variant: "success" },
       senderId: userId,
-      title: "设备已批量移出套件",
+      title: "设备已批量移出套装",
       // What was actually detached. `assetIds` is what was ASKED for: it
       // counts assets that turned out not to be in a kit, and under
       // select-all it is the single `ALL_SELECTED_KEY` sentinel, so it would
       // report "1 assets" however many were removed.
-      message: `Successfully removed ${removedFromKitCount} ${
-        removedFromKitCount === 1 ? "asset" : "assets"
-      } from kits.`,
+      message: `已成功从套装中移除 ${removedFromKitCount} 台设备。`,
     });
 
     return data(payload({ success: true }));

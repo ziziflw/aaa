@@ -21,6 +21,24 @@ import { tw } from "~/utils/tw";
 
 import { EmptyState } from "./empty-state";
 import { MobileStyles } from "../dynamic-select/dynamic-select";
+
+/** 下拉筛选模型名的中文显示；未收录的回退到原始模型名。 */
+const MODEL_NAME_ZH: Record<string, string> = {
+  category: "分类",
+  categories: "分类",
+  tag: "标签",
+  tags: "标签",
+  location: "位置",
+  locations: "位置",
+  teamMember: "团队成员",
+  teamMembers: "团队成员",
+  assetModel: "设备型号",
+  assetModels: "设备型号",
+  kit: "套装",
+  kits: "套装",
+  asset: "设备",
+  assets: "设备",
+};
 import Input from "../forms/input";
 import { CheckIcon } from "../icons/library";
 import { Button } from "../shared/button";
@@ -188,7 +206,7 @@ export default function DynamicDropdown({
           <PopoverContent
             align="end"
             className={tw(
-              "z-[100]  overflow-y-auto rounded-md border border-gray-300 bg-white p-0",
+              "pointer-events-auto z-[100] overflow-y-auto rounded-md border border-gray-300 bg-white p-0",
               className
             )}
             style={style}
@@ -226,7 +244,7 @@ export default function DynamicDropdown({
                   className="whitespace-nowrap p-3 text-xs font-normal text-gray-500 hover:text-gray-600"
                   onClick={clearFilters}
                 >
-                  Clear filter
+                  清除筛选
                 </Button>
               </When>
             </div>
@@ -238,7 +256,9 @@ export default function DynamicDropdown({
                   type="text"
                   label={label}
                   placeholder={
-                    placeholder ? placeholder : `Search ${model.name}s`
+                    placeholder
+                      ? placeholder
+                      : `搜索${MODEL_NAME_ZH[model.name] ?? model.name}`
                   }
                   hideLabel
                   className="text-gray-500"
@@ -285,7 +305,7 @@ export default function DynamicDropdown({
                   onClick={handleSelectAll}
                   onKeyDown={handleActivationKeyPress(handleSelectAll)}
                 >
-                  <span className="pr-2">Select all</span>
+                  <span className="pr-2">全选</span>
                 </div>
               </When>
 
@@ -411,7 +431,7 @@ export default function DynamicDropdown({
                   onClick={getAllEntries}
                   className="flex w-full cursor-pointer select-none items-center justify-between px-6 py-3 text-sm font-medium text-gray-600 outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 hover:bg-gray-100 focus:bg-gray-100"
                 >
-                  Show all
+                  显示全部
                   <span>
                     {isSearching ? (
                       <Spinner className="size-4" />
@@ -424,8 +444,8 @@ export default function DynamicDropdown({
             </div>
             <When truthy={withoutValueItem ? totalItems > 7 : totalItems > 6}>
               <div className="border-t p-3 text-gray-500">
-                Showing {withoutValueItem ? items.length - 1 : items.length} out
-                of {totalItems}, type to search for more
+                已显示 {withoutValueItem ? items.length - 1 : items.length} /{" "}
+                {totalItems}，输入可搜索更多
               </div>
             </When>
 
@@ -438,7 +458,7 @@ export default function DynamicDropdown({
                 variant="secondary"
                 width="full"
               >
-                Done
+                完成
               </Button>
             </div>
           </PopoverContent>

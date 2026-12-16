@@ -212,7 +212,7 @@ export async function fetchAllAuditPdfRelatedData(
       if (!isAssignee) {
         throw new ShelfError({
           cause: null,
-          title: "Unauthorized",
+          title: "无权访问",
           message: "You don't have permission to view this audit",
           status: 403,
           label: "Audit",

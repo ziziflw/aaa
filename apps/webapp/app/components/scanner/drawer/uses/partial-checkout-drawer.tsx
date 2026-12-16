@@ -463,7 +463,7 @@ export default function PartialCheckoutDrawer({
    * `partial-checkin-drawer.tsx:1060-1097`). Without the kit-member
    * contribution, scanning a kit leaves its INDIVIDUAL members in the
    * pending bucket and they double-render under the kit's name there
-   * even though the kit already appears in "Scanned this session".
+   * even though the kit already appears in "本次扫描".
    *
    * Synthetic `qty-checkout:<bookingAssetId>` keys are intentionally
    * NOT contributed here — those track per-slice quick-checkout
@@ -796,7 +796,7 @@ export default function PartialCheckoutDrawer({
 
   /**
    * Renders the drawer list as two foldable groups, each its own card:
-   *  1. "Scanned this session": scanned rows through `GenericItemRow`, in
+   *  1. "本次扫描": scanned rows through `GenericItemRow`, in
    *     the order of `items`. Reopens on a new scan so it is never hidden.
    *  2. "Pending": the shared `PendingItemsList` under `mode="checkout"`.
    * A group with nothing in it is not rendered.
@@ -947,7 +947,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
 
   // Check if asset is fully checked out — type-aware. For a QT asset with
   // a partial top-off pending (e.g. 5 of 50 already out, 45 left) this is
-  // false so the "Already checked out" badge is suppressed and the qty
+  // false so the "已借出" badge is suppressed and the qty
   // input renders.
   const isAlreadyCheckedOut = isAssetFullyCheckedOut(
     asset,
@@ -1234,7 +1234,7 @@ function QuantityCheckoutBlock({
       )}
     >
       <label className="flex items-center justify-between gap-3">
-        <span className="text-xs font-medium text-gray-700">Check out</span>
+        <span className="text-xs font-medium text-gray-700">借出</span>
         <div className="flex items-center gap-2">
           <input
             ref={inputRef}
@@ -1246,7 +1246,7 @@ function QuantityCheckoutBlock({
             value={value}
             onChange={(e) => updateQuantity(bookingAssetId, e.target.value)}
             inputMode="numeric"
-            aria-label="Check out quantity"
+            aria-label="借出数量"
             className={tw(
               "w-14 rounded-md border border-gray-200 px-2 py-1 text-right text-sm tabular-nums text-gray-900",
               "focus:outline-none focus:ring-1 focus:ring-primary-500",
@@ -1396,7 +1396,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          套装
         </span>
         <KitAvailabilityLabels />
       </div>

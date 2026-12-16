@@ -66,7 +66,7 @@ const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
               : "bg-yellow-100 text-yellow-700"
           )}
         >
-          {days} days
+          {days} 天
         </span>
       );
     },
@@ -78,7 +78,7 @@ const IDLE_ASSETS_COLUMNS: ColumnDef<IdleAssetRow>[] = [
       row.original.lastBookedAt ? (
         <DateCell date={row.original.lastBookedAt} />
       ) : (
-        <span className="text-gray-400">Never</span>
+        <span className="text-gray-400">从未</span>
       ),
   },
   {
@@ -172,10 +172,10 @@ export function IdleAssetsContent({
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-700">
-                Unused Assets
+                闲置设备
               </span>
               <span className="text-xs text-gray-500">
-                {idlePercentage}% of inventory
+                {idlePercentage}% 的库存
               </span>
             </div>
           </div>
@@ -201,7 +201,7 @@ export function IdleAssetsContent({
       {/* Data table */}
       <div className="overflow-hidden rounded border border-gray-200 bg-white">
         <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 md:px-6">
-          <h3 className="text-sm font-semibold text-gray-900">Unused Assets</h3>
+          <h3 className="text-sm font-semibold text-gray-900">闲置设备</h3>
           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
             {totalRows}
           </span>
@@ -214,9 +214,9 @@ export function IdleAssetsContent({
             <ReportEmptyState
               reason="no_data"
               title="暂无闲置设备"
-              description={`All your assets have been used within the selected threshold${
-                timeframeLabel ? ` (${timeframeLabel.toLowerCase()})` : ""
-              }.`}
+              description={`所有设备都在所选阈值内使用过${
+                timeframeLabel ? `（${timeframeLabel}）` : ""
+              }。`}
             />
           }
         />

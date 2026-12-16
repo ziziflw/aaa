@@ -435,8 +435,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         sendNotification({
           title: "工作空间已更新",
           message: managersCanEditAssets
-            ? "Managers can now add and edit assets and kits."
-            : "Managers can no longer add or edit assets and kits.",
+            ? "现在允许管理员添加和编辑设备与套装。"
+            : "管理员不再可以添加或编辑设备与套装。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -542,9 +542,9 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
         sendNotification({
           title: "所有权已转移",
-          message: `You have successfully transferred ownership of ${
+          message: `已成功将「${
             currentOrganization.name
-          } to ${resolveUserDisplayName(newOwner)}`,
+          }」的所有权转移给 ${resolveUserDisplayName(newOwner)}。`,
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

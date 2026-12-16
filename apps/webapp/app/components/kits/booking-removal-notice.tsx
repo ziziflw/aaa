@@ -103,8 +103,6 @@ function formatBookingNames(bookings: BookingForNotice[]): string {
  * @returns The reserved-group block
  */
 function ReservedGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
-  const bookingPlural = bookings.length === 1 ? "" : "s";
-
   return (
     <span className="block rounded border border-warning-200 bg-warning-50 p-2 text-xs text-warning-800">
       {/* Decorative: the "Reserved booking notice:" label carries the meaning,
@@ -113,14 +111,13 @@ function ReservedGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
         aria-hidden="true"
         className="mr-1 inline size-3.5 -translate-y-px"
       />
-      <strong>Reserved booking notice:</strong>{" "}
+      <strong>已预约借用提示：</strong>{" "}
       {assetCount <= 1
-        ? "Removing this asset from the kit also removes it from"
-        : `Removing these ${assetCount} assets from the kit also removes them from`}{" "}
-      {bookings.length} reserved booking{bookingPlural}:{" "}
-      {formatBookingNames(bookings)}. Nothing has been checked out yet, so{" "}
-      {bookings.length === 1 ? "that booking follows" : "those bookings follow"}{" "}
-      the kit's contents.
+        ? "将此设备从套装中移除，也会将其从"
+        : `将这 ${assetCount} 台设备从套装中移除，也会将它们从`}{" "}
+      {bookings.length} 个已预约借用中移除：{formatBookingNames(bookings)}。
+      目前尚未借出，因此
+      {bookings.length === 1 ? "该借用" : "这些借用"}会跟随套装内容变化。
     </span>
   );
 }
@@ -137,7 +134,6 @@ function ReservedGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
  * @returns The checked-out-group block
  */
 function CheckedOutGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
-  const bookingPlural = bookings.length === 1 ? "" : "s";
   const isSingleAsset = assetCount <= 1;
 
   return (
@@ -146,12 +142,12 @@ function CheckedOutGroup({ bookings, assetCount }: BookingRemovalNoticeGroup) {
         aria-hidden="true"
         className="mr-1 inline size-3.5 -translate-y-px"
       />
-      <strong>In-progress booking notice:</strong>{" "}
-      {isSingleAsset ? "This asset is on" : `These ${assetCount} assets are on`}{" "}
-      {bookings.length} booking{bookingPlural} already in progress:{" "}
-      {formatBookingNames(bookings)}. {isSingleAsset ? "It stays" : "They stay"}{" "}
-      on {bookings.length === 1 ? "that booking" : "those bookings"}, marked as
-      removed from the kit, so the record of what was booked is preserved.
+      <strong>进行中借用提示：</strong>{" "}
+      {isSingleAsset ? "此设备在" : `这 ${assetCount} 台设备在`}{" "}
+      {bookings.length} 个进行中的借用中：{formatBookingNames(bookings)}。
+      {isSingleAsset ? "它" : "它们"}会保留在
+      {bookings.length === 1 ? "该借用" : "这些借用"}中，并标记为已从套装移除，
+      以保留借出记录。
     </span>
   );
 }

@@ -119,9 +119,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
     sendNotification({
       title: "所有权已转移",
-      message: `You have successfully transferred ownership of ${
+      message: `已成功将「${
         currentOrganization.name
-      } to ${resolveUserDisplayName(newOwner)}`,
+      }」的所有权转移给 ${resolveUserDisplayName(newOwner)}。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

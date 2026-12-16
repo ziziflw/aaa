@@ -101,10 +101,10 @@ describe("BookingActionsDropdown", () => {
 
     render(<BookingActionsDropdown />);
 
-    expect(disabledFor("Create new booking")).toMatchObject({
+    expect(disabledFor("新建预约")).toMatchObject({
       reason: expect.anything(),
     });
-    expect(disabledFor("Add to existing booking")).toMatchObject({
+    expect(disabledFor("加入已有预约")).toMatchObject({
       reason: expect.anything(),
     });
   });
@@ -126,8 +126,8 @@ describe("BookingActionsDropdown", () => {
 
     render(<BookingActionsDropdown />);
 
-    expect(disabledFor("Create new booking")).toBe(false);
-    expect(disabledFor("Add to existing booking")).toBe(false);
+    expect(disabledFor("新建预约")).toBe(false);
+    expect(disabledFor("加入已有预约")).toBe(false);
   });
 
   it("keeps booking actions enabled for an asset that belongs to no kit", () => {
@@ -137,8 +137,8 @@ describe("BookingActionsDropdown", () => {
 
     render(<BookingActionsDropdown />);
 
-    expect(disabledFor("Create new booking")).toBe(false);
-    expect(disabledFor("Add to existing booking")).toBe(false);
+    expect(disabledFor("新建预约")).toBe(false);
+    expect(disabledFor("加入已有预约")).toBe(false);
   });
 
   it("tells an admin to reinstate an archived asset to book it", () => {

@@ -156,7 +156,7 @@ export default function AssignCustodyDrawer({
       schema={AssignCustodyToSignedItemsSchema}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title="已扫描项目"
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -383,7 +383,7 @@ function CustodyForm({ disableSubmit }: { disableSubmit: boolean }) {
 
         <div className="px-4 md:pl-0">
           <div className="relative z-50 mb-3 mt-2">
-            <h5 className="mb-1">Assign custody to:</h5>
+            <h5 className="mb-1">将保管权分配给：</h5>
             <DynamicSelect
               defaultValue={
                 assignsSelfOnly && teamMembers?.length > 0
@@ -407,7 +407,7 @@ function CustodyForm({ disableSubmit }: { disableSubmit: boolean }) {
               contentLabel="Team members"
               initialDataKey="teamMembers"
               countKey="totalTeamMembers"
-              placeholder="Select a team member"
+              placeholder="选择团队成员"
               allowClear
               closeOnSelect
               transformItem={(item) => ({
@@ -496,7 +496,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
               "text-xs text-gray-700"
             )}
           >
-            asset
+            设备
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -509,7 +509,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
           >
             <CustodySourceSelect
               id={`scan-source-${asset.id}`}
-              label="From location"
+              label="来源存放位置"
               options={sourceChoice.options}
               value={sourceChoice.value}
               onChange={(source) =>
@@ -522,7 +522,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
                   }),
                 })
               }
-              unitLabel={asset.unitOfMeasure || "units"}
+              unitLabel={asset.unitOfMeasure || "件"}
               name={null}
               compact
             />
@@ -537,7 +537,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={rowMax}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || "件"}
         />
       ) : null}
       {qtyTracked && maxAllowed > 0 && rowMax === 0 ? (
@@ -584,7 +584,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          套装
         </span>
         <KitAvailabilityLabels />
       </div>
@@ -613,7 +613,7 @@ function SubmittingDialog({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Assigning custody</AlertDialogTitle>
+          <AlertDialogTitle>正在分配保管</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div className="flex flex-col gap-4">
               <SubmissionState
@@ -690,7 +690,7 @@ function SubmissionState({
         </div>
         {errorMessage && (
           <span className="text-[12px] text-error-500">
-            <strong>Error:</strong> {errorMessage}
+            <strong>错误：</strong> {errorMessage}
           </span>
         )}
       </div>

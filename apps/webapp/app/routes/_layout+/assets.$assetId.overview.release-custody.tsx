@@ -231,7 +231,7 @@ export const action = async ({
 
       sendNotification({
         title: `设备“${asset.title}”已解除 ${custodianDisplayName} 的保管`,
-        message: "This asset is available again.",
+        message: "此设备已恢复可用。",
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });
@@ -262,11 +262,11 @@ export default function Custody() {
           <UserXIcon />
         </div>
         <div className="mb-5">
-          <h4>Release custody of asset</h4>
+          <h4>解除设备保管</h4>
           <p>
-            Are you sure you want to release{" "}
+            {"确定要解除"}
             {assignsSelfOnly ? (
-              "your"
+              "你"
             ) : (
               <span className="font-medium">
                 {custody?.custodian
@@ -275,10 +275,11 @@ export default function Custody() {
                       user: custody.custodian.user,
                     })
                   : ""}
-                's'
               </span>
-            )}{" "}
-            custody over <span className="font-medium">{asset.title}</span>?
+            )}
+            {"对 "}
+            <span className="font-medium">{asset.title}</span>
+            {" 的保管吗？"}
           </p>
         </div>
         <div className="">
@@ -301,7 +302,7 @@ export default function Custody() {
               width="full"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="primary"
@@ -309,7 +310,7 @@ export default function Custody() {
               type="submit"
               disabled={disabled}
             >
-              Confirm
+              确认
             </Button>
           </Form>
         </div>

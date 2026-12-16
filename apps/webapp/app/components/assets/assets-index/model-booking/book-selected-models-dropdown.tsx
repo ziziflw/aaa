@@ -211,7 +211,7 @@ function ConditionalActionsDropdown() {
                 <PanelRow>
                   <BulkUpdateDialogTrigger
                     type="model-bookings"
-                    label="Create new booking"
+                    label="新建预约"
                     onClick={closeMenu}
                     disabled={disabledReason}
                   />
@@ -221,7 +221,7 @@ function ConditionalActionsDropdown() {
                 <PanelRow>
                   <BulkUpdateDialogTrigger
                     type="model-booking-exist"
-                    label="Add to existing"
+                    label="加入已有预约"
                     onClick={closeMenu}
                     disabled={disabledReason}
                   />

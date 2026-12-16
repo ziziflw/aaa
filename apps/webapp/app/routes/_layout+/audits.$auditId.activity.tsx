@@ -24,11 +24,11 @@ import { userHasPermission } from "~/utils/permissions/permission.validator.clie
 import { requirePermission } from "~/utils/roles.server";
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
-  { title: data ? appendToMetaTitle(data.header.title) : "Audit Activity" },
+  { title: data ? appendToMetaTitle(data.header.title) : "盘点动态" },
 ];
 
 export const handle = {
-  breadcrumb: () => "Activity",
+  breadcrumb: () => "动态",
 };
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
@@ -99,7 +99,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       notes,
     });
 
-    const header = { title: `${session.name} · Activity` };
+    const header = { title: `${session.name} · 动态` };
 
     return data(
       payload({
@@ -126,7 +126,7 @@ export default function AuditActivity() {
     <div className="w-full">
       {canReadAuditNotes ? (
         <>
-          <TextualDivider text="Activity" className="mb-8 lg:hidden" />
+          <TextualDivider text="活动" className="mb-8 lg:hidden" />
           <AuditNotes />
         </>
       ) : (

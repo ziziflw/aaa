@@ -47,9 +47,9 @@ export function ComplianceTrend({
   // Transform data for Tremor chart - use null for empty periods (creates gaps)
   const chartData = data.map((point) => ({
     period: point.label,
-    "Compliance Rate": point.rate, // null values create gaps in chart
-    "On-time": point.onTime,
-    Late: point.late,
+    "准时率": point.rate, // null values create gaps in chart
+    "准时": point.onTime,
+    "超期": point.late,
     hasData: point.total > 0,
   }));
 
@@ -63,7 +63,7 @@ export function ComplianceTrend({
         )}
       >
         <p className="text-sm text-gray-500">
-          No completed bookings in this period.
+          该时间段内暂无已完成预约。
         </p>
       </div>
     );
@@ -79,7 +79,7 @@ export function ComplianceTrend({
         )}
       >
         <p className="text-sm text-gray-500">
-          Not enough periods with data to show trend.
+          数据周期不足，无法显示趋势。
         </p>
       </div>
     );
@@ -96,7 +96,7 @@ export function ComplianceTrend({
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3 md:px-6">
         <div className="flex flex-col gap-0.5">
           <h3 className="text-sm font-semibold text-gray-900">
-            Compliance Trend
+            履约趋势
           </h3>
           {timeframeLabel && (
             <span className="text-xs text-gray-400">{timeframeLabel}</span>
@@ -117,7 +117,7 @@ export function ComplianceTrend({
               className="h-[180px]"
               data={chartData}
               index="period"
-              categories={["Compliance Rate"]}
+              categories={["准时率"]}
               colors={["emerald"]}
               valueFormatter={(value) => (value !== null ? `${value}%` : "—")}
               showLegend={false}
@@ -144,7 +144,7 @@ export function ComplianceTrend({
                       <p className="text-xs font-medium text-gray-600">
                         {periodData.label}
                       </p>
-                      <p className="text-sm text-gray-400">No completions</p>
+                      <p className="text-sm text-gray-400">无完成记录</p>
                     </div>
                   );
                 }
@@ -160,11 +160,11 @@ export function ComplianceTrend({
                     <div className="mt-1 flex gap-3 text-xs text-gray-500">
                       <span className="flex items-center gap-1">
                         <span className="size-2 rounded-full bg-green-500" />
-                        {periodData.onTime} on-time
+                        {periodData.onTime} 次准时
                       </span>
                       <span className="flex items-center gap-1">
                         <span className="size-2 rounded-full bg-orange-500" />
-                        {periodData.late} late
+                        {periodData.late} 次超期
                       </span>
                     </div>
                   </div>

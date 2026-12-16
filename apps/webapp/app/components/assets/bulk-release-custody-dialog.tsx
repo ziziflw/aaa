@@ -31,8 +31,8 @@ export default function BulkReleaseCustodyDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="release-custody"
-      title="Release custody of assets"
-      description="Are you sure you want to release custody of all selected assets?"
+      title="批量解除设备保管"
+      description="确定要解除所有所选设备的保管吗？"
       actionUrl="/api/assets/bulk-release-custody"
       arrayFieldId="assetIds"
     >
@@ -42,9 +42,8 @@ export default function BulkReleaseCustodyDialog() {
             <div className="mb-4">
               <WarningBox>
                 <span>
-                  {quantityTrackedCount} quantity-tracked asset(s) in your
-                  selection will be skipped. Quantity-tracked assets must have
-                  custody released individually.
+                  所选设备中有 {quantityTrackedCount} 台按数量跟踪的设备将被跳过。
+                  按数量跟踪的设备需要逐台解除保管。
                 </span>
               </WarningBox>
             </div>
@@ -61,7 +60,7 @@ export default function BulkReleaseCustodyDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -69,7 +68,7 @@ export default function BulkReleaseCustodyDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              确认
             </Button>
           </div>
         </div>

@@ -447,9 +447,8 @@ export async function bookingComplianceReport(
     return {
       report: {
         id: "booking-compliance",
-        title: "Booking Compliance",
-        description:
-          "Track on-time return rates for bookings within the selected timeframe.",
+        title: "预约履约情况",
+        description: "跟踪所选时间段内预约的准时归还率。",
       },
       filters: {
         timeframe,
@@ -508,7 +507,7 @@ async function computeBookingComplianceKpis(
   return [
     {
       id: "total_bookings",
-      label: "Total Bookings",
+      label: "预约总数",
       value: total.toLocaleString(),
       rawValue: total,
       format: "number",
@@ -517,7 +516,7 @@ async function computeBookingComplianceKpis(
     },
     {
       id: "currently_overdue",
-      label: "Overdue",
+      label: "已超期",
       value: overdue.toLocaleString(),
       rawValue: overdue,
       format: "number",
@@ -1707,9 +1706,8 @@ export async function idleAssetsReport(
     return {
       report: {
         id: "idle-assets",
-        title: "Idle Assets",
-        description:
-          "Find assets that haven't been booked or checked out recently.",
+        title: "闲置设备",
+        description: "查找近期未被预约或借出的设备。",
       },
       filters: {
         timeframe,
@@ -1972,7 +1970,7 @@ async function computeIdleAssetsKpis(
   const kpis: ReportKpi[] = [
     {
       id: "total_idle",
-      label: "Idle Assets",
+      label: "闲置设备",
       value: totalIdle.toLocaleString(),
       rawValue: totalIdle,
       format: "number",
@@ -1982,7 +1980,7 @@ async function computeIdleAssetsKpis(
     },
     {
       id: "idle_percentage",
-      label: "% of Inventory",
+      label: "占库存比例",
       value: `${idlePercentage}%`,
       rawValue: idlePercentage,
       format: "percent",

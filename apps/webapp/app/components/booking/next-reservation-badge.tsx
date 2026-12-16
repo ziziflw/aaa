@@ -68,15 +68,16 @@ function NeededBadge({
   const from = formatDateTime(next.from);
   // On an overdue booking the next reservation may already have started.
   const alreadyStarted = new Date(next.from).getTime() <= Date.now();
-  const holder = next.bookingId ? next.bookingName : "Another booking";
+  const holder = next.bookingId ? next.bookingName : "另一个借用";
+  const kindLabel = kind === "kit" ? "套装" : "设备";
   const badge = (
     <AvailabilityBadge
-      badgeText={alreadyStarted ? `Needed since ${from}` : `Needed ${from}`}
-      tooltipTitle="Reserved next by another booking"
+      badgeText={alreadyStarted ? `自 ${from} 起需要` : `需要于 ${from}`}
+      tooltipTitle="已被下一个借用预约"
       tooltipContent={
         alreadyStarted
-          ? `${holder} has had this ${kind} reserved since ${from}. Check it in as soon as possible.`
-          : `${holder} has this ${kind} reserved from ${from}. It has to be checked in before then.`
+          ? `${holder} 自 ${from} 起就预约了这个${kindLabel}。请尽快归还。`
+          : `${holder} 从 ${from} 起预约了这个${kindLabel}，需要在此之前归还。`
       }
     />
   );
@@ -89,9 +90,7 @@ function NeededBadge({
       target="_blank"
       variant="inherit"
       className="inline-block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500"
-      aria-label={`Needed ${alreadyStarted ? "since" : "from"} ${from} by ${
-        next.bookingName
-      }, open that booking`}
+      aria-label={`${next.bookingName} ${alreadyStarted ? "自" : "从"} ${from} 起需要，打开该借用`}
     >
       {badge}
     </Button>

@@ -13,6 +13,7 @@
 import type { Currency } from "@prisma/client";
 import type { ICustomFieldValueJson } from "~/modules/asset/types";
 import type { ModelDefaultFieldOption } from "~/modules/asset-model/defaults.server";
+import { getCurrencySymbol } from "~/utils/currency";
 import { OptionSelect } from "../assets/custom-fields-inputs";
 import FormRow from "../forms/form-row";
 import Input from "../forms/input";
@@ -137,9 +138,9 @@ export function AssetModelCustomFieldDefaults({
                   min={0}
                   className="w-full"
                 />
-                <span className="absolute bottom-0 border-r px-3 py-2.5 text-gray-600">
-                  {currency}
-                </span>
+          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center border-r px-3 text-gray-600">
+            {getCurrencySymbol(currency)}
+          </span>
               </div>
             ) : (
               <Input

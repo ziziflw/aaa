@@ -107,12 +107,12 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: `${asset.title}'s activity`,
+      title: `${asset.title} 的动态`,
     };
 
     const modelName = {
-      singular: "note",
-      plural: "notes",
+      singular: "备注",
+      plural: "备注",
     };
 
     return data(
@@ -128,7 +128,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         hasNotes,
         linkTitles,
         modelName,
-        searchFieldLabel: "Search notes",
+        searchFieldLabel: "搜索备注",
       }),
       {
         // Persist the per-page preference the service resolved for this request.
@@ -146,7 +146,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Activity",
+  breadcrumb: () => "动态",
 };
 
 export default function AssetActivity() {
@@ -161,7 +161,7 @@ export default function AssetActivity() {
     <div className="w-full">
       {canReadNotes ? (
         <>
-          <TextualDivider text="Notes" className="mb-8 lg:hidden" />
+          <TextualDivider text="备注" className="mb-8 lg:hidden" />
           <Notes />
         </>
       ) : (

@@ -311,17 +311,15 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         const gated = [
-          requireApprovalForBase ? "Base" : null,
-          requireApprovalForSelfService ? "Self service" : null,
+          requireApprovalForBase ? "普通用户" : null,
+          requireApprovalForSelfService ? "自助服务" : null,
         ].filter(Boolean);
         sendNotification({
           title: "设置已更新",
           message:
             gated.length > 0
-              ? `New reservations by ${gated.join(
-                  " and "
-                )} users now wait for approval`
-              : "Booking approval is off: every reservation is final at once",
+              ? `${gated.join("、")}提交的新预约现在需要审批。`
+              : "借用审批已关闭：所有预约提交后立即生效。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -734,7 +732,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         const template = await createPdfTemplate({ organizationId, name });
         sendNotification({
           title: "模板已添加",
-          message: `"${template.name}" is ready to set up.`,
+          message: `「${template.name}」已准备好，可以开始配置。`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -753,7 +751,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
         sendNotification({
           title: "模板已保存",
-          message: `"${name}" prints with the new settings.`,
+          message: `「${name}」将按新设置打印。`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

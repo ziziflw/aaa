@@ -221,11 +221,11 @@ function formatSingleValue(
   // Handle special filter values for custody, location, and kit
   const specialValues: Record<string, string> = {
     "in-custody": "In custody",
-    "without-custody": "Without custody",
+    "without-custody": "无保管人",
     "in-location": "In a location",
-    "without-location": "Without location",
+    "without-location": "无位置",
     "in-kit": "In a kit",
-    "without-kit": "Without kit",
+    "without-kit": "无套装",
   };
   if (specialValues[valueStr]) {
     return specialValues[valueStr];

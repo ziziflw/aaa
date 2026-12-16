@@ -438,30 +438,23 @@ export async function bulkSetAssetCustomField({
  * @param result - Counts from `bulkSetAssetCustomField`
  */
 export function bulkCustomFieldMessage(result: BulkSetCustomFieldResult) {
-  const assets = (n: number) => (n === 1 ? "1 asset" : `${n} assets`);
-  const was = (n: number) => (n === 1 ? "was" : "were");
-  const its = (n: number) => (n === 1 ? "its" : "their");
   const parts: string[] = [];
 
   if (result.resolved === 0) {
-    return "Your selection no longer matches any assets.";
+    return "当前选择已不再匹配任何设备。";
   }
   parts.push(
     result.changed > 0
-      ? `Set on ${assets(result.changed)}.`
-      : "No asset needed changing."
+      ? `已设置 ${result.changed} 台设备。`
+      : "没有需要更改的设备。"
   );
   if (result.skippedWithValue > 0) {
     const n = result.skippedWithValue;
-    parts.push(`${assets(n)} already had a value and ${was(n)} left alone.`);
+    parts.push(`${n} 台设备已有值，保持不变。`);
   }
   if (result.skippedCategory > 0) {
     const n = result.skippedCategory;
-    parts.push(
-      `${assets(n)} ${was(n)} skipped because the field does not apply to ${its(
-        n
-      )} category.`
-    );
+    parts.push(`${n} 台设备因字段不适用于其分类已跳过。`);
   }
   return parts.join(" ");
 }

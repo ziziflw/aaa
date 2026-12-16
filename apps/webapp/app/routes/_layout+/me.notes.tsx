@@ -125,7 +125,7 @@ export default function MyNotesPage() {
     <div className="mt-4 w-full">
       {canReadNotes ? (
         <>
-          <TextualDivider text="Notes" className="mb-8 lg:hidden" />
+          <TextualDivider text="备注" className="mb-8 lg:hidden" />
           <UserNotes
             notes={notes}
             linkTitles={linkTitles}

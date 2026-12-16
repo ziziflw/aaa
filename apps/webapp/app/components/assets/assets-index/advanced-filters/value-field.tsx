@@ -285,7 +285,7 @@ export function ValueField({
 
   /** Generates placeholder for text input fields, based on the operator */
   function placeholder(operator: Filter["operator"]) {
-    if (disabled) return "Select a column first";
+    if (disabled) return "请先选择列";
     return ["contains", "containsAll", "containsAny", "matchesAny"].includes(
       operator
     )
@@ -650,7 +650,7 @@ function BooleanField({
           >
             <ChevronRight className="ml-[2px] inline-block rotate-90" />
             <span className="ml-2">
-              {disabled ? "Select a column first" : boolValue ? "Yes" : "No"}
+              {disabled ? "请先选择列" : boolValue ? "是" : "否"}
             </span>{" "}
           </Button>
         </PopoverTrigger>
@@ -672,7 +672,7 @@ function BooleanField({
               onClick={() => handleSelect("true")}
               onKeyDown={handleActivationKeyPress(() => handleSelect("true"))}
             >
-              <span>Yes</span>
+              <span>是</span>
             </div>
             <div
               className={tw(
@@ -684,7 +684,7 @@ function BooleanField({
               onClick={() => handleSelect("false")}
               onKeyDown={handleActivationKeyPress(() => handleSelect("false"))}
             >
-              <span>No</span>
+              <span>否</span>
             </div>
           </PopoverContent>
         </PopoverPortal>
@@ -764,7 +764,7 @@ function EnumField({
   }
 
   const displayValue = disabled
-    ? "Select a column first"
+    ? "请先选择列"
     : multiSelect
     ? selectedValues
         .map((v) => options.find((opt) => opt.id === v)?.label ?? v)
@@ -896,8 +896,8 @@ function EnumField({
               <div className="flex items-center border-b">
                 <Search className="ml-4 size-4 text-gray-500" />
                 <input
-                  placeholder="Search options..."
-                  aria-label="Search options"
+                  placeholder="搜索选项…"
+                  aria-label="搜索选项"
                   className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                   value={searchQuery}
                   onChange={(event) => {
@@ -1086,17 +1086,17 @@ function CustodyEnumField({
     renderItem: (item: any) => resolveTeamMemberName(item, true),
     initialDataKey: "teamMembers",
     countKey: "totalTeamMembers",
-    label: "Filter by custodian",
+    label: "按保管人筛选",
     hideLabel: true,
     hideCounter: true,
-    placeholder: "Search team members",
+    placeholder: "搜索团队成员",
     withValueItem: {
       id: "in-custody",
-      name: "In custody",
+      name: "有保管人",
     },
     withoutValueItem: {
       id: "without-custody",
-      name: "Without custody",
+      name: "无保管人",
     },
     disabled,
   };
@@ -1124,10 +1124,10 @@ function CustodyEnumField({
                   ? selectedIds
                       .map((id) => {
                         if (id === "in-custody") {
-                          return "In custody";
+                          return "有保管人";
                         }
                         if (id === "without-custody") {
-                          return "Without custody";
+                          return "无保管人";
                         }
                         const teamMember = data.teamMembers.find(
                           (tm) => tm.id === id
@@ -1137,7 +1137,7 @@ function CustodyEnumField({
                         });
                       })
                       .join(", ")
-                  : "Select custodian"}
+                  : "选择保管人"}
               </span>
               <ChevronRight className="mr-1 inline-block rotate-90" />
             </div>
@@ -1166,7 +1166,7 @@ function CustodyEnumField({
     <DynamicSelect
       {...commonProps}
       fieldName={name}
-      placeholder="Select custodian"
+      placeholder="选择保管人"
       defaultValue={value as string}
       onChange={(selectedId) => {
         if (selectedId !== undefined) {
@@ -1222,13 +1222,13 @@ function CategoryEnumField({
     ),
     initialDataKey: "categories",
     countKey: "totalCategories",
-    label: "Filter by category",
+    label: "按分类筛选",
     hideLabel: true,
     hideCounter: true,
-    placeholder: "Search categories",
+    placeholder: "搜索分类",
     withoutValueItem: {
       id: "uncategorized",
-      name: "Uncategorized",
+      name: "未分类",
     },
     disabled,
   };
@@ -1253,12 +1253,12 @@ function CategoryEnumField({
                 )}
               >
                 {disabled
-                  ? "Select a column first"
+                  ? "请先选择列"
                   : selectedIds.length > 0
                   ? selectedIds
                       .map((id) => {
                         if (id === "uncategorized") {
-                          return "Uncategorized";
+                          return "未分类";
                         }
                         const category = data.categories?.find(
                           (cat) => cat.id === id
@@ -1266,7 +1266,7 @@ function CategoryEnumField({
                         return category?.name || "";
                       })
                       .join(", ")
-                  : "Select category"}
+                  : "选择分类"}
               </span>
               <ChevronRight className="mr-1 inline-block rotate-90" />
             </div>
@@ -1288,7 +1288,7 @@ function CategoryEnumField({
     <DynamicSelect
       {...commonProps}
       fieldName={name}
-      placeholder={disabled ? "Select a column first" : "Select category"}
+      placeholder={disabled ? "请先选择列" : "选择分类"}
       defaultValue={value as string}
       onChange={(selectedId) => {
         if (selectedId !== undefined) {
@@ -1335,13 +1335,13 @@ function AssetModelEnumField({
     renderItem: (item: any) => <span>{item.name}</span>,
     initialDataKey: "assetModels",
     countKey: "totalAssetModels",
-    label: "Filter by asset model",
+    label: "按设备型号筛选",
     hideLabel: true,
     hideCounter: true,
-    placeholder: "Search asset models",
+    placeholder: "搜索设备型号",
     withoutValueItem: {
       id: "without-model",
-      name: "No model",
+      name: "无型号",
     },
     disabled,
   };
@@ -1366,12 +1366,12 @@ function AssetModelEnumField({
                 )}
               >
                 {disabled
-                  ? "Select a column first"
+                  ? "请先选择列"
                   : selectedIds.length > 0
                   ? selectedIds
                       .map((id) => {
                         if (id === "without-model") {
-                          return "No model";
+                          return "无型号";
                         }
                         const models =
                           "assetModels" in data ? data.assetModels : [];
@@ -1381,7 +1381,7 @@ function AssetModelEnumField({
                         return model?.name || "";
                       })
                       .join(", ")
-                  : "Select asset model"}
+                  : "选择设备型号"}
               </span>
               <ChevronRight className="mr-1 inline-block rotate-90" />
             </div>
@@ -1403,7 +1403,7 @@ function AssetModelEnumField({
     <DynamicSelect
       {...commonProps}
       fieldName={name}
-      placeholder={disabled ? "Select a column first" : "Select asset model"}
+      placeholder={disabled ? "请先选择列" : "选择设备型号"}
       defaultValue={value as string}
       onChange={(selectedId) => {
         if (selectedId !== undefined) {
@@ -1448,20 +1448,20 @@ function LocationEnumField({
       ...item,
       id: item.id === "without-location" ? "without-location" : item.id,
     }),
-    renderItem: (item: any) => (item.name ? item.name : "Without location"),
+    renderItem: (item: any) => (item.name ? item.name : "无位置"),
     initialDataKey: "locations",
     countKey: "totalLocations",
-    label: "Filter by location",
+    label: "按位置筛选",
     hideLabel: true,
     hideCounter: true,
-    placeholder: "Search locations",
+    placeholder: "搜索位置",
     withValueItem: {
       id: "in-location",
-      name: "In a location",
+      name: "有位置",
     },
     withoutValueItem: {
       id: "without-location",
-      name: "Without location",
+      name: "无位置",
     },
     disabled,
   };
@@ -1486,15 +1486,15 @@ function LocationEnumField({
                 )}
               >
                 {disabled
-                  ? "Select column first"
+                  ? "请先选择列"
                   : selectedIds.length > 0
                   ? selectedIds
                       .map((id) => {
                         if (id === "in-location") {
-                          return "In a location";
+                          return "有位置";
                         }
                         if (id === "without-location") {
-                          return "Without location";
+                          return "无位置";
                         }
                         const location = data.locations?.find(
                           (loc) => loc.id === id
@@ -1532,7 +1532,7 @@ function LocationEnumField({
     <DynamicSelect
       {...commonProps}
       fieldName={name}
-      placeholder={disabled ? "Select a column first" : "Select location"}
+      placeholder={disabled ? "请先选择列" : "Select location"}
       defaultValue={value as string}
       onChange={(selectedId) => {
         if (selectedId !== undefined) {
@@ -1577,10 +1577,10 @@ function KitEnumField({
       ...item,
       id: item.id === "without-kit" ? "without-kit" : item.id,
     }),
-    renderItem: (item: any) => (item.name ? item.name : "Without kit"),
+    renderItem: (item: any) => (item.name ? item.name : "无套装"),
     initialDataKey: "kits",
     countKey: "totalKits",
-    label: "Filter by kit",
+    label: "按套装筛选",
     hideLabel: true,
     hideCounter: true,
     placeholder: "Search kits",
@@ -1590,7 +1590,7 @@ function KitEnumField({
     },
     withoutValueItem: {
       id: "without-kit",
-      name: "Without kit",
+      name: "无套装",
     },
     disabled,
   };
@@ -1615,7 +1615,7 @@ function KitEnumField({
                 )}
               >
                 {disabled
-                  ? "Select a column first"
+                  ? "请先选择列"
                   : selectedIds.length > 0 && data.kits && data.kits.length > 0
                   ? selectedIds
                       .map((id) => {
@@ -1623,7 +1623,7 @@ function KitEnumField({
                           return "In a kit";
                         }
                         if (id === "without-kit") {
-                          return "Without kit";
+                          return "无套装";
                         }
                         const kit = data.kits?.find((kit) => kit.id === id);
                         return kit?.name || "";
@@ -1659,7 +1659,7 @@ function KitEnumField({
     <DynamicSelect
       {...commonProps}
       fieldName={name}
-      placeholder={disabled ? "Select a column first" : "Select kit"}
+      placeholder={disabled ? "请先选择列" : "Select kit"}
       defaultValue={value as string}
       onChange={(selectedId) => {
         if (selectedId !== undefined) {
@@ -1742,7 +1742,7 @@ function UpcomingBookingsEnumField({
                 )}
               >
                 {disabled
-                  ? "Select a column first"
+                  ? "请先选择列"
                   : selectedIds.length > 0 &&
                     data.bookings &&
                     data.bookings.length > 0
@@ -1788,7 +1788,7 @@ function UpcomingBookingsEnumField({
     <DynamicSelect
       {...commonProps}
       fieldName={name}
-      placeholder={disabled ? "Select a column first" : "Select booking"}
+      placeholder={disabled ? "请先选择列" : "Select booking"}
       defaultValue={value as string}
       onChange={(selectedId) => {
         if (selectedId !== undefined) {
@@ -1833,12 +1833,12 @@ function TagsField({
     },
     initialDataKey: "tags",
     countKey: "totalTags",
-    label: "Filter by tag",
+    label: "按标签筛选",
     hideLabel: true,
     hideCounter: true,
     withoutValueItem: {
       id: "untagged",
-      name: "Untagged",
+      name: "无标签",
     },
     disabled,
   };
@@ -1863,12 +1863,12 @@ function TagsField({
                 )}
               >
                 {disabled
-                  ? "Select a column first"
+                  ? "请先选择列"
                   : selectedIds.length > 0
                   ? selectedIds
                       .map((id) => {
                         if (id === "untagged") {
-                          return "Untagged";
+                          return "无标签";
                         }
                         const tag = data.tags?.find((t) => t.id === id);
                         return tag?.name || "";
@@ -1884,7 +1884,7 @@ function TagsField({
         className="z-[999999]"
         selectionMode="none"
         defaultValues={selectedIds}
-        placeholder="Select tags"
+        placeholder="选择标签"
         onSelectionChange={(selectedTagIds) => {
           handleChange(selectedTagIds.join(","));
         }}
@@ -1896,7 +1896,7 @@ function TagsField({
     <DynamicSelect
       {...commonProps}
       fieldName={name}
-      placeholder={disabled ? "Select a column first" : "Select tag"}
+      placeholder={disabled ? "请先选择列" : "选择标签"}
       defaultValue={value}
       onChange={(selectedId) => {
         if (selectedId) {
@@ -1996,7 +1996,7 @@ function TrackingTypeEnumField({
           >
             <ChevronRight className="ml-[2px] inline-block rotate-90" />
             <span className="ml-2">
-              {disabled ? "Select a column first" : selectedLabel}
+              {disabled ? "请先选择列" : selectedLabel}
             </span>
           </Button>
         </PopoverTrigger>
@@ -2357,7 +2357,7 @@ export function DateField({
         {...commonInputProps}
         label={""}
         type="text"
-        placeholder="Select a column first"
+        placeholder="请先选择列"
       />
     );
   }

@@ -190,10 +190,10 @@ export default function QrLink() {
           </div>
           <div className="mb-8">
             <h1 className="mb-2 text-[24px] font-semibold">
-              Unclaimed QR Code
+              未认领的二维码
             </h1>
             <p className="text-gray-600">
-              Select the workspace for which you want to claim the QR code.
+              选择要认领该二维码的工作空间。
             </p>
           </div>
           <div className="flex flex-col justify-center gap-2">
@@ -211,7 +211,7 @@ export default function QrLink() {
                   type="submit"
                   disabled={disabled}
                 >
-                  Confirm
+                  确认
                 </Button>
                 <Button
                   variant="secondary"
@@ -221,7 +221,7 @@ export default function QrLink() {
                   type="button"
                   disabled={disabled}
                 >
-                  Cancel
+                  取消
                 </Button>
               </div>
             </Form>

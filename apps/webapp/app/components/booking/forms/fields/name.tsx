@@ -42,7 +42,7 @@ export function NameField({
         onChange={onChange}
         className="mobile-styling-only w-full p-0"
         defaultValue={name}
-        placeholder="Booking"
+        placeholder="请输入预约名称"
         required
       />
     </FormRow>

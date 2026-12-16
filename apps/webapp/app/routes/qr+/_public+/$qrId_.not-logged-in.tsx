@@ -10,7 +10,7 @@ import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError } from "~/utils/error";
 import { error, payload, getParams } from "~/utils/http.server";
 
-export const meta = () => [{ title: appendToMetaTitle("QR not logged in") }];
+export const meta = () => [{ title: appendToMetaTitle("扫码（未登录）") }];
 
 export async function loader({ params }: LoaderFunctionArgs) {
   const { qrId } = getParams(params, z.object({ qrId: z.string() }));
@@ -39,12 +39,12 @@ export default function QrNotLoggedIn() {
           </div>
           <div className="mb-8">
             <h1 className="mb-2 text-[24px] font-semibold">
-              Thank you for scanning
+              感谢扫码
             </h1>
             <p className="text-gray-600">
               {canContactOwner
-                ? "Log in if you own this item. Contact the owner to report it found if it's lost."
-                : "Log in if you own this item. This code hasn't been claimed yet."}
+                ? "如果这是你的物品，请登录。如果物品丢失，可联系所有者告知已找到。"
+                : "如果这是你的物品，请登录。该二维码尚未被认领。"}
             </p>
           </div>
           <div className="flex flex-col">
@@ -55,7 +55,7 @@ export default function QrNotLoggedIn() {
                 `/login?redirectTo=${searchParams.get("redirectTo")}`
               )}
             >
-              Log In
+              登录
             </Button>
             {canContactOwner ? (
               <Button
@@ -63,20 +63,20 @@ export default function QrNotLoggedIn() {
                 to={`/qr/${qrId}/contact-owner`}
                 className="max-w-full"
               >
-                Contact Owner
+                联系所有者
               </Button>
             ) : null}
           </div>
         </div>
       </div>
       <div className="mt-6 text-center text-sm text-gray-500">
-        Don't have an account?{" "}
+        还没有账号？{" "}
         <Button
           variant="link"
           data-test-id="signupButton"
           to={encodeURI(`/join?redirectTo=${searchParams.get("redirectTo")}`)}
         >
-          Sign up
+          注册
         </Button>
       </div>
     </>

@@ -266,7 +266,7 @@ export async function getAssetsForUserContext({
  * Resolves the asset IDs to audit from a multi-select of locations on the
  * Locations index (the bulk "Create audit" action).
  *
- * - "Select all" (when `locationIds` contains {@link ALL_SELECTED_KEY}) matches
+ * - "全选" (when `locationIds` contains {@link ALL_SELECTED_KEY}) matches
  *   assets whose location satisfies the current list filter, mirroring what the
  *   user sees — see {@link getLocationsWhereInput}. This uses a `location`
  *   relation filter so it stays a SINGLE query: no need to materialize the
@@ -300,7 +300,7 @@ export async function resolveAssetIdsForLocationSelection({
   let placementWhere: Prisma.AssetLocationWhereInput;
 
   if (locationIds.includes(ALL_SELECTED_KEY)) {
-    // "Select all" — match assets whose location satisfies the SAME filter the
+    // "全选" — match assets whose location satisfies the SAME filter the
     // user sees on the Locations list. Post-pivot, asset placement lives on the
     // `AssetLocation` pivot, so the relation filter goes through `assetLocations`
     // with a nested `location` where-clause.
@@ -351,7 +351,7 @@ export async function resolveAssetIdsForLocationSelection({
  * Resolves the asset IDs to audit from a multi-select of kits on the Kits index
  * (the bulk "Create audit" action).
  *
- * - "Select all" (when `kitIds` contains {@link ALL_SELECTED_KEY}) matches assets
+ * - "全选" (when `kitIds` contains {@link ALL_SELECTED_KEY}) matches assets
  *   whose kit satisfies the current list filter, mirroring what the user sees —
  *   see {@link getKitsWhereInput} (which honors the Kits list `s` / `status` /
  *   `teamMember` filters). This uses a `kit` relation filter so it stays a
@@ -385,7 +385,7 @@ export async function resolveAssetIdsForKitSelection({
   let membershipWhere: Prisma.AssetKitWhereInput;
 
   if (kitIds.includes(ALL_SELECTED_KEY)) {
-    // "Select all" — match assets whose kit satisfies the SAME filter the user
+    // "全选" — match assets whose kit satisfies the SAME filter the user
     // sees on the Kits list. Post-pivot, asset → kit lookup goes via the
     // `AssetKit` pivot; surface the kit filter through the pivot relation.
     membershipWhere = {

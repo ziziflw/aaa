@@ -3,7 +3,7 @@
  *
  * The bookings list with bulk delete, archive and cancel renders on three
  * pages: `/bookings`, a kit's Bookings tab and an asset's Bookings tab. On
- * "Select all" the server resolves the selection itself, from the page's URL
+ * "全选" the server resolves the selection itself, from the page's URL
  * params and this list, so it reaches exactly the rows that page's loader
  * counted.
  *
@@ -11,7 +11,7 @@
  * `bookingsList` (`index`, `kit` or `asset`) on every page, plus the route
  * param that names it, `kitId` on a kit's tab and `assetId` on an asset's tab.
  * A request without `bookingsList` parses to `null`, and the server refuses its
- * "Select all", since it cannot tell which list the user saw.
+ * "全选", since it cannot tell which list the user saw.
  *
  * @see {@link file://./../../routes/api+/bookings.bulk-actions.ts} parses it
  * @see {@link file://./../../modules/booking/service.server.ts} `getBookingsListWhereParams`

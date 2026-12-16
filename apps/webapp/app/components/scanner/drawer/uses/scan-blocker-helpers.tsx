@@ -149,10 +149,7 @@ export function invalidCodesBlocker(
     condition: errorQrIds.length > 0,
     count: errorQrIds.length,
     message: (count: number) => (
-      <>
-        <strong>{`${count} QR code${count > 1 ? "s" : ""}`}</strong>{" "}
-        {count > 1 ? "are" : "is"} invalid.
-      </>
+      <>有 <strong>{count}</strong> 个二维码无效。</>
     ),
     onResolve: () => removeItemsFromList(errorQrIds),
   };
@@ -176,10 +173,7 @@ export function archivedAssetsBlocker(
     condition: archivedAssetIds.length > 0,
     count: archivedAssetIds.length,
     message: (count: number) => (
-      <>
-        <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-        archived.
-      </>
+      <>有 <strong>{count}</strong> 台设备已归档。</>
     ),
     description,
     onResolve: () => removeAssetsFromList(archivedAssetIds),
@@ -205,10 +199,7 @@ export function kitsOnlyArchivedBlocker(
     condition: qrIds.length > 0,
     count: qrIds.length,
     message: (count: number) => (
-      <>
-        <strong>{`${count} kit${count > 1 ? "s hold" : " holds"}`}</strong> only
-        archived assets.
-      </>
+      <>有 <strong>{count}</strong> 个套装仅包含已归档设备。</>
     ),
     description,
     onResolve: () => removeItemsFromList(qrIds),

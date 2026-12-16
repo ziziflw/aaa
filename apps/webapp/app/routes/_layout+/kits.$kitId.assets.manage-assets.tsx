@@ -83,14 +83,14 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 import { tw } from "~/utils/tw";
 
-export const meta = () => [{ title: appendToMetaTitle("Manage kit assets") }];
+export const meta = () => [{ title: appendToMetaTitle("管理套装设备") }];
 
 type LoaderData = typeof loader;
 
 const ASSET_KIT_FILTERS = [
-  { label: "All assets", value: "ALL" },
-  { label: "Not in any kit", value: "NOT_IN_KIT" },
-  { label: "In other kits", value: "IN_OTHER_KITS" },
+  { label: "全部设备", value: "ALL" },
+  { label: "不在任何套装中", value: "NOT_IN_KIT" },
+  { label: "在其他套装中", value: "IN_OTHER_KITS" },
 ];
 
 /**
@@ -175,9 +175,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         .catch((cause) => {
           throw new ShelfError({
             cause,
-            title: "Kit not found!",
+            title: "未找到套装！",
             message:
-              "The kit you are trying to access does not exists or you do not have permission to asset it.",
+              "你要访问的套装不存在，或你没有访问权限。",
             status: 404,
             label: "Kit",
           });
@@ -231,8 +231,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     );
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
 
     const itemsWithPickerMeta = assets.map((a) => ({
@@ -242,13 +242,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Add assets for ${kit.name}`,
-        subHeading: "Fill up the kit with the assets of your choice.",
+        title: `为「${kit.name}」添加设备`,
+        subHeading: "选择要加入套装的设备。",
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "搜索设备",
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: "搜索设备库",
+        text: "按设备名称、描述、分类、标签、存放位置或保管人搜索。多个关键词用空格分隔，例如“笔记本电脑 联想 2020”。",
       },
       showSidebar: true,
       noScroll: true,
@@ -527,7 +527,7 @@ export default function ManageAssetsInKit() {
                   name="assetKitFilter"
                   items={ASSET_KIT_FILTERS}
                   defaultValue="ALL"
-                  placeholder="Filter by kit"
+                  placeholder="按套装筛选"
                 />
               </div>
             ),
@@ -538,33 +538,33 @@ export default function ManageAssetsInKit() {
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Categories <ChevronRight className="hidden rotate-90 md:inline" />
+              分类 <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "category", queryKey: "name" }}
-          label="Filter by category"
+          label="按分类筛选"
           initialDataKey="categories"
           countKey="totalCategories"
         />
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Tags <ChevronRight className="hidden rotate-90 md:inline" />
+              标签 <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "tag", queryKey: "name" }}
-          label="Filter by tags"
+          label="按标签筛选"
           initialDataKey="tags"
           countKey="totalTags"
         />
         <DynamicDropdown
           trigger={
             <div className="flex h-6 cursor-pointer items-center gap-2">
-              Locations <ChevronRight className="hidden rotate-90 md:inline" />
+              位置 <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{ name: "location", queryKey: "name" }}
-          label="Filter by Location"
+          label="按位置筛选"
           initialDataKey="locations"
           countKey="totalLocations"
           renderItem={({ metadata }) => (
@@ -625,19 +625,19 @@ export default function ManageAssetsInKit() {
             updateItem(item);
           }}
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "你还没有添加任何设备。",
+            text: "还在等什么？现在就创建你的第一台设备！",
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: "新建设备",
           }}
           className="-mx-5 flex h-full flex-col justify-start border-0"
           bulkActions={<> </>}
           headerChildren={
             <>
-              <Th>Kit</Th>
-              <Th>Category</Th>
-              <Th>Tags</Th>
-              <Th>Location</Th>
+              <Th>套装</Th>
+              <Th>分类</Th>
+              <Th>标签</Th>
+              <Th>存放位置</Th>
             </>
           }
           disableSelectAllItems={true}
@@ -652,12 +652,12 @@ export default function ManageAssetsInKit() {
       {/* Footer of the modal - fixed at the bottom */}
       <footer className="item-center mt-auto flex shrink-0 justify-between border-t px-6 py-3">
         <p>
-          {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} selected
+          已选择 {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} 项
         </p>
 
         <div className="flex gap-3">
           <Button variant="secondary" to="..">
-            Close
+            关闭
           </Button>
           <Form method="post" ref={formRef}>
             {selectedBulkItems.map((asset, i) => (
@@ -680,7 +680,7 @@ export default function ManageAssetsInKit() {
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button type="button" disabled={isSearching}>
-                  Confirm
+                  确认
                 </Button>
               </AlertDialogTrigger>
 
@@ -709,18 +709,17 @@ export default function ManageAssetsInKit() {
                     </div>
                   </div>
 
-                  <h3>Add Assets to kit?</h3>
+                  <h3>添加设备到套装？</h3>
                 </div>
 
                 <div>
                   {kitIsInCustody && (
                     <p id={CUSTODY_NOTICE_ID} className="mb-3">
-                      This kit is currently{" "}
+                      该套装当前处于{" "}
                       {kit.status === KitStatus.IN_CUSTODY
-                        ? "in custody"
-                        : "checked out"}
-                      . Any assets you add will automatically inherit the kit's
-                      status.
+                        ? "保管中"
+                        : "已借出"}
+                      状态。你添加的设备将自动继承该套装的状态。
                     </p>
                   )}
                   {/* Qty-edit warning: when the user changed a qty-tracked
@@ -733,26 +732,23 @@ export default function ManageAssetsInKit() {
                       id={QUANTITY_NOTICE_ID}
                       className="mb-3 rounded-md border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-800"
                     >
-                      <strong>Quantity change notice:</strong> You changed the
-                      quantity for{" "}
+                      <strong>数量变更提示：</strong> 你修改了{" "}
                       {qtyEditedInExistingKitRows.length === 1
-                        ? "1 asset"
-                        : `${qtyEditedInExistingKitRows.length} assets`}{" "}
-                      already in this kit. The custodian's allocation will be
-                      adjusted by the same amount when you confirm.
+                        ? "1 台"
+                        : `${qtyEditedInExistingKitRows.length} 台`}{" "}
+                      已在本套装中的设备。确认后，保管人的分配数量将同步调整。
                     </div>
                   )}
                   {kit.location ? (
                     <p id={LOCATION_NOTICE_ID} className="mb-3">
-                      <strong>Location Update Notice:</strong> Adding assets to
-                      this kit will automatically update their location to{" "}
-                      <strong>{kit.location.name}</strong>.
+                      <strong>位置更新提示：</strong> 将设备加入此套装后，
+                      其存放位置会自动更新为{" "}
+                      <strong>{kit.location.name}</strong>。
                     </p>
                   ) : (
                     <p id={LOCATION_NOTICE_ID} className="mb-3">
-                      <strong>Location Update Notice:</strong> This kit has no
-                      location, so the assets you add keep their current
-                      location.
+                      <strong>位置更新提示：</strong>{" "}
+                      此套装没有设置存放位置，加入的设备会保留原存放位置。
                     </p>
                   )}
                   <CrossKitMoveNotice
@@ -771,19 +767,19 @@ export default function ManageAssetsInKit() {
                     reserved={deselectedBookingImpact.reserved}
                     checkedOut={deselectedBookingImpact.checkedOut}
                   />
-                  <p>Are you sure you want to continue?</p>
+                  <p>确定要继续吗？</p>
                 </div>
 
                 <AlertDialogFooter>
                   <AlertDialogCancel asChild>
                     <Button type="button" variant="secondary">
-                      Cancel
+                      取消
                     </Button>
                   </AlertDialogCancel>
 
                   <AlertDialogAction asChild>
                     <Button type="button" onClick={handleSubmit}>
-                      Continue
+                      继续
                     </Button>
                   </AlertDialogAction>
                 </AlertDialogFooter>
@@ -865,7 +861,7 @@ const RowComponent = ({
                   mainImageExpiration: item.mainImageExpiration,
                   assetModel: item.assetModel ?? null,
                 }}
-                alt={`Image of ${item.title}`}
+                alt={`${item.title} 的图片`}
                 className="size-full rounded-[4px] border object-cover"
               />
             </div>
@@ -874,7 +870,7 @@ const RowComponent = ({
                 {item.title}
                 {isQuantityTracked(item) && item.quantity != null ? (
                   <span className="ml-2 text-xs font-normal text-gray-500">
-                    · {item.quantity} {item.unitOfMeasure || "units"}
+                    · {item.quantity} {item.unitOfMeasure || "件"}
                     {/* Surface the strict-available pool when it's
                         smaller than the asset's total — clarifies why
                         the qty input's MAX may be lower than the
@@ -883,7 +879,7 @@ const RowComponent = ({
                         flag). */}
                     {meta && meta.maxAllowedForThisKit < item.quantity ? (
                       <span className="ml-1 text-warning-700">
-                        · {meta.maxAllowedForThisKit} available
+                        · {meta.maxAllowedForThisKit} 可用
                       </span>
                     ) : null}
                   </span>
@@ -905,7 +901,7 @@ const RowComponent = ({
                     .map((k) => `${k.kitName} (${k.quantity})`)
                     .join(", ")}
                 >
-                  Also in:{" "}
+                  也在以下套装中：{" "}
                   {otherKits
                     .map((k) => `${k.kitName} (${k.quantity})`)
                     .join(", ")}
@@ -1038,7 +1034,7 @@ const RowComponent = ({
                   htmlFor={`kit-qty-${item.id}`}
                   className="text-xs text-gray-500"
                 >
-                  Qty:
+                数量：
                 </label>
                 <input
                   id={`kit-qty-${item.id}`}

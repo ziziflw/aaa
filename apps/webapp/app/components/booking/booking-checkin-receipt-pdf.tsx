@@ -488,16 +488,16 @@ export const BookingCheckinReceiptPreview = ({
                 #
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Name
+                名称
               </th>
               <th className="border-b border-r border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                Qty
+                数量
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Kit
+                套装
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Code
+                编码
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
                 Returned

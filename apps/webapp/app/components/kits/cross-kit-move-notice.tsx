@@ -83,7 +83,7 @@ export function getCrossKitMoves(
  */
 function formatMoves(moves: CrossKitMove[]): string {
   return formatNameList(
-    moves.map((move) => `${move.assetTitle} (from ${move.fromKitName})`)
+    moves.map((move) => `${move.assetTitle}（来自 ${move.fromKitName}）`)
   );
 }
 
@@ -130,13 +130,11 @@ export function CrossKitMoveNotice({
         aria-hidden="true"
         className="mr-1 inline size-3.5 -translate-y-px"
       />
-      <strong>Kit move notice:</strong> An asset can only be in one kit.{" "}
-      {isSingle ? "This asset leaves" : `These ${moves.length} assets leave`}{" "}
-      {isSingle ? "its" : "their"} current kit{isSingleKit ? "" : "s"}:{" "}
-      {formatMoves(moves)}. {isSingle ? "It also comes" : "They also come"} off
-      any draft or reserved bookings{" "}
-      {isSingleKit ? "that kit is" : "those kits are"} on, and{" "}
-      {isSingle ? "joins" : "join"} the bookings this kit is on.
+      <strong>套装移动提示：</strong> 一台设备只能属于一个套装。
+      {isSingle ? "此设备将离开" : `这 ${moves.length} 台设备将离开`}{" "}
+      当前套装{isSingleKit ? "" : "（多个）"}：{formatMoves(moves)}。
+      {isSingle ? "它同时会离开" : "它们同时会离开"}
+      该套装所在的草稿或已预约借用，并加入本套装所在的借用中。
     </span>
   );
 }

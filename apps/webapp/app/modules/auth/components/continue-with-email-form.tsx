@@ -18,7 +18,7 @@ export const SendOtpSchema = z.object({
     .string()
     .transform((email) => email.toLowerCase())
     .refine(validEmail, () => ({
-      message: "Please enter a valid email",
+      message: "请输入有效的邮箱地址",
     })),
   mode: z.enum(["login", "signup", "confirm_signup"]).optional(),
 });
@@ -43,7 +43,7 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
         name="email"
         id="email"
         inputClassName="w-full"
-        placeholder="you@example.com"
+        placeholder=""
         disabled={isLoading}
         error={zo.errors.email()?.message || ""}
       />

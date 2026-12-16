@@ -460,7 +460,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="release-custody"
-                  label="Release custody"
+                  label="解除保管"
                   onClick={closeMenu}
                   disabled={
                     archivedBulkDisabled ||

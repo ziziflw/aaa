@@ -1,5 +1,17 @@
 import { SearchIcon } from "../icons/library";
 
+/** 模型名中文显示，与下拉筛选保持一致。 */
+const MODEL_NAME_ZH: Record<string, string> = {
+  category: "分类",
+  tag: "标签",
+  tags: "标签",
+  location: "位置",
+  teamMember: "团队成员",
+  assetModel: "设备型号",
+  kit: "套装",
+  asset: "设备",
+};
+
 export const EmptyState = ({
   modelName,
   searchQuery,
@@ -16,10 +28,10 @@ export const EmptyState = ({
 
     <div>
       <div className="text-base font-semibold text-gray-900">
-        No matching results
+        没有匹配的结果
       </div>
       <p className="text-sm text-gray-600">
-        Your search “{searchQuery}” did not match any {modelName}.
+        没有找到与“{searchQuery}”匹配的{MODEL_NAME_ZH[modelName] ?? modelName}。
       </p>
     </div>
   </div>

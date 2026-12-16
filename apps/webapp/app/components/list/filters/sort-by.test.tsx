@@ -60,7 +60,7 @@ vi.mock("~/components/shared/tooltip", () => ({
 describe("SortBy", () => {
   const defaultProps = {
     sortingOptions: {
-      createdAt: "Date created",
+      createdAt: "创建时间",
       name: "Name",
       status: "Status",
     },
@@ -79,8 +79,8 @@ describe("SortBy", () => {
     it("displays current orderBy and orderDirection from URL params", () => {
       render(<SortBy {...defaultProps} />);
 
-      const orderBySelect = screen.getByDisplayValue("Date created");
-      const orderDirectionSelect = screen.getByDisplayValue("Descending");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
+      const orderDirectionSelect = screen.getByDisplayValue("降序");
 
       expect(orderBySelect).toBeInTheDocument();
       expect(orderDirectionSelect).toBeInTheDocument();
@@ -92,8 +92,8 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const orderBySelect = screen.getByDisplayValue("Date created");
-      const orderDirectionSelect = screen.getByDisplayValue("Descending");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
+      const orderDirectionSelect = screen.getByDisplayValue("降序");
 
       expect(orderBySelect).toHaveValue("createdAt");
       expect(orderDirectionSelect).toHaveValue("desc");
@@ -104,7 +104,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const orderBySelect = screen.getByDisplayValue("Date created");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
       expect(orderBySelect).toHaveValue("createdAt");
     });
 
@@ -113,7 +113,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const orderDirectionSelect = screen.getByDisplayValue("Descending");
+      const orderDirectionSelect = screen.getByDisplayValue("降序");
       expect(orderDirectionSelect).toHaveValue("desc");
     });
 
@@ -124,7 +124,7 @@ describe("SortBy", () => {
       render(<SortBy {...defaultProps} />);
 
       const orderBySelect = screen.getByDisplayValue("Name");
-      const orderDirectionSelect = screen.getByDisplayValue("Ascending");
+      const orderDirectionSelect = screen.getByDisplayValue("升序");
 
       expect(orderBySelect).toHaveValue("name");
       expect(orderDirectionSelect).toHaveValue("asc");
@@ -150,7 +150,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const orderBySelect = screen.getByDisplayValue("Date created");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
       fireEvent.change(orderBySelect, { target: { value: "name" } });
 
       expect(mockSetSearchParams).toHaveBeenCalledTimes(1);
@@ -177,7 +177,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const orderDirectionSelect = screen.getByDisplayValue("Descending");
+      const orderDirectionSelect = screen.getByDisplayValue("降序");
       fireEvent.change(orderDirectionSelect, { target: { value: "asc" } });
 
       expect(mockSetSearchParams).toHaveBeenCalledTimes(1);
@@ -206,7 +206,7 @@ describe("SortBy", () => {
 
       render(<SortBy {...defaultProps} />);
 
-      const orderBySelect = screen.getByDisplayValue("Date created");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
       fireEvent.change(orderBySelect, { target: { value: "status" } });
 
       const prevParams = new URLSearchParams(
@@ -227,8 +227,8 @@ describe("SortBy", () => {
       render(<SortBy {...defaultProps} />);
 
       const triggerButton = screen.getByRole("button", { name: /排序/ });
-      const orderBySelect = screen.getByDisplayValue("Date created");
-      const orderDirectionSelect = screen.getByDisplayValue("Descending");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
+      const orderDirectionSelect = screen.getByDisplayValue("降序");
 
       expect(triggerButton).toBeDisabled();
       expect(orderBySelect).toBeDisabled();
@@ -241,8 +241,8 @@ describe("SortBy", () => {
       render(<SortBy {...defaultProps} />);
 
       const triggerButton = screen.getByRole("button", { name: /排序/ });
-      const orderBySelect = screen.getByDisplayValue("Date created");
-      const orderDirectionSelect = screen.getByDisplayValue("Descending");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
+      const orderDirectionSelect = screen.getByDisplayValue("降序");
 
       expect(triggerButton).toBeDisabled();
       expect(orderBySelect).toBeDisabled();
@@ -255,8 +255,8 @@ describe("SortBy", () => {
       render(<SortBy {...defaultProps} />);
 
       const triggerButton = screen.getByRole("button", { name: /排序/ });
-      const orderBySelect = screen.getByDisplayValue("Date created");
-      const orderDirectionSelect = screen.getByDisplayValue("Descending");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
+      const orderDirectionSelect = screen.getByDisplayValue("降序");
 
       expect(triggerButton).not.toBeDisabled();
       expect(orderBySelect).not.toBeDisabled();
@@ -268,12 +268,12 @@ describe("SortBy", () => {
     it("renders all provided sorting options", () => {
       render(<SortBy {...defaultProps} />);
 
-      const orderBySelect = screen.getByDisplayValue("Date created");
+      const orderBySelect = screen.getByDisplayValue("创建时间");
       const options = Array.from(orderBySelect.querySelectorAll("option"));
 
       expect(options).toHaveLength(3);
       expect(options[0]).toHaveValue("createdAt");
-      expect(options[0]).toHaveTextContent("Date created");
+      expect(options[0]).toHaveTextContent("创建时间");
       expect(options[1]).toHaveValue("name");
       expect(options[1]).toHaveTextContent("Name");
       expect(options[2]).toHaveValue("status");

@@ -81,9 +81,9 @@ export function AvailabilityLabel({
   if (isPartOfKit && showKitStatus) {
     return (
       <AvailabilityBadge
-        badgeText="套件成员"
-        tooltipTitle="设备属于套件"
-        tooltipContent="从套件中移除此设备后即可单独添加。"
+        badgeText="套装成员"
+        tooltipTitle="设备属于套装"
+        tooltipContent="从套装中移除此设备后即可单独添加。"
       />
     );
   }
@@ -235,9 +235,9 @@ export function AvailabilityLabel({
   if (isAddedThroughKit) {
     return (
       <AvailabilityBadge
-        badgeText="通过套件添加"
-        tooltipTitle="设备通过套件添加"
-        tooltipContent="从套件中移除此设备后即可单独添加。"
+        badgeText="通过套装添加"
+        tooltipTitle="设备通过套装添加"
+        tooltipContent="从套装中移除此设备后即可单独添加。"
       />
     );
   }
@@ -345,9 +345,9 @@ export function InsufficientStockBadge({
   return (
     <AvailabilityBadge
       variant="error"
-      badgeText="Insufficient stock"
-      tooltipTitle="Not enough units available"
-      tooltipContent={`This booking reserves ${bookedQuantity} units, but only ${availableUnits} are available across the workspace (after subtracting custody, other reservations, and active checkouts). Reduce the booked quantity or free up units before checking out.`}
+      badgeText="库存不足"
+      tooltipTitle="可用数量不足"
+      tooltipContent={`此借用预留了 ${bookedQuantity} 件，但工作空间当前仅有 ${availableUnits} 件可用（已扣除保管、其他预留和借出中的数量）。请减少借用数量或在借出前释放可用数量。`}
     />
   );
 }
@@ -387,9 +387,9 @@ export function PendingReturnBadge({
   return (
     <AvailabilityBadge
       variant="warning"
-      badgeText="Checked out elsewhere"
-      tooltipTitle="Some units are checked out right now"
-      tooltipContent={`This booking reserves ${bookedQuantity} units, but only ${physicalUnitsNow} are physically on the shelf right now — the rest are checked out on other bookings. They're expected back before this booking starts, so no action is needed yet.`}
+      badgeText="已在其他借用中借出"
+      tooltipTitle="部分数量当前已借出"
+      tooltipContent={`此借用预留了 ${bookedQuantity} 件，但目前货架上仅有 ${physicalUnitsNow} 件，其余正在其他借用中借出。它们预计会在本借用开始前归还，因此暂时无需处理。`}
     />
   );
 }
@@ -498,9 +498,9 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
   if (isInCustody) {
     return (
       <AvailabilityBadge
-        badgeText="In custody"
-        tooltipTitle="Kit is in custody"
-        tooltipContent="This kit is in custody or it contains some assets that are in custody."
+        badgeText="保管中"
+        tooltipTitle="套装处于保管中"
+        tooltipContent="此套装处于保管中，或其中部分设备处于保管中。"
       />
     );
   }
@@ -509,11 +509,11 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
     return (
       <AvailabilityBadge
         badgeText="已借出"
-        tooltipTitle="Kit is checked out"
+        tooltipTitle="套装已借出"
         tooltipContent={
           isCheckedOutInANonConflictingBooking
-            ? "This kit is currently checked out as part of another booking and should be available for your selected date range period"
-            : "This kit is currently checked out and is not available for your selected date range period"
+            ? "此套装目前作为另一预约的一部分借出，在所选时间段内应可用。"
+            : "此套装目前处于借出状态，在所选时间段内不可用。"
         }
       />
     );
@@ -522,9 +522,9 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
   if (isKitWithoutAssets) {
     return (
       <AvailabilityBadge
-        badgeText="No assets"
-        tooltipTitle="No assets in kit"
-        tooltipContent="There are no assets added to this kit yet."
+        badgeText="暂无设备"
+        tooltipTitle="套装中没有设备"
+        tooltipContent="此套装尚未添加任何设备。"
       />
     );
   }
@@ -532,9 +532,9 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
   if (someAssetMarkedUnavailable) {
     return (
       <AvailabilityBadge
-        badgeText="Contains non-bookable assets"
-        tooltipTitle="Kit is unavailable for check-out"
-        tooltipContent="Some assets in this kit are marked as non-bookable. You can still add the kit to your booking, but you must remove the non-bookable assets to proceed with check-out."
+        badgeText="包含不可预约设备"
+        tooltipTitle="套装不可借出"
+        tooltipContent="此套装中有设备被标记为不可预约。你仍可将套装加入预约，但必须移除不可预约的设备后才能借出。"
       />
     );
   }
@@ -543,8 +543,8 @@ export function KitAvailabilityLabel({ kit }: { kit: KitForBooking }) {
     return (
       <AvailabilityBadge
         badgeText="已被预订"
-        tooltipTitle="Kit is already part of a booking"
-        tooltipContent="This kit is already added to another booking."
+        tooltipTitle="套装已在其他借用中"
+        tooltipContent="此套装已加入其他借用。"
       />
     );
   }

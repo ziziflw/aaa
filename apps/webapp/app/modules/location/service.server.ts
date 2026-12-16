@@ -130,7 +130,7 @@ async function assertAssetsInOrganization({
   if (authorizedCount !== ids.length) {
     throw new ShelfError({
       cause: null,
-      title: "Unauthorized",
+      title: "无权访问",
       message:
         "You are not authorized to modify one or more of the selected assets.",
       additionalData: { ...additionalData, organizationId, ids },
@@ -170,7 +170,7 @@ async function assertKitsInOrganization({
   if (authorizedCount !== ids.length) {
     throw new ShelfError({
       cause: null,
-      title: "Unauthorized",
+      title: "无权访问",
       message:
         "You are not authorized to modify one or more of the selected kits.",
       additionalData: { ...additionalData, organizationId, ids },

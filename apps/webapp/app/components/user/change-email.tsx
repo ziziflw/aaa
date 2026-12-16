@@ -21,7 +21,7 @@ export const createChangeEmailSchema = (
       type: z.literal("initiateEmailChange"),
       email: z
         .string()
-        .email("Please enter a valid email")
+        .email("请输入有效的邮箱地址")
         .refine(
           (email) =>
             // Show error if domain is in ssoDomains list
@@ -172,7 +172,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   name={emailZo.fields.email()}
                   type="email"
                   autoComplete="email"
-                  placeholder="zaans@huisje.com"
+                  placeholder=""
                   disabled={disabled}
                   className="w-full"
                   label="New email address"
@@ -183,7 +183,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   name={emailZo.fields.confirmEmail()}
                   type="email"
                   autoComplete="email"
-                  placeholder="zaans@huisje.com"
+                  placeholder=""
                   disabled={disabled}
                   className="w-full"
                   label="Confirm new email"

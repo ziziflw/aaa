@@ -244,7 +244,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
               </Button>
             ) : null}
             <span className="truncate text-xs font-semibold text-gray-700">
-              {field ? field.name : "Filter by custom field"}
+              {field ? field.name : "按自定义字段筛选"}
             </span>
           </div>
 

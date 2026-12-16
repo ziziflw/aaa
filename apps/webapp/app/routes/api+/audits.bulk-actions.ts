@@ -97,10 +97,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
 
         const isSingle = count === 1;
         sendNotification({
-          title: isSingle ? "Audit deleted" : "Audits deleted",
-          message: `Permanently deleted ${count} ${
-            isSingle ? "audit" : "audits"
-          }.`,
+          title: isSingle ? "盘点已删除" : "盘点已删除",
+          message: `已永久删除 ${count} 次盘点。`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

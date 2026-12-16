@@ -8,7 +8,7 @@ import { Button } from "../shared/button";
 import { Spinner } from "../shared/spinner";
 
 /**
- * Downloads the selected bookings as CSV: the ticked rows, or with "Select all"
+ * Downloads the selected bookings as CSV: the ticked rows, or with "全选"
  * every booking the current list holds at its current filters.
  */
 export function ExportBookingsButton() {
@@ -29,7 +29,7 @@ export function ExportBookingsButton() {
   const hasAllSelected = bookingsIds.includes(ALL_SELECTED_KEY);
   let fetchSearchParams = "";
   /**
-   * "Select all" sends the page's filters, ALL_SELECTED_KEY in place of the
+   * "全选" sends the page's filters, ALL_SELECTED_KEY in place of the
    * ids, and the list the page shows (index, a kit's tab or an asset's tab).
    * The export resolves the rows from those exactly as the list's loader does.
    */

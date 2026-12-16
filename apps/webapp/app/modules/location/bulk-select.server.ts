@@ -20,7 +20,7 @@ type WithSearchParams = { currentSearchParams?: string | null };
  * Handles ALL_SELECTED_KEY expansion using asset filters + the
  * `AssetLocation` pivot to scope to a single location.
  *
- * "Select all" must mean the rows the list showed, so the expansion follows the
+ * "全选" must mean the rows the list showed, so the expansion follows the
  * list's Active / Archived / All view the same way its loader does.
  */
 export async function resolveLocationAssetIds({
@@ -86,7 +86,7 @@ export async function resolveLocationKitIds({
   /**
    * Uses the location kit list's own builder, not `getKitsWhereInput`.
    *
-   * The two disagree: this page's custodian dropdown offers "Without custody"
+   * The two disagree: this page's custodian dropdown offers "无保管人"
    * and matches custody-by-user and running-booking custody, none of which the
    * kits-index builder knows. Sending `teamMember=without-custody` through that
    * builder produced `custody.custodianId = "without-custody"` — an id nobody

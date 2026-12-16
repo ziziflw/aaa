@@ -122,7 +122,7 @@ export default function MultiSelect<T>({
           onAdd={onAdd}
           onDelete={onDelete}
           onInput={onInputChange}
-          noOptionsText={noOptionsText ?? `No matching ${label}`}
+          noOptionsText={noOptionsText ?? `没有匹配的${label}`}
           placeholderText={placeholder}
           isInvalid={!!error}
           renderRoot={({ children, isDisabled }) => (

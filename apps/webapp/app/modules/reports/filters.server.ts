@@ -299,7 +299,7 @@ export async function resolveReportFilters({
         param: REPORT_FILTER_PARAM.location,
         value: id,
         label: `Location: ${
-          id === WITHOUT_LOCATION_ID ? "Without location" : locationById.get(id)
+          id === WITHOUT_LOCATION_ID ? "无位置" : locationById.get(id)
         }`,
       });
     }

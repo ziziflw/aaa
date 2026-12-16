@@ -74,8 +74,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: `已标记为 ${type}。`,
-      message: `All the assets are marked as ${type} now.`,
+      title: `已标记为${type === "available" ? "可用" : "不可用"}。`,
+      message: `所有设备已标记为${type === "available" ? "可用" : "不可用"}。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

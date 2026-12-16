@@ -136,8 +136,8 @@ export const loader = async ({
       });
     }
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
 
     return data(
@@ -158,7 +158,7 @@ export const loader = async ({
         perPage,
         totalPages,
         modelName,
-        searchFieldLabel: "Search assets",
+        searchFieldLabel: "搜索设备",
         searchFieldTooltip: {
           title: "Search your asset database",
           text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
@@ -261,7 +261,7 @@ export default function QrLinkExisting() {
                 className="block max-w-none font-normal  text-gray-500 hover:text-gray-600"
                 type="button"
               >
-                Clear all filters
+                清除全部筛选
               </Button>
               <div className="text-gray-500"> | </div>
             </div>
@@ -271,35 +271,35 @@ export default function QrLinkExisting() {
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Categories{" "}
+                  分类{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "category", queryKey: "name" }}
-              label="Filter by category"
+              label="按分类筛选"
               initialDataKey="categories"
               countKey="totalCategories"
             />
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Tags <ChevronRight className="hidden rotate-90 md:inline" />
+                  标签 <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "tag", queryKey: "name" }}
-              label="Filter by tags"
+              label="按标签筛选"
               initialDataKey="tags"
               countKey="totalTags"
             />
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Locations{" "}
+                  存放位置{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "location", queryKey: "name" }}
-              label="Filter by Location"
+              label="按存放位置筛选"
               initialDataKey="locations"
               countKey="totalLocations"
               renderItem={({ metadata }) => (
@@ -325,10 +325,10 @@ export default function QrLinkExisting() {
           /** Clicking on the row will add the current asset to the atom of selected assets */
           navigate={handleSelectAsset}
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "你还没有添加任何设备。",
+            text: "还在等什么？现在就创建你的第一台设备！",
             newButtonRoute: `/assets/new?qrId=${qrId}`,
-            newButtonContent: "Create new asset and link",
+            newButtonContent: "新建设备并关联",
           }}
           className="h-full border-t-0"
         />
@@ -346,7 +346,7 @@ export default function QrLinkExisting() {
       {/* Footer of the modal */}
       <footer className="-mx-4 flex justify-between border-t px-4 pt-3">
         <Button variant="secondary" to={`/qr/${qrId}/link`} width="full">
-          Close
+          关闭
         </Button>
       </footer>
     </div>

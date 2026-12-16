@@ -52,7 +52,7 @@ export const PASSWORD_MAX_LENGTH = 72;
 
 /** User-facing message shown when a password exceeds {@link PASSWORD_MAX_LENGTH}. */
 export const PASSWORD_MAX_LENGTH_MESSAGE =
-  "Password cannot be longer than 72 characters.";
+  "密码不能超过 72 个字符。";
 
 /**
  * Shared validation schema for password *setter* flows (signup, onboarding,
@@ -71,7 +71,7 @@ export const PASSWORD_MAX_LENGTH_MESSAGE =
  *   refinement capped at {@link PASSWORD_MAX_LENGTH}.
  */
 export function passwordSchema(
-  minMessage = "Your password is too short. Min 8 characters are required."
+  minMessage = "密码太短，至少需要 8 个字符。"
 ) {
   return z
     .string()

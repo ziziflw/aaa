@@ -366,10 +366,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       title: "已借出",
       message:
         remainingAssetCount > 0
-          ? `The scanned units are checked out. ${remainingAssetCount} more ${
-              remainingAssetCount === 1 ? "asset is" : "assets are"
-            } still to check out.`
-          : "Your booking has been checked out successfully",
+          ? `扫描的数量已借出。还有 ${remainingAssetCount} ${
+              remainingAssetCount === 1 ? "台设备" : "台设备"
+            }待借出。`
+          : "预约已成功借出。",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
     });
@@ -396,7 +396,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Fulfil reservations & check out",
+  breadcrumb: () => "发放预留并借出",
   name: "booking.overview.fulfil-and-checkout",
 };
 
@@ -479,7 +479,7 @@ export default function FulfilAndCheckoutForBooking() {
         <CodeScanner
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Booking"
+          backButtonText="预约"
           allowNonShelfCodes
           paused={false}
           setPaused={() => {}}

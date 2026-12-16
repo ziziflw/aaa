@@ -183,7 +183,7 @@ export default function ExtendBookingDialog({
     <>
       <BookingActionTrigger
         variant={trigger}
-        label="Change end date"
+        label="修改结束日期"
         icon={<CalendarIcon className="size-4" />}
         onClick={handleOpen}
       />
@@ -202,11 +202,9 @@ export default function ExtendBookingDialog({
           }
         >
           <div className="px-6 pb-4">
-            <h3 className="mb-1">Change end date</h3>
+            <h3 className="mb-1">修改结束日期</h3>
             <p className="mb-4">
-              Pick a new end date for this booking. Items stay checked out until
-              they are checked in; if they come back after the new end, the
-              booking becomes overdue.
+              为该借用选择新的结束日期。设备在归还前仍处于借出状态；若在新结束日期之后才归还，借用会变为已超期。
             </p>
 
             {horizon ? (
@@ -247,7 +245,7 @@ export default function ExtendBookingDialog({
                   zo.errors.endDate()?.message
                 }
                 className="mb-4 w-full"
-                placeholder="Booking"
+                placeholder="选择日期时间"
               />
 
               <When truthy={!!rejectedError}>

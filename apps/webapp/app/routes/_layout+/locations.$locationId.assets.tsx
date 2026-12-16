@@ -214,8 +214,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     ]);
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
 
     const totalItems = totalAssetsWithinLocation;
@@ -330,7 +330,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
         sendNotification({
           title: "设备已移除",
-          message: "Asset has been removed from this location",
+          message: "设备已从该存放位置移除。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -378,7 +378,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
         sendNotification({
           title: "设备已移除",
-          message: `${resolvedAssetIds.length} asset(s) removed from this location`,
+          message: `已从该存放位置移除 ${resolvedAssetIds.length} 台设备。`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -426,7 +426,7 @@ export default function LocationAssets() {
       <ContextualSidebar />
       <ContextualModal />
 
-      <TextualDivider text="Assets" className="mb-4 lg:hidden" />
+      <TextualDivider text="设备" className="mb-4 lg:hidden" />
       <div className="flex flex-col md:gap-2">
         <Filters
           className="responsive-filters mb-2 lg:mb-0"
@@ -441,7 +441,7 @@ export default function LocationAssets() {
                   <DynamicDropdown
                     trigger={
                       <div className="flex items-center gap-2">
-                        Custodian
+                        保管人
                         <ChevronRight className="rotate-90" />
                       </div>
                     }
@@ -453,13 +453,13 @@ export default function LocationAssets() {
                       // A read FILTER — the workspace custody override governs.
                       custodyPurpose: "custody-filter",
                     }}
-                    label="Filter by custodian"
-                    placeholder="Search team members"
+                    label="按保管人筛选"
+                    placeholder="搜索团队成员"
                     initialDataKey="teamMembers"
                     countKey="totalTeamMembers"
                     withoutValueItem={{
                       id: "without-custody",
-                      name: "Without custody",
+                      name: "无保管人",
                     }}
                     renderItem={(item) => resolveTeamMemberName(item, true)}
                   />
@@ -476,7 +476,7 @@ export default function LocationAssets() {
                 to={`/locations/${location.id}/scan-assets-kits`}
                 width="full"
               >
-                Scan
+                扫码
               </Button>
               <Button
                 to="manage-assets"
@@ -484,7 +484,7 @@ export default function LocationAssets() {
                 width="full"
                 className="whitespace-nowrap"
               >
-                Add assets
+                添加设备
               </Button>
             </When>
           </div>
@@ -501,21 +501,18 @@ export default function LocationAssets() {
           }
           headerChildren={
             <>
-              <Th>Category</Th>
-              <Th>Tags</Th>
+              <Th>分类</Th>
+              <Th>标签</Th>
               <Th className="flex items-center gap-1 whitespace-nowrap md:border-b-0">
-                Custodian{" "}
+                保管人{" "}
                 <InfoTooltip
                   iconClassName="size-4"
                   content={
                     <>
-                      <h6>Asset custody</h6>
+                      <h6>设备保管</h6>
                       <p>
-                        This column shows if a user has custody of the asset
-                        either via direct assignment or via a booking. If you
-                        see <GrayBadge>private</GrayBadge> that means you don't
-                        have the permissions to see who has custody of the
-                        asset.
+                        该列显示设备是否被某位成员保管（直接分配或通过借用）。
+                        如果显示 <GrayBadge>private</GrayBadge>，说明你没有查看保管人的权限。
                       </p>
                     </>
                   }
@@ -533,24 +530,24 @@ export default function LocationAssets() {
           }
           customEmptyStateContent={
             archivedView === "archived"
-              ? { title: "No archived assets at this location", text: "" }
+              ? { title: "该位置没有已归档设备", text: "" }
               : userRoleCanManageAssets
               ? {
                   title:
                     archivedHiddenState?.title ??
-                    "There are currently no assets at the location",
+                    "该位置目前没有设备",
                   text:
-                    archivedHiddenState?.text ?? "Add assets in this location",
+                    archivedHiddenState?.text ?? "在该位置添加设备",
                   newButtonRoute: "manage-assets",
-                  newButtonContent: "Add asset",
+                  newButtonContent: "添加设备",
                 }
               : {
                   title:
                     archivedHiddenState?.title ??
-                    "There are currently no assets at the location",
+                    "该位置目前没有设备",
                   text:
                     archivedHiddenState?.text ??
-                    "Assets placed at this location will appear here.",
+                    "放置在该位置的设备会显示在这里。",
                 }
           }
         />
@@ -776,13 +773,11 @@ const ListAssetContent = ({
                                     ))}
                                   </ul>
                                   <p className="mt-1 text-xs text-gray-500">
-                                    These units are at this location because the
-                                    asset is in {""}
+                                    这些数量之所以在这个位置，是因为设备属于
                                     {kitEntries.length === 1
-                                      ? "this kit"
-                                      : "these kits"}
-                                    . Change the kit&apos;s location to move
-                                    them.
+                                      ? "该套装"
+                                      : "这些套装"}
+                                    。修改套装的位置即可移动它们。
                                   </p>
                                 </TooltipContent>
                               </Tooltip>

@@ -47,7 +47,7 @@ export const NewTagFormSchema = z.object({
     .pipe(z.array(z.nativeEnum(TagUseFor)).optional().default([])),
 });
 
-const title = "New Tag";
+const title = "新建标签";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -150,8 +150,8 @@ export default function NewTag() {
           <div className="gap-3 lg:flex lg:items-end">
             <Input
               ref={nameInputRef}
-              label="Name"
-              placeholder="Tag name"
+              label="名称"
+              placeholder="标签名称"
               className="mb-4 lg:mb-0 lg:max-w-[180px]"
               name={zo.fields.name()}
               onChange={(e) => setPreviewName(e.target.value)}
@@ -164,8 +164,8 @@ export default function NewTag() {
               required={zodFieldIsRequired(NewTagFormSchema.shape.name)}
             />
             <Input
-              label="Description"
-              placeholder="Description (optional)"
+              label="描述"
+              placeholder="描述（可选）"
               name={zo.fields.description()}
               disabled={disabled}
               data-test-id="tagDescription"
@@ -191,12 +191,11 @@ export default function NewTag() {
               items={tagUseFor}
               labelKey="label"
               valueKey="value"
-              label="Use for"
-              placeholder="Select use for"
+              label="用途"
+              placeholder="选择用途"
               tooltip={{
-                title: "Use for",
-                content:
-                  "When no specific entry is selected, this tag will be available for all entries.",
+                title: "用途",
+                content: "未选择具体用途时，此标签可用于所有对象。",
               }}
             />
           </div>
@@ -208,10 +207,10 @@ export default function NewTag() {
               size="sm"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
             <Button type="submit" size="sm" disabled={disabled}>
-              Create
+              创建
             </Button>
           </div>
         </div>

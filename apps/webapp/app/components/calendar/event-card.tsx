@@ -216,7 +216,7 @@ export default function renderEventCard({ event }: EventCardProps) {
                 when it came back instead of when the booking started. */}
             {booking.returnedAt ? (
               <span data-testid="event-card-returned-prefix">
-                Returned{" "}
+                已归还{" "}
                 <DateS
                   date={booking.returnedAt}
                   options={{ timeStyle: "short" }}
@@ -316,14 +316,14 @@ export function EventCardContent({
           data-testid="event-card-returned"
         >
           <CheckIcon className="size-3" aria-hidden="true" />
-          <span>Returned</span>
+          <span>已归还</span>
           <DateS date={booking.returnedAt} includeTime />
         </div>
       ) : null}
 
       <div className="flex items-center gap-5">
         <div>
-          <p className="mb-1 text-sm font-normal">Custodian:</p>
+          <p className="mb-1 text-sm font-normal">保管人：</p>
           <div className="mb-3 flex items-center gap-2">
             <TeamMemberBadge
               teamMember={booking.custodian}
@@ -333,7 +333,7 @@ export function EventCardContent({
           </div>
         </div>
         <div>
-          <p className="mb-1 text-sm font-normal">Created by:</p>
+          <p className="mb-1 text-sm font-normal">创建人：</p>
           <div className="mb-3 flex items-center gap-2">
             <TeamMemberBadge teamMember={booking.creator} linkTo="none" />
           </div>
@@ -341,7 +341,7 @@ export function EventCardContent({
       </div>
       {booking.tags && booking.tags.length ? (
         <>
-          <p className="mb-1 text-sm font-normal">Tags:</p>
+          <p className="mb-1 text-sm font-normal">标签：</p>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {booking.tags.map((tag) => (
               <GrayBadge key={tag.id}>{tag.name}</GrayBadge>
@@ -352,7 +352,7 @@ export function EventCardContent({
 
       {showBreakdown ? (
         <>
-          <p className="mb-1 text-sm font-normal">Reserved on this booking:</p>
+          <p className="mb-1 text-sm font-normal">本预约预留的设备：</p>
           <ul className="mb-3 flex flex-col gap-1">
             {orderedSlices.map((slice, index) => (
               <li

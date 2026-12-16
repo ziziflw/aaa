@@ -32,7 +32,7 @@ export default function BookingActionsDropdown() {
   const disabledTrigger = someAssetIsNotAvailable
     ? {
         reason:
-          "Some assets in this kit have been marked as unavailable for bookings.",
+          "该套装中有设备被标记为不可预约。",
       }
     : false;
 
@@ -41,14 +41,14 @@ export default function BookingActionsDropdown() {
       indexType: "kit",
       id: kit.id,
       disabled,
-      label: "Create new booking",
+      label: "新建预约",
       icon: "bookings",
       to: "assets/create-new-booking",
     },
     {
       indexType: "kit",
       id: kit.id,
-      label: "Add to existing booking",
+      label: "加入已有预约",
       icon: "booking-exist",
       disabled,
       to: `/kits/${kit.id}/assets/add-to-existing-booking`,

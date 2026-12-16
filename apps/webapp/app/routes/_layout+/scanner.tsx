@@ -157,7 +157,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/scanner">QR code scanner</Link>,
+  breadcrumb: () => <Link to="/scanner">二维码扫描</Link>,
 };
 
 export const meta: MetaFunction<typeof loader> = () => [

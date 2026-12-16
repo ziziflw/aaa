@@ -289,7 +289,7 @@ export async function createInvite(
     if (!messageResult.success) {
       throw new ShelfError({
         cause: null,
-        message: messageResult.error || "The invitation message is invalid",
+        message: messageResult.error || "邀请信息无效。",
         additionalData: { userId, organizationId },
         label: "Invite",
         shouldBeCaptured: false,
@@ -310,7 +310,7 @@ export async function createInvite(
     if (existingUser) {
       //if email is already part of organization, we dont allow new invite
       sendNotification({
-        title: `Cannot invite user ${inviteeEmail}`,
+        title: `无法邀请用户 ${inviteeEmail}`,
         message:
           "该邮箱用户已是组织成员。",
         icon: { name: "x", variant: "error" },
@@ -1072,7 +1072,7 @@ export async function bulkInviteUsers({
     if (!messageResult.success) {
       sendNotification({
         title: "邀请信息无效",
-        message: messageResult.error || "The invitation message is invalid",
+        message: messageResult.error || "邀请信息无效。",
         icon: { name: "x", variant: "error" },
         senderId: userId,
       });
@@ -1389,7 +1389,7 @@ export async function bulkInviteUsers({
 
     sendNotification({
       title: "邀请已发送",
-      message: `${createdInvites.length} user(s) have been invited successfully. They will receive an email in which they can complete their registration.`,
+      message: `已成功邀请 ${createdInvites.length} 位用户，他们会收到一封邮件以完成注册。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

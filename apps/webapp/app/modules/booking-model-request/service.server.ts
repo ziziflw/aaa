@@ -2738,7 +2738,7 @@ export async function writeBookingModelRequestInTx(
         cause: null,
         label,
         status: 400,
-        // Titled, because the generic fallback ("Oops! Something went wrong")
+        // Titled, because the generic fallback ("出错了！请稍后重试。")
         // reads as a fault in Shelf next to a message that is really a fact
         // about the pool the user is asking from.
         title: "Not enough units",

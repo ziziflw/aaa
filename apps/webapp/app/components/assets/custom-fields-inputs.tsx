@@ -13,6 +13,7 @@ import { useLoaderData, useNavigation } from "react-router";
 import { linkInputProps } from "~/components/links/link-input-props";
 import { useDateFormatter } from "~/hooks/use-date-formatter";
 import { useInlineCreatePermissions } from "~/hooks/use-inline-create-permissions";
+import { getCurrencySymbol } from "~/utils/currency";
 import type { ShelfAssetCustomFieldValueType } from "~/modules/asset/types";
 import type { loader } from "~/routes/_layout+/assets.$assetId_.edit";
 import { getCustomFieldDisplayValue } from "~/utils/custom-fields";
@@ -201,8 +202,8 @@ export default function AssetCustomFields({
           className="w-full"
           required={isFieldRequired(field.id)}
         />
-        <span className="absolute bottom-0 border-r px-3 py-2.5  text-gray-600 ">
-          {currency}
+        <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center border-r px-3 text-gray-600">
+          {getCurrencySymbol(currency)}
         </span>
       </div>
     ),

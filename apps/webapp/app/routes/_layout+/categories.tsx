@@ -87,8 +87,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       title: "Categories",
     };
     const modelName = {
-      singular: "category",
-      plural: "categories",
+      singular: "分类",
+      plural: "分类",
     };
 
     return data(

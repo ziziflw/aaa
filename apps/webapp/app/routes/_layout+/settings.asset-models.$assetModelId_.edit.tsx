@@ -161,8 +161,8 @@ export async function action({ context, request, params }: LoaderFunctionArgs) {
         title: "空字段已填充",
         message:
           assetsFilled === 1
-            ? "1 asset was filled from this model's defaults."
-            : `${assetsFilled} assets were filled from this model's defaults.`,
+            ? "已按该型号的默认值填充 1 台设备的空字段。"
+            : `已按该型号的默认值填充 ${assetsFilled} 台设备的空字段。`,
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });

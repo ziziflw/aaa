@@ -4,7 +4,7 @@
  * A blocker is a reason the drawer's action cannot run yet, with a fix that
  * removes the offending rows. Every scanner drawer builds its list with
  * {@link createBlockers}; `ConfigurableDrawer` then shows it in two places:
- * - a "Needs attention" card at the top of the scrolling list, one line per
+ * - a "需要处理" card at the top of the scrolling list, one line per
  *   blocker with its fix, and "Resolve all" in the card header;
  * - a one-line note above the footer's buttons, so the reason the action is
  *   disabled stays visible after the card scrolls away.
@@ -52,7 +52,7 @@ type ActiveBlocker = { blocker: BlockerConfig; originalIndex: number };
 export type BlockersVariant = "card" | "note";
 
 /**
- * The "Needs attention" card: one row per active blocker, "Resolve all" in the
+ * The "需要处理" card: one row per active blocker, "Resolve all" in the
  * header. Module-level so its identity is stable: the drawers create their
  * blockers during render, and a component defined there would remount (and
  * forget whether it was folded) on every render.
@@ -68,7 +68,7 @@ function BlockersCard({
 }) {
   return (
     <ScanItemGroup
-      label="Needs attention"
+      label="需要处理"
       count={total}
       tone="attention"
       openWhenCountGrows
@@ -79,9 +79,9 @@ function BlockersCard({
           size="xs"
           className="whitespace-nowrap text-[12px] leading-3"
           onClick={onResolveAll}
-          title="Removes all conflicting items from the list"
+          title="从列表中移除所有冲突项"
         >
-          Resolve all ({total})
+          全部处理（{total}）
         </Button>
       }
     >
@@ -101,7 +101,7 @@ function BlockersCard({
               className="inline text-[12px] font-normal text-gray-700 underline"
               onClick={blocker.onResolve}
             >
-              Remove from list
+              从列表移除
             </Button>
             {blocker.description ? (
               <p className="text-[11px] text-gray-500">{blocker.description}</p>
@@ -149,7 +149,7 @@ export function createBlockers({ blockerConfigs }: CreateBlockersArgs) {
     if (variant === "note") {
       return (
         <p className="px-3 pt-2 text-[12px] text-warning-700">
-          Resolve {total} {total === 1 ? "issue" : "issues"} above to continue.
+          请先处理上方 {total} 个问题后再继续。
         </p>
       );
     }

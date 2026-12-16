@@ -62,7 +62,7 @@ export const InviteUserFormSchema = z.object({
     .string()
     .transform((email) => email.toLowerCase())
     .refine(validEmail, () => ({
-      message: "Please enter a valid email",
+      message: "请输入有效的邮箱地址",
     })),
   teamMemberId: z.string().optional(),
   // The invitable list is shared with the CSV import and resend paths. OWNER
@@ -260,7 +260,7 @@ export default function InviteUserDialog({
                   }
                   icon="mail"
                   label={"Email address"}
-                  placeholder="zaans@huisje.com"
+                  placeholder=""
                   required
                 />
               </div>

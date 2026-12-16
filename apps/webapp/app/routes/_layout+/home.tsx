@@ -18,6 +18,7 @@ import type {
 import {
   data,
   Link,
+  redirect,
   useLoaderData,
   useRouteLoaderData,
 } from "react-router";
@@ -88,13 +89,23 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
   const { userId } = authSession;
 
   try {
-    const { organizationId, currentOrganization, organizations, role } =
-      await requirePermission({
+    let permission;
+    try {
+      permission = await requirePermission({
         userId,
         request,
         entity: PermissionEntity.dashboard,
         action: PermissionAction.read,
       });
+    } catch (cause) {
+      const reason = makeShelfError(cause);
+      // 没有总览权限的角色（Manager / Base / Self-Service）直接回到各自的落地页，
+      // 而不是停在“无权访问”错误页。
+      if (reason.status === 403) throw redirect("/");
+      throw cause;
+    }
+    const { organizationId, currentOrganization, organizations, role } =
+      permission;
 
     const twelveMonthsAgo = new Date();
     twelveMonthsAgo.setMonth(twelveMonthsAgo.getMonth() - 11);
@@ -469,6 +480,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       checklistOptions: onboardingChecklist,
     });
   } catch (cause) {
+    // 无总览权限的角色在上面被重定向，这里原样抛出，不能当错误处理
+    if (cause instanceof Response) throw cause;
     const reason = makeShelfError(cause);
     throw data(error(reason), { status: reason.status });
   }
@@ -497,8 +510,6 @@ export default function HomePage() {
     activeBookings,
     assetsByStatus,
     newAssets,
-    showsChecklist,
-    checklistOptions,
   } = useLoaderData<typeof loader>();
 
   const layoutData = useRouteLoaderData("routes/_layout+/_layout") as
@@ -626,36 +637,6 @@ export default function HomePage() {
           alert={overdueBookings.length > 0}
         />
       </section>
-
-      {showsChecklist && checklistOptions ? (
-        <Card className="border-orange-100 bg-orange-50/40">
-          <CardHeader>
-            <CardTitle className="text-base">开始使用菠萝</CardTitle>
-            <CardDescription>
-              完成下面几步，让工作空间具备完整的设备预约与借还能力。
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { done: checklistOptions.hasAssets, label: "登记第一台设备", href: "/assets/new" },
-              { done: checklistOptions.hasCategories, label: "建立设备分类", href: "/categories/new" },
-              { done: checklistOptions.hasTeamMembers, label: "邀请团队成员", href: "/settings/team" },
-              { done: checklistOptions.hasCustodies, label: "分配设备保管人", href: "/assets" },
-            ].map((step) => (
-              <Link
-                key={step.label}
-                to={step.href}
-                className="flex items-center justify-between rounded-lg border bg-white px-3 py-2 text-sm transition hover:border-primary/40"
-              >
-                <span className={step.done ? "text-muted-foreground line-through" : ""}>
-                  {step.label}
-                </span>
-                <span className="text-xs text-primary">{step.done ? "已完成" : "去完成"}</span>
-              </Link>
-            ))}
-          </CardContent>
-        </Card>
-      ) : null}
 
       <section className="grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2">

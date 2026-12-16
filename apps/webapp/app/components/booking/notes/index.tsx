@@ -86,13 +86,12 @@ export const BookingNotes = () => {
           <div className="flex flex-col items-center justify-center p-[16px] text-center md:p-[50px]">
             <img
               src="/static/images/no-notes.svg"
-              alt="Graphic for no notes"
+              alt="暂无备注示意图"
               className="mb-6 w-[172px]"
             />
-            <h4>No Notes</h4>
+            <h4>暂无备注</h4>
             <p>
-              Your booking `{booking?.name}` has no notes <br />
-              attached to it.
+              预约「{booking?.name}」还没有任何备注。
             </p>
           </div>
         </div>

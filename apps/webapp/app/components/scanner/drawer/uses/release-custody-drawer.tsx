@@ -144,7 +144,7 @@ export default function ReleaseCustodyDrawer({
       schema={ReleaseCustodyFromScannedItemsSchema}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title="已扫描项目"
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -421,7 +421,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
               "text-xs text-gray-700"
             )}
           >
-            asset
+            设备
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -433,7 +433,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={inCustody}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || "件"}
         />
       ) : null}
     </div>
@@ -487,7 +487,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          套装
         </span>
         <KitAvailabilityLabels />
       </div>
@@ -516,7 +516,7 @@ function SubmittingDialog({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Releasing custody</AlertDialogTitle>
+          <AlertDialogTitle>正在释放保管</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div className="flex flex-col gap-4">
               <SubmissionState
@@ -590,7 +590,7 @@ function SubmissionState({
         </div>
         {errorMessage && (
           <span className="text-[12px] text-error-500">
-            <strong>Error:</strong> {errorMessage}
+            <strong>错误：</strong> {errorMessage}
           </span>
         )}
       </div>

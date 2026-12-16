@@ -67,7 +67,7 @@ export function AuditStatusFilter(props: AuditStatusFilterProps) {
         disabled={disabled}
       >
         <SelectTrigger
-          aria-label="Filter by audit status"
+          aria-label="按盘点状态筛选"
           className="mt-2 px-3.5 py-2 text-left text-base text-gray-500 md:mt-0 md:max-w-fit"
         >
           <SelectValue placeholder="按状态筛选" />

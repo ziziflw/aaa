@@ -178,7 +178,7 @@ export default function AddAssetsKitsToLocationDrawer({
       }}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title="已扫描项目"
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -215,14 +215,14 @@ export function AssetRow({
       condition: location.assetLocations.some(
         (al) => al?.asset?.id === asset.id
       ),
-      badgeText: "Already added to this location",
+      badgeText: "已添加到本存放位置",
       tooltipTitle: "Asset is part of location",
       tooltipContent: "This asset is already added to the current location.",
       priority: 70,
     },
     {
       condition: !!primaryLocation && primaryLocation.id !== location.id,
-      badgeText: "Part of another location",
+      badgeText: "属于其他存放位置",
       tooltipTitle: "Asset is part of another location",
       tooltipContent: (
         <>
@@ -271,7 +271,7 @@ export function AssetRow({
           {asset.title}
           {qtyTracked ? (
             <span className="ml-2 text-xs font-normal text-gray-500">
-              · {totalQty} {asset.unitOfMeasure || "units"}
+              · {totalQty} {asset.unitOfMeasure || "件"}
               {/* Surface the strict-available pool when smaller than
                   the total — mirrors the manage-assets picker. */}
               {pickerMeta && pickerMeta.maxAllowed < totalQty ? (
@@ -291,7 +291,7 @@ export function AssetRow({
               "text-xs text-gray-700"
             )}
           >
-            asset
+            设备
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -301,7 +301,7 @@ export function AssetRow({
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={maxAllowed}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || "件"}
         />
       ) : null}
     </div>
@@ -327,14 +327,14 @@ export function KitRow({
     // Custom preset for "already in this kit"
     {
       condition: location.kits.some((a: any) => a?.id === kit.id),
-      badgeText: "Already added to this location",
+      badgeText: "已添加到本存放位置",
       tooltipTitle: "Kit is part of location",
       tooltipContent: "This kit is already added to the current location.",
       priority: 70,
     },
     {
       condition: !!kit.locationId && kit.locationId !== location.id,
-      badgeText: "Part of another location",
+      badgeText: "属于其他存放位置",
       tooltipTitle: "Kit is part of another location",
       tooltipContent: (
         <>
@@ -384,7 +384,7 @@ export function KitRow({
             "text-xs text-gray-700"
           )}
         >
-          kit
+          套装
         </span>
         <KitAvailabilityLabels />
       </div>

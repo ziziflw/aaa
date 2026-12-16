@@ -136,8 +136,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       ]);
 
     const modelName = {
-      singular: "kit",
-      plural: "kits",
+      singular: "套装",
+      plural: "套装",
     };
 
     const totalPages = Math.ceil(totalKits / perPage);
@@ -206,7 +206,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
         sendNotification({
           title: "套件已移除",
-          message: "Kit and its assets have been removed from this location",
+          message: "套装及其设备已从该存放位置移除。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -252,7 +252,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
         sendNotification({
           title: "套件已移除",
-          message: `${resolvedKitIds.length} kit(s) and their assets removed from this location`,
+          message: `已从该存放位置移除 ${resolvedKitIds.length} 个套装及其设备。`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -289,7 +289,7 @@ export default function LocationKits() {
       <ContextualSidebar />
       <ContextualModal />
 
-      <TextualDivider text="Kits" className="mb-4 lg:hidden" />
+      <TextualDivider text="套装" className="mb-4 lg:hidden" />
       <div className="flex flex-col md:gap-2">
         <Filters
           className="responsive-filters mb-2 lg:mb-0"
@@ -312,14 +312,14 @@ export default function LocationKits() {
                       // A read FILTER — the workspace custody override governs.
                       custodyPurpose: "custody-filter",
                     }}
-                    label="Filter by custodian"
-                    placeholder="Search team members"
+                    label="按保管人筛选"
+                    placeholder="搜索团队成员"
                     initialDataKey="teamMembers"
                     countKey="totalTeamMembers"
                     renderItem={(item) => resolveTeamMemberName(item, true)}
                     withoutValueItem={{
                       id: "without-custody",
-                      name: "Without custody",
+                      name: "无保管人",
                     }}
                   />
                 </div>

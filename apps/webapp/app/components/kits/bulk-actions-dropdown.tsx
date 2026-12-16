@@ -72,7 +72,7 @@ function ConditionalDropdown() {
   const user = useUserData();
 
   /**
-   * "Select all" spans every page of the list, so when `allSelected` is true
+   * "全选" spans every page of the list, so when `allSelected` is true
    * the selection includes rows this client never loaded and the checks below
    * cannot be completed from what it holds. They resolve permissively in that
    * case and the server re-validates the request. Every guard here is an
@@ -222,7 +222,7 @@ function ConditionalDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="release-custody"
-                  label="Release custody"
+                  label="解除保管"
                   onClick={closeMenu}
                   disabled={
                     !allKitsInCustody || disableReleaseCustody

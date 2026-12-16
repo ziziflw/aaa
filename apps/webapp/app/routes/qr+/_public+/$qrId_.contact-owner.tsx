@@ -241,9 +241,9 @@ export default function ContactOwner() {
     <>
       <div className="flex-1 py-8">
         <div className="mb-8">
-          <h1 className="mb-2 text-[24px] font-semibold">Contact Owner</h1>
+          <h1 className="mb-2 text-[24px] font-semibold">联系所有者</h1>
           <p className="text-gray-600">
-            Assist the owner by sharing your contact information.
+            留下你的联系方式，帮助所有者找回物品。
           </p>
         </div>
         <Form
@@ -252,7 +252,7 @@ export default function ContactOwner() {
           className={tw("text-left", isReported ? "hidden" : "")}
         >
           <Input
-            label="Email"
+            label="邮箱"
             className="mb-3"
             type="email"
             autoComplete="email"
@@ -265,7 +265,7 @@ export default function ContactOwner() {
           />
           <div className="mb-8">
             <Input
-              label="Message"
+              label="留言"
               inputType="textarea"
               name={zo.fields.content()}
               error={
@@ -275,8 +275,7 @@ export default function ContactOwner() {
               disabled={disabled}
             />
             <p className="mt-2.5 text-center text-gray-600">
-              By leaving your contact information you agree that the owner of
-              the asset can contact you.
+              留下联系方式即表示你同意该设备的所有者与你联系。
             </p>
           </div>
           {formError ? (
@@ -285,7 +284,7 @@ export default function ContactOwner() {
             </p>
           ) : null}
           <Button type="submit" width="full" disabled={disabled}>
-            Send
+            发送
           </Button>
         </Form>
         <div
@@ -296,7 +295,7 @@ export default function ContactOwner() {
         >
           <p className="inline-flex items-center gap-2 font-semibold leading-none text-success-700">
             <SuccessIcon />
-            Your message has been sent
+            你的留言已发送
           </p>
         </div>
       </div>

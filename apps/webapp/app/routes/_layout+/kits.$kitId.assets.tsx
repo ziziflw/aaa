@@ -176,12 +176,12 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     }
 
     const header: HeaderData = {
-      title: kit ? `${kit.name}'s assets` : "Kit assets",
+      title: kit ? `${kit.name} 的设备` : "套装设备",
     };
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
 
     return payload({

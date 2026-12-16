@@ -213,7 +213,7 @@ export async function action({ request, context, params }: ActionFunctionArgs) {
       senderId: userId,
       icon: { name: "success", variant: "success" },
       message: [
-        `Booking "${newBooking.name}" has been duplicated.`,
+        `预约「${newBooking.name}」已复制。`,
         ...leftOut,
       ].join(" "),
     });

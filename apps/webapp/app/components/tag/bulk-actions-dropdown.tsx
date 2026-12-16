@@ -76,7 +76,7 @@ function ConditionalDropdown() {
           disabled={disabled}
         >
           <Button type="button" variant="secondary">
-            <span className="flex items-center gap-2">Actions</span>
+            <span className="flex items-center gap-2">操作</span>
           </Button>
         </DropdownMenuTrigger>
 
@@ -88,7 +88,7 @@ function ConditionalDropdown() {
           disabled={disabled}
           type="button"
         >
-          <span className="flex items-center gap-2">Actions</span>
+          <span className="flex items-center gap-2">操作</span>
         </Button>
 
         <MobileDropdownStyles open={open} />
@@ -109,7 +109,7 @@ function ConditionalDropdown() {
             >
               <BulkUpdateDialogTrigger
                 type="trash"
-                label="Delete"
+                label="删除"
                 onClick={closeMenu}
               />
             </DropdownMenuItem>

@@ -42,6 +42,7 @@ import {
 } from "~/utils/asset-description";
 import { resolveCancelTo } from "~/utils/cancel-destination";
 import { ASSET_DESCRIPTION_MAX_LENGTH } from "~/utils/constants";
+import { getCurrencySymbol } from "~/utils/currency";
 import {
   mergedSchema,
   storedCustomFieldTexts,
@@ -481,7 +482,7 @@ const AssetFormInner = ({
   /** Sub-heading for the tracking-method row; repeated under the cards on
    * narrow viewports because FormRow hides its label column there. */
   const trackingMethodHint = isEditMode
-    ? "Tracking method cannot be changed after creation."
+    ? "跟踪方式在创建后不可更改。"
     : "选择设备的跟踪方式，创建后不可更改。";
 
   /** Track the selected asset type for conditional field rendering. */
@@ -1549,8 +1550,8 @@ const AssetFormInner = ({
                 valuationInputDefault(valuation)
               }
             />
-            <span className="absolute bottom-0 border-r px-3 py-2.5 text-[16px] text-gray-600 lg:bottom-[11px]">
-              {currency}
+            <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center border-r px-3 text-[16px] text-gray-600">
+              {getCurrencySymbol(currency)}
             </span>
           </div>
         </FormRow>
@@ -1567,7 +1568,7 @@ const AssetFormInner = ({
               <FormRow
                 rowLabel={"条码"}
                 className="border-b-0"
-                subHeading="Add additional barcodes to this asset (Code 128, Code 39, or Data Matrix). Note: Each asset automatically gets a default Shelf QR code for tracking."
+                subHeading="为该设备添加额外条码（Code 128、Code 39 或 Data Matrix）。注意：每台设备都会自动生成一个默认的菠萝二维码用于追踪。"
               >
                 <BarcodesInput
                   ref={barcodesInputRef}
@@ -1822,7 +1823,7 @@ function TrackingMethodCards({
           </TooltipTrigger>
           <TooltipContent side="bottom">
             <p className="text-sm">
-              Tracking method cannot be changed after creation.
+              跟踪方式在创建后不可更改。
             </p>
           </TooltipContent>
         </Tooltip>

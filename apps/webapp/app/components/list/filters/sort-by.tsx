@@ -126,7 +126,7 @@ export function SortBy<T extends Record<string, string>>({
             >
               {Object.entries(sortingOptions).map(([value, label]) => (
                 <option key={value} value={value}>
-                  {label}
+                  {SORT_LABEL_ZH[value] ?? label}
                 </option>
               ))}
             </select>
@@ -140,8 +140,8 @@ export function SortBy<T extends Record<string, string>>({
                 updateSearchParam("orderDirection", event.currentTarget.value)
               }
             >
-              <option value="asc">Ascending</option>
-              <option value="desc">Descending</option>
+              <option value="asc">升序</option>
+              <option value="desc">降序</option>
             </select>
           </div>
         </PopoverContent>

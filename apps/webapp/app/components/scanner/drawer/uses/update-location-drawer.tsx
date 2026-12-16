@@ -114,7 +114,7 @@ export default function UpdateLocationDrawer({
       schema={BulkLocationUpdateSchema}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title="已扫描项目"
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -262,11 +262,11 @@ function AddToLocationForm({ disableSubmit }: { disableSubmit: boolean }) {
 
         <div className="px-4 md:pl-0">
           <div className="relative z-50 mb-3 mt-2">
-            <h5 className="mb-1">Update location:</h5>
+            <h5 className="mb-1">更新存放位置：</h5>
             <LocationSelect
               isBulk
               hideClearButton
-              placeholder="Select location"
+              placeholder="选择存放位置"
             />
             {zo.errors.newLocationId()?.message ? (
               <p className="text-sm text-error-500">
@@ -334,7 +334,7 @@ export function AssetRow({ asset }: { asset: AssetFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          asset
+          设备
         </span>
         <AssetAvailabilityLabels />
       </div>
@@ -360,7 +360,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          套装
         </span>
       </div>
     </div>
@@ -388,7 +388,7 @@ function SubmittingDialog({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Adding to location</AlertDialogTitle>
+          <AlertDialogTitle>正在添加到存放位置</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div className="flex flex-col gap-4">
               <SubmissionState
@@ -424,7 +424,7 @@ function SubmissionState({
     return (
       <div className="flex flex-row gap-2">
         <Spinner />
-        <TextLoader text="Adding assets/kit to location" />
+        <TextLoader text="正在将设备/套装添加到存放位置" />
       </div>
     );
   } else if (status === "success") {
@@ -443,11 +443,11 @@ function SubmissionState({
       <div>
         <div className="flex flex-row items-center gap-2 text-left">
           <CircleX className="size-[18px] text-error-500" />
-          <div className="font-mono">Failed to add assets/kit to location</div>
+          <div className="font-mono">添加设备/套装到存放位置失败</div>
         </div>
         {errorMessage && (
           <span className="text-[12px] text-error-500">
-            <strong>Error:</strong> {errorMessage}
+            <strong>错误：</strong> {errorMessage}
           </span>
         )}
       </div>

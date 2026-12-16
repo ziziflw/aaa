@@ -26,7 +26,7 @@ export async function action({ request }: ActionFunctionArgs) {
               .string()
               .transform((email) => email.toLowerCase())
               .refine(validEmail, () => ({
-                message: "Please enter a valid email",
+                message: "请输入有效的邮箱地址",
               })),
           }),
           { shouldBeCaptured: false }

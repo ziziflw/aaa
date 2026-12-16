@@ -72,7 +72,7 @@ const LoginFormSchema = z.object({
     .string()
     .transform((email) => email.toLowerCase())
     .refine(validEmail, () => ({
-      message: "Please enter a valid email",
+      message: "请输入有效的邮箱地址",
     })),
   password: z.string().min(8, "Password is too short. Minimum 8 characters."),
   redirectTo: z.string().optional(),
@@ -101,7 +101,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
             error(
               new ShelfError({
                 cause: null,
-                message: "Invalid request",
+                message: "无效请求",
                 label: "Request validation",
                 shouldBeCaptured: false,
                 status: 400,
@@ -120,7 +120,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
             error(
               new ShelfError({
                 cause,
-                message: "Invalid request body",
+                message: "请求内容无效",
                 label: "Request validation",
                 shouldBeCaptured: false,
                 status: 400,
@@ -248,7 +248,7 @@ export default function IndexLoginForm() {
             name={zo.fields.email()}
             type="email"
             autoComplete="username"
-            placeholder="you@example.com"
+            placeholder=""
             required
             disabled={disabled}
           />

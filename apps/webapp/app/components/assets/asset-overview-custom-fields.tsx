@@ -63,7 +63,7 @@ export function CustomFieldsCard({
   if (!hasRows) return null;
   return (
     <>
-      <TextualDivider text="Custom fields" className="mb-8 pt-3 lg:hidden" />
+      <TextualDivider text="自定义字段" className="mb-8 pt-3 lg:hidden" />
       <Card className="my-3 px-[-4] py-[-5] md:border">
         <ul className="item-information">
           {rows.map((row) => (

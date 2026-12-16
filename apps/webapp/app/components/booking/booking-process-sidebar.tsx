@@ -26,32 +26,32 @@ const ITEMS: Array<ProcessItem> = [
   {
     id: "submit-request",
     icon: ClockIcon,
-    title: "Submit Request",
-    description: `Fill in all required information and select the assets you need. Click "Request reservation" to submit your request.`,
+    title: "提交申请",
+    description: `填写必填信息并选择需要的设备，点击「申请预约」提交申请。`,
     iconClassName: "bg-blue-100 text-blue-500",
   },
   {
     id: "admin-review",
     icon: InfoIcon,
-    title: "Review",
+    title: "审核",
     description:
-      "Your booking will be shown as reserved, however an administrator or manager can choose to revert it back to draft or cancel it at any point, if there are any conflicts with other bookings.",
+      "你的借用会显示为已预约，但如果与其他借用冲突，管理员或负责人可以随时将它退回草稿或取消。",
     iconClassName: "bg-warning-100 text-warning-500",
   },
   {
     id: "check-out",
     icon: ArrowRight,
-    title: "Check-Out",
+    title: "借出",
     description:
-      "On the start date of your booking, an administrator or manager will check out the equipment on your behalf. You'll be responsible for the equipment during your booking period.",
+      "在借用开始日，管理员或负责人会代你办理借出。借用期间设备由你负责。",
     iconClassName: "bg-violet-100 text-violet-500",
   },
   {
     id: "check-in",
     icon: ArrowLeft,
-    title: "Check-In",
+    title: "归还",
     description:
-      "At the end of your booking period, return the equipment to the administrator or manager who will perform the check in action.",
+      "借用结束时，把设备交还给管理员或负责人办理归还。",
     iconClassName: "bg-indigo-100 text-indigo-500",
   },
 ];
@@ -63,7 +63,7 @@ const ITEMS: Array<ProcessItem> = [
  * the softer review-at-will flow.
  */
 const ADMIN_REVIEW_WITH_APPROVAL =
-  "Your booking is a request until an administrator or manager approves it. You will receive an email when it is approved, or when it is sent back to draft for changes. It cannot be checked out before approval, by anyone.";
+  "在管理员或负责人审批通过前，你的借用只是一份申请。审批通过或被退回草稿待修改时，你都会收到邮件。审批通过前任何人都不能借出。";
 
 export default function BookingProcessSidebar({
   className,
@@ -87,7 +87,7 @@ export default function BookingProcessSidebar({
         <Button type="button" variant="block-link-gray" className={"mt-0"}>
           <div className="flex items-center gap-2">
             <InfoIcon className="size-4" />
-            How bookings work
+            借用流程说明
           </div>
         </Button>
       </SheetTrigger>
@@ -99,21 +99,21 @@ export default function BookingProcessSidebar({
         <div className="flex items-center justify-between bg-blue-500 p-4 text-white">
           <div className="flex items-center gap-2 text-lg font-bold">
             <InfoIcon className="size-4" />
-            Booking Process
+            借用流程
           </div>
 
           <Close className="opacity-70 transition-opacity hover:opacity-100">
             <XIcon className="size-4" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">关闭</span>
           </Close>
         </div>
 
         <div className="p-4">
           <p className="mb-8 border-b-2 border-blue-500 bg-blue-50 p-2 text-blue-500">
             {requireBookingApproval
-              ? "Base users reserve bookings that require approval and can be cancelled at any time if there are conflicts with other bookings."
-              : "Base users reserve bookings that can be cancelled at any time if there are conflicts with other bookings."}{" "}
-            Administrators and managers handle equipment check-out and check-in.
+              ? "普通成员创建的借用需要审批，若与其他借用冲突可随时取消。"
+              : "普通成员创建的借用若与其他借用冲突可随时取消。"}{" "}
+            设备的借出与归还由管理员或负责人办理。
           </p>
 
           <div className="mb-8 flex flex-col gap-4">
@@ -140,21 +140,12 @@ export default function BookingProcessSidebar({
           </div>
 
           <div className="rounded-md bg-gray-50 p-4">
-            <h3 className="mb-1">Important Notes</h3>
+            <h3 className="mb-1">重要说明</h3>
 
             <ul className="list-inside list-disc">
-              <li>
-                Equipment must be returned in the same condition it was checked
-                out.
-              </li>
-              <li>
-                If you need to change the end date of your booking, contact an
-                administrator or manager before your booking end date.
-              </li>
-              <li>
-                Administrators and managers have final say on booking approvals
-                based on equipment availability and priorities.
-              </li>
+              <li>设备需以借出时的状态归还。</li>
+              <li>如需修改借用结束日期，请在结束日期前联系管理员或负责人。</li>
+              <li>管理员或负责人会根据设备可用情况与优先级做出最终审批决定。</li>
             </ul>
           </div>
         </div>

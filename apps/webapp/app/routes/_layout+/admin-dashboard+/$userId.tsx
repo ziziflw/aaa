@@ -288,7 +288,7 @@ export const action = async ({
 
         sendNotification({
           title: "套餐等级已更新",
-          message: `The user's tier has been updated successfully to ${user.tierId}`,
+          message: `用户的套餐等级已成功更新为 ${user.tierId}。`,
           icon: { name: "check", variant: "success" },
           senderId: userId,
         });
@@ -385,9 +385,9 @@ export const action = async ({
 
         sendNotification({
           title: "订阅检查已更新",
-          message: `The user's subscription check has been ${
-            skipSubscriptionCheck ? "disabled" : "enabled"
-          } successfully`,
+          message: `用户的订阅检查已成功${
+            skipSubscriptionCheck ? "禁用" : "启用"
+          }。`,
           icon: { name: "check", variant: "success" },
           senderId: userId,
         });
@@ -410,7 +410,7 @@ export const action = async ({
 
         sendNotification({
           title: "字段已更新",
-          message: `${fieldName} has been set to ${fieldValue}`,
+          message: `${fieldName} 已设置为 ${fieldValue}`,
           icon: { name: "check", variant: "success" },
           senderId: userId,
         });

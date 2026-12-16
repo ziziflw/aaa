@@ -13,7 +13,7 @@
 import type { Location, Prisma } from "@prisma/client";
 import { BookingStatus } from "@prisma/client";
 
-/** The custodian dropdown's "Without custody" option submits this id. */
+/** The custodian dropdown's "无保管人" option submits this id. */
 export const WITHOUT_CUSTODY = "without-custody";
 
 /**
@@ -26,7 +26,7 @@ export const WITHOUT_CUSTODY = "without-custody";
  * they did.
  *
  * Deliberately NOT `getKitsWhereInput` (`~/modules/kit/utils.server`). That one
- * mirrors the *kits index*, whose custodian dropdown has no "Without custody"
+ * mirrors the *kits index*, whose custodian dropdown has no "无保管人"
  * option and which matches only directly-assigned custody. It is also shared by
  * `bulkDeleteKits`, so teaching it this page's wider semantics would widen a
  * destructive bulk delete beyond what the kits index displays.

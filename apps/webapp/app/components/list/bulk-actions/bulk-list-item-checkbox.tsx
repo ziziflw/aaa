@@ -29,7 +29,7 @@ type BulkListItemCheckboxProps = {
   bulkItems?: ListItemData[];
   /**
    * Every row on the page this checkbox sits on. Required for the row to
-   * follow "Select all": unticking one row then keeps the rest of these
+   * follow "全选": unticking one row then keeps the rest of these
    * ticked. Lists that do not pass it tick only the rows they listed.
    */
   pageItems?: ListItemData[];
@@ -37,7 +37,7 @@ type BulkListItemCheckboxProps = {
 };
 
 /**
- * The toast line shown when unticking a row turns "Select all" off.
+ * The toast line shown when unticking a row turns "全选" off.
  *
  * @param count - Rows on the page that stay ticked
  * @returns What the selection holds now, in plain words
@@ -52,7 +52,7 @@ function describeFallbackSelection(count: number): string {
  * The checkbox cell of one list row.
  *
  * A row is ticked when the selection lists it, or, on a list that passes
- * `pageItems` and whose selection is not form state, when "Select all" is on
+ * `pageItems` and whose selection is not form state, when "全选" is on
  * and the row is not disabled.
  *
  * @param props - The row, its kit members (booking kit rows), the page's rows
@@ -86,7 +86,7 @@ export default function BulkListItemCheckbox({
   const disabled = disabledBulkItems.some(
     (i) => bulkSelectionKey(i) === itemKey
   );
-  // "Select all" stores ALL_SELECTED_KEY, not the ids of rows on other pages,
+  // "全选" stores ALL_SELECTED_KEY, not the ids of rows on other pages,
   // and the server acts on every row matching the list's filters. So with the
   // key present every selectable row is ticked, listed or not.
   const selectingAll =
@@ -97,7 +97,7 @@ export default function BulkListItemCheckbox({
   const checked = listed || (selectingAll && !disabled);
 
   /**
-   * Toggles this row. Under "Select all" it falls back to the visible page
+   * Toggles this row. Under "全选" it falls back to the visible page
    * minus this row and announces that; a kit row toggles with its members.
    */
   function handleBulkItemSelection(e: MouseEvent<HTMLTableCellElement>) {
@@ -107,7 +107,7 @@ export default function BulkListItemCheckbox({
 
     if (selectingAll && pageItems) {
       // The selection cannot say "every match except this row", so unticking
-      // a row leaves "Select all" and keeps what the reader sees ticked: this
+      // a row leaves "全选" and keeps what the reader sees ticked: this
       // page, minus the row and any disabled rows. The toast says so, because
       // the next bulk action now reaches this page only.
       // setSelectedBulkItems leaves disabled rows out, as for any pick.

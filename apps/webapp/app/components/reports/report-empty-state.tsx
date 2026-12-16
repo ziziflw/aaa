@@ -40,7 +40,7 @@ const CONTENT: Record<
       "This report will populate as activity events are recorded. Check back after some bookings or asset changes have occurred.",
   },
   no_results: {
-    title: "No matching results",
+    title: "没有匹配的结果",
     description:
       "No data matches your current filters. Try adjusting the timeframe or removing some filters.",
   },

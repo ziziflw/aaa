@@ -27,9 +27,9 @@ import { SavedFilterPresetsControls } from "./saved-filter-presets";
 import { AvailabilityViewToggle } from "./view-toggle";
 
 export const ASSET_SORTING_OPTIONS = {
-  title: "Name",
-  createdAt: "Date created",
-  updatedAt: "Date updated",
+  title: "名称",
+  createdAt: "创建时间",
+  updatedAt: "更新时间",
 } as const;
 
 export function AssetIndexFilters({
@@ -83,8 +83,8 @@ export function AssetIndexFilters({
                 type="button"
                 variant="secondary"
                 aria-pressed={lowStockActive}
-                aria-label="Low stock only"
-                title="Low stock only"
+                aria-label="仅低库存"
+                title="仅低库存"
                 className={tw(
                   "shrink-0 self-stretch whitespace-nowrap font-normal",
                   lowStockActive
@@ -101,7 +101,7 @@ export function AssetIndexFilters({
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <span className="hidden 2xl:inline">Low stock only</span>
+                  <span className="hidden 2xl:inline">仅低库存</span>
                 </span>
               </Button>
 
@@ -133,13 +133,13 @@ export function AssetIndexFilters({
                 </div>
               }
               model={{ name: "category", queryKey: "name" }}
-              label="Filter by category"
+              label="按分类筛选"
               placeholder="搜索分类"
               initialDataKey="categories"
               countKey="totalCategories"
               withoutValueItem={{
                 id: "uncategorized",
-                name: "Uncategorized",
+                name: "未分类",
               }}
             />
             <DynamicDropdown
@@ -149,12 +149,13 @@ export function AssetIndexFilters({
                 </div>
               }
               model={{ name: "tag", queryKey: "name" }}
-              label="Filter by tag"
+              label="按标签筛选"
+              placeholder="搜索标签"
               initialDataKey="tags"
               countKey="totalTags"
               withoutValueItem={{
                 id: "untagged",
-                name: "Without tag",
+                name: "无标签",
               }}
             />
             <DynamicDropdown
@@ -164,12 +165,13 @@ export function AssetIndexFilters({
                 </div>
               }
               model={{ name: "location", queryKey: "name" }}
-              label="Filter by location"
+              label="按位置筛选"
+              placeholder="搜索位置"
               initialDataKey="locations"
               countKey="totalLocations"
               withoutValueItem={{
                 id: "without-location",
-                name: "Without location",
+                name: "无位置",
               }}
               renderItem={({ metadata }) => (
                 <div className="flex items-center gap-2">
@@ -186,7 +188,7 @@ export function AssetIndexFilters({
               <DynamicDropdown
                 trigger={
                   <div className="flex cursor-pointer items-center gap-2">
-                    Custodian{" "}
+                    保管人{" "}
                     <ChevronRight className="hidden rotate-90 md:inline" />
                   </div>
                 }
@@ -198,13 +200,13 @@ export function AssetIndexFilters({
                   custodyPurpose: "custody-filter",
                 }}
                 renderItem={(item) => resolveTeamMemberName(item, true)}
-                label="Filter by custodian"
-                placeholder="Search team members"
+                label="按保管人筛选"
+                placeholder="搜索团队成员"
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
                 withoutValueItem={{
                   id: "without-custody",
-                  name: "Without custody",
+                  name: "无保管人",
                 }}
               />
             </When>

@@ -39,8 +39,8 @@ export function ComplianceDonut({
   const complianceRate = total > 0 ? Math.round((onTime / total) * 100) : 0;
 
   const chartData = [
-    { status: "On-time", count: onTime, color: "#22c55e" }, // green-500
-    { status: "Late", count: late, color: "#f97316" }, // orange-500
+    { status: "准时", count: onTime, color: "#22c55e" }, // green-500
+    { status: "超期", count: late, color: "#f97316" }, // orange-500
   ];
 
   // Filter out zero values to avoid empty segments
@@ -54,7 +54,7 @@ export function ComplianceDonut({
           className
         )}
       >
-        <p className="text-sm text-gray-500">No completed bookings yet</p>
+        <p className="text-sm text-gray-500">暂无已完成预约</p>
       </div>
     );
   }
@@ -70,7 +70,7 @@ export function ComplianceDonut({
       <div className="border-b border-gray-100 px-4 py-3 md:px-6">
         <div className="flex flex-col gap-0.5">
           <h3 className="text-sm font-semibold text-gray-900">
-            Return Breakdown
+            归还情况明细
           </h3>
           {timeframeLabel && (
             <span className="text-xs text-gray-400">{timeframeLabel}</span>
@@ -107,7 +107,7 @@ export function ComplianceDonut({
             <span className="text-2xl font-bold text-gray-900">
               {complianceRate}%
             </span>
-            <span className="text-xs text-gray-500">on-time</span>
+            <span className="text-xs text-gray-500">准时</span>
           </div>
         </div>
 
@@ -116,18 +116,18 @@ export function ComplianceDonut({
           <div className="flex items-center gap-2">
             <span className="size-3 rounded-full bg-green-500" />
             <span className="text-sm text-gray-600">
-              <strong className="text-gray-900">{onTime}</strong> on-time
+              <strong className="text-gray-900">{onTime}</strong> 次准时
             </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="size-3 rounded-full bg-orange-500" />
             <span className="text-sm text-gray-600">
-              <strong className="text-gray-900">{late}</strong> late
+              <strong className="text-gray-900">{late}</strong> 次超期
             </span>
           </div>
           <div className="mt-1 border-t border-gray-100 pt-2">
             <span className="text-xs text-gray-500">
-              {total} total completions
+              合计 {total} 次
             </span>
           </div>
         </div>

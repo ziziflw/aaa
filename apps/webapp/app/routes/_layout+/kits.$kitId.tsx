@@ -248,8 +248,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     };
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
 
     /** Members left out of `kit.assetKits` above because they are archived. */
@@ -551,7 +551,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
           sendNotification({
             title: "条码已添加",
-            message: "Barcode has been added to your kit successfully",
+            message: "条码已成功添加到套装。",
             icon: { name: "success", variant: "success" },
             senderId: authSession.userId,
           });
@@ -594,7 +594,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
         sendNotification({
           title: "二维码已重新关联",
-          message: "A new qr code has been linked to your kit.",
+          message: "新的二维码已关联到套装。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

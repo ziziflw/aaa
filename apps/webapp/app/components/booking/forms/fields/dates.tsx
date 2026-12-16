@@ -67,7 +67,7 @@ export function DatesFields({
           // keep showing the previously-rendered booking's start date until a
           // full page refresh. A controlled `value` reflects the update.
           value={startDate}
-          placeholder="Booking"
+          placeholder="选择日期时间"
           required
           onChange={(wire) => {
             // `wire` is the emitted wire string in DATE_TIME_FORMAT
@@ -140,7 +140,7 @@ export function DatesFields({
           disabled={workingHoursDisabled}
           error={endDateError}
           className="w-full"
-          placeholder="Booking"
+          placeholder="选择日期时间"
           required
           value={endDate}
           onChange={(wire) => {

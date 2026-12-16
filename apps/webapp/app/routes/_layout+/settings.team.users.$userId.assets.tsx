@@ -59,8 +59,8 @@ export default function UserAssetsPage() {
       disableTeamMemberFilter
       disableBulkActions
       customEmptyStateContent={{
-        title: "No assets in custody",
-        text: "This user currently has no assets in their custody.",
+        title: "暂无保管中的设备",
+        text: "该成员当前没有保管任何设备。",
       }}
     />
   );

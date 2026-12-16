@@ -101,25 +101,24 @@ export async function action({ context, request }: ActionFunctionArgs) {
     // entirely individually-tracked assets (skipped, they have no pool), or
     // already hold this threshold, and telling someone it was set when nothing
     // moved is exactly the kind of small lie that costs trust in a bulk action.
-    const noun = changedCount === 1 ? "asset" : "assets";
     sendNotification(
       changedCount === 0
         ? {
-            title: "Nothing to change",
+            title: "无需更改",
             message:
-              "None of the selected assets needed updating. Individually-tracked assets are skipped, and any already using this min quantity were left alone.",
+              "所选设备都不需要更新。单独跟踪的设备会跳过，已使用该最低数量的设备保持不变。",
             icon: { name: "success", variant: "success" },
             senderId: userId,
           }
         : {
             title:
               minQuantity === null
-                ? "Min quantity cleared"
-                : "Min quantity set",
+                ? "最低数量已清除"
+                : "最低数量已设置",
             message:
               minQuantity === null
-                ? `Cleared on ${changedCount} ${noun}. Stock status will stop judging their level.`
-                : `Set on ${changedCount} ${noun}. Stock status will flag them once available units fall to ${minQuantity} or below.`,
+                ? `已清除 ${changedCount} 台设备的最低数量，库存状态将不再据此判断。`
+                : `已为 ${changedCount} 台设备设置最低数量，当可用数量降至 ${minQuantity} 或以下时会标记库存状态。`,
             icon: { name: "success", variant: "success" },
             senderId: userId,
           }

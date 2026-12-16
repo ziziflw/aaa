@@ -4184,7 +4184,7 @@ export async function bulkArchiveAssets({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -4395,7 +4395,7 @@ export async function bulkUnarchiveAssets({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -7237,7 +7237,7 @@ export async function bulkDeleteAssets({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -7419,7 +7419,7 @@ export async function bulkCheckOutAssets({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -7756,7 +7756,7 @@ export async function bulkCheckInAssets({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -8022,7 +8022,7 @@ export async function bulkUpdateAssetLocation({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -8337,7 +8337,7 @@ export async function bulkUpdateAssetMinQuantity({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -8468,7 +8468,7 @@ export async function bulkUpdateAssetCategory({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -8710,7 +8710,7 @@ export async function bulkUpdateAssetModel({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -9052,7 +9052,7 @@ export async function bulkAssignAssetTags({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;
@@ -9278,7 +9278,7 @@ export async function bulkMarkAvailability({
   lastAuditDateAccess: LastAuditDateAccess;
   /**
    * The caller's list scope, from `resolveBookableListScope`; `null` for a
-   * member who sees every asset. "Select all" expands to the assets the
+   * member who sees every asset. "全选" expands to the assets the
    * caller's list showed, never past it.
    */
   bookableScope: BookableListScope | null;

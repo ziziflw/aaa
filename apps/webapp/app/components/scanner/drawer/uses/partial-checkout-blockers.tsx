@@ -285,10 +285,7 @@ export function buildPartialCheckoutBlockers({
       condition: assetsNotInBookingIds.length > 0,
       count: assetsNotInBookingIds.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> not
-          part of this booking.
-        </>
+        <>有 <strong>{count}</strong> 台设备不属于本预约。</>
       ),
       onResolve: () => removeAssetsFromList(assetsNotInBookingIds),
     },
@@ -297,12 +294,9 @@ export function buildPartialCheckoutBlockers({
       condition: alreadyCheckedOutAssets.length > 0,
       count: alreadyCheckedOutAssets.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""}`}</strong> already
-          checked out for this booking.
-        </>
+        <>有 <strong>{count}</strong> 台设备已在本预约中借出。</>
       ),
-      description: "These assets cannot be checked out again",
+      description: "这些设备不能再次借出。",
       onResolve: () => removeItemsFromList(qrIdsOfAlreadyCheckedOutAssets),
     },
     {
@@ -310,12 +304,9 @@ export function buildPartialCheckoutBlockers({
       condition: assetsInCustody.length > 0,
       count: assetsInCustody.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s" : ""}`}</strong> currently
-          in custody. Release custody first.
-        </>
+        <>有 <strong>{count}</strong> 台设备当前处于保管中，请先解除保管。</>
       ),
-      description: "Release custody before checking these assets out",
+      description: "请先解除这些设备的保管再借出。",
       onResolve: () => removeItemsFromList(qrIdsOfAssetsInCustody),
     },
     {
@@ -323,12 +314,9 @@ export function buildPartialCheckoutBlockers({
       condition: alreadyCheckedOutKits.length > 0,
       count: alreadyCheckedOutKits.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s have" : " has"}`}</strong>{" "}
-          already been checked out for this booking.
-        </>
+        <>有 <strong>{count}</strong> 个套装已在本预约中借出。</>
       ),
-      description: "All assets from these kits have already been checked out",
+      description: "这些套装内的设备均已借出。",
       onResolve: () => removeItemsFromList(qrIdsOfAlreadyCheckedOutKits),
     },
     {
@@ -336,13 +324,9 @@ export function buildPartialCheckoutBlockers({
       condition: kitsInCustody.length > 0,
       count: kitsInCustody.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          currently <strong>in custody</strong>.
-        </>
+        <>有 <strong>{count}</strong> 个套装当前处于<strong>保管中</strong>。</>
       ),
-      description:
-        "Release the kit's custody before checking it out on a booking.",
+      description: "请先解除该套装的保管，再将套装借出。",
       onResolve: () => removeItemsFromList(qrIdsOfKitsInCustody),
     },
     {
@@ -350,13 +334,10 @@ export function buildPartialCheckoutBlockers({
       condition: kitsHeldElsewhere.length > 0,
       count: kitsHeldElsewhere.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already booked or checked out on another booking.
-        </>
+        <>有 <strong>{count}</strong> 个套装已在其他预约中借出或预留。</>
       ),
       description:
-        "Another booking holds this kit for an overlapping period, or it has not come back from an overdue one.",
+        "另一个预约在重叠时间段内占用了该套装，或该套装尚未从已超期的借用中归还。",
       onResolve: () => removeItemsFromList(qrIdsOfKitsHeldElsewhere),
     },
     {
@@ -364,13 +345,10 @@ export function buildPartialCheckoutBlockers({
       condition: assetsHeldElsewhere.length > 0,
       count: assetsHeldElsewhere.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong> part
-          of a kit that is booked or checked out on another booking.
-        </>
+        <>有 <strong>{count}</strong> 台设备属于在其他预约中借出或预留的套装。</>
       ),
       description:
-        "The kit these assets belong to on this booking is held by another booking.",
+        "这些设备在本预约中所属的套装被另一个预约占用。",
       onResolve: () => removeItemsFromList(qrIdsOfAssetsHeldElsewhere),
     },
     {
@@ -378,12 +356,9 @@ export function buildPartialCheckoutBlockers({
       condition: redundantAssetIds.length > 0,
       count: redundantAssetIds.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} asset${count > 1 ? "s are" : " is"}`}</strong>{" "}
-          already covered by scanned kit QR codes.
-        </>
+        <>有 <strong>{count}</strong> 台设备已包含在扫描的套装二维码中。</>
       ),
-      description: "Kit QR codes include all kit assets automatically",
+      description: "套装二维码会自动包含套装内的所有设备。",
       onResolve: () => removeItemsFromList(qrIdsOfRedundantAssets),
     },
     {
@@ -391,10 +366,7 @@ export function buildPartialCheckoutBlockers({
       condition: kitsNotInBooking.length > 0,
       count: kitsNotInBooking.length,
       message: (count: number) => (
-        <>
-          <strong>{`${count} kit${count > 1 ? "s are" : " is"} `}</strong> not
-          part of this booking.
-        </>
+        <>有 <strong>{count}</strong> 个套装不属于本预约。</>
       ),
       onResolve: () => removeItemsFromList(qrIdsOfKitsNotInBooking),
     },
@@ -403,7 +375,7 @@ export function buildPartialCheckoutBlockers({
     archivedAssetsBlocker(
       archivedAssetIdsOf(assets),
       removeAssetsFromList,
-      "Archived assets are out of service and cannot be checked out. Remove them from the list to continue."
+      "已归档的设备已停用，不能借出。请从列表中移除后继续。"
     ),
     {
       id: "invalid-codes",

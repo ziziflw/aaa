@@ -29,6 +29,7 @@ import { useEffect, useRef, useState } from "react";
 import type { DateFormatPreference } from "@prisma/client";
 import * as Popover from "@radix-ui/react-popover";
 import { format, isValid, parse } from "date-fns";
+import { zhCN } from "date-fns/locale";
 import { CalendarIcon, X } from "lucide-react";
 import type { Matcher } from "react-day-picker";
 import { DayPicker } from "react-day-picker";
@@ -558,6 +559,7 @@ export function DateTimePicker({
             <DayPicker
               mode="single"
               captionLayout="dropdown"
+              locale={zhCN}
               {...calendarBounds()}
               selected={selectedDate}
               onSelect={handleDaySelect}

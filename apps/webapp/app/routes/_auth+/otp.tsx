@@ -80,7 +80,7 @@ const OtpSchema = z.object({
     .string()
     .transform((email) => email.toLowerCase())
     .refine(validEmail, () => ({
-      message: "Please enter a valid email",
+      message: "请输入有效的邮箱地址",
     })),
 });
 
@@ -98,7 +98,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
             error(
               new ShelfError({
                 cause,
-                message: "Invalid request body",
+                message: "请求内容无效",
                 label: "Request validation",
                 shouldBeCaptured: false,
                 status: 400,
@@ -252,7 +252,7 @@ export default function OtpPage() {
       });
     } catch {
       setMessage({
-        message: "Something went wrong. Please try again.",
+        message: "出错了，请重试。",
         type: "error",
       });
     }

@@ -258,14 +258,19 @@ function formatLateness(ms: number | null): string {
   let value: string;
   if (days > 0) {
     const remainingHours = hours % 24;
-    value = remainingHours > 0 ? `${days}d ${remainingHours}h` : `${days}d`;
+    value =
+      remainingHours > 0
+        ? `${days} 天 ${remainingHours} 小时`
+        : `${days} 天`;
   } else if (hours > 0) {
     const remainingMinutes = minutes % 60;
     value =
-      remainingMinutes > 0 ? `${hours}h ${remainingMinutes}m` : `${hours}h`;
+      remainingMinutes > 0
+        ? `${hours} 小时 ${remainingMinutes} 分钟`
+        : `${hours} 小时`;
   } else {
-    value = `${minutes}m`;
+    value = `${minutes} 分钟`;
   }
 
-  return ms > 0 ? `${value} late` : `${value} early`;
+  return ms > 0 ? `逾期 ${value}` : `提前 ${value}`;
 }

@@ -110,11 +110,11 @@ export function ScanDetails({
               <p>浏览器</p>
               {/* why: ua-parser-js can return empty sub-objects for malformed UA */}
               {/* strings; fall back to "Unknown" instead of crashing the page. */}
-              <p>{lastScan.ua.browser?.name ?? "Unknown"}</p>
+              <p>{lastScan.ua.browser?.name ?? "未知"}</p>
             </div>
             <div className="flex justify-between py-2">
               <p>操作系统</p>
-              <p>{lastScan.ua.os?.name ?? "Unknown"}</p>
+              <p>{lastScan.ua.os?.name ?? "未知"}</p>
             </div>
             <div className="flex justify-between py-2">
               <p>扫描人</p>
@@ -129,19 +129,17 @@ export function ScanDetails({
                   content={
                     <>
                       <h6 className="mb-1 text-sm font-semibold text-gray-700">
-                        Source of location data
+                        位置数据的来源
                       </h6>
                       <p className="text-xs font-medium text-gray-500">
-                        The location data can be generated in 2 different ways:
+                        位置数据可以通过两种方式产生：
                       </p>
                       <ul className="text-xs font-medium text-gray-500 ">
                         <li>
-                          <strong>1. Manual GPS update:</strong> User manually
-                          updated the location data.
+                          <strong>1. 手动更新 GPS：</strong>用户手动更新了位置数据。
                         </li>
                         <li>
-                          <strong>2. Scan:</strong> User scanned the QR code, a
-                          barcode or the SAM ID of the asset.
+                          <strong>2. 扫码：</strong>用户扫描了设备的二维码、条码或 SAM 编号。
                         </li>
                       </ul>
                     </>

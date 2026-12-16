@@ -23,6 +23,7 @@ import { useDisabled } from "~/hooks/use-disabled";
 import type { ICustomFieldValueJson } from "~/modules/asset/types";
 import type { ModelDefaultFieldOption } from "~/modules/asset-model/defaults.server";
 import { getValidationErrors } from "~/utils/http";
+import { getCurrencySymbol } from "~/utils/currency";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { AssetModelCustomFieldDefaults } from "./custom-field-defaults";
 import { AssetModelFormSchema } from "./schema";
@@ -224,8 +225,8 @@ export default function AssetModelForm({ assetModel }: AssetModelFormProps) {
                   : ""
               }
             />
-            <span className="absolute bottom-0 border-r px-3 py-2.5 text-[16px] text-gray-600 lg:bottom-[11px]">
-              {currency}
+            <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center border-r px-3 text-[16px] text-gray-600">
+              {getCurrencySymbol(currency)}
             </span>
           </div>
         </FormRow>

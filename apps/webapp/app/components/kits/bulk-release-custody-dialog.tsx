@@ -14,8 +14,8 @@ export default function BulkReleaseCustodyDialog() {
     <BulkUpdateDialogContent
       ref={zo.ref}
       type="release-custody"
-      title="Release custody over kits"
-      description="Are you sure you want to release custody of all selected kits?"
+      title="批量解除套装保管"
+      description="确定要解除所有所选套装的保管吗？"
       actionUrl="/api/kits/bulk-actions"
       arrayFieldId="kitIds"
     >
@@ -35,7 +35,7 @@ export default function BulkReleaseCustodyDialog() {
               disabled={disabled}
               onClick={handleCloseDialog}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -43,7 +43,7 @@ export default function BulkReleaseCustodyDialog() {
               width="full"
               disabled={disabled}
             >
-              Confirm
+              确认
             </Button>
           </div>
         </div>

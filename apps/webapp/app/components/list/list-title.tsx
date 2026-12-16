@@ -42,7 +42,7 @@ type ListTitleProps = {
   /**
    * The rows on screen, when they are not the loader's `items` — a list
    * rendering rows from another key (the asset index's model view) must pass
-   * them, or both the count and "Select all" describe a different set.
+   * them, or both the count and "全选" describe a different set.
    */
   items?: ListItemData[];
 
@@ -191,7 +191,7 @@ export default function ListTitle({
                 {countLabel
                   ? countLabel()
                   : `${rowCount} ${rowCount === 1 ? singular : plural}`}{" "}
-                <span className="text-gray-400">out of {totalItems}</span>
+                <span className="text-gray-400">共 {totalItems} 个</span>
               </p>
             ) : (
               <span>

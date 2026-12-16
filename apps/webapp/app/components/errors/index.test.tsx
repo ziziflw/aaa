@@ -344,7 +344,7 @@ describe("ErrorContent rate-limited screen", () => {
     mockRouteError = buildRateLimitedRouteError();
     renderErrorContent();
 
-    expect(screen.getByText("Too many requests")).toBeTruthy();
+    expect(screen.getByText("请求过于频繁")).toBeTruthy();
     expect(screen.getByText(/doing that a bit too quickly/i)).toBeTruthy();
     // Not the alarming generic framing (SHELF-WEBAPP-21S/221's actual bug:
     // this text is what real users saw for a transient rate limit)
@@ -427,7 +427,7 @@ describe("ErrorContent capturing route-error boundary failures to Sentry", () =>
     });
     renderErrorContent();
 
-    await waitFor(() => expect(screen.getByText("Not found")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("页面不存在")).toBeTruthy());
     expect(mockCaptureException).not.toHaveBeenCalled();
   });
 
@@ -436,7 +436,7 @@ describe("ErrorContent capturing route-error boundary failures to Sentry", () =>
     renderErrorContent();
 
     await waitFor(() =>
-      expect(screen.getByText("Too many requests")).toBeTruthy()
+      expect(screen.getByText("请求过于频繁")).toBeTruthy()
     );
     expect(mockCaptureException).not.toHaveBeenCalled();
   });

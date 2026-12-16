@@ -360,7 +360,7 @@ export const CodeScanner = ({
                     <ErrorIcon />
                   </span>
                   <h5 className="mb-2">
-                    {errorTitle || "Unsupported Barcode detected"}
+                    {errorTitle || "检测到不支持的条码"}
                   </h5>
                   <p className="mb-4 max-w-[300px] text-red-600">
                     {errorMessage}
@@ -376,17 +376,17 @@ export const CodeScanner = ({
                 </>
               ) : (
                 <>
-                  <h5>Code detected</h5>
+                  <h5>已识别到编码</h5>
 
                   {typeof scanMessage === "string" ? (
                     <>
                       <ClientOnly fallback={null}>
                         {() => <SuccessAnimation />}
                       </ClientOnly>
-                      <p>{scanMessage || "Scanner paused"}</p>
+                      <p>{scanMessage || "扫描已暂停"}</p>
                     </>
                   ) : (
-                    scanMessage || <p>Scanner paused</p>
+                    scanMessage || <p>扫描已暂停</p>
                   )}
                 </>
               )}
@@ -826,7 +826,7 @@ function CameraMode({
             <Camera className="size-12 text-white/50" />
           </div>
           <p className="mb-4">{error}</p>
-          <p className="mb-4">If the issue persists, please contact support.</p>
+          <p className="mb-4">如果问题仍然存在，请联系支持人员。</p>
           <Button
             type="button"
             onClick={() => window.location.reload()}
@@ -849,7 +849,7 @@ function CameraMode({
 
           /** Error when there is no video element.  */
           if (!video || !canvas) {
-            setError("Canvas or video element not found");
+            setError("未找到画布或视频元素");
             setIsLoading(false);
             return;
           }
@@ -913,8 +913,8 @@ function Initializing() {
       </div>
       <Spinner className="mx-auto mb-2" />
       {expired
-        ? "Camera initialization is taking longer than expected. Please reload the page"
-        : "Initializing camera..."}
+        ? "摄像头初始化时间超出预期，请重新加载页面"
+        : "正在初始化摄像头…"}
       {expired && (
         <div>
           <Button

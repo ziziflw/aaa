@@ -88,8 +88,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       });
 
     const modelName = {
-      singular: "Workspace",
-      plural: "Workspaces",
+      singular: "工作空间",
+      plural: "工作空间",
     };
 
     /** Get the organizations visible to this user.

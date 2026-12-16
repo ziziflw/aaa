@@ -55,7 +55,16 @@ function formatPriorPeriodLabel(
     const fmt = (d: Date) => formatDate(d);
     return `${fmt(fromDate)} – ${fmt(toDate)}`;
   }
-  return periodLabel;
+  const labels: Record<string, string> = {
+    "prior week": "前一周",
+    "prior 30 days": "前 30 天",
+    "prior quarter": "前一季度",
+    "last quarter": "上一季度",
+    "Q before": "前一季度",
+    "last year": "去年同期",
+    "prior period": "上一周期",
+  };
+  return labels[periodLabel] ?? periodLabel;
 }
 
 /**
@@ -114,7 +123,7 @@ export function ComplianceHero({
                     </span>
                   </>
                 )}
-                <span className="text-gray-500">vs {priorLabel}</span>
+                <span className="text-gray-500">较{priorLabel}</span>
               </span>
             )}
 
@@ -175,12 +184,11 @@ export function ComplianceHero({
         <div className="border-t border-gray-100 px-4 py-2 md:px-6">
           <p className="text-xs text-gray-400">
             <span className="font-medium text-gray-500">
-              How it's calculated:
+              计算方式：
             </span>{" "}
-            {onTime} on-time ÷ {total} total = {rate}% (rounded to nearest whole
-            number). Bookings with a due date in this period are counted:
-            completed and archived bookings are "on-time" if returned within 15
-            minutes of the scheduled end; overdue bookings always count as late.
+            {onTime} 次准时 ÷ {total} 次合计 = {rate}%（四舍五入到整数）。
+            统计到期日在本时间范围内的预约：已完成和已归档的预约在计划结束时间后
+            15 分钟内归还视为“准时”；已超期的预约始终计为超期。
           </p>
         </div>
       )}

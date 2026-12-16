@@ -89,7 +89,7 @@ export default function LocationOverview() {
         </li>
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            Created
+            创建时间
           </span>
           <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
             <DateS date={location.createdAt} includeTime />
@@ -98,7 +98,7 @@ export default function LocationOverview() {
         {location.address && (
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Address
+              地址
             </span>
             <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
               {location.address}
@@ -108,7 +108,7 @@ export default function LocationOverview() {
         {location.description && (
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Description
+              描述
             </span>
             <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
               {location.description}
@@ -117,15 +117,14 @@ export default function LocationOverview() {
         )}
         <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
           <span className="w-1/4 text-[14px] font-medium text-gray-900">
-            Total value{" "}
+            总价值{" "}
             <InfoTooltip
               iconClassName="size-4"
               content={
                 <>
-                  <h6>Total value</h6>
+                  <h6>总价值</h6>
                   <p>
-                    A sum of all assets' values stored at this location. If no
-                    assets are present, this will be zero.
+                    存放于该位置的所有设备价值之和。若该位置没有设备，则为零。
                   </p>
                 </>
               }

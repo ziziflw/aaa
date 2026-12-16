@@ -159,7 +159,7 @@ export default function AddAssetsToKitDrawer({
       }}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title="已扫描项目"
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -192,7 +192,7 @@ export function AssetRow({
     // Custom preset for assets with custody (unavailable for kits)
     {
       condition: hasCustody(asset.custody) && assetKitId !== kit.id,
-      badgeText: "Has custody",
+      badgeText: "有保管人",
       tooltipTitle: "Asset has custody",
       tooltipContent:
         "Assets with custody cannot be added to kits. Please release custody first.",
@@ -201,14 +201,14 @@ export function AssetRow({
     // Custom preset for "already in this kit"
     {
       condition: kit.assetKits.some((ak) => ak.asset.id === asset.id),
-      badgeText: "Already added to this kit",
+      badgeText: "已添加到本套装",
       tooltipTitle: "Asset is part of kit",
       tooltipContent: "This asset is already added to the current kit.",
       priority: 70,
     },
     {
       condition: !!assetKitId && assetKitId !== kit.id,
-      badgeText: "Part of another kit",
+      badgeText: "属于其他套装",
       tooltipTitle: "Asset is part of another kit",
       tooltipContent: (
         <>
@@ -261,7 +261,7 @@ export function AssetRow({
           {asset.title}
           {qtyTracked ? (
             <span className="ml-2 text-xs font-normal text-gray-500">
-              · {totalQty} {asset.unitOfMeasure || "units"}
+              · {totalQty} {asset.unitOfMeasure || "件"}
               {pickerMeta && pickerMeta.maxAllowed < totalQty ? (
                 <span className="ml-1 text-warning-700">
                   · {pickerMeta.maxAllowed} available
@@ -279,7 +279,7 @@ export function AssetRow({
               "text-xs text-gray-700"
             )}
           >
-            asset
+            设备
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -289,7 +289,7 @@ export function AssetRow({
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={maxAllowed}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || "件"}
         />
       ) : null}
     </div>
@@ -301,7 +301,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
   const availabilityConfigs = [
     {
       condition: true, // Always show this label for kits
-      badgeText: "Cannot add to kit",
+      badgeText: "无法加入套装",
       tooltipTitle: "Kits cannot be added to other kits",
       tooltipContent: "Only individual assets can be added to kits.",
       priority: 100,
@@ -331,7 +331,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          套装
         </span>
         <KitAvailabilityLabels />
       </div>

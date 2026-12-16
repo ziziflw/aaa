@@ -46,27 +46,23 @@ export function PreferredBarcodeFormRow({
 }: PreferredBarcodeFormRowProps) {
   return (
     <FormRow
-      rowLabel={"Preferred display code for this asset"}
+      rowLabel={"该设备的首选编码"}
       className="border-b-0"
       subHeading={
         <p>
           <strong>
-            Only needed if you want this asset to behave differently from the
-            workspace default.
+            仅当你想让该设备与工作空间默认设置不同时才需要设置。
           </strong>{" "}
-          Most assets should leave this on "Workspace default" — it'll
-          automatically use your workspace's{" "}
+          大多数设备保持「工作空间默认」即可，它会自动使用工作空间的{" "}
           <a
             href="/settings/general"
             className="text-primary-700 underline"
             target="_blank"
             rel="noreferrer"
           >
-            preferred display code setting
+            首选编码设置
           </a>
-          . Pick a specific barcode below to override that for this asset
-          (useful when an asset has multiple barcodes of the same type and you
-          want one in particular).
+          。如果该设备有多个同类型条码、而你想指定其中一个，可在下方选择具体条码覆盖默认设置。
         </p>
       }
     >

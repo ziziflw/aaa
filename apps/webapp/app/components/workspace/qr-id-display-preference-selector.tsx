@@ -42,15 +42,15 @@ type Option = {
 const BASE_OPTIONS: Option[] = [
   {
     value: "QR_ID",
-    label: "QR Code ID",
-    description: "Shelf-generated — every asset has one (e.g., abc123xyz)",
+    label: "二维码 ID",
+    description: "由系统生成 —— 每台设备都有一个（例如 abc123xyz）",
     exampleValue: "abc123xyz",
   },
   {
     value: "SAM_ID",
     label: "SAM ID",
     description:
-      "Sequential Asset Marker — short, human-readable (e.g., SAM-0001)",
+      "顺序资产编号 —— 简短、便于人读（例如 SAM-0001）",
     exampleValue: "SAM-0001",
   },
 ];
@@ -60,32 +60,32 @@ const BARCODE_OPTIONS: Option[] = [
   {
     value: "Code128",
     label: "Code 128",
-    description: "Most flexible: letters + numbers + symbols (e.g., ABC-123)",
+    description: "最灵活：字母 + 数字 + 符号（例如 ABC-123）",
     exampleValue: "ABC-123",
   },
   {
     value: "Code39",
     label: "Code 39",
-    description: "Letters and numbers only, no symbols (e.g., ABC123)",
+    description: "仅字母和数字，不含符号（例如 ABC123）",
     exampleValue: "ABC123",
   },
   {
     value: "DataMatrix",
     label: "DataMatrix",
-    description: "2D matrix code, supports any characters (e.g., ABC-123)",
+    description: "二维矩阵码，支持任意字符（例如 ABC-123）",
     exampleValue: "ABC-123",
   },
   {
     value: "ExternalQR",
-    label: "External QR",
+    label: "外部二维码",
     description:
-      "Third-party QR codes — URLs or text (e.g., https://example.com)",
+      "第三方二维码 —— 网址或文本（例如 https://example.com）",
     exampleValue: "https://example.com",
   },
   {
     value: "EAN13",
     label: "EAN-13",
-    description: "Retail barcodes, exactly 13 digits (e.g., 9780201379624)",
+    description: "零售条码，固定 13 位数字（例如 9780201379624）",
     exampleValue: "9780201379624",
   },
 ];
@@ -262,7 +262,7 @@ export default function QrIdDisplayPreferenceSelector({
             <div className="flex items-center border-b">
               <SearchIcon className="ml-4 size-4 text-gray-500" />
               <input
-                placeholder="Search options..."
+                placeholder="搜索选项…"
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={(event) => {
@@ -341,7 +341,7 @@ export default function QrIdDisplayPreferenceSelector({
         className="flex items-center gap-2 text-xs text-gray-500"
         aria-live="polite"
       >
-        <span>List rows will look like:</span>
+        <span>列表行会显示成这样：</span>
         <AssetCodeBadge
           value={selectedOption.exampleValue}
           // Drive the preview off the RESOLVED `selectedOption.value`, not the

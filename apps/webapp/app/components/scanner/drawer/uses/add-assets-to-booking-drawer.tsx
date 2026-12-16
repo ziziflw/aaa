@@ -371,7 +371,7 @@ export default function AddAssetsToBookingDrawer({
       }}
       items={items}
       onClearItems={clearList}
-      title="Items scanned"
+      title="已扫描项目"
       isLoading={isLoading}
       renderItem={renderItemRow}
       Blockers={Blockers}
@@ -624,8 +624,8 @@ export function AssetRow({
     },
     {
       condition: shownReservation?.kind === "notReserved",
-      badgeText: "Extra: model not reserved",
-      tooltipTitle: "Not part of a reservation",
+      badgeText: "额外：型号未预留",
+      tooltipTitle: "不在预留范围内",
       tooltipContent:
         "This asset's model is not reserved on this booking. Submitting adds it to the booking as an extra item.",
       priority: 60,
@@ -634,16 +634,16 @@ export function AssetRow({
     // Custom preset for "already in this booking"
     {
       condition: reservation?.kind !== "claimed" && alreadyInBooking,
-      badgeText: "Already added to this booking",
-      tooltipTitle: "Asset is part of booking",
+      badgeText: "已添加到本预约",
+      tooltipTitle: "设备已在本预约中",
       tooltipContent: "This asset is already added to the current booking.",
       priority: 70,
     },
     // Custom preset for "already checked out" - blocking issue
     {
       condition: bookingIsCheckedOut && isCheckedOut,
-      badgeText: "Already checked out",
-      tooltipTitle: "Asset is checked out",
+      badgeText: "已借出",
+      tooltipTitle: "设备已借出",
       tooltipContent:
         "This asset is already checked out and cannot be added to a checked-out booking.",
       priority: 80, // High priority - blocking issue
@@ -653,8 +653,8 @@ export function AssetRow({
     // there is nothing to stage even though the row is a single asset.
     {
       condition: noUnitsAvailable,
-      badgeText: "No units available",
-      tooltipTitle: "No units available",
+      badgeText: "无可用数量",
+      tooltipTitle: "无可用数量",
       tooltipContent:
         "Every unit of this asset is already in custody, in a kit or reserved for the booking window.",
       priority: 80,
@@ -672,10 +672,10 @@ export function AssetRow({
           {asset.title}
           {qtyTracked ? (
             <span className="ml-2 text-xs font-normal text-gray-500">
-              · {totalQty} {asset.unitOfMeasure || "units"}
+              · {totalQty} {asset.unitOfMeasure || "件"}
               {maxAllowed < totalQty ? (
                 <span className="ml-1 text-warning-700">
-                  · {maxAllowed} available
+                  · 可用 {maxAllowed}
                 </span>
               ) : null}
             </span>
@@ -695,7 +695,7 @@ export function AssetRow({
               "text-xs text-gray-700"
             )}
           >
-            asset
+            设备
           </span>
           <AssetAvailabilityLabels />
         </div>
@@ -705,7 +705,7 @@ export function AssetRow({
         <ScannedAssetQuantityInput
           assetId={asset.id}
           max={maxAllowed}
-          unit={asset.unitOfMeasure || "units"}
+          unit={asset.unitOfMeasure || "件"}
         />
       ) : null}
     </div>
@@ -731,8 +731,8 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
     // Custom preset for "already checked out" - only show when booking is checked out
     {
       condition: bookingIsCheckedOut && isCheckedOut,
-      badgeText: "Already checked out",
-      tooltipTitle: "Kit is checked out",
+      badgeText: "已借出",
+      tooltipTitle: "套装已借出",
       tooltipContent:
         "This kit is already checked out and cannot be added to a checked-out booking.",
       priority: 80, // High priority - blocking issue
@@ -761,7 +761,7 @@ export function KitRow({ kit }: { kit: KitFromQr }) {
             "text-xs text-gray-700"
           )}
         >
-          kit
+          套装
         </span>
         <KitAvailabilityLabels />
       </div>

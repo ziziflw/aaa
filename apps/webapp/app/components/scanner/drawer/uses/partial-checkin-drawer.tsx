@@ -1020,7 +1020,7 @@ export default function PartialCheckinDrawer({
       /**
        * Scanning a kit QR counts as "I've got all the assets in this
        * kit". The pending / progress logic has to honour that —
-       * otherwise the kit row lands in "Scanned this session" but
+       * otherwise the kit row lands in "本次扫描" but
        * each of its child assets still shows up under Pending, and
        * `0/N units checked in` stays unchanged.
        *
@@ -1272,8 +1272,8 @@ export default function PartialCheckinDrawer({
 
   /**
    * Renders the drawer list as foldable groups, each its own card, in the
-   * bucket order described on `buckets`: "Scanned this session" (reopens on
-   * a new scan), "Pending", and "Already checked in" (folded by default). A
+   * bucket order described on `buckets`: "本次扫描" (reopens on
+   * a new scan), "Pending", and "已归还" (folded by default). A
    * group with nothing in it is not rendered.
    */
   const renderGroups = useCallback((): ReactNode => {
@@ -1306,7 +1306,7 @@ export default function PartialCheckinDrawer({
     return (
       <>
         {/* Scanned group: only when non-empty, so an empty drawer shows no
-            "Scanned this session" card. */}
+            "本次扫描" card. */}
         {scannedCount > 0 ? (
           <ScanItemGroup
             label="本次已扫描"
@@ -1621,8 +1621,8 @@ function ReconciledKitGroup({
                 <div className="flex flex-wrap items-center gap-1">
                   <span className={assetTypePillClass}>套件</span>
                   <AvailabilityBadge
-                    badgeText="Checked in"
-                    tooltipTitle="Already checked in"
+                    badgeText="已归还"
+                    tooltipTitle="已归还"
                     tooltipContent="All of this kit's assets on the booking have been reconciled."
                     className="border-green-200 bg-green-50 text-green-700"
                   />
@@ -1656,8 +1656,8 @@ function ReconciledKitGroup({
                       <div className="flex flex-wrap items-center gap-1">
                         <span className={assetTypePillClass}>设备</span>
                         <AvailabilityBadge
-                          badgeText="Checked in"
-                          tooltipTitle="Already checked in"
+                          badgeText="已归还"
+                          tooltipTitle="已归还"
                           tooltipContent={
                             asset.kind === "QUANTITY_TRACKED"
                               ? "All booked units for this quantity-tracked asset have already been reconciled on this booking."
@@ -1716,12 +1716,12 @@ function ReconciledQtySummary({
                 : "Partially checked in"}
             </div>
             <div className="flex items-center justify-between gap-3">
-              <span className="text-gray-600">Booked</span>
+              <span className="text-gray-600">已预约</span>
               <span className="tabular-nums text-gray-900">{booked}</span>
             </div>
             {breakdown.returned > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Returned</span>
+                <span className="text-gray-600">已归还</span>
                 <span className="tabular-nums text-emerald-700">
                   {breakdown.returned}
                 </span>
@@ -1729,7 +1729,7 @@ function ReconciledQtySummary({
             ) : null}
             {breakdown.consumed > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Consumed</span>
+                <span className="text-gray-600">已消耗</span>
                 <span className="tabular-nums text-gray-900">
                   {breakdown.consumed}
                 </span>
@@ -1737,7 +1737,7 @@ function ReconciledQtySummary({
             ) : null}
             {breakdown.lost > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Lost</span>
+                <span className="text-gray-600">丢失</span>
                 <span className="tabular-nums text-rose-700">
                   {breakdown.lost}
                 </span>
@@ -1745,14 +1745,14 @@ function ReconciledQtySummary({
             ) : null}
             {breakdown.damaged > 0 ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-gray-600">Damaged</span>
+                <span className="text-gray-600">损坏</span>
                 <span className="tabular-nums text-amber-700">
                   {breakdown.damaged}
                 </span>
               </div>
             ) : null}
             <div className="mt-1 flex items-center justify-between gap-3 border-t border-gray-100 pt-1">
-              <span className="text-gray-600">Remaining</span>
+              <span className="text-gray-600">剩余</span>
               <span
                 className={tw(
                   "tabular-nums",
@@ -1774,7 +1774,7 @@ function ReconciledQtySummary({
 /**
  * Render a row for an asset that has already been fully reconciled
  * (INDIVIDUAL with `alreadyCheckedIn: true`, or qty-tracked with
- * `remaining: 0`). No actions, green "Checked in" badge.
+ * `remaining: 0`). No actions, green "已归还" badge.
  */
 function renderAlreadyReconciledAsset(asset: BookingExpectedAsset): ReactNode {
   return (
@@ -1794,8 +1794,8 @@ function renderAlreadyReconciledAsset(asset: BookingExpectedAsset): ReactNode {
               <div className="flex flex-wrap items-center gap-1">
                 <span className={assetTypePillClass}>设备</span>
                 <AvailabilityBadge
-                  badgeText="Checked in"
-                  tooltipTitle="Already checked in"
+                  badgeText="已归还"
+                  tooltipTitle="已归还"
                   tooltipContent={
                     asset.kind === "QUANTITY_TRACKED"
                       ? "All booked units for this quantity-tracked asset have already been reconciled on this booking."
@@ -2133,7 +2133,7 @@ function QuantityDispositionBlock({
               the primary input for returned, so this slot is hidden. */}
           {isOneWay ? (
             <label className="flex items-center gap-2">
-              <span className="text-gray-600">Returned</span>
+              <span className="text-gray-600">已归还</span>
               <input
                 type="number"
                 {...numberInputWheelGuard}
@@ -2145,13 +2145,13 @@ function QuantityDispositionBlock({
                   updateField(bookingAssetId, "returned", e.target.value)
                 }
                 inputMode="numeric"
-                aria-label="Returned quantity"
+                aria-label="归还数量"
                 className={tw(numInput, "w-12")}
               />
             </label>
           ) : null}
           <label className="flex items-center gap-2">
-            <span className="text-gray-600">Lost</span>
+            <span className="text-gray-600">丢失</span>
             <input
               type="number"
               {...numberInputWheelGuard}
@@ -2163,12 +2163,12 @@ function QuantityDispositionBlock({
                 updateField(bookingAssetId, "lost", e.target.value)
               }
               inputMode="numeric"
-              aria-label="Lost quantity"
+              aria-label="丢失数量"
               className={tw(numInput, "w-12")}
             />
           </label>
           <label className="flex items-center gap-2">
-            <span className="text-gray-600">Damaged</span>
+            <span className="text-gray-600">损坏</span>
             <input
               type="number"
               {...numberInputWheelGuard}
@@ -2180,13 +2180,13 @@ function QuantityDispositionBlock({
                 updateField(bookingAssetId, "damaged", e.target.value)
               }
               inputMode="numeric"
-              aria-label="Damaged quantity"
+              aria-label="损坏数量"
               className={tw(numInput, "w-12")}
             />
           </label>
           <span
             className="ml-auto italic text-gray-500"
-            title="Units left for a future check-in session"
+            title="留待下次归还的数量"
           >
             <span className="font-medium not-italic tabular-nums text-gray-700">
               {pending}
@@ -2229,8 +2229,8 @@ function ScannedKitQtyMemberRow({ asset }: { asset: QtyExpectedAsset }) {
             <div className="flex flex-wrap items-center gap-1">
               <span className={assetTypePillClass}>设备</span>
               <AvailabilityBadge
-                badgeText="From kit"
-                tooltipTitle="Quantity-tracked kit member"
+                badgeText="来自套装"
+                tooltipTitle="按数量跟踪的套装成员"
                 tooltipContent="This quantity-tracked asset is part of the scanned kit. Enter how its units are being returned / consumed / lost / damaged."
                 className="border-indigo-200 bg-indigo-50 text-indigo-700"
               />

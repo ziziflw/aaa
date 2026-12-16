@@ -101,7 +101,7 @@ function ConditionalActionsDropdown() {
     /**
      * If any selected asset is archived (frozen — can't be booked).
      *
-     * "Select all" puts only the ALL_SELECTED_KEY marker in the selection, so
+     * "全选" puts only the ALL_SELECTED_KEY marker in the selection, so
      * `realAssets` is empty and per-asset inspection sees nothing. Fall back to
      * the view filter in that case: any view other than Active can contain
      * archived assets, and the server would refuse the booking anyway.
@@ -213,7 +213,7 @@ function ConditionalActionsDropdown() {
               <DropdownMenuItem className="py-1 lg:p-0">
                 <BulkUpdateDialogTrigger
                   type="bookings"
-                  label="Create new booking"
+                  label="新建预约"
                   onClick={closeMenu}
                   disabled={disabledReason}
                 />

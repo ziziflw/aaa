@@ -35,6 +35,7 @@ export const TagsAutocomplete = ({
     labelKey="label"
     valueKey="value"
     name="tags"
+    placeholder="添加标签"
     disabled={disabled}
     hideLabel={hideLabel}
     error={error}

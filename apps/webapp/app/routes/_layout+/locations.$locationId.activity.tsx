@@ -61,7 +61,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: `${location.name}'s activity`,
+      title: `${location.name} 的动态`,
     };
 
     return payload({
@@ -81,7 +81,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Activity",
+  breadcrumb: () => "动态",
 };
 
 export default function LocationActivity() {
@@ -106,7 +106,7 @@ export default function LocationActivity() {
     <div className="w-full">
       {canReadNotes ? (
         <>
-          <TextualDivider text="Notes" className="mb-8 lg:hidden" />
+          <TextualDivider text="备注" className="mb-8 lg:hidden" />
           <LocationNotes
             canCreate={canCreateNotes}
             canDelete={canDeleteNotes}

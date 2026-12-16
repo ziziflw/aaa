@@ -353,7 +353,7 @@ export async function scopeCustodianFilterIds(args: {
 
 /**
  * {@link scopeCustodianFilterIds} for a list whose custodian filter also offers
- * "Without custody".
+ * "无保管人".
  *
  * Person ids are narrowed exactly as {@link scopeCustodianFilterIds} does.
  * {@link WITHOUT_CUSTODY} names nobody and the dropdown offers it to every

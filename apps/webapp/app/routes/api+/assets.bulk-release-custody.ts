@@ -178,12 +178,12 @@ export async function action({ request, context }: ActionFunctionArgs) {
 
     const skippedNote =
       skippedQuantityTracked > 0
-        ? ` ${skippedQuantityTracked} quantity-tracked asset(s) were skipped. Release custody individually.`
+        ? `已跳过 ${skippedQuantityTracked} 台按数量跟踪的设备，请逐台解除保管。`
         : "";
 
     sendNotification({
       title: "设备已解除保管",
-      message: `These assets are available again.${skippedNote}`,
+      message: `这些设备已恢复可用。${skippedNote}`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

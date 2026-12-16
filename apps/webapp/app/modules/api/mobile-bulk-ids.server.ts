@@ -38,7 +38,7 @@ export function mobileBulkIdsSchema(field: string) {
     .array(z.string().min(1))
     .min(1)
     .refine((ids) => !ids.includes(ALL_SELECTED_KEY), {
-      message: `${field} must contain explicit ids. "Select all" is not supported on mobile.`,
+      message: `${field} must contain explicit ids. "全选" is not supported on mobile.`,
     });
 }
 
@@ -62,7 +62,7 @@ export function mobileIdSchema(field: string) {
     .string()
     .min(1)
     .refine((id) => id !== ALL_SELECTED_KEY, {
-      message: `${field} must be an explicit id. "Select all" is not supported on mobile.`,
+      message: `${field} must be an explicit id. "全选" is not supported on mobile.`,
     });
 }
 

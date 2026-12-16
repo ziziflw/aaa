@@ -1261,8 +1261,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const modelName = {
-      singular: "item",
-      plural: "items",
+      singular: "项目",
+      plural: "项目",
     };
 
     const header: HeaderData = {
@@ -1925,10 +1925,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         // from earlier in this action could be out of date.
         const isPendingRequest = booking.approvedAt === null;
         sendNotification({
-          title: isPendingRequest ? "Request sent" : "Booking reserved",
+          title: isPendingRequest ? "申请已提交" : "预约已提交",
           message: isPendingRequest
-            ? "Your booking request is waiting for approval. You will receive an email once it has been reviewed."
-            : "Your booking has been reserved successfully",
+            ? "你的借用申请正在等待审批，审核后会收到邮件通知。"
+            : "预约已成功预留。",
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });
@@ -1983,9 +1983,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             const message =
               Object.values(fieldErrors).flat()[0] ??
               formErrors[0] ??
-              "The new end date is not valid.";
+              "新的结束时间无效。";
             throw badRequest(message, {
-              title: "Pick another end date",
+              title: "请选择其他结束时间",
               additionalData: {
                 userId,
                 organizationId,
@@ -2389,15 +2389,15 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         sendNotification(
           jobsRescheduled
             ? {
-                title: "End date changed",
-                message: "The booking now ends on the new end date.",
+                title: "结束时间已修改",
+                message: "预约的结束时间已更新为新的时间。",
                 icon: { name: "success", variant: "success" },
                 senderId: userId,
               }
             : {
-                title: "End date changed, reminder not scheduled",
+                title: "结束时间已修改，但未能安排归还提醒",
                 message:
-                  "The booking now ends on the new end date, but its check-in reminder could not be scheduled, so it will not turn overdue on its own. Change the end date again to retry.",
+                  "预约的结束时间已更新，但归还提醒未能安排成功，所以到期后不会自动变为已超期。请再次修改结束时间重试。",
                 icon: { name: "x", variant: "error" },
                 senderId: userId,
               }
@@ -2536,11 +2536,11 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         // lone kit, which read as "the assets weren't removed".
         const removedCount = standaloneAssets.length + kits.length;
         sendNotification({
-          title: removedCount === 1 ? "Item removed" : "Items removed",
+          title: removedCount === 1 ? "已移除 1 项" : `已移除 ${removedCount} 项`,
           message:
             removedCount === 1
-              ? "The selected item has been removed from the booking"
-              : `${removedCount} items have been removed from the booking`,
+              ? "所选项目已从预约中移除。"
+              : `${removedCount} 项已从预约中移除。`,
           icon: { name: "success", variant: "success" },
           senderId: userId,
         });

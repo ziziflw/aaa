@@ -100,9 +100,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "Location not found",
+          title: "未找到存放位置",
           message:
-            "The location you are trying to access does not exist or you do not have permission to access it.",
+            "你要访问的存放位置不存在，或你没有访问权限。",
           additionalData: { locationId, userId, organizationId },
           label: "Location",
         });
@@ -122,15 +122,15 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       });
 
     const modelName = {
-      singular: "kit",
-      plural: "kits",
+      singular: "套装",
+      plural: "套装",
     };
 
     return payload({
       header: {
-        title: `Move kits to '${location?.name}' location`,
+        title: `将套装移动到「${location?.name}」`,
         subHeading:
-          "Search your database for kits that you would like to move to this location.",
+          "从套装库中选择要移动到该存放位置的套装。",
       },
       showSidebar: true,
       noScroll: true,
@@ -291,17 +291,17 @@ export default function ManageLocationKits() {
             updateItem(item);
           }}
           customEmptyStateContent={{
-            title: "You haven't added any kits yet.",
-            text: "What are you waiting for? Create your first kit now!",
+            title: "你还没有添加任何套装。",
+            text: "还在等什么？现在就创建你的第一个套装！",
             newButtonRoute: "/kits/new",
-            newButtonContent: "New kit",
+            newButtonContent: "新建套装",
           }}
           className="mx-1 flex h-full flex-col justify-start border-0"
           bulkActions={<> </>}
           headerChildren={
             <>
-              <Th>Location</Th>
-              <Th>Category</Th>
+              <Th>存放位置</Th>
+              <Th>分类</Th>
             </>
           }
         />
@@ -309,12 +309,12 @@ export default function ManageLocationKits() {
 
       <footer className="item-center mt-auto flex shrink-0 justify-between border-t px-6 py-3">
         <p>
-          {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} selected
+          已选择 {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} 项
         </p>
 
         <div className="flex gap-3">
           <Button variant="secondary" to={".."}>
-            Close
+            关闭
           </Button>
           <Form method="post" ref={formRef}>
             {/* We create inputs for both the removed and selected kits, so we can compare and easily add/remove */}
@@ -350,7 +350,7 @@ export default function ManageLocationKits() {
                 }
               }}
             >
-              Confirm
+              确认
             </Button>
           </Form>
         </div>
@@ -366,8 +366,7 @@ export default function ManageLocationKits() {
           void submit(formRef.current);
         }}
       >
-        You have added some kits to the booking but haven't saved it yet. Do you
-        want to confirm adding those kits?
+        你已为该存放位置添加了一些套装但尚未保存，确定要提交这些套装吗？
       </UnsavedChangesAlert>
 
       <AlertDialog
@@ -381,20 +380,19 @@ export default function ManageLocationKits() {
                 <MapPin />
               </span>
             </div>
-            <AlertDialogTitle>Location Update notice</AlertDialogTitle>
+            <AlertDialogTitle>存放位置更新提示</AlertDialogTitle>
             <AlertDialogDescription>
-              Changing kit locations will also automatically update the location
-              of all assets within those kits.
+              更改套装的存放位置也会自动更新这些套装内所有设备的存放位置。
               {selectedBulkItemsCount !== locationKitsCount && (
                 <div>
-                  <strong>This action will affect:</strong>
+                  <strong>此操作将影响：</strong>
                   <ul className="mt-2 list-inside list-disc">
-                    <li>All assets in kits being added to this location</li>
-                    <li>All assets in kits being removed from this location</li>
+                    <li>所有被加入该存放位置的套装中的设备</li>
+                    <li>所有被移出该存放位置的套装中的设备</li>
                   </ul>
                 </div>
               )}
-              <div className="mt-2">Do you want to continue?</div>
+              <div className="mt-2">确定要继续吗？</div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -405,7 +403,7 @@ export default function ManageLocationKits() {
                   variant="secondary"
                   disabled={isSearching}
                 >
-                  Cancel
+                  取消
                 </Button>
               </AlertDialogCancel>
 
@@ -417,7 +415,7 @@ export default function ManageLocationKits() {
                 }}
                 disabled={isSearching}
               >
-                Yes, update locations
+                是，更新存放位置
               </Button>
             </div>
           </AlertDialogFooter>

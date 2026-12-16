@@ -427,7 +427,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
         sendNotification({
           title: "设备已归档",
-          message: `The asset is hidden from your lists and can't be booked. You can reinstate it any time.${draftBookingsNote(
+          message: `设备已从列表中隐藏且无法预约。你可以随时恢复。${draftBookingsNote(
             draftBookings
           )}`,
           icon: { name: "success", variant: "success" },
@@ -449,8 +449,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           // Archiving never changed availability, so an asset marked
           // unavailable before it was archived is still unavailable now.
           message: availableToBook
-            ? "The asset is active again and available to book."
-            : "The asset is active again. It is still marked as unavailable for bookings.",
+            ? "设备已恢复启用，并可预约。"
+            : "设备已恢复启用，但仍标记为不可预约。",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });

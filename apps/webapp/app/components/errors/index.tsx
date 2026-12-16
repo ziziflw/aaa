@@ -68,7 +68,7 @@ function TraceIdLine({ traceId }: { traceId?: string }) {
   if (!traceId) {
     return null;
   }
-  return <p className="text-gray-400">(Trace id: {traceId})</p>;
+  return <p className="text-gray-400">（追踪 ID：{traceId}）</p>;
 }
 
 /**
@@ -292,7 +292,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
    */
   const notFoundMessage = isRouteError(response)
     ? message
-    : "The page or item you're looking for doesn't exist.";
+    : "页面或内容不存在。";
 
   /**
    * Body copy for the rate-limit screen. Same fallback pattern as
@@ -304,7 +304,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
    */
   const rateLimitMessage = isRouteError(response)
     ? message
-    : "You're doing that a bit too quickly. Please wait a moment, then refresh the page.";
+    : "操作过于频繁，请稍候片刻后刷新页面。";
 
   // Capture unhandled Error instances (client-side crashes) client-side,
   // and capturable 4xx route errors (see shouldCaptureRouteError above).
@@ -370,7 +370,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
     return (
       <ErrorScreenLayout
         className={className}
-        title={rawTitle || "Not found"}
+        title={rawTitle === "Not found" ? "页面不存在" : rawTitle || "未找到"}
         message={notFoundMessage}
         traceId={traceId}
         actions={<BackHomeButton />}
@@ -382,7 +382,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
     return (
       <ErrorScreenLayout
         className={className}
-        title={rawTitle || "Too many requests"}
+        title={rawTitle || "请求过于频繁"}
         message={rateLimitMessage}
         traceId={traceId}
         actions={<BackHomeButton />}
@@ -399,7 +399,7 @@ export const ErrorContent = ({ className }: ErrorContentProps) => {
         traceId={traceId}
         extra={
           sentryEventId ? (
-            <p className="text-gray-400">(Error ID: {sentryEventId})</p>
+          <p className="text-gray-400">（错误 ID：{sentryEventId}）</p>
           ) : null
         }
         actions={

@@ -228,7 +228,7 @@ describe("ListAssetContent", () => {
       </table>
     );
 
-    const returnedBadge = screen.getByText("Returned");
+    const returnedBadge = screen.getByText("已归还");
     expect(returnedBadge).toBeInTheDocument();
 
     const badgeWrapper = returnedBadge.closest("span");
@@ -267,7 +267,7 @@ describe("ListAssetContent", () => {
       </table>
     );
 
-    expect(screen.getByText("Returned")).toBeInTheDocument();
+    expect(screen.getByText("已归还")).toBeInTheDocument();
     expect(screen.getByText("Archived")).toBeInTheDocument();
   });
 
@@ -311,7 +311,7 @@ describe("ListAssetContent", () => {
       </table>
     );
 
-    expect(screen.queryByText("Returned")).not.toBeInTheDocument();
+    expect(screen.queryByText("已归还")).not.toBeInTheDocument();
     expect(assetStatusBadgeMock).toHaveBeenCalled();
   });
 
@@ -353,7 +353,7 @@ describe("ListAssetContent", () => {
       </table>
     );
 
-    expect(screen.getByText("Returned")).toBeInTheDocument();
+    expect(screen.getByText("已归还")).toBeInTheDocument();
     expect(assetStatusBadgeMock).not.toHaveBeenCalled();
   });
 

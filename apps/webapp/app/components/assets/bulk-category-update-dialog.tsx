@@ -25,7 +25,7 @@ export default function BulkCategoryUpdateDialog() {
             <DynamicSelect
               disabled={disabled}
               model={{ name: "category", queryKey: "name" }}
-              placeholder="Uncategorized"
+              placeholder="未分类"
               initialDataKey="categories"
               countKey="totalCategories"
               fieldName="category"

@@ -188,7 +188,7 @@ export function ReportFilterBar({
                 selectionMode={multiFor(filterConfigs, "location")}
                 withoutValueItem={{
                   id: WITHOUT_LOCATION_ID,
-                  name: "Without location",
+                  name: "无位置",
                 }}
               />
             </div>
@@ -207,7 +207,7 @@ export function ReportFilterBar({
                 }}
                 renderItem={(item) => resolveTeamMemberName(item, true)}
                 label="按保管人筛选"
-                placeholder="Search team members"
+                placeholder="搜索团队成员"
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
                 selectionMode={multiFor(filterConfigs, "team_member")}
@@ -227,7 +227,7 @@ export function ReportFilterBar({
                 triggerWrapperClassName={TRIGGER_CLASSES}
                 model={{ name: "assetModel", queryKey: "name" }}
                 label="按设备型号筛选"
-                placeholder="Search asset models"
+                placeholder="搜索设备型号"
                 initialDataKey="assetModels"
                 countKey="totalAssetModels"
                 selectionMode={multiFor(filterConfigs, "asset_model")}

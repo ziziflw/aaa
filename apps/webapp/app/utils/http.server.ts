@@ -375,7 +375,7 @@ export function error(cause: ShelfError, shouldSendNotification = true) {
     shouldSendNotification
   ) {
     sendNotification({
-      title: cause.title || "Oops! Something went wrong",
+      title: cause.title || "出错了！请稍后重试。",
       message: cause.message,
       icon: { name: "x", variant: "error" },
       senderId: cause.additionalData.userId,

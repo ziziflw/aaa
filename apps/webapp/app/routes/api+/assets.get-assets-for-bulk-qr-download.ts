@@ -80,7 +80,7 @@ export async function loader({ context, request }: ActionFunctionArgs) {
     }
 
     /**
-     * "Select all" resolves through the bulk helper, which reads the member's
+     * "全选" resolves through the bulk helper, which reads the member's
      * saved index mode: in advanced mode the URL carries filter syntax such as
      * `status=is:AVAILABLE`, which only the advanced filter parser understands.
      */

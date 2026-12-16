@@ -107,7 +107,7 @@ import { canManageBookingItems } from "~/utils/permissions/role-access";
 import { requirePermission } from "~/utils/roles.server";
 import { tw } from "~/utils/tw";
 
-export const meta = () => [{ title: appendToMetaTitle("Manage kits") }];
+export const meta = () => [{ title: appendToMetaTitle("管理套装") }];
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];
 
@@ -175,8 +175,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       });
 
     const modelName = {
-      singular: "kit",
-      plural: "kits",
+      singular: "套装",
+      plural: "套装",
     };
 
     const booking = await getBooking({
@@ -208,8 +208,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         // The message names the rule that applies to this caller: members
         // held to DRAFT get the "already reserved" explanation.
         message: access.policy.bookings.manageItemsAfterDraft
-          ? "Changing of kits is not allowed for current status of booking."
-          : "You are unable to manage kits at this point because the booking is already reserved. Cancel this booking and create another one if you need to make changes.",
+          ? "当前借用状态下不允许修改套装。"
+          : "该借用已预约，无法再管理套装。如需修改，请取消该借用后重新创建。",
         shouldBeCaptured: false,
       });
     }
@@ -348,13 +348,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     return payload({
       header: {
-        title: `Manage kits for '${booking?.name}'`,
-        subHeading: "Fill up the booking with the kits of your choice",
+        title: `为「${booking?.name}」管理套装`,
+        subHeading: "选择要加入预约的套装",
       },
-      searchFieldLabel: "Search kits",
+      searchFieldLabel: "搜索套装",
       searchFieldTooltip: {
-        title: "Search your kit database",
-        text: "Search kits based on name or description",
+        title: "搜索套装库",
+        text: "按名称或描述搜索套装",
       },
       showSidebar: true,
       noScroll: true,
@@ -465,8 +465,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         // The message names the rule that applies to this caller: members
         // held to DRAFT get the "already reserved" explanation.
         message: access.policy.bookings.manageItemsAfterDraft
-          ? "Changing of kits is not allowed for current status of booking."
-          : "You are unable to manage kits at this point because the booking is already reserved. Cancel this booking and create another one if you need to make changes.",
+          ? "当前借用状态下不允许修改套装。"
+          : "该借用已预约，无法再管理套装。如需修改，请取消该借用后重新创建。",
         shouldBeCaptured: false,
       });
     }
@@ -590,9 +590,9 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       throw new ShelfError({
         cause: null,
         label: "Kit",
-        title: "Not allowed. Assets already checked out",
+        title: "不允许操作：设备已借出",
 
-        message: `You cannot add checked out kits to a ongoing booking. Please check the status of the following kits: ${checkedOutKits
+        message: `不能把已借出的套装加入进行中的借用。请检查以下套装的状态：${checkedOutKits
           .map((k) => k.name)
           .join(", ")}`,
         additionalData: {
@@ -907,7 +907,7 @@ export default function AddKitsToBooking() {
       <div className="border-b px-6 py-2">
         <TabsList className="w-full">
           <TabsTrigger className="flex-1 gap-x-2" value="assets">
-            Assets{" "}
+            设备{" "}
             {totalAssetsSelected > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {totalAssetsSelected}
@@ -915,7 +915,7 @@ export default function AddKitsToBooking() {
             ) : null}
           </TabsTrigger>
           <TabsTrigger className="flex-1 gap-x-2" value="kits">
-            Kits
+            套装
             {selectedBulkItemsCount > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                 {selectedBulkItemsCount}
@@ -926,13 +926,13 @@ export default function AddKitsToBooking() {
             <TabsTrigger
               className="flex-1 gap-x-2"
               value="models"
-              aria-label={`Models tab${
+              aria-label={`型号标签页${
                 totalModelRequestUnits > 0
-                  ? ` (${totalModelRequestUnits} reserved)`
+                  ? `（已预留 ${totalModelRequestUnits}）`
                   : ""
               }`}
             >
-              Models
+              型号
               {totalModelRequestUnits > 0 ? (
                 <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
                   {totalModelRequestUnits}
@@ -950,7 +950,7 @@ export default function AddKitsToBooking() {
        */}
       {activeTab === "kits" ? (
         <Filters
-          slots={{ "right-of-search": <AvailabilitySelect label="kits" /> }}
+          slots={{ "right-of-search": <AvailabilitySelect label="套装" /> }}
           innerWrapperClassName="justify-between"
           className="justify-between !border-t-0 border-b px-6 md:flex"
         />
@@ -972,10 +972,10 @@ export default function AddKitsToBooking() {
           }}
           emptyStateClassName="py-10"
           customEmptyStateContent={{
-            title: "You haven't created any kits yet.",
-            text: "What are you waiting for? Create your first kit now!",
+            title: "你还没有创建任何套装。",
+            text: "还在等什么？现在就创建你的第一个套装！",
             newButtonRoute: "/kits/new",
-            newButtonContent: "New kit",
+            newButtonContent: "新建套装",
           }}
           hideFirstHeaderColumn
           bulkActions={<> </>}
@@ -983,9 +983,9 @@ export default function AddKitsToBooking() {
           headerChildren={
             <>
               <Th></Th>
-              <Th>Description</Th>
-              <Th>Location</Th>
-              <Th>Assets</Th>
+              <Th>描述</Th>
+              <Th>存放位置</Th>
+              <Th>设备</Th>
             </>
           }
         />
@@ -1025,12 +1025,12 @@ export default function AddKitsToBooking() {
       >
         {activeTab === "kits" ? (
           <div className="flex flex-col justify-center gap-1">
-            {selectedBulkItems.length} kits selected
+            已选择 {selectedBulkItems.length} 个套装
           </div>
         ) : null}
         <div className="flex gap-3">
           <Button variant="secondary" to={".."}>
-            Close
+            关闭
           </Button>
           <Form method="post" ref={formRef}>
             {/* We create inputs for both the removed and selected assets, so we can compare and easily add/remove */}
@@ -1063,7 +1063,7 @@ export default function AddKitsToBooking() {
                 value="addKits"
                 disabled={isSearching}
               >
-                Confirm
+                确认
               </Button>
             ) : null}
           </Form>
@@ -1080,8 +1080,7 @@ export default function AddKitsToBooking() {
           void submit(formRef.current);
         }}
       >
-        You have added some kits to the booking but haven't saved it yet. Do you
-        want to confirm adding those kits?
+        你已为借用添加了一些套装但尚未保存，确定要提交这些套装吗？
       </UnsavedChangesAlert>
     </Tabs>
   );

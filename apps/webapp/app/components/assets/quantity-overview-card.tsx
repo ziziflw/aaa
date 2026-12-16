@@ -300,9 +300,9 @@ export function QuantityOverviewCard({
   /** Human-readable behavior label */
   const behaviorLabel =
     consumptionType === "ONE_WAY"
-      ? "Used up (one-way)"
+      ? "一次性消耗"
       : consumptionType === "TWO_WAY"
-      ? "Returnable (two-way)"
+      ? "可归还（双向）"
       : "—";
 
   return (
@@ -310,7 +310,7 @@ export function QuantityOverviewCard({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <h3 className="text-[14px] font-semibold text-gray-900">
-          Quantity Overview
+          数量概览
         </h3>
         {canUpdate ? (
           <QuickAdjustDialog
@@ -320,7 +320,7 @@ export function QuantityOverviewCard({
             sources={custodySources}
             trigger={
               <Button type="button" variant="secondary" size="sm">
-                Adjust
+                调整
               </Button>
             }
           />
@@ -338,29 +338,29 @@ export function QuantityOverviewCard({
       {overCommitment ? (
         <div className="border-b border-gray-100 px-4 py-3">
           <p className="text-[14px] text-gray-600">
-            At the busiest point ahead, bookings need{" "}
+            在未来最繁忙的时段，预约需要{" "}
             <span className="font-medium text-gray-900">
               {formatWithUnit(overCommitment.peak, unit)}
             </span>
             {overCommitment.held > 0
-              ? ` on top of ${formatWithUnit(
+              ? `，再加上已处于保管或套装中的 ${formatWithUnit(
                   overCommitment.held,
                   unit
-                )} in custody or kits,`
+                )}，`
               : ""}{" "}
-            and you own {formatWithUnit(qty, unit)}: promised{" "}
+            而你一共只有 {formatWithUnit(qty, unit)}：比实际拥有多承诺了{" "}
             <span className="font-medium text-gray-900">
               {formatWithUnit(overCommitment.shortBy, unit)}
-            </span>{" "}
-            more than you have.
+            </span>
+            。
             {overCommitment.booking ? (
               <>
                 {" "}
-                The biggest upcoming booking,{" "}
+                最大的一笔即将开始的预约
                 <span className="font-medium text-gray-900">
                   {overCommitment.booking.name}
                 </span>
-                , asks for {formatWithUnit(overCommitment.booking.units, unit)}.
+                需要 {formatWithUnit(overCommitment.booking.units, unit)}。
               </>
             ) : null}
           </p>
@@ -369,7 +369,7 @@ export function QuantityOverviewCard({
               to={`/bookings/${overCommitment.booking.id}`}
               className="mt-1 inline-block text-[14px] text-gray-700 underline decoration-gray-300 underline-offset-2 hover:text-gray-900 hover:decoration-gray-500"
             >
-              Open booking
+              打开预约
             </Link>
           ) : null}
         </div>
@@ -391,7 +391,7 @@ export function QuantityOverviewCard({
           to any kit. The detailed per-kit breakdown lives in the dedicated
           "Included in kits" card. */}
       {inKits > 0 ? (
-        <OverviewRow label="In kits" value={formatWithUnit(inKits, unit)} />
+        <OverviewRow label="套装中" value={formatWithUnit(inKits, unit)} />
       ) : null}
       {/* "In locations" mirrors "In kits": only renders when > 0 so
           assets with no placements stay uncluttered. Always sits next
@@ -400,12 +400,12 @@ export function QuantityOverviewCard({
           "Placed at locations" card. */}
       {inLocations > 0 ? (
         <OverviewRow
-          label="In locations"
+          label="存放位置"
           value={formatWithUnit(inLocations, unit)}
         />
       ) : null}
       {inLocations > 0 && unplaced > 0 ? (
-        <OverviewRow label="Unplaced" value={formatWithUnit(unplaced, unit)} />
+        <OverviewRow label="未放置" value={formatWithUnit(unplaced, unit)} />
       ) : null}
       {/* Over-placed is the negative side of the same residual. It gets its
           own row rather than a negative "Unplaced" because the number is not
@@ -413,28 +413,25 @@ export function QuantityOverviewCard({
           needs a human to say which location actually lost the units. */}
       {overPlacedBy > 0 ? (
         <OverviewRow
-          label="Over-placed"
+          label="超出摆放"
           value={formatWithUnit(overPlacedBy, unit)}
           warning
-          warningMessage={`Locations claim ${formatWithUnit(
+          warningMessage={`各位置合计比该设备总量多出 ${formatWithUnit(
             overPlacedBy,
             unit
-          )} more than this asset's total. Open "Manage placements" and lower the location that lost them.`}
+          )}。请打开「管理摆放」，调低丢失数量的那个位置。`}
         />
       ) : null}
-      <OverviewRow label="In custody" value={formatWithUnit(inCustody, unit)} />
+      <OverviewRow label="保管中" value={formatWithUnit(inCustody, unit)} />
       {reserved > 0 ? (
         <OverviewRow
-          label="Reserved (bookings)"
+          label="已预约（借用）"
           value={formatWithUnit(reserved, unit)}
           labelTooltip={
             <InfoTooltip
               content={
                 <p className="text-xs">
-                  {reserved} {unit || "units"} reserved across {bookingCount}{" "}
-                  upcoming {bookingCount === 1 ? "booking" : "bookings"}. These
-                  are committed for future dates and don&apos;t reduce
-                  what&apos;s physically on the shelf now.
+                  {reserved} {unit || "件"} 已预约在 {bookingCount} 个即将开始的借用中。它们是为未来日期预留的，不会减少当前实际在库的数量。
                 </p>
               }
             />
@@ -443,18 +440,18 @@ export function QuantityOverviewCard({
       ) : null}
       {checkedOut > 0 ? (
         <OverviewRow
-          label="Checked out (bookings)"
+          label="已借出（借用）"
           value={formatWithUnit(checkedOut, unit)}
         />
       ) : null}
-      <OverviewRow label="Unit of measure" value={unit ?? "—"} />
+      <OverviewRow label="计量单位" value={unit ?? "—"} />
       {minQuantity != null ? (
         <OverviewRow
-          label="Min quantity (alert)"
+          label="最低数量（预警）"
           value={formatWithUnit(minQuantity, unit)}
         />
       ) : null}
-      <OverviewRow label="Behavior" value={behaviorLabel} />
+      <OverviewRow label="消耗方式" value={behaviorLabel} />
     </Card>
   );
 }

@@ -179,7 +179,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
     sendNotification({
       title: "数量已更新",
-      message: `Booked quantity for "${bookingAsset.asset.title}" set to ${quantity}.`,
+      message: `「${bookingAsset.asset.title}」的借用数量已设为 ${quantity}。`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

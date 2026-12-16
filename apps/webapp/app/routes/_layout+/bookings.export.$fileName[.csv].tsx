@@ -61,7 +61,7 @@ export const loader = async ({
       canSeeAllBookings: access.bookings.seeAll,
       canSeeAllCustody: access.custody.seeAll,
       organizationId,
-      // The list a "Select all" stands for. It only narrows: the export ANDs
+      // The list a "全选" stands for. It only narrows: the export ANDs
       // it with the workspace and the caller's custody scope.
       list: parseData(searchParams, BookingsListSchema),
     });

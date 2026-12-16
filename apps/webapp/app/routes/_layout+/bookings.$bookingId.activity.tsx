@@ -90,7 +90,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: `${booking.name}'s activity`,
+      title: `${booking.name} 的动态`,
     };
 
     /** Titles for the web links in the notes, for their chips. */
@@ -267,7 +267,7 @@ export default function BookingActivity() {
     <div className="w-full">
       {canReadBookingNotes ? (
         <>
-          <TextualDivider text="Notes" className="mb-8 lg:hidden" />
+          <TextualDivider text="备注" className="mb-8 lg:hidden" />
           <BookingNotes />
         </>
       ) : (

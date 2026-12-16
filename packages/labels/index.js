@@ -472,9 +472,7 @@ export function archivedAssetsRefusal({ titles, fix, canReinstate }) {
  * @returns {string}
  */
 export function archivedAssetsLeftOut(count) {
-  return `${count} archived ${
-    count === 1 ? "asset was" : "assets were"
-  } left out.`;
+  return `${count} 台已归档设备未加入。`;
 }
 
 /** How many short models {@link modelReservationsReduced} names before "and N more". */

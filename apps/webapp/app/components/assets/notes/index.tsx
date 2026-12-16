@@ -180,10 +180,11 @@ export const Notes = () => {
       ) : hasActiveFilters ? (
         <div className="flex h-[300px] items-center justify-center">
           <div className="flex flex-col items-center justify-center p-[16px] text-center md:p-[50px]">
-            <h4>No matching activity</h4>
+            <h4>没有匹配的动态</h4>
             <p>
-              No notes match your current search or filter. <br />
-              Try adjusting them to see more.
+              当前搜索或筛选条件下没有匹配的备注。
+              <br />
+              试试调整条件以查看更多。
             </p>
           </div>
         </div>
@@ -192,13 +193,12 @@ export const Notes = () => {
           <div className="flex flex-col items-center justify-center p-[16px] text-center md:p-[50px]">
             <img
               src="/static/images/no-notes.svg"
-              alt="Graphic for no notes"
+              alt="暂无备注示意图"
               className="mb-6 w-[172px]"
             />
-            <h4>No Notes</h4>
+            <h4>暂无备注</h4>
             <p>
-              Your asset `{asset?.title}` has no notes <br />
-              attached to it.
+              设备「{asset?.title}」还没有任何备注。
             </p>
           </div>
         </div>

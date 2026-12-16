@@ -111,9 +111,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         .catch((cause) => {
           throw new ShelfError({
             cause,
-            title: "Location not found",
+            title: "未找到存放位置",
             message:
-              "The location you are trying to access does not exist or you do not have permission to access it.",
+              "你要访问的存放位置不存在，或你没有访问权限。",
             additionalData: { locationId, userId, organizationId },
             status: 404,
             label: "Location",
@@ -166,13 +166,13 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     }));
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "设备",
+      plural: "设备",
     };
     const header = {
-      title: `Move assets to ‘${location?.name}’ location`,
+      title: `将设备移动到「${location?.name}」`,
       subHeading:
-        "Search your database for assets that you would like to move to this location.",
+        "从设备库中选择要移动到该存放位置的设备。",
     };
 
     return payload({
@@ -408,8 +408,8 @@ export default function AddAssetsToLocation() {
             </div>
           }
           model={{ name: "category", queryKey: "name" }}
-          label="Filter by category"
-          placeholder="Search categories"
+          label="按分类筛选"
+          placeholder="搜索分类"
           initialDataKey="categories"
           countKey="totalCategories"
         />
@@ -420,7 +420,7 @@ export default function AddAssetsToLocation() {
             </div>
           }
           model={{ name: "tag", queryKey: "name" }}
-          label="Filter by tag"
+          label="按标签筛选"
           initialDataKey="tags"
           countKey="totalTags"
         />
@@ -431,7 +431,7 @@ export default function AddAssetsToLocation() {
             </div>
           }
           model={{ name: "location", queryKey: "name" }}
-          label="Filter by location"
+          label="按位置筛选"
           initialDataKey="locations"
           countKey="totalLocations"
           renderItem={({ metadata }) => (
@@ -473,18 +473,18 @@ export default function AddAssetsToLocation() {
             updateItem(item);
           }}
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "你还没有添加任何设备。",
+            text: "还在等什么？现在就创建你的第一台设备！",
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: "新建设备",
           }}
           className="mx-1 flex h-full flex-col justify-start border-0"
           bulkActions={<> </>}
           headerChildren={
             <>
-              <Th>Location</Th>
-              <Th>Category</Th>
-              <Th>Tags</Th>
+              <Th>存放位置</Th>
+              <Th>分类</Th>
+              <Th>标签</Th>
             </>
           }
           extraItemComponentProps={{
@@ -497,12 +497,12 @@ export default function AddAssetsToLocation() {
 
       <footer className="item-center mt-auto flex shrink-0 justify-between border-t px-6 py-3">
         <p>
-          {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} selected
+          已选择 {hasSelectedAllItems ? totalItems : selectedBulkItemsCount} 项
         </p>
 
         <div className="flex gap-3">
           <Button variant="secondary" to={".."}>
-            Close
+            关闭
           </Button>
           <Form method="post" ref={formRef}>
             {/* We create inputs for both the removed and selected assets, so we can compare and easily add/remove */}
@@ -541,7 +541,7 @@ export default function AddAssetsToLocation() {
               value="addAssets"
               disabled={isSearching}
             >
-              Confirm
+              确认
             </Button>
           </Form>
         </div>
@@ -557,8 +557,7 @@ export default function AddAssetsToLocation() {
           void submit(formRef.current);
         }}
       >
-        You have added some assets to the booking but haven't saved it yet. Do
-        you want to confirm adding those assets?
+        你已为该存放位置添加了一些设备但尚未保存，确定要提交这些设备吗？
       </UnsavedChangesAlert>
     </Tabs>
   );
@@ -640,7 +639,7 @@ const RowComponent = ({
                   mainImageExpiration: item.mainImageExpiration,
                   assetModel: item.assetModel ?? null,
                 }}
-                alt={`Image of ${item.title}`}
+                alt={`${item.title} 的图片`}
                 className="size-full rounded-[4px] border object-cover"
               />
             </div>
@@ -651,7 +650,7 @@ const RowComponent = ({
                 {item.title}
                 {isQuantityTracked(item) && item.quantity != null ? (
                   <span className="ml-2 text-xs font-normal text-gray-500">
-                    · {item.quantity} {item.unitOfMeasure || "units"}
+                    · {item.quantity} {item.unitOfMeasure || "件"}
                     {/* Surface the strict-available pool when it's
                         smaller than the asset's total — clarifies why
                         the qty input's MAX may be lower than the
@@ -660,7 +659,7 @@ const RowComponent = ({
                         constraint to flag). */}
                     {meta && meta.maxAllowedForThisLocation < item.quantity ? (
                       <span className="ml-1 text-warning-700">
-                        · {meta.maxAllowedForThisLocation} available
+                        · 可用 {meta.maxAllowedForThisLocation}
                       </span>
                     ) : null}
                   </span>
@@ -682,7 +681,7 @@ const RowComponent = ({
                     .map((l) => `${l.locationName} (${l.quantity})`)
                     .join(", ")}
                 >
-                  Also at:{" "}
+                  也存放于：{" "}
                   {otherLocations
                     .map((l) => `${l.locationName} (${l.quantity})`)
                     .join(", ")}
@@ -712,7 +711,7 @@ const RowComponent = ({
                   htmlFor={`location-qty-${item.id}`}
                   className="text-xs text-gray-500"
                 >
-                  Qty:
+                  数量：
                 </label>
                 <input
                   id={`location-qty-${item.id}`}

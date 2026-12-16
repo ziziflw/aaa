@@ -78,28 +78,52 @@ export const EmptyState = ({
    */
   const canViewArchivedAssets = useCanViewArchivedAssets();
 
+  /** 调用方传入的英文名词统一映射为中文，避免出现中英混排 */
+  const nounMap: Record<string, string> = {
+    assets: "设备",
+    asset: "设备",
+    kits: "套装",
+    kit: "套装",
+    bookings: "预约",
+    booking: "预约",
+    invites: "待处理邀请",
+    invite: "待处理邀请",
+    locations: "存放位置",
+    location: "存放位置",
+    audits: "盘点",
+    audit: "盘点",
+    tags: "标签",
+    tag: "标签",
+    categories: "分类",
+    category: "分类",
+    "team members": "团队成员",
+    "team member": "团队成员",
+  } as const;
+  const zhPlural = nounMap[plural.toLowerCase()] ?? plural;
+  const zhSingular = nounMap[singular.toLowerCase()] ?? singular;
+
   const filteredTexts = hasSearch
     ? {
-        title: `No ${plural} found`,
+        title: `找不到${zhPlural}`,
         // The server ignores `archived=` for members without the Archived
         // view, so only they are told about it.
         p:
           searchIsArchivedOnly && canViewArchivedAssets
-            ? `No archived ${plural} match "${search}". Active ${plural} are hidden from this view. Pick Active or All from the menu on the list title.`
+            ? `没有已归档的${zhPlural}匹配“${search}”。未归档的${zhPlural}在此视图中已隐藏。请在列表标题的菜单中选择「未归档」或「全部」。`
             : !searchMayBeHidingArchived
-            ? `Your search for "${search}" did not match any ${plural} in the database.`
+            ? `没有找到与“${search}”匹配的${zhPlural}。`
             : canViewArchivedAssets
-            ? `No active ${plural} match "${search}". Archived ${plural} are hidden from this view. Pick Archived from the menu on the list title.`
-            : `No active ${plural} match "${search}". Archived ${plural} are hidden from your view. Ask an admin to check.`,
+            ? `没有未归档的${zhPlural}匹配“${search}”。已归档的${zhPlural}在此视图中已隐藏。请在列表标题的菜单中选择「已归档」。`
+            : `没有未归档的${zhPlural}匹配“${search}”。已归档的${zhPlural}对你不可见，请联系管理员确认。`,
       }
     : {
-        title: `No ${plural} found`,
-        p: `No ${plural} match the applied filters. Try adjusting or clearing your filters.`,
+        title: `找不到${zhPlural}`,
+        p: `没有${zhPlural}符合当前筛选条件，试试调整或清除筛选。`,
       };
 
   const zeroDataTexts = {
-    title: `No ${plural} on database`,
-    p: `What are you waiting for? Create your first ${singular} now!`,
+    title: `暂无${zhPlural}`,
+    p: `还在等什么？现在就创建你的第一个${zhSingular}！`,
   };
 
   /** Determine which "clear" button to show */
@@ -116,7 +140,7 @@ export const EmptyState = ({
             setSearchParams(() => new URLSearchParams());
           }}
         >
-          Clear All
+          清除全部
         </Button>
       );
     }
@@ -134,7 +158,7 @@ export const EmptyState = ({
             });
           }}
         >
-          Clear Search
+          清除搜索
         </Button>
       );
     }
@@ -156,7 +180,7 @@ export const EmptyState = ({
           });
         }}
       >
-        Clear Filters
+        清除筛选
       </Button>
     );
   })();
@@ -205,12 +229,12 @@ export const EmptyState = ({
               <>
                 <Button
                   to={customContent.newButtonRoute}
-                  aria-label={`new ${singular}`}
+                  aria-label={`新建${zhSingular}`}
                   {...(customContent?.buttonProps || undefined)}
                 >
                   {customContent?.newButtonContent
                     ? customContent.newButtonContent
-                    : `New ${singular}`}
+                    : `新建${zhSingular}`}
                 </Button>
                 {customContent.secondaryButton ? (
                   <Button

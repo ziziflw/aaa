@@ -115,14 +115,14 @@ export async function action({ request, context }: ActionFunctionArgs) {
 
     const skippedNote =
       skippedQuantityTracked > 0
-        ? ` ${skippedQuantityTracked} quantity-tracked asset(s) were skipped — add them individually from the kit's manage-assets page.`
+        ? `已跳过 ${skippedQuantityTracked} 台按数量跟踪的设备 — 请在套装的“管理设备”页面逐台添加。`
         : "";
 
     sendNotification({
       icon: { name: "success", variant: "success" },
       senderId: userId,
-      title: "设备已批量添加到套件",
-      message: `Successfully added ${individualAssetIds.length} assets to kit "${updatedKit.name}".${skippedNote}`,
+      title: "设备已批量添加到套装",
+      message: `已成功将 ${individualAssetIds.length} 台设备添加到套装「${updatedKit.name}」。${skippedNote}`,
     });
 
     return data(payload({ success: true }));

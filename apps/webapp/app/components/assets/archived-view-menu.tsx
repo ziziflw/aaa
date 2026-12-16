@@ -83,9 +83,15 @@ export function useArchivedView(
  * @returns e.g. "Assets", "Archived assets", "All assets"
  */
 export function archivedViewTitle(view: ArchivedFilter, plural: string) {
-  if (view === "archived") return `Archived ${plural}`;
-  if (view === "all") return `All ${plural}`;
-  return plural.charAt(0).toUpperCase() + plural.slice(1);
+  const nounMap: Record<string, string> = {
+    assets: "设备",
+    kits: "套装",
+    bookings: "预约",
+  };
+  const noun = nounMap[plural.toLowerCase()] ?? plural;
+  if (view === "archived") return `已归档${noun}`;
+  if (view === "all") return `全部${noun}`;
+  return noun;
 }
 
 /**
@@ -120,10 +126,10 @@ export function ArchivedViewMenu({ plural }: { plural: string }) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={`Showing ${archivedViewTitle(
+          aria-label={`当前显示${archivedViewTitle(
             current,
             plural
-          ).toLowerCase()}. Change view`}
+          )}。切换视图`}
           className="-mx-1 inline-flex items-center gap-1 rounded px-1 text-left font-semibold normal-case text-gray-900 hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500"
         >
           {archivedViewTitle(current, plural)}

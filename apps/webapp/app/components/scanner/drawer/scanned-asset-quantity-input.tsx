@@ -65,11 +65,11 @@ export function ScannedAssetQuantityInput({
       onClick={(e) => e.stopPropagation()}
     >
       <label htmlFor={`scan-qty-${assetId}`} className="text-xs text-gray-500">
-        Qty
+              数量
       </label>
       <Input
         id={`scan-qty-${assetId}`}
-        label="Quantity"
+        label="数量"
         hideLabel
         type="number"
         inputMode="numeric"

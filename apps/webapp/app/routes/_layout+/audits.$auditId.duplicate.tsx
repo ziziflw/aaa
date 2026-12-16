@@ -168,7 +168,7 @@ export async function action({ request, context, params }: ActionFunctionArgs) {
       title: "盘点已复制",
       senderId: userId,
       icon: { name: "success", variant: "success" },
-      message: `Audit "${newSession.name}" has been created.`,
+      message: `盘点「${newSession.name}」已创建。`,
     });
 
     return redirect(`/audits/${newSession.id}/overview`);
