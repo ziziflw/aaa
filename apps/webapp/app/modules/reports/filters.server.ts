@@ -139,7 +139,7 @@ function narrowStatuses(
  */
 function customFieldValueLabel(type: CustomFieldType, value: string): string {
   if (type !== "BOOLEAN") return value;
-  return parseBooleanFilterValue(value) ? "Yes" : "No";
+  return parseBooleanFilterValue(value) ? "是" : "否";
 }
 
 /**
@@ -290,7 +290,7 @@ export async function resolveReportFilters({
         type: "category",
         param: REPORT_FILTER_PARAM.category,
         value: id,
-        label: `Category: ${categoryById.get(id)}`,
+        label: `分类：${categoryById.get(id)}`,
       });
     }
     for (const id of locationIds) {
@@ -298,7 +298,7 @@ export async function resolveReportFilters({
         type: "location",
         param: REPORT_FILTER_PARAM.location,
         value: id,
-        label: `Location: ${
+        label: `位置：${
           id === WITHOUT_LOCATION_ID ? "无位置" : locationById.get(id)
         }`,
       });
@@ -310,7 +310,7 @@ export async function resolveReportFilters({
         // The value the URL holds (a user id on a legacy link), so removing
         // the chip removes it.
         value: params.teamMemberId,
-        label: `Custodian: ${resolveTeamMemberName(teamMember)}`,
+        label: `保管人：${resolveTeamMemberName(teamMember)}`,
       });
     }
     const statusOptions = statusOptionsFor(reportDef);
@@ -319,7 +319,7 @@ export async function resolveReportFilters({
         type: "status",
         param: REPORT_FILTER_PARAM.status,
         value: status,
-        label: `Status: ${
+        label: `状态：${
           statusOptions.find((o) => o.value === status)?.label ?? status
         }`,
       });
@@ -329,7 +329,7 @@ export async function resolveReportFilters({
         type: "asset_model",
         param: REPORT_FILTER_PARAM.assetModel,
         value: id,
-        label: `Model: ${assetModelById.get(id)}`,
+        label: `设备型号：${assetModelById.get(id)}`,
       });
     }
     for (const filter of customFieldValues) {
@@ -338,7 +338,7 @@ export async function resolveReportFilters({
         type: "custom_field",
         param: REPORT_FILTER_PARAM.customField,
         value: encodeCustomFieldParam(filter),
-        label: `${field.name}: ${customFieldValueLabel(
+        label: `${field.name}：${customFieldValueLabel(
           filter.type,
           filter.value
         )}`,

@@ -33,8 +33,8 @@ type Props = {
 /** The notice for filters the link named but the report could not apply. */
 export function ignoredFiltersNotice(count: number): string {
   return count === 1
-    ? "1 filter in this link no longer exists and was left out."
-    : `${count} filters in this link no longer exist and were left out.`;
+    ? "此链接中有 1 个筛选条件已不存在，已被忽略。"
+    : `此链接中有 ${count} 个筛选条件已不存在，已被忽略。`;
 }
 
 /** Renders the chips and the left-out notice; `null` when there is neither. */
@@ -63,7 +63,7 @@ export function ActiveFilterChips({
           <button
             type="button"
             disabled={disabled}
-            aria-label={`Remove filter ${filter.label}`}
+            aria-label={`移除筛选：${filter.label}`}
             className="flex size-5 items-center justify-center rounded-full text-gray-500 hover:bg-gray-200 hover:text-gray-900 disabled:cursor-not-allowed"
             onClick={() =>
               setSearchParams(
@@ -92,7 +92,7 @@ export function ActiveFilterChips({
             })
           }
         >
-          Clear all filters
+          清除全部筛选
         </Button>
       ) : null}
     </div>

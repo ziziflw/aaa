@@ -358,7 +358,7 @@ describe("assetActivityReport descriptions", () => {
       "Serial number changed: SN-1234 → SN-9999",
       "Valuation set to 1,200",
       "Name changed: Pallet → Pallet 17",
-      "Asset created",
+      "设备已创建",
     ]);
   });
 

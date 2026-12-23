@@ -281,7 +281,7 @@ function FilterLoadingIndicator() {
   return (
     <div className="flex items-center gap-2 text-xs text-gray-500">
       <Spinner className="size-3" />
-      <span>Updating...</span>
+      <span>更新中…</span>
     </div>
   );
 }

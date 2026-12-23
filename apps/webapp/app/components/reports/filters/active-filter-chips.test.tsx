@@ -29,12 +29,10 @@ describe("ActiveFilterChips", () => {
     renderChips([], 2);
 
     expect(await screen.findByRole("status")).toHaveTextContent(
-      "2 filters in this link no longer exist and were left out."
+      "此链接中有 2 个筛选条件已不存在，已被忽略。"
     );
     // Nothing is applied, so there is nothing to clear.
-    expect(
-      screen.queryByRole("button", { name: "Clear all filters" })
-    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "清除全部筛选" })).toBeNull();
   });
 
   it("shows the chips and no notice when every filter applied", async () => {

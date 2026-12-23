@@ -53,7 +53,7 @@ type Props = {
 /** Display text for a value; BOOLEAN fields store yes/no but read Yes/No. */
 function valueLabel(field: ReportCustomFieldOption, value: string): string {
   if (field.type !== "BOOLEAN") return value;
-  return value === "yes" ? "Yes" : "No";
+  return value === "yes" ? "是" : "否";
 }
 
 /** The values a field offers once any on-demand read has answered. */
@@ -113,11 +113,20 @@ function resolveFieldValues(
 function typeLabel(type: ReportCustomFieldOption["type"]): string {
   switch (type) {
     case "OPTION":
-      return "Option";
+      return "选项";
     case "BOOLEAN":
-      return "Yes / No";
+      return "是 / 否";
+    case "DATE":
+      return "日期";
+    case "MULTILINE_TEXT":
+      return "多行文本";
+    case "AMOUNT":
+      return "金额";
+    case "NUMBER":
+      return "数字";
+    case "TEXT":
     default:
-      return "Text";
+      return "文本";
   }
 }
 
@@ -217,7 +226,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
           disabled={disabled}
           className="inline-flex items-center gap-1 rounded border border-gray-200 bg-white px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Custom field
+          自定义字段
           {activeCount > 0 ? (
             <span className="flex size-5 items-center justify-center rounded-full bg-primary-50 text-xs font-medium text-primary-700">
               {activeCount}
@@ -238,7 +247,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
                 variant="link"
                 className="p-0 text-gray-500 hover:text-gray-700"
                 onClick={reset}
-                aria-label="Back to fields"
+                aria-label="返回字段列表"
               >
                 <ChevronLeft className="size-4" />
               </Button>
@@ -251,12 +260,8 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
           <div className="flex items-center border-b border-gray-200">
             <Search className="ml-3 size-4 text-gray-500" />
             <input
-              aria-label={
-                field
-                  ? `Search values for ${field.name}`
-                  : "Search custom fields"
-              }
-              placeholder={field ? "Search values" : "Search fields"}
+              aria-label={field ? `搜索${field.name}的值` : "搜索自定义字段"}
+              placeholder={field ? "搜索值" : "搜索字段"}
               className="w-full border-0 p-2 text-sm focus:border-0 focus:ring-0"
               value={query}
               onChange={handleQueryChange}
@@ -294,17 +299,17 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
 
             {!field && visibleFields.length === 0 ? (
               <div className="px-3 py-2 text-sm text-gray-500">
-                No fields found
+                没有找到字段
               </div>
             ) : null}
             {field && fieldValues.isLoading ? (
               <div className="px-3 py-2 text-sm text-gray-500" role="status">
-                Loading values...
+                正在加载值…
               </div>
             ) : null}
             {field && fieldValues.failed ? (
               <div className="px-3 py-2 text-sm text-gray-500" role="alert">
-                Could not load the values for this field.
+                无法加载此字段的值。
               </div>
             ) : null}
             {field &&
@@ -312,9 +317,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
             !fieldValues.failed &&
             visibleValues.length === 0 &&
             !fieldValues.hasMore ? (
-              <div className="px-3 py-2 text-sm text-gray-500">
-                No values found
-              </div>
+              <div className="px-3 py-2 text-sm text-gray-500">没有找到值</div>
             ) : null}
           </div>
 
@@ -329,7 +332,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
                 htmlFor="report-custom-field-exact-value"
                 className="text-xs text-gray-500"
               >
-                Showing the most common values. Type an exact value:
+                仅显示最常见的值。请输入精确值：
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -344,7 +347,7 @@ export function CustomFieldFilter({ customFields, disabled }: Props) {
                   size="sm"
                   disabled={!exactValue.trim()}
                 >
-                  Apply
+                  应用
                 </Button>
               </div>
             </form>

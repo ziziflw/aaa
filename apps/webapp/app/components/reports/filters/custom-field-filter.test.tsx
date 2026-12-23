@@ -63,7 +63,7 @@ function renderPicker() {
 
 /** Opens the popover and picks `name` from the field list. */
 async function openField(name: string) {
-  fireEvent.click(await screen.findByRole("button", { name: /Custom field/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /自定义字段/ }));
   fireEvent.click(
     await screen.findByRole("button", { name: new RegExp(name) })
   );
@@ -101,7 +101,7 @@ describe("CustomFieldFilter", () => {
       await screen.findByRole("button", { name: "Perkins" })
     ).toBeVisible();
     expect(screen.getByRole("button", { name: "General" })).toBeVisible();
-    expect(screen.getByLabelText(/Type an exact value/)).toBeVisible();
+    expect(screen.getByLabelText(/请输入精确值/)).toBeVisible();
     expect(String(fetchMock.mock.calls[0][0])).toBe(
       "/api/reports/custom-field-values?customFieldId=f-text"
     );
@@ -127,7 +127,7 @@ describe("CustomFieldFilter", () => {
     await openField("Fund");
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Could not load the values for this field."
+      "无法加载此字段的值。"
     );
   });
 
@@ -144,10 +144,10 @@ describe("CustomFieldFilter", () => {
     renderPicker();
     await openField("Fund");
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Could not load the values for this field."
+      "无法加载此字段的值。"
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Back to fields" }));
+    fireEvent.click(screen.getByRole("button", { name: "返回字段列表" }));
     fireEvent.click(await screen.findByRole("button", { name: /Room/ }));
 
     expect(await screen.findByRole("button", { name: "Room 4" })).toBeVisible();
@@ -168,7 +168,7 @@ describe("CustomFieldFilter", () => {
     await openField("Fund");
     expect(await screen.findByRole("alert")).toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: "Back to fields" }));
+    fireEvent.click(screen.getByRole("button", { name: "返回字段列表" }));
     fireEvent.click(await screen.findByRole("button", { name: /Fund/ }));
 
     expect(

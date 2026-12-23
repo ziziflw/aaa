@@ -58,7 +58,7 @@ describe("ReportContentSwitch empty state", () => {
       hasActiveFilters: true,
     });
 
-    expect(screen.getByText("No matching results")).toBeInTheDocument();
+    expect(screen.getByText("没有匹配的结果")).toBeInTheDocument();
   });
 
   it("links back to page 1 when the page is past the last one", () => {
@@ -68,7 +68,7 @@ describe("ReportContentSwitch empty state", () => {
       hasActiveFilters: true,
     });
 
-    expect(screen.queryByText("No matching results")).not.toBeInTheDocument();
+    expect(screen.queryByText("没有匹配的结果")).not.toBeInTheDocument();
     expect(screen.getByText("No results on this page")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Go to page 1" }).getAttribute("href")

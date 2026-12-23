@@ -101,13 +101,13 @@ describe("resolveReportFilters", () => {
         type: "category",
         param: "category",
         value: "cat-1",
-        label: "Category: Cameras",
+        label: "分类：Cameras",
       },
       {
         type: "asset_model",
         param: "assetModel",
         value: "model-1",
-        label: "Model: Sony A7 IV",
+        label: "设备型号：Sony A7 IV",
       },
     ]);
   });
@@ -147,8 +147,8 @@ describe("resolveReportFilters", () => {
       { customFieldId: "f-bool", value: "no", type: CustomFieldType.BOOLEAN },
     ]);
     expect(resolved.active.map((a) => a.label)).toEqual([
-      "Perkins Purchase: yes",
-      "Insured: No",
+      "Perkins Purchase：yes",
+      "Insured：否",
     ]);
     expect(resolved.active[1]).toMatchObject({
       param: "cf",
@@ -167,7 +167,7 @@ describe("resolveReportFilters", () => {
     expect(resolved.assetFilter.where).toEqual({
       assetLocations: { none: {} },
     });
-    expect(resolved.active[0].label).toBe("Location: Without location");
+    expect(resolved.active[0].label).toBe("位置：无位置");
   });
 
   it("verifies the custodian in the workspace and reads booking statuses for booking reports", async () => {
@@ -199,8 +199,8 @@ describe("resolveReportFilters", () => {
     expect(resolved.bookingStatuses).toEqual(["COMPLETE"]);
     expect(resolved.assetFilter.where).toEqual({});
     expect(resolved.active.map((a) => a.label)).toEqual([
-      "Custodian: Sam Stone",
-      "Status: 已完成",
+      "保管人：Sam Stone",
+      "状态：已完成",
     ]);
   });
 
@@ -231,7 +231,7 @@ describe("resolveReportFilters", () => {
     expect(resolved.active[0]).toMatchObject({
       param: "teamMember",
       value: "user-1",
-      label: "Custodian: Sam Stone",
+      label: "保管人：Sam Stone",
     });
   });
 
@@ -291,7 +291,7 @@ describe("resolveReportFilters", () => {
 
     // The predicate ignores "0", so a "No" chip would claim a filter that
     // is not applied.
-    expect(resolved.active.map((a) => a.label)).toEqual(["Insured: Yes"]);
+    expect(resolved.active.map((a) => a.label)).toEqual(["Insured：是"]);
     expect(resolved.ignoredCount).toBe(1);
   });
 
@@ -306,7 +306,7 @@ describe("resolveReportFilters", () => {
     expect(resolved.assetFilter.where).toEqual({
       status: { in: ["AVAILABLE"] },
     });
-    expect(resolved.active[0].label).toBe("Status: 可借出");
+    expect(resolved.active[0].label).toBe("状态：可借出");
   });
 });
 
