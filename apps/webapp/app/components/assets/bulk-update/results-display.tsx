@@ -29,25 +29,25 @@ export function ResultsDisplay({
   onReset: () => void;
 }) {
   const handleDownloadReport = () => {
-    const lines: string[] = ["Status,Row,Asset ID,Asset Name,Details"];
+    const lines: string[] = ["状态,行号,设备 ID,设备名称,详情"];
 
     for (const asset of result.updated) {
       lines.push(
-        `Updated,,${escapeCsvValue(asset.id)},${escapeCsvValue(asset.title)},${
+        `已更新,,${escapeCsvValue(asset.id)},${escapeCsvValue(asset.title)},已变更 ${
           asset.changesApplied
-        } fields changed`
+        } 个字段`
       );
     }
     for (const asset of result.skipped) {
       lines.push(
-        `Skipped,,${escapeCsvValue(asset.id)},${escapeCsvValue(
+        `已跳过,,${escapeCsvValue(asset.id)},${escapeCsvValue(
           asset.title
         )},${escapeCsvValue(asset.reason)}`
       );
     }
     for (const row of result.failed) {
       lines.push(
-        `Failed,${row.rowNumber || ""},${escapeCsvValue(
+        `失败,${row.rowNumber || ""},${escapeCsvValue(
           row.id || "（未知）"
         )},${escapeCsvValue(
           row.title || row.id || "（未知）"
@@ -56,7 +56,7 @@ export function ResultsDisplay({
     }
     for (const warning of result.warnings) {
       lines.push(
-        `Warning,${warning.rowNumber || ""},${escapeCsvValue(
+        `警告,${warning.rowNumber || ""},${escapeCsvValue(
           warning.id || "（未知）"
         )},,${escapeCsvValue(warning.message)}`
       );
@@ -110,7 +110,7 @@ export function ResultsDisplay({
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-green-50">
                 <Tr>
-                  <Th>Asset</Th>
+                  <Th>设备</Th>
                   <Th>变更字段</Th>
                 </Tr>
               </thead>
@@ -137,8 +137,8 @@ export function ResultsDisplay({
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-gray-50">
                 <Tr>
-                  <Th>Asset</Th>
-                  <Th>Reason</Th>
+                  <Th>设备</Th>
+                  <Th>原因</Th>
                 </Tr>
               </thead>
               <tbody>
@@ -168,8 +168,8 @@ export function ResultsDisplay({
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-yellow-50">
                 <Tr>
-                  <Th>Row</Th>
-                  <Th>Asset</Th>
+                  <Th>行号</Th>
+                  <Th>设备</Th>
                   <Th>警告</Th>
                 </Tr>
               </thead>
@@ -197,8 +197,8 @@ export function ResultsDisplay({
             <Table className="[&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5">
               <thead className="sticky top-0 bg-red-50">
                 <Tr>
-                  <Th>Row</Th>
-                  <Th>Asset</Th>
+                  <Th>行号</Th>
+                  <Th>设备</Th>
                   <Th>错误</Th>
                 </Tr>
               </thead>

@@ -22,6 +22,7 @@ import { Switch } from "~/components/forms/switch";
 import { Card, CardTitle } from "~/components/shared/card";
 import { useDisabled } from "~/hooks/use-disabled";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 /**
  * Validation schema for the "count each kit as a single unit" toggle.
@@ -65,7 +66,9 @@ export function ProgressiveCheckinSettings({
     <Card id={BOOKING_SETTINGS_ANCHORS.countingOptions}>
       <div className="mb-4 border-b pb-4">
         <CardTitle>{header.title}</CardTitle>
-        <p className="text-sm text-gray-600">{header.subHeading}</p>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <p className="text-sm text-gray-600">{header.subHeading}</p>
+        ) : null}
       </div>
       <div>
         <fetcher.Form

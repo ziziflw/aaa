@@ -19,10 +19,10 @@ describe("QrLabel", () => {
     },
   } as const;
 
-  it("shows Shelf branding by default", () => {
+  it("does not render Shelf branding", () => {
     render(<QrLabel {...(baseProps as any)} />);
 
-    expect(screen.getByText("shelf.nu")).toBeInTheDocument();
+    expect(screen.queryByText("shelf.nu")).not.toBeInTheDocument();
   });
 
   it("hides Shelf branding when requested", () => {
@@ -48,10 +48,10 @@ describe("BarcodeLabel", () => {
     },
   } as const;
 
-  it("shows Shelf branding by default", () => {
+  it("does not render Shelf branding", () => {
     render(<BarcodeLabel {...(baseProps as any)} />);
 
-    expect(screen.getByText("shelf.nu")).toBeInTheDocument();
+    expect(screen.queryByText("shelf.nu")).not.toBeInTheDocument();
   });
 
   it("hides Shelf branding when requested", () => {

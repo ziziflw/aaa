@@ -4,6 +4,7 @@ import * as Sentry from "@sentry/react-router";
 import { isRouteErrorResponse, useLocation, useRouteError } from "react-router";
 
 import { useUserData } from "~/hooks/use-user-data";
+import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { isRouteError } from "~/utils/http";
 import { isExpectedErrorBoundaryStatus } from "~/utils/sentry-filters";
 import { tw } from "~/utils/tw";
@@ -127,10 +128,11 @@ function ErrorScreenLayout({
         className
       )}
     >
+      <title>{appendToMetaTitle(title)}</title>
       <div className="flex flex-col items-center text-center">
-        <span className="mb-5 size-14 text-primary">
-          <ErrorIcon />
-        </span>
+        <p className="mb-5 text-base font-semibold tracking-wide text-primary">
+          共享设备系统
+        </p>
         <h2 className="mb-2">{title}</h2>
         <p className="max-w-[550px]">
           {messageLines.map((line, i) => (

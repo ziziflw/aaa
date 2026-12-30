@@ -3,6 +3,7 @@ import { useZorm } from "react-zorm";
 import { useDisabled } from "~/hooks/use-disabled";
 import { WorkingHoursToggleSchema } from "~/modules/working-hours/zod-utils";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 import FormRow from "../forms/form-row";
 import { Switch } from "../forms/switch";
 import { Card, CardTitle } from "../shared/card";
@@ -21,7 +22,9 @@ export function EnableWorkingHoursForm({
     <Card id={BOOKING_SETTINGS_ANCHORS.workingHours} className="mt-0">
       <div className="mb-4 border-b pb-4">
         <CardTitle>{header.title}</CardTitle>
-        <p className="text-sm text-gray-600">{header.subHeading}</p>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <p className="text-sm text-gray-600">{header.subHeading}</p>
+        ) : null}
       </div>
       <div>
         <fetcher.Form

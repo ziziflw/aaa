@@ -96,6 +96,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
             userId,
             custodianScope: selfServiceData?.custodianScope ?? null,
           }),
+          canSeeAllDrafts: access.bookings.writeAll,
           page,
           perPage,
           orderBy,
@@ -179,7 +180,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         ...teamMembersData,
         ...tagsData,
         searchFieldTooltip: {
-          title: "Search your bookings",
+          title: "搜索预约",
           text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
         },
       }),

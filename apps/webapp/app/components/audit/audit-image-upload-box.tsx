@@ -8,6 +8,7 @@ import { AuditPhoto } from "~/components/audit/audit-photo";
 import { Spinner } from "~/components/shared/spinner";
 import { DEFAULT_MAX_IMAGE_UPLOAD_SIZE } from "~/utils/constants";
 import { sanitizeFile } from "~/utils/sanitize-filename";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { verifyAccept } from "~/utils/verify-file-accept";
 
@@ -424,7 +425,11 @@ export function AuditImageUploadSection({
         )}
       </div>
 
-      {fileError && <p className="text-sm text-error-500">{fileError}</p>}
+      {fileError && (
+        <p className="text-sm text-error-500">
+          {translateValidationMessage(fileError)}
+        </p>
+      )}
 
       {/* Hidden inputs to submit files with the form */}
       {images.map((image) => (

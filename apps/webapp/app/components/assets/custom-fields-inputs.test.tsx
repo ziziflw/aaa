@@ -86,7 +86,7 @@ describe("AssetCustomFields option fields", () => {
   it("shows the validation message under a required option picker", () => {
     renderFields({ cf1: "Owning Company is required" });
 
-    expect(screen.getByText("Owning Company is required")).toBeInTheDocument();
+    expect(screen.getByText("Owning Company为必填项")).toBeInTheDocument();
     const trigger = screen.getByRole("button", {
       name: /Choose Owning Company/,
     });
@@ -97,7 +97,7 @@ describe("AssetCustomFields option fields", () => {
     renderFields({});
 
     expect(
-      screen.queryByText("Owning Company is required")
+    screen.queryByText("Owning Company为必填项")
     ).not.toBeInTheDocument();
     const trigger = screen.getByRole("button", {
       name: /Choose Owning Company/,
@@ -114,7 +114,7 @@ describe("AssetCustomFields option fields", () => {
     fireEvent.click(screen.getByRole("option", { name: "ACME" }));
 
     expect(
-      screen.queryByText("Owning Company is required")
+    screen.queryByText("Owning Company为必填项")
     ).not.toBeInTheDocument();
     expect(trigger()).not.toHaveAttribute("aria-invalid");
 
@@ -122,7 +122,7 @@ describe("AssetCustomFields option fields", () => {
     fireEvent.click(trigger());
     fireEvent.click(screen.getByRole("option", { name: "ACME" }));
 
-    expect(screen.getByText("Owning Company is required")).toBeInTheDocument();
+    expect(screen.getByText("Owning Company为必填项")).toBeInTheDocument();
     expect(trigger()).toHaveAttribute("aria-invalid", "true");
   });
 
@@ -130,7 +130,7 @@ describe("AssetCustomFields option fields", () => {
     renderFields({ cf1: "Initech is not a valid option" }, "Initech");
 
     expect(
-      screen.getByText("Initech is not a valid option")
+      screen.getByText("Initech 不是有效选项")
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Initech/ })).toHaveAttribute(
       "aria-invalid",

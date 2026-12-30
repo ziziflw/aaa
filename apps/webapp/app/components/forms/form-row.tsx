@@ -1,4 +1,5 @@
 import type { JSX, ReactNode } from "react";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 import { tw } from "~/utils/tw";
 import SubHeading from "../shared/sub-heading";
 
@@ -31,7 +32,9 @@ export default function FormRow({
         >
           {rowLabel}
         </div>
-        <SubHeading className="text-xs text-gray-600">{subHeading}</SubHeading>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <SubHeading className="text-xs text-gray-600">{subHeading}</SubHeading>
+        ) : null}
       </div>
 
       <div className="form-row-children-wrapper relative flex w-[512px] max-w-full flex-wrap">

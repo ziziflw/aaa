@@ -11,6 +11,7 @@
  * @see {@link file://./../category/new-category-form.tsx}
  * @see {@link file://./../../routes/_layout+/tags.new.tsx}
  */
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 /**
  * Id of one field's message inside a {@link FormRowErrors} list. Inputs pass it
@@ -49,7 +50,7 @@ export function FormRowErrors({ id, errors, className }: FormRowErrorsProps) {
     <div className={className ?? "mt-3 text-sm text-error-500"}>
       {entries.map(([field, message]) => (
         <p key={field} id={rowErrorId(id, field)}>
-          {message}
+          {translateValidationMessage(message)}
         </p>
       ))}
     </div>

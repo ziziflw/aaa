@@ -461,11 +461,11 @@ export async function simpleModeLoader({
   const header: HeaderData = {
     title: isPersonalOrg(currentOrganization)
       ? userName
-        ? `${userName}'s inventory`
-        : `Your inventory`
+        ? `${userName} · 设备列表`
+        : "设备列表"
       : currentOrganization?.name
-      ? `${currentOrganization?.name}'s inventory`
-      : "Your inventory",
+      ? `${currentOrganization.name} · 设备列表`
+      : "设备列表",
   };
 
   const modelName = {
@@ -1017,11 +1017,11 @@ export async function advancedModeLoader({
   const header: HeaderData = {
     title: isPersonalOrg(currentOrganization)
       ? userName
-        ? `${userName}'s inventory`
-        : `Your inventory`
+        ? `${userName} · 设备列表`
+        : "设备列表"
       : currentOrganization?.name
-      ? `${currentOrganization?.name}'s inventory`
-      : "Your inventory",
+      ? `${currentOrganization.name} · 设备列表`
+      : "设备列表",
   };
 
   const modelName = isModelView

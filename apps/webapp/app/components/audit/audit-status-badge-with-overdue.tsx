@@ -36,7 +36,7 @@ export function AuditStatusBadgeWithOverdue({
           textColor={BADGE_COLORS.red.text}
           withDot={false}
         >
-          <span className="block whitespace-nowrap">Overdue</span>
+            <span className="block whitespace-nowrap">已超期</span>
         </Badge>
       )}
     </div>

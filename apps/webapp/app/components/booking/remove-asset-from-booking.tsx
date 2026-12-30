@@ -52,13 +52,13 @@ export const RemoveAssetFromBooking = ({
             )}
             title={
               isArchived || isCompleted
-                ? "Cannot remove assets from completed bookings"
+                ? "已归档或已完成的预约不能移除设备"
                 : undefined
             }
             width="full"
             disabled={disabled || isArchived || isCompleted}
           >
-            Remove
+            移除
           </Button>
         )}
       </AlertDialogTrigger>
@@ -70,18 +70,16 @@ export const RemoveAssetFromBooking = ({
               <TrashIcon />
             </span>
           </div>
-          <AlertDialogTitle>
-            Remove "{asset.title}" from booking
-          </AlertDialogTitle>
+          <AlertDialogTitle>从预约中移除“{asset.title}”</AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure you want to remove this asset from the booking?
+            确定要从预约中移除这台设备吗？
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <div className="flex justify-center gap-2">
             <AlertDialogCancel asChild>
               <Button type="button" variant="secondary" disabled={disabled}>
-                Cancel
+                取消
               </Button>
             </AlertDialogCancel>
 
@@ -93,7 +91,7 @@ export const RemoveAssetFromBooking = ({
                 value="removeAsset"
                 disabled={disabled}
               >
-                Remove
+                移除
               </Button>
             </Form>
           </div>

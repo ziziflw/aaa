@@ -79,9 +79,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "User not found",
+          title: "未找到用户",
           message:
-            "The user you are trying to access does not exist or you do not have permission to access it.",
+            "你尝试访问的用户不存在，或你没有权限访问该用户。",
           additionalData: { userId, organizationId },
           label: "Settings",
         });
@@ -114,7 +114,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       items: organizations,
       totalItems: organizations.length,
       modelName,
-      title: "Workspace",
+      title: "工作空间",
     });
   } catch (cause) {
     const reason = makeShelfError(cause, { userId });
@@ -137,16 +137,15 @@ export default function WorkspacePage() {
 
   let upgradeMessage: string | ReactNode = (
     <>
-      You are currently able to have a maximum of {tierLimit.maxOrganizations}{" "}
-      workspaces. If you want to create more than{" "}
-      {tierLimit.maxOrganizations - 1} Team workspaces, please get in touch with{" "}
-      <CrispButton variant="link">sales</CrispButton>.
+      你当前最多可以创建 {tierLimit.maxOrganizations} 个工作空间。如果需要创建超过{" "}
+      {tierLimit.maxOrganizations - 1} 个团队工作空间，请联系
+      <CrispButton variant="link">销售</CrispButton>。
     </>
   );
   if (tier.id === TierId.free || tier.id === TierId.tier_1) {
     upgradeMessage = (
       <>
-        You cannot create a workspace on a {tier.name} subscription.{" "}
+        当前套餐不支持创建工作空间。
         <UpgradeMessage />
       </>
     );
@@ -156,12 +155,12 @@ export default function WorkspacePage() {
     <div>
       <div className="w-full">
         <div className="mb-2.5 flex items-center justify-between bg-white md:rounded md:border md:border-gray-200 md:px-6 md:py-5">
-          <h2 className=" text-lg text-gray-900">Workspaces</h2>
+          <h2 className=" text-lg text-gray-900">工作空间</h2>
 
           <Button
             to="new"
             role="link"
-            aria-label="new workspace"
+            aria-label="新建工作空间"
             data-test-id="createNewWorkspaceButton"
             variant="primary"
             disabled={
@@ -172,18 +171,18 @@ export default function WorkspacePage() {
                 : false
             }
           >
-            New workspace
+            新建工作空间
           </Button>
         </div>
         <div className="flex-1 overflow-x-auto rounded border bg-white">
           <Table>
             <ListHeader>
-              <Th className="whitespace-nowrap">Owner</Th>
-              <Th>Type</Th>
-              <Th>Assets</Th>
-              <Th>Locations</Th>
-              <Th className="whitespace-nowrap">Team members</Th>
-              <Th>Actions</Th>
+              <Th className="whitespace-nowrap">所有者</Th>
+              <Th className="whitespace-nowrap">类型</Th>
+              <Th className="whitespace-nowrap">设备数量</Th>
+              <Th className="whitespace-nowrap">位置数量</Th>
+              <Th className="whitespace-nowrap">成员数量</Th>
+              <Th className="whitespace-nowrap">操作</Th>
             </ListHeader>
             <tbody>
               {organizations.map((org) => (
@@ -193,7 +192,9 @@ export default function WorkspacePage() {
                       id: org.id,
                       name:
                         org.type === "PERSONAL"
-                          ? `${user?.firstName}'s workspace`
+                          ? user?.firstName
+                            ? `${user.firstName} 的个人工作空间`
+                            : "个人工作空间"
                           : org.name,
                       image:
                         org.type === "PERSONAL"
@@ -266,14 +267,14 @@ const OrganizationRow = ({
                 {currentOrganizationId === item?.id ? (
                   <span className="ml-2">
                     <Badge color={"#0dec5d"} withDot={false}>
-                      current
+                      当前
                     </Badge>
                   </span>
                 ) : null}
                 {item.enabledSso && (
                   <span className="ml-2">
                     <Badge color={"#3ba361"} withDot={false}>
-                      SSO enabled
+                      已启用 SSO
                     </Badge>
                   </span>
                 )}
@@ -286,7 +287,13 @@ const OrganizationRow = ({
         <UserBadge user={item.owner} />
       </Td>
 
-      <Td>{item.type}</Td>
+      <Td>
+        {item.type === "PERSONAL"
+          ? "个人"
+          : item.type === "TEAM"
+            ? "团队"
+            : item.type}
+      </Td>
       <Td>{item._count?.assets || 0}</Td>
       <Td>{item._count?.locations || 0}</Td>
       <Td>{item._count?.members || 0}</Td>

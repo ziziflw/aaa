@@ -287,7 +287,7 @@ describe("ErrorContent not-found screen", () => {
     });
     renderErrorContent();
 
-    expect(screen.getByText("Not found")).toBeTruthy();
+    expect(screen.getByText("未找到")).toBeTruthy();
     expect(screen.getByText(/Audit asset not found/)).toBeTruthy();
     expect(screen.getByText(/trace_404/)).toBeTruthy();
     // Not the alarming generic framing
@@ -303,10 +303,10 @@ describe("ErrorContent not-found screen", () => {
     mockRouteError = buildRouterNotFoundError();
     renderErrorContent();
 
-    expect(screen.getByText("Not found")).toBeTruthy();
+    expect(screen.getByText("未找到")).toBeTruthy();
     // Generic not-found copy: there is no Shelf `message` to read (the
     // router error's `.data` is a plain Error, not `{ error: {...} }`)
-    expect(screen.getByText(/doesn't exist/i)).toBeTruthy();
+    expect(screen.getByText(/页面或内容不存在/)).toBeTruthy();
     // Not the alarming generic framing
     expect(screen.queryByText(/Oops, something went wrong/i)).toBeNull();
     // No Shelf trace id to show for a router-generated 404
@@ -345,7 +345,7 @@ describe("ErrorContent rate-limited screen", () => {
     renderErrorContent();
 
     expect(screen.getByText("请求过于频繁")).toBeTruthy();
-    expect(screen.getByText(/doing that a bit too quickly/i)).toBeTruthy();
+    expect(screen.getByText(/操作过于频繁/)).toBeTruthy();
     // Not the alarming generic framing (SHELF-WEBAPP-21S/221's actual bug:
     // this text is what real users saw for a transient rate limit)
     expect(screen.queryByText(/Oops, something went wrong/i)).toBeNull();
@@ -427,7 +427,7 @@ describe("ErrorContent capturing route-error boundary failures to Sentry", () =>
     });
     renderErrorContent();
 
-    await waitFor(() => expect(screen.getByText("页面不存在")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("未找到")).toBeTruthy());
     expect(mockCaptureException).not.toHaveBeenCalled();
   });
 
@@ -445,7 +445,7 @@ describe("ErrorContent capturing route-error boundary failures to Sentry", () =>
     mockRouteError = buildRouterNotFoundError();
     renderErrorContent();
 
-    await waitFor(() => expect(screen.getByText("Not found")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("未找到")).toBeTruthy());
     expect(mockCaptureException).not.toHaveBeenCalled();
   });
 

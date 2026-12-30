@@ -16,6 +16,7 @@ import type {
 } from "~/hooks/use-model-filters";
 import { isFormProcessing } from "~/utils/form";
 import { handleActivationKeyPress } from "~/utils/keyboard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { EmptyState } from "../dynamic-dropdown/empty-state";
 import { InnerLabel } from "../forms/inner-label";
@@ -697,7 +698,7 @@ export default function DynamicSelect({
             submit-time validation on a picker is otherwise silent. */}
         {error ? (
           <p id={errorId} role="alert" className="text-sm text-error-500">
-            {error}
+            {translateValidationMessage(error)}
           </p>
         ) : null}
       </div>

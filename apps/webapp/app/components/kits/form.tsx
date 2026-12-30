@@ -273,8 +273,8 @@ function KitsFormInner({
             extraContent={({ onItemCreated, closePopover }) => (
               <InlineEntityCreationDialog
                 type="category"
-                title="Create new category"
-                buttonLabel="Create new category"
+                title="创建分类"
+                buttonLabel="创建分类"
                 onCreated={(created) => {
                   if (created?.type !== "category") return;
                   const category = created.entity;
@@ -327,8 +327,8 @@ function KitsFormInner({
             extraContent={({ onItemCreated, closePopover }) => (
               <InlineEntityCreationDialog
                 type="location"
-                title="Create new location"
-                buttonLabel="Create new location"
+                title="创建位置"
+                buttonLabel="创建位置"
                 onCreated={(created) => {
                   if (created?.type !== "location") return;
                   const location = created.entity;
@@ -385,7 +385,7 @@ function KitsFormInner({
           <FormRow
             rowLabel={"Barcodes"}
             className="border-b-0"
-            subHeading="为该套装添加额外条码（Code 128、Code 39 或 Data Matrix）。注意：每个套装都会自动生成一个默认的菠萝二维码用于追踪。"
+            subHeading="为该套装添加额外条码（Code 128、Code 39 或 Data Matrix）。注意：每个套装都会自动生成一个默认二维码用于追踪。"
           >
             <BarcodesInput
               ref={barcodesInputRef}

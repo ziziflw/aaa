@@ -9,7 +9,11 @@ import type {
 } from "@prisma/client";
 import { CustomFieldType } from "@prisma/client";
 import { parseFormData } from "@remix-run/form-data-parser";
-import { STOCK_STATUS_LABELS, WITHHELD_CUSTODIAN_NAME } from "@shelf/labels";
+import {
+  ASSET_STATUS_LABELS,
+  STOCK_STATUS_LABELS,
+  WITHHELD_CUSTODIAN_NAME,
+} from "@shelf/labels";
 
 import chardet from "chardet";
 import { CsvError, parse } from "csv-parse";
@@ -36,6 +40,7 @@ import type {
 } from "~/modules/asset-index-settings/helpers";
 import {
   columnsLabelsMap,
+  columnsLabelsMapZh,
   parseColumnName,
 } from "~/modules/asset-index-settings/helpers";
 import { BOOKING_COMMON_INCLUDE } from "~/modules/booking/constants";
@@ -592,9 +597,13 @@ export const buildCsvExportDataFromAssets = ({
   // field with the same header, exported or not: the update importer resolves
   // that header to the custom field, so a `qrUrl` column under it would write
   // the code's URL into the field.
-  const qrUrlLabel = columnsLabelsMap.qrUrl.toLowerCase();
+  const qrUrlLabel = columnsLabelsMapZh.qrUrl.toLowerCase();
+  const qrUrlLegacyLabel = columnsLabelsMap.qrUrl.toLowerCase();
   const customFieldTakesQrUrlHeader = workspaceCustomFieldNames.some(
-    (name) => name.trim().toLowerCase() === qrUrlLabel
+    (name) => {
+      const normalized = name.trim().toLowerCase();
+      return normalized === qrUrlLabel || normalized === qrUrlLegacyLabel;
+    }
   );
   const visibleColumns = exportedColumns.flatMap((col): Column[] =>
     col.name === "qrId" && !customFieldTakesQrUrlHeader
@@ -604,7 +613,11 @@ export const buildCsvExportDataFromAssets = ({
 
   // Create headers row using column names
   const headers = visibleColumns.map((col) =>
-    formatValueForCsv(parseColumnName(col.name))
+    formatValueForCsv(
+      col.name in columnsLabelsMapZh
+        ? columnsLabelsMapZh[col.name as keyof typeof columnsLabelsMapZh]
+        : parseColumnName(col.name)
+    )
   );
 
   // Create date formatter for reminder dates (acting user's prefs)
@@ -647,7 +660,7 @@ export const buildCsvExportDataFromAssets = ({
             value = asset.description ?? "";
             break;
           case "category":
-            value = asset.category?.name ?? "Uncategorized";
+            value = asset.category?.name ?? "未分类";
             break;
           case "location":
             value = asset.location?.name;
@@ -666,7 +679,7 @@ export const buildCsvExportDataFromAssets = ({
             value = asset.tags?.map((t) => t.name).join(", ") ?? "";
             break;
           case "status":
-            value = asset.status;
+            value = ASSET_STATUS_LABELS[asset.status] ?? asset.status;
             break;
           case "createdAt":
             // Human/analytics export → format in the acting user's date/time
@@ -710,7 +723,7 @@ export const buildCsvExportDataFromAssets = ({
                 : "";
             break;
           case "availableToBook":
-            value = asset.availableToBook ? "Yes" : "No";
+            value = asset.availableToBook ? "是" : "否";
             break;
           case "upcomingReminder": {
             if (asset.upcomingReminder?.alertDateTime) {
@@ -783,9 +796,7 @@ export const buildCsvExportDataFromAssets = ({
             break;
           case "type":
             // Handled by default column logic — asset.type is a direct string field
-            value = isQuantityTracked(asset)
-              ? "Tracked by quantity"
-              : "Individual";
+            value = isQuantityTracked(asset) ? "按数量管理" : "单独管理";
             break;
           case "available":
             // Derived, so export-only in practice: the importer has no
@@ -814,7 +825,12 @@ export const buildCsvExportDataFromAssets = ({
             // CSV that disagrees with the screen is worse than an empty cell.
             value =
               asset.stockStatus && asset.stockStatus !== "NO_THRESHOLD"
-                ? STOCK_STATUS_LABELS[asset.stockStatus]
+                ? {
+                    SHORT: "缺货",
+                    NONE_FREE: "无可用",
+                    LOW: "库存偏低",
+                    ENOUGH: "充足",
+                  }[asset.stockStatus] ?? STOCK_STATUS_LABELS[asset.stockStatus]
                 : "";
             break;
           case "assetModel":
@@ -1041,6 +1057,7 @@ export async function exportBookingsFromIndexToCsv({
   canSeeAllCustody,
   organizationId,
   list,
+  canSeeAllDrafts = false,
 }: {
   request: Request;
   userId: string;
@@ -1049,6 +1066,7 @@ export async function exportBookingsFromIndexToCsv({
   canSeeAllCustody: boolean;
   organizationId: string;
   list: BookingsList | null;
+  canSeeAllDrafts?: boolean;
 }) {
   try {
     const hasSelectAll = bookingsIds.includes(ALL_SELECTED_KEY);
@@ -1081,6 +1099,7 @@ export async function exportBookingsFromIndexToCsv({
             ? null
             : await resolveCustodianScope({ userId, organizationId }),
         }),
+        canSeeAllDrafts,
         page: 1,
         takeAll: true,
         // The export never reads the total.
@@ -1108,7 +1127,7 @@ export async function exportBookingsFromIndexToCsv({
            * export exactly the rows they can see — no more, and no fewer.
            */
           AND: [
-            bookingDraftVisibilityClause(userId),
+            bookingDraftVisibilityClause(userId, canSeeAllDrafts),
             ...(canSeeAllBookings
               ? []
               : [
@@ -1186,7 +1205,7 @@ export async function exportBookingsFromIndexToCsv({
   }
 }
 
-const ACTIVITY_HEADER = "Date,Author,Type,Content";
+const ACTIVITY_HEADER = "日期,作者,类型,内容";
 
 type ActivityNote = Pick<Note, "content" | "createdAt" | "type"> & {
   user: UserNameFields | null;
@@ -1493,7 +1512,7 @@ const formatBookingAssetForCsv = (ba: {
   quantity?: number;
   asset: FlexibleAsset;
 }): string => {
-  const title = ba.asset.title || "Unnamed Asset";
+  const title = ba.asset.title || "未命名设备";
   const isQtyTracked = ba.asset.type === "QUANTITY_TRACKED";
   if (isQtyTracked && ba.quantity != null && ba.quantity > 0) {
     return `${title} × ${ba.quantity}`;
@@ -1519,22 +1538,22 @@ export const buildCsvExportDataFromBookings = (
   // beside `asset`; the booking-level rollup (checkedInCount/totalAssets)
   // follows.
   const headers = {
-    url: "Booking URL", // custom string
-    id: "Booking ID", // string
-    name: "Name", // string
-    status: "Status", // string
-    from: "Actual start date", // date
-    originalFrom: "Planned start date",
-    to: "Actual end date", // date
-    originalTo: "Planned end date",
-    custodian: "Custodian",
-    description: "Description", // string
-    tags: "Tags",
-    asset: "Assets", // asset title (per row)
-    assetCheckinStatus: "Item check-in status", // "Checked in" / "已借出" (per asset)
-    assetCheckinDate: "Check-in date", // when the asset was checked in (per asset)
+    url: "预约链接", // custom string
+    id: "预约 ID", // string
+    name: "名称", // string
+    status: "状态", // string
+    from: "实际开始日期", // date
+    originalFrom: "计划开始日期",
+    to: "实际结束日期", // date
+    originalTo: "计划结束日期",
+    custodian: "保管人",
+    description: "描述", // string
+    tags: "标签",
+    asset: "设备", // asset title (per row)
+    assetCheckinStatus: "物品归还状态", // per asset
+    assetCheckinDate: "归还日期", // when the asset was checked in (per asset)
     checkedInCount: "已归还", // assets returned for this booking (per booking)
-    totalAssets: "Total assets", // assets on this booking (per booking)
+    totalAssets: "设备总数", // assets on this booking (per booking)
   };
 
   // Create data rows with assets
@@ -1552,7 +1571,7 @@ export const buildCsvExportDataFromBookings = (
               quantity: undefined,
               asset: {
                 id: undefined as unknown as string | undefined,
-                title: "No assets",
+                title: "暂无设备",
               } as FlexibleAsset,
             },
           ];
@@ -1589,7 +1608,7 @@ export const buildCsvExportDataFromBookings = (
           return formatValueForCsv(
             asset.id
               ? formatBookingAssetForCsv(ba)
-              : asset.title ?? "No assets",
+              : asset.title ?? "暂无设备",
             false
           );
         }
@@ -1631,8 +1650,17 @@ export const buildCsvExportDataFromBookings = (
             break;
           case "status":
             value =
+              {
+                DRAFT: "草稿",
+                RESERVED: "已预留",
+                ONGOING: "借用中",
+                OVERDUE: "已超期",
+                COMPLETE: "已完成",
+                CANCELLED: "已取消",
+                ARCHIVED: "已归档",
+              }[booking.status] ??
               booking.status.charAt(0).toUpperCase() +
-              booking.status.slice(1).toLowerCase();
+                booking.status.slice(1).toLowerCase();
             break;
           case "from":
             value = booking.from ? format(booking.from).split(",") : "";
@@ -1684,7 +1712,7 @@ export const buildCsvExportDataFromBookings = (
           case "tags":
             value = booking.tags.length
               ? booking.tags.map((tag) => tag.name).join(", ")
-              : "No tags";
+              : "无标签";
             break;
           case "checkedInCount":
             value = progress.checkedInCount;
@@ -1757,9 +1785,9 @@ export function buildCsvExportDataFromTeamMembers({
 }) {
   try {
     const headers = {
-      id: "Id",
-      name: "Name",
-      custodies: "Custodies",
+      id: "ID",
+      name: "姓名",
+      custodies: "保管数",
     };
 
     const rows: string[][] = [];

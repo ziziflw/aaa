@@ -323,16 +323,16 @@ export const processFrame = async ({
         await onCodeDetectionSuccess({
           value: result.text,
           type: "barcode",
-          error: `We detected a ${detectedFormat} barcode, but Shelf currently works with ${SUPPORTED_BARCODE_FORMATS.join(
-            ", "
-          )} barcodes only.`,
+          error: `检测到 ${detectedFormat} 格式的条码，但 Shelf 目前仅支持以下格式：${SUPPORTED_BARCODE_FORMATS.join(
+            "、"
+          )}。`,
         });
       }
     }
   } catch (error) {
     // eslint-disable-next-line no-console
     setError(
-      `Frame processing error: ${
+      `画面处理错误：${
         error instanceof Error ? error.message : String(error)
       }`
     );
@@ -387,7 +387,7 @@ export const handleDetection = async ({
       await onCodeDetectionSuccess?.({
         value: qrId,
         type: "qr",
-        error: !isQrId(qrId) ? "Invalid QR code format" : undefined,
+        error: !isQrId(qrId) ? "二维码格式无效" : undefined,
       });
       return;
     }
@@ -436,7 +436,7 @@ export const handleDetection = async ({
   // Not a valid QR code or barcode
   await onCodeDetectionSuccess?.({
     value: result,
-    error: "扫描内容不是有效的菠萝二维码或条码。",
+    error: "扫描内容不是有效的设备二维码或条码。",
   });
 };
 

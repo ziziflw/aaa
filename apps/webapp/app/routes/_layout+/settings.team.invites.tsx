@@ -42,6 +42,7 @@ import {
 import { ROLE_POLICIES } from "~/utils/permissions/role-access";
 import { requirePermission } from "~/utils/roles.server";
 import { tw } from "~/utils/tw";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -141,7 +142,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
 export const handle = {
   name: "settings.team.users",
-  breadcrumb: () => <Link to="/settings/team">Team</Link>,
+  breadcrumb: () => <Link to="/settings/team">团队</Link>,
 };
 
 export default function UserInvitesSetting() {
@@ -165,13 +166,15 @@ export default function UserInvitesSetting() {
     <div>
       <ContextualModal />
 
-      <p className="mb-6 text-xs text-gray-600">
-        用户默认拥有一个 Shelf 邮箱，可接收提醒、登录或执行其他操作。了解更多关于我们的{" "}
-        <Link to={ROLES_HELP_URL} target="_blank" className="underline">
-          权限说明
-        </Link>
-        .
-      </p>
+      {SHOW_DESCRIPTIVE_TEXT ? (
+        <p className="mb-6 text-xs text-gray-600">
+          用户默认拥有一个 Shelf 邮箱，可接收提醒、登录或执行其他操作。了解更多关于我们的{" "}
+          <Link to={ROLES_HELP_URL} target="_blank" className="underline">
+            权限说明
+          </Link>
+          .
+        </p>
+      ) : null}
 
       <ListContentWrapper>
         <Filters>

@@ -48,6 +48,7 @@ import { userHasPermission } from "~/utils/permissions/permission.validator.clie
 import { ROLE_POLICIES } from "~/utils/permissions/role-access";
 import { requirePermission } from "~/utils/roles.server";
 import { tw } from "~/utils/tw";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -240,13 +241,15 @@ export default function UserTeamSetting() {
     <div>
       <ContextualModal />
 
-      <p className="mb-6 text-xs text-gray-600">
-        用户默认使用邮箱登录，可接收提醒并执行权限允许的操作。查看
-        <Link to={ROLES_HELP_URL} target="_blank" className="underline">
-          角色权限说明
-        </Link>
-        。
-      </p>
+      {SHOW_DESCRIPTIVE_TEXT ? (
+        <p className="mb-6 text-xs text-gray-600">
+          用户默认使用邮箱登录，可接收提醒并执行权限允许的操作。查看
+          <Link to={ROLES_HELP_URL} target="_blank" className="underline">
+            角色权限说明
+          </Link>
+          。
+        </p>
+      ) : null}
 
       <ListContentWrapper>
         {/* innerWrapperClassName: the search wrapper defaults to w-full, which

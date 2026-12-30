@@ -3,7 +3,9 @@ import DynamicSelect from "~/components/dynamic-select/dynamic-select";
 import FormRow from "~/components/forms/form-row";
 import type { ModelFilterItem } from "~/hooks/use-model-filters";
 import type { NewBookingLoaderReturnType } from "~/routes/_layout+/bookings.new";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 import { resolveTeamMemberName } from "~/utils/user";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 // Extract the team member type from the loader return type
 export type TeamMemberType = ReturnType<
@@ -54,7 +56,7 @@ export function CustodianField({
           custodyPurpose: "booking-custodian",
         }}
         fieldName="custodian"
-        contentLabel="Team members"
+        contentLabel="团队成员"
         initialDataKey="teamMembersForForm"
         countKey="totalTeamMembers"
         placeholder="选择团队成员"
@@ -72,14 +74,20 @@ export function CustodianField({
         renderItem={(item) =>
           userCanSeeCustodian || isNewBooking
             ? resolveTeamMemberName(item, true)
-            : "Private"
+            : "保密"
         }
       />
 
-      {error ? <div className="text-sm text-error-500">{error}</div> : null}
-      <p className="mt-2 text-[14px] text-gray-600">
-        在预约期间负责保管设备的人。
-      </p>
+      {error ? (
+        <div className="text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </div>
+      ) : null}
+      {SHOW_DESCRIPTIVE_TEXT ? (
+        <p className="mt-2 text-[14px] text-gray-600">
+          在预约期间负责保管设备的人。
+        </p>
+      ) : null}
     </FormRow>
   );
 }

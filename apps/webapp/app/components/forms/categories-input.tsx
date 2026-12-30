@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { generateClientId } from "~/utils/id/client-id";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import DynamicSelect from "../dynamic-select/dynamic-select";
 import InlineEntityCreationDialog from "../inline-entity-creation-dialog/inline-entity-creation-dialog";
@@ -58,10 +59,10 @@ export default function CategoriesInput({
                 fieldName={name(i)}
                 defaultValue={category}
                 model={{ name: "category", queryKey: "name" }}
-                contentLabel="Category"
+                contentLabel="分类"
                 initialDataKey="categories"
                 countKey="totalCategories"
-                placeholder="Select Category"
+                placeholder="选择分类"
                 className="flex-1"
                 excludeItems={siblingValues}
                 onChange={(value) => {
@@ -74,8 +75,8 @@ export default function CategoriesInput({
                 extraContent={({ onItemCreated, closePopover }) => (
                   <InlineEntityCreationDialog
                     type="category"
-                    title="Create new category"
-                    buttonLabel="Create new category"
+                    title="创建分类"
+                    buttonLabel="创建分类"
                     onCreated={(created) => {
                       if (created?.type !== "category") return;
 
@@ -110,7 +111,9 @@ export default function CategoriesInput({
             </div>
 
             <When truthy={!!errorMessage}>
-              <p className="mt-1 text-sm text-red-500">{errorMessage}</p>
+              <p className="mt-1 text-sm text-red-500">
+                {translateValidationMessage(errorMessage)}
+              </p>
             </When>
           </div>
         );

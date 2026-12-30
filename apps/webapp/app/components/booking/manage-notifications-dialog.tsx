@@ -214,8 +214,8 @@ export default function ManageNotificationsDialog() {
                             (r) => r.reason === "booking_recipient"
                           ).length;
                           return count > 0
-                            ? `${count} user${count !== 1 ? "s" : ""} selected`
-                            : "Add notification recipients...";
+                            ? `已选择 ${count} 人`
+                            : "添加通知接收人…";
                         })()}
                       </span>
                       <ChevronDownIcon className="size-4 shrink-0 text-gray-400" />
@@ -245,11 +245,11 @@ export default function ManageNotificationsDialog() {
                   defaultValues={selectedIds}
                   onSelectionChange={handleSelectionChange}
                   renderItem={renderItem}
-                  label="Notification recipients"
+                  label="通知接收人"
                   placeholder="搜索团队成员…"
                 />
                 <p className="mt-1.5 text-[13px] text-gray-500">
-                  Only {PICKABLE_RECIPIENT_AUDIENCE} can be added.
+                  只能添加{PICKABLE_RECIPIENT_AUDIENCE}。
                 </p>
               </div>
 
@@ -281,10 +281,10 @@ export default function ManageNotificationsDialog() {
                   className="flex-1"
                   onClick={handleClose}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button type="submit" className="flex-1" disabled={disabled}>
-                  Save
+                  保存
                 </Button>
               </div>
             </fetcher.Form>

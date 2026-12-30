@@ -28,7 +28,7 @@ import { Card } from "../shared/card";
 import { Spinner } from "../shared/spinner";
 
 export const NewWorkspaceFormSchema = z.object({
-  name: z.string().min(2, "Name is required"),
+  name: z.string().min(2, "名称不能少于 2 个字符"),
   currency: z.custom<Currency>(),
 });
 
@@ -76,15 +76,15 @@ export const WorkspaceForm = ({ name, currency, children }: Props) => {
         encType="multipart/form-data"
       >
         <FormRow
-          rowLabel={"Name"}
+          rowLabel={"名称"}
           subHeading={
-            "Choose a name that represents your Organization. Make it easily recognizable for your team members."
+            "输入便于团队成员识别的工作空间名称。"
           }
           className="border-b-0 pb-[10px] pt-0"
           required={zodFieldIsRequired(NewWorkspaceFormSchema.shape.name)}
         >
           <Input
-            label="Name"
+            label="名称"
             hideLabel
             name={zo.fields.name()}
             disabled={disabled}
@@ -99,10 +99,10 @@ export const WorkspaceForm = ({ name, currency, children }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={"Main image"}
+          rowLabel={"主图"}
           className="border-b-0"
           subHeading={
-            "Used to place your organization's logo or symbol. For best results, use a square image."
+            "用于展示工作空间的标识或图案，建议使用正方形图片。"
           }
         >
           <WorkspaceLogoField error={imageError} />

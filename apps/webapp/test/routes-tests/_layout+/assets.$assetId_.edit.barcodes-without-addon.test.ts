@@ -14,6 +14,14 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 
 import { action } from "~/routes/_layout+/assets.$assetId_.edit";
 
+// Barcode reconciliation cases run with the barcode section enabled; the
+// deployment hides it through `~/utils/ui-visibility`.
+vi.mock("~/utils/ui-visibility", () => ({
+  SHOW_ASSET_BARCODES: true,
+  SHOW_ASSET_CUSTOM_FIELDS: true,
+  SHOW_DESCRIPTIVE_TEXT: true,
+}));
+
 // why: the route pulls the whole asset service graph (Prisma client, Supabase
 // storage, permissions); stubbing at the module boundary keeps this a unit test
 // of what the action hands to updateAsset.

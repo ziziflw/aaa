@@ -10,6 +10,7 @@ import { MarkdownEditor } from "~/components/markdown/markdown-editor";
 import { Button } from "~/components/shared/button";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { NOTE_MAX_CONTENT_LENGTH } from "~/utils/constants";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { stripMarkdocDelimiters } from "~/utils/markdoc-sanitize";
 
 /**
@@ -238,7 +239,9 @@ export function MarkdownNoteForm({
         )}
 
         {hasError ? (
-          <div className="text-sm text-error-500">{hasError}</div>
+          <div className="text-sm text-error-500">
+            {translateValidationMessage(hasError)}
+          </div>
         ) : null}
       </fetcher.Form>
     </div>

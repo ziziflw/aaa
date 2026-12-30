@@ -9,6 +9,7 @@ import {
 } from "~/modules/working-hours/constants";
 import type { WeeklyScheduleJson } from "~/modules/working-hours/types";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { Switch } from "../forms/switch";
 import { TimeSelect } from "../forms/time-select";
 import { Button } from "../shared/button";
@@ -177,7 +178,7 @@ export const WeeklyScheduleForm = ({
 
           {validationErrors.general && (
             <p className="mt-2 text-sm text-red-600">
-              {validationErrors.general}
+              {translateValidationMessage(validationErrors.general)}
             </p>
           )}
         </div>
@@ -241,7 +242,9 @@ export const WeeklyScheduleForm = ({
                       </div>
                       {validationErrors[`${dayNumber}`] && (
                         <div className="text-sm text-error-500">
-                          {validationErrors[`${dayNumber}`]}
+                          {translateValidationMessage(
+                            validationErrors[`${dayNumber}`]
+                          )}
                         </div>
                       )}
                     </div>

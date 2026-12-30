@@ -89,7 +89,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
            * reservations and availability, and custody scoping does not cover
            * it because that scoping does not apply to ADMIN/OWNER at all.
            */
-          bookingDraftVisibilityClause(user.id),
+          bookingDraftVisibilityClause(user.id, access.bookings.writeAll),
           /**
            * Custody sits on the user link OR a team-member link, so the clause
            * is itself an OR — it joins this AND rather than sitting beside it,

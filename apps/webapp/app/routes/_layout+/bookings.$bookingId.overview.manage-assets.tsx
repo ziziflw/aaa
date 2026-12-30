@@ -31,9 +31,9 @@ import {
   redirect,
   useActionData,
   useLoaderData,
+  useLocation,
   useNavigate,
   useNavigation,
-  useSubmit,
 } from "react-router";
 import { z } from "zod";
 import {
@@ -77,7 +77,6 @@ import {
   TabsTrigger,
 } from "~/components/shared/tabs";
 import { Td, Th } from "~/components/table";
-import UnsavedChangesAlert from "~/components/unsaved-changes-alert";
 
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
@@ -149,6 +148,10 @@ import {
 import { canManageBookingItems } from "~/utils/permissions/role-access";
 import { requirePermission } from "~/utils/roles.server";
 import { tw } from "~/utils/tw";
+import {
+  readBookingManageSelectionState,
+  type BookingManageSelectionState,
+} from "~/utils/booking-manage-selection";
 
 export type AssetWithBooking = Asset & {
   /** Cover image of the asset's model, rendered when the asset has no image
@@ -1324,10 +1327,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     }
 
     /**
-     * If redirectTo is in form that means user has submitted the form through alert,
-     * so we have to redirect to manage-kits url. `redirectTo` is a
-     * client-supplied form value, so route it through `safeRedirect` to block
-     * open-redirects to another origin — falling back to the booking page.
+     * A caller may request a same-origin post-save destination through
+     * `redirectTo`. It is a client-supplied form value, so route it through
+     * `safeRedirect` to block open-redirects to another origin — falling back
+     * to the booking page.
      */
     if (redirectTo) {
       return redirect(safeRedirect(redirectTo, `/bookings/${bookingId}`));
@@ -1360,6 +1363,11 @@ export default function AddAssetsToNewBooking() {
     modelHeadroom,
     tickedLocationHasChildren,
   } = useLoaderData<typeof loader>();
+  const location = useLocation();
+  const manageSelectionState = readBookingManageSelectionState(location.state);
+  const selectedKitCount = manageSelectionState.kitSelection
+    ? manageSelectionState.kitSelection.length
+    : bookingKitIds.length;
 
   /**
    * Local state for the active tab value. Only "models" is rendered
@@ -1389,9 +1397,6 @@ export default function AddAssetsToNewBooking() {
       ? actionData.error.message
       : null;
 
-  const [isAlertOpen, setIsAlertOpen] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
-
   /**
    * Stores the selected quantity for each QUANTITY_TRACKED asset.
    * Keys are asset IDs, values are the number of units to reserve.
@@ -1402,6 +1407,10 @@ export default function AddAssetsToNewBooking() {
    * than defaulting to 1.
    */
   const [quantities, setQuantities] = useState<Record<string, number>>(() => {
+    if (manageSelectionState.assetQuantities) {
+      return manageSelectionState.assetQuantities;
+    }
+
     const initial: Record<string, number> = {};
     // Loader scopes `bookingAssets` to standalone rows
     // (`assetKitId IS NULL`), so the kit-membership exclusion that used
@@ -1436,7 +1445,6 @@ export default function AddAssetsToNewBooking() {
   const navigate = useNavigate();
   const navigation = useNavigation();
   const isSearching = isFormProcessing(navigation.state);
-  const submit = useSubmit();
 
   const selectedBulkItems = useAtomValue(selectedBulkItemsAtom);
   const updateItem = useSetAtom(setSelectedBulkItemAtom);
@@ -1468,37 +1476,6 @@ export default function AddAssetsToNewBooking() {
     [bookingAssets, selectedBulkItems]
   );
 
-  /**
-   * Build a stable map of the initial booked quantities so we can
-   * detect whether the user changed any quantity values.
-   */
-  const initialQuantities = useMemo(() => {
-    const m: Record<string, number> = {};
-    for (const ba of booking.bookingAssets) {
-      // Loader scopes to standalone rows; see comment on the
-      // `quantities` state initializer above.
-      if (isQuantityTracked(ba.asset)) {
-        m[ba.asset.id] = ba.quantity;
-      }
-    }
-    return m;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const hasQuantityChanges = useMemo(() => {
-    const keys = new Set([
-      ...Object.keys(initialQuantities),
-      ...Object.keys(quantities),
-    ]);
-    for (const k of keys) {
-      if ((initialQuantities[k] ?? 1) !== (quantities[k] ?? 1)) return true;
-    }
-    return false;
-  }, [initialQuantities, quantities]);
-
-  const hasUnsavedChanges =
-    selectedBulkItemsCount !== bookingAssets.length || hasQuantityChanges;
-
   const manageKitsUrl = `/bookings/${
     booking.id
   }/overview/manage-kits?${new URLSearchParams({
@@ -1523,7 +1500,7 @@ export default function AddAssetsToNewBooking() {
   const didInitializeSelectedItemsRef = useRef(false);
   if (!didInitializeSelectedItemsRef.current) {
     didInitializeSelectedItemsRef.current = true;
-    seedFormSelection(bookingAssets);
+    seedFormSelection(manageSelectionState.assetSelection ?? bookingAssets);
   }
 
   const modelIdByAssetId = useRef(new Map<string, string>());
@@ -1610,11 +1587,13 @@ export default function AddAssetsToNewBooking() {
         // "models" render inline on this route — just update the
         // active-tab state.
         if (nextValue === "kits") {
-          if (hasUnsavedChanges) {
-            setIsAlertOpen(true);
-            return;
-          }
-          void navigate(manageKitsUrl);
+          void navigate(manageKitsUrl, {
+            state: {
+              assetSelection: selectedBulkItems,
+              assetQuantities: quantities,
+              kitSelection: manageSelectionState.kitSelection,
+            } satisfies BookingManageSelectionState,
+          });
           return;
         }
         if (nextValue === "models" || nextValue === "assets") {
@@ -1646,15 +1625,13 @@ export default function AddAssetsToNewBooking() {
             className="flex-1 gap-x-2"
             value="kits"
             aria-label={`套件标签页${
-              bookingKitIds.length > 0
-                ? `（已选 ${bookingKitIds.length}）`
-                : ""
+              selectedKitCount > 0 ? `（已选 ${selectedKitCount}）` : ""
             }`}
           >
             套件
-            {bookingKitIds.length > 0 ? (
+            {selectedKitCount > 0 ? (
               <GrayBadge className="size-[20px] border border-primary-200 bg-primary-50 text-[10px] leading-[10px] text-primary-700">
-                {bookingKitIds.length}
+                {selectedKitCount}
               </GrayBadge>
             ) : null}
           </TabsTrigger>
@@ -1826,18 +1803,11 @@ export default function AddAssetsToNewBooking() {
       ) : null}
 
       {/*
-       * Footer of the modal. The `<Form ref={formRef}>` (and every hidden
-       * input in it) is ALWAYS mounted, regardless of `activeTab` — it used
-       * to render only on the Assets tab, which left `formRef.current` null
-       * while on the Models tab. Switching Assets → Models → Kits then
-       * opened the "Unsaved changes" alert, but its `onYes` handler submits
-       * `formRef.current` directly (see below), so against a null ref that
-       * submit silently no-opped: no assets were added and no redirect to
-       * manage-kits happened. Only the visible "N selected" text and the
-       * Confirm button stay Assets-tab-only: the Models tab has no
-       * standalone save of its own (each reservation posts inline via the
-       * model-requests API route), and a visible/enabled Confirm there
-       * could post asset changes without the `redirectTo` the alert needs.
+       * Footer of the modal. The form and its hidden inputs stay mounted on
+       * every tab so the staged asset selection is ready as soon as the
+       * Assets tab's Confirm button is available. The Models tab has no
+       * standalone save of its own: each reservation posts inline via the
+       * model-requests API route.
        */}
       <footer
         className={tw(
@@ -1865,7 +1835,7 @@ export default function AddAssetsToNewBooking() {
           <Button variant="secondary" to={".."}>
             关闭
           </Button>
-          <Form method="post" ref={formRef}>
+          <Form method="post">
             {/* We create inputs for both the removed and selected assets, so we can compare and easily add/remove */}
             {removedAssets.map((asset, i) => (
               <input
@@ -1890,10 +1860,7 @@ export default function AddAssetsToNewBooking() {
               name="quantities"
               value={JSON.stringify(quantities)}
             />
-            {hasUnsavedChanges && isAlertOpen ? (
-              <input name="redirectTo" value={manageKitsUrl} type="hidden" />
-            ) : null}
-            {/* Omitted entirely (not just hidden) on the Models tab — see the comment above the footer. */}
+            {/* Omitted entirely (not just hidden) on the Models tab. */}
             {activeTab === "assets" ? (
               <Button
                 type="submit"
@@ -1908,18 +1875,6 @@ export default function AddAssetsToNewBooking() {
         </div>
       </footer>
 
-      <UnsavedChangesAlert
-        open={isAlertOpen}
-        onOpenChange={setIsAlertOpen}
-        onCancel={() => {
-          void navigate(manageKitsUrl);
-        }}
-        onYes={() => {
-          void submit(formRef.current);
-        }}
-      >
-        你已为借用添加了一些设备但尚未保存，确定要提交这些设备吗？
-      </UnsavedChangesAlert>
     </Tabs>
   );
 }

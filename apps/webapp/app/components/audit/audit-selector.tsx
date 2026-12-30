@@ -10,6 +10,7 @@ import {
 import { Search } from "lucide-react";
 import { Button } from "~/components/shared/button";
 import { handleActivationKeyPress } from "~/utils/keyboard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import type { UserNameFields } from "~/utils/user";
 import { resolveUserDisplayName } from "~/utils/user";
@@ -238,7 +239,11 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
         </PopoverPortal>
       </Popover>
 
-      {error && <p className="mt-2 text-sm text-error-500">{error}</p>}
+      {error && (
+        <p className="mt-2 text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </p>
+      )}
     </div>
   );
 };

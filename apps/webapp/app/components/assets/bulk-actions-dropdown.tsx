@@ -80,7 +80,7 @@ function BulkDownloadQrPlaceholder({
       <Dialog
         open={open}
         onClose={onClose}
-        ariaLabel="Download QR codes"
+        ariaLabel="下载二维码"
         title={
           <div className="flex items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 p-2 text-primary-600">
             <DownloadIcon />
@@ -412,7 +412,7 @@ function ConditionalDropdown() {
                 width="full"
               >
                 <span className="flex items-center gap-2">
-                  <Icon icon="download" /> Download QR Codes
+                  <Icon icon="download" /> 下载二维码
                 </span>
               </Button>
             </DropdownMenuItem>

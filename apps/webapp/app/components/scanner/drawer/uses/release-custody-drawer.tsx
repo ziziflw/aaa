@@ -47,6 +47,7 @@ import {
   readBulkSaveAnswer,
 } from "~/utils/scan-submit-failure";
 import { tw } from "~/utils/tw";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import {
   assetLabelPresets,
   createAvailabilityLabels,
@@ -590,7 +591,7 @@ function SubmissionState({
         </div>
         {errorMessage && (
           <span className="text-[12px] text-error-500">
-            <strong>错误：</strong> {errorMessage}
+            <strong>错误：</strong> {translateValidationMessage(errorMessage)}
           </span>
         )}
       </div>

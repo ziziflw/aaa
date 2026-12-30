@@ -410,13 +410,13 @@ describe("buildCsvExportDataFromAssets", () => {
     });
 
     expect(headers).toEqual([
-      '"Name"',
-      '"Status"',
-      '"Tags"',
-      '"Value"',
-      '"Available to book"',
-      '"Created at"',
-      '"Custody"',
+      '"名称"',
+      '"状态"',
+      '"标签"',
+      '"单价"',
+      '"可预约"',
+      '"创建时间"',
+      '"保管人"',
       '"isInsured"',
       '"notes"',
       '"purchaseDate"',
@@ -430,7 +430,7 @@ describe("buildCsvExportDataFromAssets", () => {
       '"available"',
       '"photo, dslr"',
       '"$1,234.50"',
-      '"Yes"',
+      '"是"',
       // Human export formats createdAt in the acting user's prefs (was raw ISO).
       '"01/02/2024, 3:04 AM"',
       '"Jane Doe"',
@@ -529,7 +529,7 @@ describe("buildCsvExportDataFromAssets", () => {
       workspaceCustomFieldNames: [],
     });
 
-    expect(headers).toEqual(['"Name"', '"Value"', '"Total value"']);
+    expect(headers).toEqual(['"名称"', '"单价"', '"总价值"']);
     expect(row).toEqual(['"Pens"', '"$1.00"', '"$100.00"']);
   });
 
@@ -573,7 +573,7 @@ describe("buildCsvExportDataFromAssets", () => {
 
       const [headers, withCode, withoutCode] = exportWithQrId(true);
 
-      expect(headers).toEqual(['"Name"', '"QR ID"', '"QR URL"', '"Status"']);
+      expect(headers).toEqual(['"名称"', '"二维码 ID"', '"二维码链接"', '"状态"']);
       expect(withCode.slice(1, 3)).toEqual([
         '"cm4abc123"',
         '"https://eam.sh/cm4abc123"',
@@ -591,7 +591,7 @@ describe("buildCsvExportDataFromAssets", () => {
     it("is left out when the QR ID column is hidden", () => {
       const [headers] = exportWithQrId(false);
 
-      expect(headers).toEqual(['"Name"', '"Status"']);
+      expect(headers).toEqual(['"名称"', '"状态"']);
     });
 
     // The update importer resolves a "QR URL" header to a workspace custom
@@ -607,7 +607,7 @@ describe("buildCsvExportDataFromAssets", () => {
           ["QR URL"]
         );
 
-        expect(headers).toEqual(['"Name"', '"QR ID"', '"QR URL"']);
+        expect(headers).toEqual(['"名称"', '"二维码 ID"', '"QR URL"']);
       });
 
       it("is left out when that field is hidden", () => {
@@ -620,7 +620,7 @@ describe("buildCsvExportDataFromAssets", () => {
           ["QR URL"]
         );
 
-        expect(headers).toEqual(['"Name"', '"QR ID"']);
+        expect(headers).toEqual(['"名称"', '"二维码 ID"']);
       });
 
       it("is left out when the column settings do not list that field", () => {
@@ -632,7 +632,7 @@ describe("buildCsvExportDataFromAssets", () => {
           [" qr url "]
         );
 
-        expect(headers).toEqual(['"Name"', '"QR ID"']);
+        expect(headers).toEqual(['"名称"', '"二维码 ID"']);
       });
     });
   });
@@ -702,9 +702,9 @@ describe("buildCsvExportDataFromAssets", () => {
       const [headers, row] = build();
 
       expect(headers).toEqual([
-        '"Name"',
-        '"Value"',
-        '"Tags"',
+        '"名称"',
+        '"单价"',
+        '"标签"',
         '"\'=cf"',
         '"refund"',
         '"dde"',
@@ -735,7 +735,7 @@ describe("buildCsvExportDataFromAssets", () => {
       );
 
       expect(parsed).toEqual([
-        ["Name", "Value", "Tags", "=cf", "refund", "dde", "quoted"],
+        ["名称", "单价", "标签", "=cf", "refund", "dde", "quoted"],
         [
           '=HYPERLINK("http://evil.example","x")',
           "-$5.00",
@@ -809,10 +809,10 @@ describe("quantity and unit of measure in the index export", () => {
     );
 
     expect(headers).toEqual([
-      '"Name"',
-      '"Total quantity"',
-      '"Unit of measure"',
-      '"Total value"',
+      '"名称"',
+      '"总数量"',
+      '"计量单位"',
+      '"总价值"',
     ]);
     expect(gloves).toEqual(['"Gloves"', '"5"', '"pcs"', '""']);
     // Individual assets have no stock count and no unit.
@@ -841,12 +841,12 @@ describe("quantity and unit of measure in the index export", () => {
     );
 
     expect(headers).toEqual([
-      '"Name"',
-      '"Asset ID"',
-      '"Total quantity"',
-      '"Unit of measure"',
-      '"Min quantity"',
-      '"Total value"',
+      '"名称"',
+      '"设备编号"',
+      '"总数量"',
+      '"计量单位"',
+      '"最低数量"',
+      '"总价值"',
     ]);
     expect(gloves.slice(2, 4)).toEqual(['"5"', '"pcs"']);
   });
@@ -864,52 +864,52 @@ describe("quantity and unit of measure in the index export", () => {
     const [headers] = exportCsv(settingsColumns, "visible");
 
     expect(headers).toEqual([
-      '"Name"',
-      '"Unit of measure"',
-      '"Asset ID"',
-      '"Total quantity"',
-      '"Total value"',
+      '"名称"',
+      '"计量单位"',
+      '"设备编号"',
+      '"总数量"',
+      '"总价值"',
     ]);
   });
 
   it("does not add the unit when quantity is not exported", () => {
     const [headers] = exportCsv(columnsWithVisible("sequentialId"), "visible");
 
-    expect(headers).toEqual(['"Name"', '"Asset ID"', '"Total value"']);
+    expect(headers).toEqual(['"名称"', '"设备编号"', '"总价值"']);
   });
 
   it("exports every column in 'all' scope, with the unit right after quantity", () => {
     const [headers] = exportCsv(columnsWithVisible(), "all");
 
     expect(headers).toEqual([
-      '"Name"',
+      '"名称"',
       '"ID"',
-      '"Asset ID"',
-      '"QR ID"',
-      '"QR URL"',
-      '"Status"',
+      '"设备编号"',
+      '"二维码 ID"',
+      '"二维码链接"',
+      '"状态"',
       '"当前可用"',
-      '"Total quantity"',
-      '"Unit of measure"',
-      '"Reserved"',
-      '"Stock status"',
-      '"Min quantity"',
-      '"Description"',
-      '"Value"',
-      '"Available to book"',
-      '"Created at"',
-      '"Updated at"',
-      '"Category"',
-      '"Tags"',
-      '"Location"',
-      '"Kit"',
-      '"Custody"',
-      '"Upcoming Reminder"',
-      '"Upcoming Bookings"',
-      '"Tracking method"',
-      '"Asset model"',
-      '"Last audit date"',
-      '"Total value"',
+      '"总数量"',
+      '"计量单位"',
+      '"已预留"',
+      '"库存状态"',
+      '"最低数量"',
+      '"描述"',
+      '"单价"',
+      '"可预约"',
+      '"创建时间"',
+      '"更新时间"',
+      '"分类"',
+      '"标签"',
+      '"存放位置"',
+      '"套装"',
+      '"保管人"',
+      '"到期提醒"',
+      '"即将开始的预约"',
+      '"管理方式"',
+      '"设备型号"',
+      '"最近盘点日期"',
+      '"总价值"',
     ]);
   });
 });
@@ -946,7 +946,7 @@ describe("buildCsvExportDataFromAssets last audit date", () => {
       { id: "a1", title: "Pens", lastAuditDate: iso },
     ]);
 
-    expect(headers).toEqual(['"Name"', '"Last audit date"']);
+    expect(headers).toEqual(['"名称"', '"最近盘点日期"']);
     expect(row[1]).toBe(
       formatValueForCsv(
         formatDate(new Date(iso), HARDCODED_DEFAULT_PREFS, {
@@ -968,7 +968,7 @@ describe("buildCsvExportDataFromAssets last audit date", () => {
       stripHiddenAuditColumns(columns, "hidden")
     );
 
-    expect(headers).toEqual(['"Name"']);
+    expect(headers).toEqual(['"名称"']);
   });
 
   it("keeps the column with empty values when access is locked", () => {
@@ -977,7 +977,7 @@ describe("buildCsvExportDataFromAssets last audit date", () => {
       stripHiddenAuditColumns(columns, "locked")
     );
 
-    expect(headers).toEqual(['"Name"', '"Last audit date"']);
+    expect(headers).toEqual(['"名称"', '"最近盘点日期"']);
     expect(row[1]).toBe(formatValueForCsv(""));
   });
 });
@@ -1016,22 +1016,22 @@ describe("buildCsvExportDataFromBookings", () => {
     );
 
     expect(headers).toEqual([
-      "Booking URL",
-      "Booking ID",
-      "Name",
-      "Status",
-      "Actual start date",
-      "Planned start date",
-      "Actual end date",
-      "Planned end date",
-      "Custodian",
-      "Description",
-      "Tags",
-      "Assets",
-      "Item check-in status",
-      "Check-in date",
+      "预约链接",
+      "预约 ID",
+      "名称",
+      "状态",
+      "实际开始日期",
+      "计划开始日期",
+      "实际结束日期",
+      "计划结束日期",
+      "保管人",
+      "描述",
+      "标签",
+      "设备",
+      "物品归还状态",
+      "归还日期",
       "已归还",
-      "Total assets",
+      "设备总数",
     ]);
 
     expect(bookingRow[0]).toBe('"http://localhost:3000/bookings/booking-1"');
@@ -1207,7 +1207,7 @@ describe("buildCsvExportDataFromTeamMembers", () => {
     });
 
     expect(csv).toBe(
-      ["Id,Name,Custodies", '"tm-1","Alex","3"', '"tm-2","Riley","0"'].join(
+        ["ID,姓名,保管数", '"tm-1","Alex","3"', '"tm-2","Riley","0"'].join(
         "\r\n"
       )
     );

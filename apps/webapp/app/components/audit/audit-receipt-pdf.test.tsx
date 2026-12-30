@@ -165,14 +165,14 @@ function codeCell() {
 }
 
 describe("audit receipt PDF — Code column", () => {
-  it('heads the column "Code"', () => {
+  it('heads the column "编码"', () => {
     // why: the column holds the identifier a reader matches against the
     // shelf. The QR image is one rendering of that identifier, not a second
     // thing, so the header names the code rather than the image.
     renderReceipt({ displayCode: SAM_CODE });
 
     expect(
-      screen.getByRole("columnheader", { name: "Code" })
+      screen.getByRole("columnheader", { name: "编码" })
     ).toBeInTheDocument();
   });
 
@@ -212,7 +212,7 @@ describe("audit receipt PDF — Code column", () => {
 
     const cell = codeCell();
     expect(cell).toHaveTextContent("qr-visible-id");
-    expect(cell).toHaveTextContent("QR Code ID");
+    expect(cell).toHaveTextContent("二维码 ID");
   });
 
   it("prints no QR image when the workspace turned them off", () => {
@@ -305,7 +305,7 @@ describe("audit receipt PDF: the code picture", () => {
     });
 
     const assetRow = screen.getByText("Camera").closest("tr")!;
-    const picture = screen.getByAltText("Code for Camera");
+    const picture = screen.getByAltText("Camera 的编码");
     const line = picture.closest("tr")!;
     const lineCell = picture.closest("td")!;
     const columnCount = container.querySelectorAll(
@@ -328,7 +328,7 @@ describe("audit receipt PDF: the code picture", () => {
       showQrCodesOnPdfs: false,
     });
 
-    expect(screen.queryByAltText("Code for Camera")).not.toBeInTheDocument();
+    expect(screen.queryByAltText("Camera 的编码")).not.toBeInTheDocument();
     expect(
       screen.getByText("Camera").closest("tbody")!.querySelectorAll("tr")
     ).toHaveLength(1);
@@ -461,14 +461,14 @@ describe("audit receipt PDF: when each audit photo was taken", () => {
   it("prints the time a photo was taken under its thumbnail", () => {
     renderWithPhotos();
 
-    expect(cellText("Audit image")).toMatch(/^Taken \S/);
+    expect(cellText("盘点图片")).toMatch(/^拍摄于 \S/);
   });
 
   it("explains the photo labels once, for a reader who cannot hover", () => {
     renderWithPhotos();
 
     expect(
-      screen.getByText(/^Each photo shows how it reached Shelf/)
+      screen.getByText(/^每张照片会显示来源/)
     ).toBeTruthy();
   });
 
@@ -477,7 +477,7 @@ describe("audit receipt PDF: when each audit photo was taken", () => {
     // date looked for, so they are not flagged as missing one.
     renderWithPhotos();
 
-    expect(cellText("Photo of Camera")).toMatch(/^Uploaded 21\/10\/2026/);
+    expect(cellText("Camera 的照片")).toMatch(/^上传于 21\/10\/2026/);
   });
 
   it("prints the Old photo flag on a photo taken days before its upload", () => {
@@ -497,14 +497,14 @@ describe("audit receipt PDF: when each audit photo was taken", () => {
       <AuditPDFContent componentRef={{ current: null }} pdfMeta={pdfMeta} />
     );
 
-    expect(cellText("Photo of Camera")).toContain("20 days before upload");
-    expect(cellText("Photo of Camera")).toMatch(/Old photo$/);
+    expect(cellText("Camera 的照片")).toContain("上传前 20 天");
+    expect(cellText("Camera 的照片")).toMatch(/旧照片$/);
   });
 
   it("prints thumbnails, not the full-size photos", () => {
     renderWithPhotos();
 
-    expect(screen.getByAltText("Audit image")).toHaveAttribute(
+    expect(screen.getByAltText("盘点图片")).toHaveAttribute(
       "src",
       "https://storage.test/audits/general-1-thumbnail.webp"
     );
@@ -537,7 +537,7 @@ describe("audit receipt PDF: unit counts", () => {
 
   /** The text of a row's Quantity cell, found through the header's position. */
   function quantityCell(title: string) {
-    const header = screen.getByRole("columnheader", { name: "Quantity" });
+    const header = screen.getByRole("columnheader", { name: "数量" });
     const index = [...header.parentElement!.children].indexOf(header);
     const row = screen.getByText(title).closest("tr")!;
     return row.children[index].textContent;
@@ -546,7 +546,7 @@ describe("audit receipt PDF: unit counts", () => {
   it("prints the count of a quantity-tracked row and nothing for an individual one", () => {
     receiptWithPool();
 
-    expect(quantityCell("Sandbag")).toBe("8 of 14 pcs");
+    expect(quantityCell("Sandbag")).toBe("8 / 14 pcs");
     expect(quantityCell("Camera")).toBe("");
   });
 
@@ -554,16 +554,16 @@ describe("audit receipt PDF: unit counts", () => {
     receiptWithPool();
 
     expect(
-      screen.getByText(/Units counted: 8 of 14 across 1 quantity-tracked asset/)
+      screen.getByText(/已盘点：8 \/ 14，涉及 1 个按数量管理的设备/)
     ).toBeInTheDocument();
   });
 
   it("leaves the statistics and the table as they were for an audit of individual assets", () => {
     renderReceipt({ displayCode: SAM_CODE });
 
-    expect(screen.queryByText(/Units counted/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/已盘点：/)).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("columnheader", { name: "Quantity" })
+      screen.queryByRole("columnheader", { name: "数量" })
     ).not.toBeInTheDocument();
   });
 
@@ -599,11 +599,11 @@ describe("audit receipt PDF: unit counts", () => {
       <AuditPDFContent componentRef={{ current: null }} pdfMeta={pdfMeta} />
     );
 
-    expect(quantityCell("Sandbag")).toBe("0 of 14 pcs");
+    expect(quantityCell("Sandbag")).toBe("0 / 14 pcs");
     // A missing pool is counted as zero found, not as "not counted".
     expect(
       screen.getByText(
-        /Units counted: 0 of 14 across 1 quantity-tracked asset\.$/
+        /已盘点：0 \/ 14，涉及 1 个按数量管理的设备。$/
       )
     ).toBeInTheDocument();
   });

@@ -48,10 +48,10 @@ export function CameraSelector({
             "gap-2 py-[7px] text-[12px] font-normal",
             open ? "bg-gray-50" : ""
           )}
-          aria-label="Switch camera"
+          aria-label="切换摄像头"
         >
           <SwitchCamera className="size-4" />
-          {showLabel && <span>Switch camera</span>}
+          {showLabel && <span>切换摄像头</span>}
         </Button>
       </PopoverTrigger>
       <PopoverPortal>
@@ -62,7 +62,7 @@ export function CameraSelector({
             "z-[999999] mt-2 min-w-[200px] max-w-[300px] rounded-md border border-gray-200 bg-white shadow-md"
           )}
         >
-          <div className="p-1" role="listbox" aria-label="Camera selection">
+          <div className="p-1" role="listbox" aria-label="选择摄像头">
             {devices.map((device, index) => (
               <button
                 key={device.deviceId}
@@ -76,7 +76,7 @@ export function CameraSelector({
                 onClick={() => handleSelect(device.deviceId)}
               >
                 <span className="truncate">
-                  {device.label || `Camera ${index + 1}`}
+                  {device.label || `摄像头 ${index + 1}`}
                 </span>
                 {currentDeviceId === device.deviceId && (
                   <Check className="size-4 shrink-0 text-primary" />

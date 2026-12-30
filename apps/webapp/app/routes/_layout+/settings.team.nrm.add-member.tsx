@@ -10,6 +10,7 @@ import { db } from "~/database/db.server";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import styles from "~/styles/layout/custom-modal.css?url";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { makeShelfError } from "~/utils/error";
@@ -144,7 +145,7 @@ export default function AddMember() {
         </Form>
         {actionData?.error && (
           <div className="text-sm text-error-500">
-            {actionData.error.message}
+            {translateValidationMessage(actionData.error.message)}
           </div>
         )}
       </div>

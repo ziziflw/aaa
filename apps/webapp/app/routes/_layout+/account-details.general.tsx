@@ -61,6 +61,10 @@ import {
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
 import { getConfiguredSSODomains } from "~/utils/sso.server";
+import {
+  SHOW_USER_CONTACT_INFO,
+  SHOW_USER_LANGUAGE_REGION,
+} from "~/utils/ui-visibility";
 
 // First we define our intent schema
 const IntentSchema = z.object({
@@ -370,10 +374,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
           const emailExists = generateError.code === "email_exists";
           throw new ShelfError({
             cause: generateError,
-            ...(emailExists && { title: "Email is already taken." }),
+            ...(emailExists && { title: "该邮箱已被使用" }),
             message: emailExists
-              ? "Please choose a different email address which is not already in use."
-              : "Failed to initiate email change",
+              ? "请选择其他未被使用的邮箱地址。"
+              : "无法发起邮箱修改，请稍后重试。",
             additionalData: { userId, newEmail },
             label: "Auth",
             shouldBeCaptured: !emailExists,
@@ -434,7 +438,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (verifyError) {
           throw new ShelfError({
             cause: verifyError,
-            message: "Invalid or expired verification code",
+            message: "验证码无效或已过期",
             additionalData: { userId },
             label: "Auth",
           });
@@ -519,8 +523,8 @@ export default function UserPage() {
       <div className="flex flex-col gap-3">
         <UserDetailsForm user={user} />
         {user.sso ? <DisplayNameForm user={user} /> : null}
-        <UserContactDetailsForm user={user} />
-        <LanguageRegionForm user={user} />
+        {SHOW_USER_CONTACT_INFO ? <UserContactDetailsForm user={user} /> : null}
+        {SHOW_USER_LANGUAGE_REGION ? <LanguageRegionForm user={user} /> : null}
         {!user.sso && (
           <>
             <Card className="my-0">

@@ -35,9 +35,9 @@ function logo() {
   return screen.getByRole("img", { name: "Workspace logo" });
 }
 
-/** The "Main image" file input the workspace actions read as `image`. */
+/** The "主图" file input the workspace actions read as `image`. */
 function fileInput() {
-  return screen.getByLabelText("Main image") as HTMLInputElement;
+  return screen.getByLabelText("主图") as HTMLInputElement;
 }
 
 /**

@@ -9,7 +9,6 @@ import { Button } from "~/components/shared/button";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import { useRoleAccess } from "~/hooks/use-role-access";
-import { resolveShowShelfBranding } from "~/utils/branding";
 import {
   PermissionAction,
   PermissionEntity,
@@ -131,7 +130,6 @@ export const CodePreview = ({
   selectedBarcodeId,
   onRefetchData,
   sequentialId,
-  showShelfBranding,
 }: CodePreviewProps) => {
   const captureDivRef = useRef<HTMLImageElement>(null);
   const downloadBtnRef = useRef<HTMLAnchorElement>(null);
@@ -145,10 +143,6 @@ export const CodePreview = ({
     action: PermissionAction.update,
   });
   const organization = useCurrentOrganization();
-  const resolvedShowShelfBranding = resolveShowShelfBranding(
-    showShelfBranding,
-    organization?.showShelfBranding
-  );
   const [isAddBarcodeDialogOpen, setIsAddBarcodeDialogOpen] = useState(false);
 
   // Build available codes list
@@ -160,7 +154,7 @@ export const CodePreview = ({
       codes.push({
         id: qrObj.qr.id,
         type: "qr",
-        label: "菠萝二维码",
+        label: "设备二维码",
         qrData: {
           size: qrObj.qr.size,
           src: qrObj.qr.src,
@@ -252,7 +246,7 @@ export const CodePreview = ({
 
     const prefix = `${slugify(item.name || item.type)}`;
     if (selectedCode.type === "qr") {
-      return `${prefix}-${selectedCode.qrData?.size}-pineapple-qr-code-${selectedCode.id}.png`;
+      return `${prefix}-${selectedCode.qrData?.size}-device-qr-code-${selectedCode.id}.png`;
     } else {
       return `${prefix}-${selectedCode.barcodeData?.type}-barcode-${selectedCode.barcodeData?.value}.png`;
     }
@@ -382,14 +376,12 @@ export const CodePreview = ({
             title={item.name}
             qrIdDisplayPreference={organization?.qrIdDisplayPreference}
             sequentialId={sequentialId}
-            showShelfBranding={resolvedShowShelfBranding}
           />
         ) : selectedCode?.type === "barcode" ? (
           <BarcodeLabel
             ref={captureDivRef}
             data={selectedCode.barcodeData}
             title={item.name}
-            showShelfBranding={resolvedShowShelfBranding}
           />
         ) : null}
       </div>
@@ -453,7 +445,6 @@ export const QrLabel = React.forwardRef<HTMLDivElement, QrLabelProps>(
       title,
       qrIdDisplayPreference,
       sequentialId,
-      showShelfBranding = true,
     } = props ?? {};
     return (
       <div style={QR_LABEL_STYLE} ref={ref}>
@@ -461,7 +452,7 @@ export const QrLabel = React.forwardRef<HTMLDivElement, QrLabelProps>(
         <figure className="qr-code flex justify-center">
           <img
             src={data?.qr?.src}
-            alt={`${data?.qr?.size}-pineapple-qr-code.png`}
+            alt={`${data?.qr?.size}-device-qr-code.png`}
           />
         </figure>
         <div className="w-full text-center text-[12px]">
@@ -470,13 +461,6 @@ export const QrLabel = React.forwardRef<HTMLDivElement, QrLabelProps>(
               ? sequentialId
               : data?.qr?.id}
           </div>
-          {showShelfBranding ? (
-            <div>
-              由{" "}
-              <span className="font-semibold text-black">shelf.nu</span>{" "}
-              提供支持
-            </div>
-          ) : null}
         </div>
       </div>
     );
@@ -495,7 +479,7 @@ interface BarcodeLabelProps {
 
 export const BarcodeLabel = React.forwardRef<HTMLDivElement, BarcodeLabelProps>(
   function BarcodeLabel(props, ref) {
-    const { data, title, showShelfBranding = true } = props ?? {};
+  const { data, title } = props ?? {};
 
     if (!data) return null;
 
@@ -524,13 +508,6 @@ export const BarcodeLabel = React.forwardRef<HTMLDivElement, BarcodeLabelProps>(
               )}
             </div>
           </div>
-          {showShelfBranding ? (
-            <div>
-              由{" "}
-              <span className="font-semibold text-black">shelf.nu</span>{" "}
-              提供支持
-            </div>
-          ) : null}
         </div>
       </div>
     );

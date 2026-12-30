@@ -86,7 +86,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: "Notes",
+  title: "备注",
     };
 
     return payload({

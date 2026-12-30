@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { BookingStatus } from "@prisma/client";
 import type PgBoss from "pg-boss";
 import { db } from "~/database/db.server";
@@ -40,7 +39,6 @@ import { createSystemBookingNote } from "../booking-note/service.server";
 const checkoutReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
   const booking = await db.booking
     .findFirstOrThrow({
-      // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: background pg-boss scheduler job keyed by bookingId from the queue payload (SchedulerData has no user org context); the booking record is the org scope and recipients are resolved from booking.organizationId
       where: { id: data.id },
       include: BOOKING_INCLUDE_FOR_EMAIL,
     })
@@ -54,10 +52,6 @@ const checkoutReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
       });
     });
 
-  // Only a reserved booking is waiting to be checked out. Cancelling or
-  // checking out cancels this job on a best-effort basis, so a job that still
-  // runs for any other status notifies nobody. A request still waiting for
-  // approval cannot be checked out either, so it is not reminded to be.
   const approvalSwitches =
     booking.status === BookingStatus.RESERVED
       ? await db.bookingSettings.findUnique({
@@ -76,8 +70,6 @@ const checkoutReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
     booking.from &&
     booking.to
   ) {
-    // Resolve recipients with isScheduledJob: true so no editor is excluded
-    // (scheduled jobs have no human actor to filter out)
     const recipients = await getBookingNotificationRecipients({
       booking,
       eventType: "CHECKOUT_REMINDER",
@@ -93,8 +85,6 @@ const checkoutReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
       const subject = bookingEmailSubject("CHECKOUT_REMINDER", booking.name);
 
       for (const recipient of recipients) {
-        // Pure resolve from the loaded recipient row; hints as null-field
-        // fallback only. No per-recipient DB fetch (avoids an N+1).
         const recipientPrefs = resolveFormatPrefs(recipient, data.hints);
 
         const text = checkoutReminderEmailContent({
@@ -142,7 +132,6 @@ const checkoutReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
 const checkinReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
   const booking = await db.booking
     .findFirstOrThrow({
-      // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: background pg-boss scheduler job keyed by bookingId from the queue payload (SchedulerData has no user org context); the booking record is the org scope and recipients are resolved from booking.organizationId
       where: { id: data.id },
       include: BOOKING_INCLUDE_FOR_EMAIL,
     })
@@ -156,9 +145,6 @@ const checkinReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
       });
     });
 
-  // Schedule the overdue handler before notifying, so a scheduling failure
-  // that makes pg-boss retry the job does not email and push twice. Only an
-  // ongoing booking gets one: an OVERDUE or still RESERVED booking does not.
   if (booking.to && booking.status === BookingStatus.ONGOING) {
     const when = new Date(booking.to);
     await scheduleNextBookingJob({
@@ -170,10 +156,6 @@ const checkinReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
     });
   }
 
-  /**
-   * We need to meet some conditions to send the reminder, most important the booking needs to be ongoing so we dont send check-in reminder for assets that are not even checked out yet
-   */
-  // Delegate to sendCheckinReminder which handles recipient resolution internally
   if (booking.from && booking.to && booking.status === BookingStatus.ONGOING) {
     await sendCheckinReminder(
       booking,
@@ -187,7 +169,6 @@ const checkinReminder = async ({ data }: PgBoss.Job<SchedulerData>) => {
 const overdueHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
   const booking = await db.booking
     .update({
-      // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: background pg-boss scheduler job keyed by bookingId from the queue payload (SchedulerData has no user org context); transition is gated on current status and downstream notes/recipients use booking.organizationId
       where: { id: data.id, status: BookingStatus.ONGOING },
       data: { status: BookingStatus.OVERDUE },
       include: BOOKING_INCLUDE_FOR_EMAIL,
@@ -201,7 +182,6 @@ const overdueHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
       });
     });
 
-  /** Check this just in case  */
   if (booking.status !== BookingStatus.OVERDUE) {
     Logger.warn(
       `ignoring overdueReminder for booking with id ${data.id}, as its not in overdue status`
@@ -209,7 +189,6 @@ const overdueHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
     return;
   }
 
-  // Create status transition note for automatic overdue transition
   const fromStatusBadge = wrapBookingStatusForNote(
     "ONGOING",
     booking.custodianUserId || undefined
@@ -225,8 +204,6 @@ const overdueHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
     content: `Booking became overdue. Status changed from ${fromStatusBadge} to ${toStatusBadge}`,
   });
 
-  // Resolve recipients with isScheduledJob: true so no editor is excluded
-  // (the overdue transition is automatic, not triggered by a user)
   const recipients = await getBookingNotificationRecipients({
     booking,
     eventType: "OVERDUE",
@@ -242,8 +219,6 @@ const overdueHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
     const subject = bookingEmailSubject("OVERDUE", booking.name);
 
     for (const recipient of recipients) {
-      // Pure resolve from the loaded recipient row; hints as null-field
-      // fallback only. No per-recipient DB fetch (avoids an N+1).
       const recipientPrefs = resolveFormatPrefs(recipient, data.hints);
 
       const text = overdueBookingEmailContent({
@@ -286,9 +261,7 @@ const overdueHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
 
 const autoArchiveHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
   try {
-    // Fetch the booking to check if it's still in COMPLETE status
     const booking = await db.booking.findUnique({
-      // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: background pg-boss scheduler job keyed by bookingId from the queue payload (SchedulerData has no user org context); org is derived from the fetched booking and used to gate the subsequent archive
       where: { id: data.id },
       select: {
         id: true,
@@ -305,8 +278,6 @@ const autoArchiveHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
       return;
     }
 
-    // Only archive if the booking is still COMPLETE
-    // (user might have manually archived it or reopened it)
     if (booking.status !== BookingStatus.COMPLETE) {
       Logger.info(
         `Auto-archive: Booking ${data.id} is no longer COMPLETE (status: ${booking.status}), skipping archive`
@@ -314,7 +285,6 @@ const autoArchiveHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
       return;
     }
 
-    // Check if auto-archive is still enabled for this organization
     const bookingSettings = await db.bookingSettings.findUnique({
       where: { organizationId: booking.organizationId },
       select: { autoArchiveBookings: true },
@@ -327,12 +297,9 @@ const autoArchiveHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
       return;
     }
 
-    // Archive the booking atomically — include status in where clause
-    // to prevent race with concurrent manual archive (TOCTOU)
     const now = new Date();
     const updatedBooking = await db.booking
       .update({
-        // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: background pg-boss scheduler job; booking.id was just fetched above in this same job and the org's autoArchive setting was checked before this guarded status transition (no user org context exists in SchedulerData)
         where: { id: booking.id, status: BookingStatus.COMPLETE },
         data: {
           status: BookingStatus.ARCHIVED,
@@ -348,7 +315,6 @@ const autoArchiveHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
       return;
     }
 
-    // Create system note for the status transition
     await createStatusTransitionNote({
       bookingId: booking.id,
       organizationId: booking.organizationId,
@@ -370,30 +336,11 @@ const autoArchiveHandler = async ({ data }: PgBoss.Job<SchedulerData>) => {
   }
 };
 
-/**
- * Auto-archives a RESERVED booking whose end date has passed without it ever
- * being checked out — for teams that use bookings as a reservation calendar and
- * don't check out/in.
- *
- * Scheduled at `to + autoArchiveDays` when a booking is reserved (and for
- * existing reservations when the org enables the setting). The job is
- * deliberately fire-and-forget: it is NOT cancelled on checkout/cancel/extend/
- * delete. Instead it RE-VALIDATES at fire time — still RESERVED, setting still
- * on, and the end-date-plus-grace has actually elapsed against the booking's
- * CURRENT `to` — and no-ops otherwise. So it can never archive a booking that
- * was acted on. If the booking's `to` was pushed out (or the org raised the
- * grace days) the not-yet-due branch re-queues a fresh job for the new time —
- * enqueued WITHOUT the singletonKey, so it isn't suppressed by this
- * still-`active` job that already holds that key.
- *
- * @see {@link autoArchiveHandler} — the completed-booking counterpart.
- */
 const autoArchiveExpiredHandler = async ({
   data,
 }: PgBoss.Job<SchedulerData>) => {
   try {
     const booking = await db.booking.findUnique({
-      // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: background pg-boss scheduler job keyed by bookingId from the queue payload (SchedulerData has no user org context); org is derived from the fetched booking and used to gate the subsequent archive
       where: { id: data.id },
       select: {
         id: true,
@@ -411,8 +358,6 @@ const autoArchiveExpiredHandler = async ({
       return;
     }
 
-    // Only ever archive bookings that are STILL reserved — i.e. never checked
-    // out. If it was checked out, cancelled, completed, etc., leave it alone.
     if (booking.status !== BookingStatus.RESERVED) {
       Logger.info(
         `Auto-archive-expired: Booking ${data.id} is no longer RESERVED (status: ${booking.status}), skipping`
@@ -432,18 +377,12 @@ const autoArchiveExpiredHandler = async ({
       return;
     }
 
-    // Re-validate the delay against the booking's CURRENT end date. If it was
-    // pushed out after this job was scheduled, the grace window hasn't elapsed
-    // yet — we re-queue for the new time below instead of archiving early.
     const archiveAfter = new Date(booking.to);
     archiveAfter.setDate(
       archiveAfter.getDate() + bookingSettings.autoArchiveDays
     );
     const now = new Date();
     if (archiveAfter > now) {
-      // Not due yet: the booking was extended, or the org raised the grace
-      // days, after this job was queued. Re-queue for the correct time instead
-      // of dropping it — otherwise the booking would never be auto-archived.
       Logger.info(
         `Auto-archive-expired: Booking ${
           data.id
@@ -454,22 +393,13 @@ const autoArchiveExpiredHandler = async ({
         to: booking.to,
         autoArchiveDays: bookingSettings.autoArchiveDays,
         hints: data.hints,
-        // dedupe:false — this reschedule runs while THIS job is still `active`
-        // and thus already holds the per-booking singletonKey. A keyed re-queue
-        // would collide with pg-boss's unique-incomplete-job index and be
-        // silently dropped, leaving the booking never auto-archived. An unkeyed
-        // enqueue can't be suppressed; the handler is idempotent, so this costs
-        // at most one extra no-op fire.
         dedupe: false,
       });
       return;
     }
 
-    // Archive atomically, guarded on RESERVED to avoid a TOCTOU race with a
-    // concurrent checkout / manual archive.
     const updatedBooking = await db.booking
       .update({
-        // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: background pg-boss scheduler job; booking.id was just fetched above and the org's setting was checked before this guarded status transition (no user org context exists in SchedulerData)
         where: { id: booking.id, status: BookingStatus.RESERVED },
         data: {
           status: BookingStatus.ARCHIVED,
@@ -494,14 +424,6 @@ const autoArchiveExpiredHandler = async ({
       custodianUserId: booking.custodianUserId || undefined,
     });
 
-    /**
-     * Semantic BOOKING_ARCHIVED event — parity with the manual `archiveBooking`
-     * and `bulkArchiveBookings` paths, so reports that count BOOKING_ARCHIVED
-     * also see auto-archived expired reservations. This is a system action with
-     * no human actor, so `actorUserId` is null. Best-effort: the archive already
-     * committed above, so an event-write failure must not surface as a handler
-     * error (which would trigger a pg-boss retry of an already-archived booking).
-     */
     try {
       await recordEvent({
         organizationId: booking.organizationId,
@@ -548,9 +470,7 @@ const event2HandlerMap: Record<
     autoArchiveExpiredHandler,
 };
 
-/** ===== start: listens and creates chain of jobs for a given booking ===== */
 export const registerBookingWorkers = async () => {
-  /** Check-out reminder */
   await scheduler.work<SchedulerData>(QueueNames.bookingQueue, async (job) => {
     const handler = event2HandlerMap[job.data.eventType];
     if (typeof handler != "function") {

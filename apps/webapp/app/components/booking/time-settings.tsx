@@ -13,6 +13,7 @@ import type { BookingSettingsActionData } from "~/routes/_layout+/settings.booki
 import { getValidationErrors } from "~/utils/http";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export const TimeSettingsSchema = z.object({
   bufferStartTime: z.coerce
@@ -56,7 +57,9 @@ export function TimeSettings({
     <Card id={BOOKING_SETTINGS_ANCHORS.timeRestrictions}>
       <div className="mb-4 border-b pb-4">
         <CardTitle>{header.title}</CardTitle>
-        <p className="text-sm text-gray-600">{header.subHeading}</p>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <p className="text-sm text-gray-600">{header.subHeading}</p>
+        ) : null}
       </div>
       <div>
         <Form ref={zo.ref} method="post">

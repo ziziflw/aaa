@@ -162,7 +162,7 @@ export function AdjustModelReservationDialog({
 
       if (rejection != null) {
         setSubmitError(
-          rejection.message ?? "Couldn't save the reservation. Try again."
+          rejection.message ?? "保存预留失败，请重试。"
         );
       } else {
         // Revalidation brings the new quantity back to the row underneath.
@@ -178,15 +178,13 @@ export function AdjustModelReservationDialog({
     const parsed = Number(value);
 
     if (!Number.isInteger(parsed) || parsed < 1) {
-      setClientError("Enter a whole number of units, at least 1.");
+      setClientError("请输入大于等于 1 的整数。");
       return;
     }
 
     if (parsed < floor) {
       setClientError(
-        `${fulfilledQuantity} ${
-          fulfilledQuantity === 1 ? "unit is" : "units are"
-        } already assigned to this booking, so ${floor} is the lowest this can go.`
+        `${fulfilledQuantity} 台设备已分配到这个预约，因此最低只能设为 ${floor}。`
       );
       return;
     }
@@ -210,10 +208,9 @@ export function AdjustModelReservationDialog({
 
       <AlertDialogContent onEscapeKeyDown={() => setOpen(false)}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Adjust reservation</AlertDialogTitle>
+          <AlertDialogTitle>调整预留数量</AlertDialogTitle>
           <AlertDialogDescription>
-            Set how many units of "{modelName}" this booking reserves. Units you
-            release go back to the pool for other bookings in this window.
+            设置本次预约为“{modelName}”预留多少台。释放的数量会回到可预约库存，供该时间段内其他预约使用。
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -235,7 +232,7 @@ export function AdjustModelReservationDialog({
               ref={quantityInputRef}
               name="quantity"
               type="number"
-              label="Reserved units"
+              label="预留数量"
               min={floor}
               step={1}
               required
@@ -249,10 +246,9 @@ export function AdjustModelReservationDialog({
 
             <div className="-mt-2 flex flex-col gap-1">
               <p className="text-xs text-gray-500">
-                {fulfilledQuantity} of {quantity}{" "}
-                {quantity === 1 ? "unit" : "units"} assigned so far.
+                已分配 {fulfilledQuantity} / {quantity} 台。
                 {fulfilledQuantity > 0
-                  ? ` This reservation can't go below ${fulfilledQuantity}.`
+                  ? ` 该预留不能低于 ${fulfilledQuantity}。`
                   : null}
               </p>
 
@@ -266,8 +262,7 @@ export function AdjustModelReservationDialog({
                     setClientError(null);
                   }}
                 >
-                  Release the {unassigned} {unassigned === 1 ? "unit" : "units"}{" "}
-                  still unassigned
+                  释放尚未分配的 {unassigned} 台
                 </Button>
               ) : null}
             </div>
@@ -277,7 +272,7 @@ export function AdjustModelReservationDialog({
         <AlertDialogFooter className="mt-4 gap-2">
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary" disabled={isSubmitting}>
-              Cancel
+              取消
             </Button>
           </AlertDialogCancel>
 
@@ -287,7 +282,7 @@ export function AdjustModelReservationDialog({
             onClick={handleSubmit}
             disabled={disabled}
           >
-            {isSubmitting ? "Saving..." : "Save"}
+            {isSubmitting ? "保存中…" : "保存"}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -20,6 +20,7 @@ import {
 } from "@radix-ui/react-popover";
 import { Search } from "lucide-react";
 import { CheckIcon, ChevronRight } from "~/components/icons/library";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 
 /** One choice of a {@link SearchableSelect}. */
@@ -304,7 +305,7 @@ export function SearchableSelect({
       </Popover>
       {error ? (
         <p id={errorId} className="text-sm text-error-500">
-          {error}
+          {translateValidationMessage(error)}
         </p>
       ) : null}
     </div>

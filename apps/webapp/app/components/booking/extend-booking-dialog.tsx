@@ -229,14 +229,14 @@ export default function ExtendBookingDialog({
               action={`/bookings/${booking.id}/overview`}
             >
               <div className="required-input-label mb-1 text-text-sm font-medium text-gray-700">
-                New end date
+                新的结束日期
               </div>
 
               <DateTimePicker
                 key={`${pickerValue}-${seeded?.seq ?? 0}`}
                 mode="datetime"
                 defaultValue={pickerValue}
-                label="End Date"
+                label="结束日期"
                 hideLabel
                 name={zo.fields.endDate()}
                 disabled={disabled || workingHoursDisabled}
@@ -267,7 +267,7 @@ export default function ExtendBookingDialog({
               />
               {error && (
                 <p className="mt-1 text-sm text-orange-600">
-                  Working hours validation unavailable: {error}
+                  无法校验工作时间：{error}
                 </p>
               )}
               <input type="hidden" name="intent" value="extend-booking" />
@@ -285,10 +285,10 @@ export default function ExtendBookingDialog({
                   className="flex-1"
                   onClick={handleClose}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button type="submit" className="flex-1" disabled={disabled}>
-                  Submit
+                  提交
                 </Button>
               </div>
             </fetcher.Form>
@@ -341,19 +341,18 @@ function HorizonNotice({
     <div className="mb-4 rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
       {alreadyStarted ? (
         <span className="font-medium text-gray-900">
-          Already reserved from {from}: {blocker} needs {namedItems(blockedBy)}.
+          已从 {from} 起被其他预约占用：{blocker} 需要 {namedItems(blockedBy)}。
         </span>
       ) : (
         <>
           <span className="font-medium text-gray-900">
-            No other booking has these items reserved until {from}.
+            在 {from} 之前，没有其他预约占用这些设备。
           </span>{" "}
-          After that, {blocker} needs {namedItems(blockedBy)}.
+          之后，{blocker} 需要 {namedItems(blockedBy)}。
         </>
       )}
       <div className="mt-1 text-xs text-gray-500">
-        Reservations by model and the stock of quantity items are checked when
-        you submit.
+        型号预留和数量型设备的库存会在提交时校验。
       </div>
       {suggestedEnd ? (
         <div className="mt-2">
@@ -366,7 +365,7 @@ function HorizonNotice({
               onUseSuggested(wallClockWireInZone(suggestedEnd, timeZone))
             }
           >
-            Use {formatDateTime(suggestedEnd)}
+            使用 {formatDateTime(suggestedEnd)}
           </Button>
         </div>
       ) : null}
@@ -412,20 +411,20 @@ function ClashList({
             </div>
             {b.from ? (
               <span className="shrink-0 text-gray-500">
-                from {formatDate(b.from)}
+                自 {formatDate(b.from)} 起
               </span>
             ) : null}
           </li>
         ))}
         {rest > 0 ? (
           <li className="px-3 py-2 text-gray-500">
-            +{rest} more {rest === 1 ? "booking" : "bookings"}
+            另有 {rest} 个预约
           </li>
         ) : null}
       </ul>
       {freeUntil ? (
         <p className="mt-2 text-sm text-gray-600">
-          Free until {formatDateTime(freeUntil)}.
+          空闲至 {formatDateTime(freeUntil)}。
         </p>
       ) : null}
     </div>
@@ -440,9 +439,11 @@ function ClashList({
  */
 function namedItems(booking: ClashingBooking): string {
   const names = booking.items.map((item) =>
-    item.kind === "kit" ? `${item.name} (kit)` : item.name
+    item.kind === "kit" ? `${item.name}（套件）` : item.name
   );
   const shown = names.slice(0, MAX_ITEMS_NAMED);
   const rest = names.length - shown.length;
-  return rest > 0 ? `${shown.join(", ")} +${rest} more` : shown.join(", ");
+  return rest > 0
+    ? `${shown.join("、")}（另有 ${rest} 项）`
+    : shown.join("、");
 }

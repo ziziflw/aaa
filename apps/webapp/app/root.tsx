@@ -25,7 +25,6 @@ import { CloudflareWebAnalytics } from "./components/marketing/cloudflare-web-an
 import { AnimationProvider } from "./components/shared/animation-provider";
 import { Button } from "./components/shared/button";
 import { TooltipProvider } from "./components/shared/tooltip";
-import { config } from "./config/shelf.config";
 import { db } from "./database/db.server";
 import { useNprogress } from "./hooks/use-nprogress";
 import { detectAndPersistFormatPrefs } from "./modules/user/format-prefs.server";
@@ -70,8 +69,7 @@ export const handle = {
 
 export const links: LinksFunction = () => [
   { rel: "manifest", href: "/static/manifest.json" },
-  { rel: "apple-touch-icon", href: config.faviconPath },
-  { rel: "icon", href: config.faviconPath, type: "image/svg+xml" },
+  { rel: "icon", href: "data:," },
   ...splashScreenLinks,
   { rel: "stylesheet", href: styles },
   { rel: "stylesheet", href: fontsStylesheetUrl },
@@ -83,7 +81,7 @@ export const links: LinksFunction = () => [
 
 export const meta: MetaFunction = () => [
   {
-    title: "菠萝 · 共享设备预约与借还",
+    title: "共享设备系统",
   },
 ];
 

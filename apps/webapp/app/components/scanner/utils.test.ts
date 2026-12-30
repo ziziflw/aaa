@@ -137,8 +137,8 @@ const ROWS: Row[] = [
     name: "Shelf app link carrying a malformed id",
     value: `${APP_ORIGIN}/qr/BADID`,
     cameraFormat: "QRCode",
-    camera: { value: "BADID", type: "qr", error: "Invalid QR code format" },
-    handheld: { value: "BADID", type: "qr", error: "Invalid QR code format" },
+    camera: { value: "BADID", type: "qr", error: "二维码格式无效" },
+    handheld: { value: "BADID", type: "qr", error: "二维码格式无效" },
   },
   {
     name: "shortener link",

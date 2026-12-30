@@ -1,5 +1,12 @@
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
-import { data, Link, Outlet, useLoaderData, useMatches } from "react-router";
+import {
+  data,
+  Link,
+  Outlet,
+  redirect,
+  useLoaderData,
+  useMatches,
+} from "react-router";
 import { ErrorContent } from "~/components/errors";
 import Header from "~/components/layout/header";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
@@ -12,6 +19,7 @@ import { makeShelfError, ShelfError } from "~/utils/error";
 import { payload, error } from "~/utils/http.server";
 import { isPersonalOrg } from "~/utils/organization";
 import {
+  isOwnerOnlySettingsTab,
   SETTINGS_LAYOUT_GATES,
   visibleSettingsTabs,
 } from "~/utils/permissions/settings-tabs";
@@ -40,6 +48,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       request,
       anyOf: SETTINGS_LAYOUT_GATES,
     });
+
+    const section = new URL(request.url).pathname.split("/")[2] ?? "";
+    if (!roles.includes("OWNER") && isOwnerOnlySettingsTab(section)) {
+      return redirect("/settings/general");
+    }
 
     const _isPersonalOrg = isPersonalOrg(currentOrganization);
     const tabs = visibleSettingsTabs({

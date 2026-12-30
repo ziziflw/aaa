@@ -21,6 +21,7 @@ import { DEFAULT_MAX_IMAGE_UPLOAD_SIZE } from "~/utils/constants";
 import { getValidationErrors } from "~/utils/http";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { tw } from "~/utils/tw";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import Input from "../forms/input";
 import { Dialog, DialogPortal } from "../layout/dialog";
 import { isCrispEnabled, openCrispChat } from "../marketing/crisp";
@@ -163,7 +164,9 @@ function ScreenshotField({
       />
 
       {fileError ? (
-        <p className="mt-1 text-sm text-error-600">{fileError}</p>
+        <p className="mt-1 text-sm text-error-600">
+          {translateValidationMessage(fileError)}
+        </p>
       ) : null}
     </div>
   );

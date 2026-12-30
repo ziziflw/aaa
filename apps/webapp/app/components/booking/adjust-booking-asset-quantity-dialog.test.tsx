@@ -165,8 +165,8 @@ describe("AdjustBookingAssetQuantityDialog", () => {
         />
       );
 
-      expect(screen.getByText(/3 of 10 units available/i)).toBeInTheDocument();
-      expect(screen.queryByText(/^Max: 3/)).not.toBeInTheDocument();
+      expect(screen.getByText(/可用 3 \/ 10/)).toBeInTheDocument();
+      expect(screen.queryByText(/^最多：3/)).not.toBeInTheDocument();
     });
 
     it('shows the owner "reserved by other bookings" note + View bookings link when reservedByOthers > 0', () => {
@@ -185,8 +185,8 @@ describe("AdjustBookingAssetQuantityDialog", () => {
 
       expect(
         screen.getByRole("alertdialog").textContent?.replace(/\s+/g, " ")
-      ).toContain("reserved by other bookings");
-      const link = screen.getByRole("link", { name: /View bookings/i });
+      ).toContain("其他预约已预留");
+      const link = screen.getByRole("link", { name: /查看预约/ });
       expect(link).toHaveAttribute("href", "/assets/asset-1/bookings");
       // Opens in a new tab so the user keeps their place in the adjust dialog.
       expect(link).toHaveAttribute("target", "_blank");
@@ -208,10 +208,10 @@ describe("AdjustBookingAssetQuantityDialog", () => {
       );
 
       expect(
-        screen.getByText(/Some units are also reserved by other bookings\./i)
+        screen.getByText(/部分数量也被其他预约预留。/)
       ).toBeInTheDocument();
       expect(
-        screen.queryByRole("link", { name: /View bookings/i })
+        screen.queryByRole("link", { name: /查看预约/ })
       ).not.toBeInTheDocument();
     });
 
@@ -232,7 +232,7 @@ describe("AdjustBookingAssetQuantityDialog", () => {
           onOpenChange={() => {}}
         />
       );
-      expect(screen.getByRole("link", { name: /view bookings/i })).toBeTruthy();
+      expect(screen.getByRole("link", { name: /查看预约/ })).toBeTruthy();
     });
 
     it('does NOT show the "reserved by other bookings" note when reservedByOthers is 0', () => {
@@ -250,7 +250,7 @@ describe("AdjustBookingAssetQuantityDialog", () => {
       );
 
       expect(
-        screen.queryByText(/reserved by other bookings/i)
+        screen.queryByText(/其他预约已预留/)
       ).not.toBeInTheDocument();
     });
 
@@ -270,12 +270,10 @@ describe("AdjustBookingAssetQuantityDialog", () => {
         />
       );
 
-      const quantityInput = screen.getByLabelText(
-        /Quantity/i
-      ) as HTMLInputElement;
+      const quantityInput = screen.getByLabelText(/数量/) as HTMLInputElement;
       fireEvent.change(quantityInput, { target: { value: "12" } });
 
-      fireEvent.click(screen.getByRole("button", { name: /^Save$/ }));
+      fireEvent.click(screen.getByRole("button", { name: /^保存$/ }));
 
       expect(mockSubmit).toHaveBeenCalledTimes(1);
     });
@@ -296,19 +294,19 @@ describe("AdjustBookingAssetQuantityDialog", () => {
         />
       );
 
-      expect(screen.getByText("Max: 10 pcs")).toBeInTheDocument();
+      expect(screen.getByText("最多：10 pcs")).toBeInTheDocument();
       expect(
-        screen.queryByText(/Available for these dates/i)
+        screen.queryByText(/所选日期内/)
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByText(/reserved by other bookings/i)
+        screen.queryByText(/其他预约已预留/)
       ).not.toBeInTheDocument();
     });
   });
 
   describe("stale submission errors", () => {
     const REFUSAL = "Only 2 units are available for these dates.";
-    const CLIENT_ERROR = /whole number greater than 0/i;
+    const CLIENT_ERROR = /大于 0 的整数/;
 
     function dialog(open: boolean, onOpenChange: (v: boolean) => void) {
       return (
@@ -364,10 +362,10 @@ describe("AdjustBookingAssetQuantityDialog", () => {
       const onOpenChange = vi.fn();
       const { rerender } = render(dialog(true, onOpenChange));
 
-      fireEvent.change(screen.getByLabelText(/Quantity/i), {
+      fireEvent.change(screen.getByLabelText(/数量/), {
         target: { value: "0" },
       });
-      fireEvent.click(screen.getByRole("button", { name: /^Save$/ }));
+      fireEvent.click(screen.getByRole("button", { name: /^保存$/ }));
       expect(screen.getByText(CLIENT_ERROR)).toBeInTheDocument();
       expect(mockSubmit).not.toHaveBeenCalled();
 

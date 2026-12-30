@@ -61,6 +61,7 @@ import type { AssetModelWindowAvailabilityResponse } from "~/routes/api+/asset-m
 import type { BookingModelAvailabilityRow } from "~/routes/api+/bookings.$bookingId.model-availability";
 import { bookingCustodianIsSelf } from "~/utils/bookings";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { userCanViewSpecificCustody } from "~/utils/permissions/custody-and-bookings-permissions.validator.client";
 import type { ModelQuantityRow } from "./model-quantity-rows";
 import { ModelQuantityRows } from "./model-quantity-rows";
@@ -542,7 +543,9 @@ export default function CreateBookingForModelsDialog() {
                 workspace that cannot book at all), or a field this form does
                 not render. */}
             {fetcherError && !hasFieldError ? (
-              <p className="mt-2 text-sm text-error-500">{fetcherError}</p>
+              <p className="mt-2 text-sm text-error-500">
+                {translateValidationMessage(fetcherError)}
+              </p>
             ) : null}
 
             <div className="flex items-center gap-3">

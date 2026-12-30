@@ -214,7 +214,7 @@ describe("bookings.$bookingId.overview.duplicate action", () => {
     expect(sendNotification).toHaveBeenCalledWith(
       expect.objectContaining({
         message:
-          'Booking "My booking (Copy)" has been duplicated. 1 archived asset was left out. Only 1 of 4 × Camera could be reserved for the new dates.',
+          '预约「My booking (Copy)」已复制。 1 台已归档设备未加入。 新日期内只能预留 1 / 4 × Camera。',
       })
     );
   });
@@ -226,7 +226,7 @@ describe("bookings.$bookingId.overview.duplicate action", () => {
 
     expect(sendNotification).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: 'Booking "My booking (Copy)" has been duplicated.',
+        message: '预约「My booking (Copy)」已复制。',
       })
     );
   });

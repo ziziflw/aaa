@@ -16,6 +16,7 @@ import {
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useViewportHeight } from "~/hooks/use-viewport-height";
 import { parseSequentialId } from "~/utils/sequential-id";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { CameraSelector } from "./camera-selector";
 import SuccessAnimation from "./success-animation";
@@ -120,6 +121,8 @@ type CodeScannerProps = {
 
   /** Custom title for the error overlay */
   errorTitle?: string;
+  /** Optional illustration for the error overlay; defaults to the Shelf error mark. */
+  errorIcon?: ReactNode;
 
   /** Custom class for the scanner mode.
    * Can be a string or a function that receives the mode and returns a string
@@ -156,6 +159,7 @@ export const CodeScanner = ({
   scanMessage,
   errorMessage,
   errorTitle,
+  errorIcon,
 
   scannerModeClassName,
   scannerModeCallback,
@@ -356,14 +360,16 @@ export const CodeScanner = ({
             >
               {errorMessage ? (
                 <>
-                  <span className="mb-5 size-14 text-primary">
-                    <ErrorIcon />
-                  </span>
+                  {errorIcon ?? (
+                    <span className="mb-5 size-14 text-primary">
+                      <ErrorIcon />
+                    </span>
+                  )}
                   <h5 className="mb-2">
                     {errorTitle || "检测到不支持的条码"}
                   </h5>
                   <p className="mb-4 max-w-[300px] text-red-600">
-                    {errorMessage}
+                    {translateValidationMessage(errorMessage)}
                   </p>
                   <Button
                     type="button"
@@ -371,7 +377,7 @@ export const CodeScanner = ({
                     variant="secondary"
                     className="mt-2"
                   >
-                    Scan again
+                    重新扫描
                   </Button>
                 </>
               ) : (
@@ -754,7 +760,7 @@ function CameraMode({
           ? (cameraError as { message?: string }).message ?? String(cameraError)
           : String(cameraError);
 
-      setError(`Camera error: ${errorMessage}`);
+      setError(`摄像头错误：${errorMessage}`);
       setIsLoading(false);
     },
     [hasRetriedConstraints, setIsLoading]

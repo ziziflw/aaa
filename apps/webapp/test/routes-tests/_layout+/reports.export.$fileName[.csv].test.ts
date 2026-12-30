@@ -235,10 +235,10 @@ describe("app/routes/_layout+/reports.export.$fileName[.csv] loader", () => {
 
     const rows = (await response.text()).trim().split("\n");
     expect(rows[0]).toBe(
-      "Breakdown Type,Group,Asset Count,Percentage,Total Valuation"
+      "统计维度,分组,设备数,占比,总估值"
     );
-    expect(rows[1]).toBe("Category,حاسوب محمول,12,60.0%,24000");
-    expect(rows[2]).toBe("Location,مستودع الرياض,8,40.0%,16000");
+    expect(rows[1]).toBe("分类,حاسوب محمول,12,60.0%,24000");
+    expect(rows[2]).toBe("存放位置,مستودع الرياض,8,40.0%,16000");
   });
 
   it("writes a formula-leading group as text and leaves a negative total as a number", async () => {
@@ -263,7 +263,7 @@ describe("app/routes/_layout+/reports.export.$fileName[.csv] loader", () => {
       .trim()
       .split("\n");
 
-    expect(rows[1]).toBe("Category,'=HYPERLINK(1),1,100.0%,-500");
+    expect(rows[1]).toBe("分类,'=HYPERLINK(1),1,100.0%,-500");
   });
 
   /**
@@ -628,7 +628,7 @@ describe("app/routes/_layout+/reports.export.$fileName[.csv] loader", () => {
         .split("\n");
 
       expect(rows[0]).toBe(
-        "Audit ID,Name,Status,Expected,Found,Missing,Unexpected,Accuracy,Created By,Started,Due Date,Completed"
+      "盘点 ID,名称,状态,应盘点,已找到,缺失,异常,准确率,创建人,开始时间,截止日期,完成时间"
       );
       expect(rows[1]).toBe(
         "audit-1,Q3 Warehouse,已完成,10,8,2,1,80%,Jane Doe,,,"
@@ -788,7 +788,7 @@ describe("app/routes/_layout+/reports.export.$fileName[.csv] loader", () => {
       ]);
 
       expect(lines[0]).toBe(
-        "Date,Asset ID,SAM ID,QR Code ID,Asset Name,Activity Type,Description,From,To,Performed By"
+      "日期,设备 ID,SAM ID,二维码 ID,设备名称,活动类型,描述,原值,新值,操作人"
       );
       expect(lines[1]).toBe(
         '"08/20/2026, 9:30 AM",classet1,SAM-0042,cm4qr42,Pallet 17,Location changed,Location changed: Leeds unit → Hull depot,Leeds unit,Hull depot,Sam Operative'

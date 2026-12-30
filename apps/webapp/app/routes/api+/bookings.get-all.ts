@@ -53,6 +53,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       statuses: ADDABLE_STATUSES.filter((bookingStatus) =>
         canManageBookingItems({ access, bookingStatus })
       ),
+      canSeeAllDrafts: access.bookings.writeAll,
       // This list feeds the add-to-existing-booking write picker, so it
       // follows the WRITE scope, not visibility. Custody may sit on the user
       // link or on a team-member link; the service resolves both.

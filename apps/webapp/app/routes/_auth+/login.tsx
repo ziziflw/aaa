@@ -74,7 +74,7 @@ const LoginFormSchema = z.object({
     .refine(validEmail, () => ({
       message: "请输入有效的邮箱地址",
     })),
-  password: z.string().min(8, "Password is too short. Minimum 8 characters."),
+  password: z.string().min(8, "密码长度不能少于 8 位。"),
   redirectTo: z.string().optional(),
 });
 
@@ -238,7 +238,13 @@ export default function IndexLoginForm() {
         </p>
       ))}
 
-      <Form ref={zo.ref} method="post" replace className="space-y-4">
+      <Form
+        ref={zo.ref}
+        method="post"
+        replace
+        noValidate
+        className="space-y-4"
+      >
         <div className="space-y-1.5">
           <Label htmlFor="login-email">邮箱</Label>
           <UiInput

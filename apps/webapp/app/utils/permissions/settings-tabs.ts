@@ -83,6 +83,17 @@ export const SETTINGS_TABS: readonly SettingsTab[] = [
   },
 ];
 
+const OWNER_ONLY_SETTINGS_TABS = new Set([
+  "emails",
+  "custom-fields",
+  "asset-models",
+]);
+
+/** Whether a workspace settings section is reserved for the workspace owner. */
+export function isOwnerOnlySettingsTab(to: string) {
+  return OWNER_ONLY_SETTINGS_TABS.has(to);
+}
+
 /** `/settings/team/*` tabs, in display order. */
 export const TEAM_TABS: readonly SettingsTab[] = [
   {
@@ -147,7 +158,10 @@ export function visibleSettingsTabs(args: {
   roles: readonly OrganizationRoles[] | undefined;
   isPersonalOrg: boolean;
 }): SettingsTab[] {
-  return visible(SETTINGS_TABS, args);
+  const tabs = visible(SETTINGS_TABS, args);
+  return args.roles?.includes("OWNER")
+    ? tabs
+    : tabs.filter((tab) => !isOwnerOnlySettingsTab(tab.to));
 }
 
 /**

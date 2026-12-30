@@ -89,6 +89,7 @@ import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { ShelfError, makeShelfError } from "~/utils/error";
 import { payload, error, parseData } from "~/utils/http.server";
 import { Logger } from "~/utils/logger";
+import { SHOW_BOOKING_ADVANCED_SETTINGS } from "~/utils/ui-visibility";
 import {
   PermissionAction,
   PermissionEntity,
@@ -147,7 +148,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     ]);
 
     const header: HeaderData = {
-      title: "Bookings settings",
+      title: "预约设置",
     };
 
     return payload({
@@ -167,7 +168,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => "Bookings",
+  breadcrumb: () => "预约",
 };
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
@@ -817,8 +818,10 @@ export default function GeneralPage() {
         }}
       />
 
-      {/* Explicit check-in settings form */}
-      <ExplicitCheckinSettings
+      {SHOW_BOOKING_ADVANCED_SETTINGS ? (
+        <>
+          {/* Explicit check-in settings form */}
+          <ExplicitCheckinSettings
         header={{
           title: "逐项扫码归还",
           subHeading:
@@ -832,8 +835,8 @@ export default function GeneralPage() {
         }}
       />
 
-      {/* Explicit check-out settings form */}
-      <ExplicitCheckoutSettings
+          {/* Explicit check-out settings form */}
+          <ExplicitCheckoutSettings
         header={{
           title: "逐项扫码借出",
           subHeading:
@@ -847,9 +850,9 @@ export default function GeneralPage() {
         }}
       />
 
-      {/* Progressive check-in/out display options group */}
-      <div>
-        <ProgressiveCheckinSettings
+          {/* Progressive check-in/out display options group */}
+          <div>
+            <ProgressiveCheckinSettings
           header={{
             title: "计数选项",
             subHeading: "选择借还进度中套件的计数方式。",
@@ -858,8 +861,8 @@ export default function GeneralPage() {
         />
       </div>
 
-      {/* Tags required settings form */}
-      <TagsRequiredSettings
+          {/* Tags required settings form */}
+          <TagsRequiredSettings
         header={{
           title: "标签要求",
           subHeading: "控制用户预约时是否必须添加标签，便于分类整理。",
@@ -867,8 +870,8 @@ export default function GeneralPage() {
         defaultValue={bookingSettings.tagsRequired}
       />
 
-      {/* Auto-archive settings form */}
-      <AutoArchiveSettings
+          {/* Auto-archive settings form */}
+          <AutoArchiveSettings
         header={{
           title: "自动化",
           subHeading: "配置已完成预约的自动操作，保持工作空间整洁。",
@@ -880,8 +883,8 @@ export default function GeneralPage() {
         defaultAutoArchiveDays={bookingSettings.autoArchiveDays}
       />
 
-      {/* Time settings form */}
-      <TimeSettings
+          {/* Time settings form */}
+          <TimeSettings
         header={{
           title: "预约时间限制",
           subHeading: "控制提前预约时间、最长预约时长等时间约束。",
@@ -893,31 +896,35 @@ export default function GeneralPage() {
         }
       />
 
-      {/* 启用工作时间 form */}
-      <EnableWorkingHoursForm
+          {/* 启用工作时间 form */}
+          <EnableWorkingHoursForm
         enabled={workingHours.enabled}
         header={{
           title: "工作时间",
           subHeading: "管理工作空间的工作时间，用于限制预约的起止时间。",
         }}
       />
-      {/* New weekly schedule form - only show if working hours are enabled */}
-      {workingHours.enabled && (
-        <WeeklyScheduleForm
+          {/* New weekly schedule form - only show if working hours are enabled */}
+          {workingHours.enabled && (
+            <WeeklyScheduleForm
           weeklySchedule={
             workingHours.weeklySchedule as unknown as WeeklyScheduleJson
           }
         />
       )}
-      {/* New weekly schedule form - only show if working hours are enabled */}
-      {workingHours.enabled && <Overrides overrides={workingHours.overrides} />}
+          {/* New weekly schedule form - only show if working hours are enabled */}
+          {workingHours.enabled && (
+            <Overrides overrides={workingHours.overrides} />
+          )}
 
-      {/* PDF 模板: what a booking's PDF prints */}
-      {showPdfTemplates ? (
-        <PdfTemplatesSettings
+          {/* PDF 模板: what a booking's PDF prints */}
+          {showPdfTemplates ? (
+            <PdfTemplatesSettings
           templates={pdfTemplates}
           customFields={templateCustomFields}
         />
+          ) : null}
+        </>
       ) : null}
     </>
   );

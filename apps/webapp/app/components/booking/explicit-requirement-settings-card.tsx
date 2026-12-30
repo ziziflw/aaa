@@ -25,6 +25,7 @@ import { useFetcher } from "react-router";
 import { useRevisionOnRefusedSave } from "~/hooks/use-revision-on-refused-save";
 import { useRoleAccess } from "~/hooks/use-role-access";
 import { tw } from "~/utils/tw";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 import FormRow from "../forms/form-row";
 import { Switch } from "../forms/switch";
 import { Card, CardTitle } from "../shared/card";
@@ -76,7 +77,9 @@ export function ExplicitRequirementSettingsCard({
     <Card id={id} className="mt-0">
       <div className="mb-4 border-b pb-4">
         <CardTitle>{header.title}</CardTitle>
-        <p className="text-sm text-gray-600">{header.subHeading}</p>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <p className="text-sm text-gray-600">{header.subHeading}</p>
+        ) : null}
         <p className="mt-2 text-sm font-medium text-gray-700">{exemption}</p>
       </div>
       <div>

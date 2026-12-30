@@ -21,8 +21,13 @@ import type { Booking, Prisma } from "@prisma/client";
  * @returns A `Prisma.BookingWhereInput` OR-clause to push into `where.AND`.
  */
 export function bookingDraftVisibilityClause(
-  userId: Booking["creatorId"]
+  userId: Booking["creatorId"],
+  canSeeAllDrafts = false
 ): Prisma.BookingWhereInput {
+  if (canSeeAllDrafts) {
+    return {};
+  }
+
   return {
     OR: [
       { status: { not: "DRAFT" } },

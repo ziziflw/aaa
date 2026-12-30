@@ -82,13 +82,13 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 
 export const bookingsSearchFieldTooltipText = `
-Search bookings based on different fields. Separate your keywords by a comma(,) to search with OR condition. Supported fields are: 
-- Name
-- Description
-- Tags
-- Custodian names (first or last name)
-- Asset names
-- Asset barcodes or qr code
+可按不同字段搜索预约，多个关键词用逗号（,）分隔表示“或”关系。支持以下字段：
+- 名称
+- 描述
+- 标签
+- 保管人姓名（名或姓）
+- 设备名称
+- 设备条码或二维码
 `;
 
 export type BookingsIndexLoaderData = typeof loader;
@@ -169,6 +169,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
           userId,
           custodianScope: selfServiceData?.custodianScope ?? null,
         }),
+        canSeeAllDrafts: access.bookings.writeAll,
         page,
         perPage,
         orderBy,
@@ -278,7 +279,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         tags,
         totalTags: tags.length,
         searchFieldTooltip: {
-          title: "Search your bookings",
+          title: "搜索预约",
           text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
         },
       }),
@@ -342,9 +343,20 @@ export default function BookingsIndexPage({
     totalPages: number;
     totalItems: number;
     search: string;
+    hasActiveFilters: boolean;
   };
   const [params, setParams] = useSearchParams();
   const status = params.get("status") ?? "";
+  const searchTerm = data.search?.trim() ?? "";
+  const hasSearch = searchTerm.length > 0;
+  const hasActiveFilters = Boolean(data.hasActiveFilters);
+  const clearSearchParams = new URLSearchParams(params);
+  clearSearchParams.delete("s");
+  clearSearchParams.delete("page");
+  const clearSearchQuery = clearSearchParams.toString();
+  const clearSearchHref = clearSearchQuery
+    ? `/bookings?${clearSearchQuery}`
+    : "/bookings";
   const tabs = [
     { label: "全部预约", value: "" },
     { label: "草稿", value: "DRAFT" },
@@ -353,6 +365,16 @@ export default function BookingsIndexPage({
     { label: "已超期", value: "OVERDUE" },
     { label: "已完成", value: "COMPLETE" },
   ];
+
+  function selectStatus(value: string) {
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (value) next.set("status", value);
+      else next.delete("status");
+      next.delete("page");
+      return next;
+    });
+  }
 
   return (
     <div className={className}>
@@ -373,15 +395,13 @@ export default function BookingsIndexPage({
         <SearchForm placeholder="搜索预约名称…" defaultValue={data.search ?? ""} />
         <div className="flex flex-wrap gap-1 rounded-lg border bg-white p-1">
           {tabs.map((tab) => {
-            const next = new URLSearchParams(params);
-            if (tab.value) next.set("status", tab.value);
-            else next.delete("status");
-            next.delete("page");
             const active = status === tab.value;
             return (
-              <Link
+              <button
                 key={tab.value || "all"}
-                to={`/bookings?${next.toString()}`}
+                type="button"
+                onClick={() => selectStatus(tab.value)}
+                aria-pressed={active}
                 className={
                   active
                     ? "rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-white"
@@ -389,7 +409,7 @@ export default function BookingsIndexPage({
                 }
               >
                 {tab.label}
-              </Link>
+              </button>
             );
           })}
         </div>
@@ -452,12 +472,26 @@ export default function BookingsIndexPage({
             </TableBody>
           </Table>
         ) : (
-          <EmptyState
-            title="还没有预约记录"
-            description="预约可以让团队提前锁定设备。创建第一条预约后，审核与借出流程即可开始。"
-            actionHref="/bookings/new"
-            actionLabel="创建第一条预约"
-          />
+          (hasSearch ? (
+            <EmptyState
+              title="没有找到匹配的预约"
+              description={`没有找到与“${searchTerm}”匹配的预约，请检查关键词或调整筛选条件后重试。`}
+              actionHref={clearSearchHref}
+              actionLabel="清除搜索"
+            />
+          ) : hasActiveFilters ? (
+            <EmptyState
+              title="当前筛选条件下没有预约"
+              description="请调整筛选条件后再试。"
+            />
+          ) : (
+            <EmptyState
+              title="还没有预约记录"
+              description="预约可以让团队提前锁定设备。创建第一条预约后，审核与借出流程即可开始。"
+              actionHref="/bookings/new"
+              actionLabel="创建第一条预约"
+            />
+          ))
         )}
         <Pagination
           page={data.page}

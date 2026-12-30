@@ -67,7 +67,7 @@ export function ExportReportButton({
       const response = await fetch(exportUrl);
 
       if (!response.ok) {
-        throw new Error("Export failed");
+        throw new Error("导出失败");
       }
 
       // Create blob and trigger download

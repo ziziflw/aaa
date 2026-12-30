@@ -6,6 +6,7 @@ import { Switch } from "~/components/forms/switch";
 import { Card, CardTitle } from "~/components/shared/card";
 import { useDisabled } from "~/hooks/use-disabled";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export const TagsRequiredSettingsSchema = z.object({
   tagsRequired: z
@@ -29,7 +30,9 @@ export function TagsRequiredSettings({
     <Card id={BOOKING_SETTINGS_ANCHORS.tagsRequirement}>
       <div className="mb-4 border-b pb-4">
         <CardTitle>{header.title}</CardTitle>
-        <p className="text-sm text-gray-600">{header.subHeading}</p>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <p className="text-sm text-gray-600">{header.subHeading}</p>
+        ) : null}
       </div>
       <div>
         <fetcher.Form

@@ -13,7 +13,7 @@
  * @see {@link file://./account-details.tsx}
  */
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
-import { data, useLoaderData } from "react-router";
+import { data, redirect, useLoaderData } from "react-router";
 import CalendarFeedControls from "~/components/calendar/calendar-feed-controls";
 import { ErrorContent } from "~/components/errors";
 import { Card } from "~/components/shared/card";
@@ -38,6 +38,8 @@ import { requirePermission } from "~/utils/roles.server";
  *   data (via `requirePermission`).
  */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  throw redirect("/account-details/general");
+
   const authSession = context.getSession();
   const { userId } = authSession;
   try {

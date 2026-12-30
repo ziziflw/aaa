@@ -548,7 +548,7 @@ describe("resolveBookingActions: disabled states", () => {
     expect(actions.checkOut).toEqual({
       visible: true,
       disabled: {
-        title: "Can't check out yet",
+        title: "暂时无法借出",
         reason: ASSIGN_UNITS_FIRST_REASON,
       },
     });

@@ -12,7 +12,7 @@
  * @see {@link file://./../../components/user/notes/index.tsx} for the UserNotes container component
  */
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
-import { data, useLoaderData } from "react-router";
+import { data, redirect, useLoaderData } from "react-router";
 import { NoPermissionsIcon } from "~/components/icons/library";
 import type { HeaderData } from "~/components/layout/header/types";
 import TextualDivider from "~/components/shared/textual-divider";
@@ -30,12 +30,26 @@ import {
 } from "~/utils/permissions/permission.data";
 import { userHasPermission } from "~/utils/permissions/permission.validator.client";
 import { requirePermission } from "~/utils/roles.server";
+import { SHOW_PROFILE_NOTES } from "~/utils/ui-visibility";
 
 /**
  * Loads notes for the authenticated user's own profile in the current workspace.
  * Resolves the user's TeamMember, then fetches workspace-scoped notes.
  */
+/**
+ * The admin-notes tab on the personal profile is hidden for now. Keeping the
+ * original loader in place behind this switch preserves its return type for
+ * the component; the route redirects visitors to the visible assets tab.
+ */
+function shouldServeLegacyNotesPage() {
+  return SHOW_PROFILE_NOTES;
+}
+
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  if (!shouldServeLegacyNotesPage()) {
+    return redirect("/me/assets");
+  }
+
   const authSession = context.getSession();
   const { userId } = authSession;
 

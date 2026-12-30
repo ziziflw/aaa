@@ -168,11 +168,6 @@ export type CheckinReceipt = {
   stamp: string;
 };
 
-/** Plural-aware "3 days" / "1 hour" for the lateness note's duration. */
-function durationUnit(value: number, unit: string): string {
-  return `${value} ${unit}${value === 1 ? "" : "s"}`;
-}
-
 /** How a return compares to the planned end, as the Returned row states it. */
 export type CheckinLatenessNote = {
   text: string;
@@ -208,22 +203,22 @@ export function formatLatenessNote(
   }
 
   if (Math.abs(latenessMs) <= COMPLIANCE_GRACE_PERIOD_MS) {
-    return { text: "on time", isLate: false };
+    return { text: "准时", isLate: false };
   }
 
   if (latenessMs < 0) {
-    return { text: "early", isLate: false };
+    return { text: "提前", isLate: false };
   }
 
   const { days, hours, minutes } = formatOverdueDuration(latenessMs);
   const parts = [
-    days > 0 ? durationUnit(days, "day") : null,
-    hours > 0 ? durationUnit(hours, "hour") : null,
-    minutes > 0 ? durationUnit(minutes, "minute") : null,
+    days > 0 ? `${days} 天` : null,
+    hours > 0 ? `${hours} 小时` : null,
+    minutes > 0 ? `${minutes} 分钟` : null,
   ].filter((part): part is string => part !== null);
 
   return {
-    text: `${parts.slice(0, 2).join(" ")} after the planned end`,
+    text: `逾期 ${parts.slice(0, 2).join(" ")}`,
     isLate: true,
   };
 }
@@ -671,14 +666,14 @@ export function buildCheckinReceipt(
   const anyReturned = totals.returned > 0;
   const stamp =
     totals.unitsSentOut === 0
-      ? "Nothing was checked out"
+      ? "未借出任何物品"
       : totals.stillOut > 0
       ? anyReturned
-        ? `Partial return · ${totals.stillOut} still out`
-        : `Nothing returned · ${totals.stillOut} still out`
+        ? `部分归还 · 尚有 ${totals.stillOut} 未归还`
+        : `未归还任何物品 · 尚有 ${totals.stillOut} 未归还`
       : totals.returned === totals.unitsSentOut
-      ? "All items returned"
-      : "All items accounted for";
+      ? "全部物品已归还"
+      : "全部物品已结清";
 
   return { rows, totals, stamp };
 }

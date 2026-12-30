@@ -18,8 +18,9 @@ import {
 import { requireAnyPermission } from "~/utils/roles.server";
 import { premiumIsEnabled } from "~/utils/subscription.server";
 import { resolveTeamUpgradeCta } from "~/utils/team-upgrade-cta";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
-export const meta = () => [{ title: appendToMetaTitle("Team settings") }];
+export const meta = () => [{ title: appendToMetaTitle("团队设置") }];
 
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const authSession = context.getSession();
@@ -116,11 +117,13 @@ export default function TeamSettings() {
             promises something the banner below it immediately withdraws. It
             still has custody, which is what the page is good for there.
           */}
-          <p className="mb-6 text-sm text-gray-600">
-            {isPersonalOrg
-              ? "查看谁在保管你的设备。"
-              : "管理现有团队，并为成员分配设备保管权限。"}
-          </p>
+          {SHOW_DESCRIPTIVE_TEXT ? (
+            <p className="mb-6 text-sm text-gray-600">
+              {isPersonalOrg
+                ? "查看谁在保管你的设备。"
+                : "管理现有团队，并为成员分配设备保管权限。"}
+            </p>
+          ) : null}
           {isPersonalOrg ? (
             <TeamUpgradeBanner
               ctaTo={upgradeCtaTo}

@@ -135,7 +135,7 @@ export function AdjustBookingAssetQuantityDialog({
   // for the Radix portal mount and re-focuses on every closed → open flip.
   const quantityInputRef = useAutoFocus<HTMLInputElement>({ when: open });
 
-  const unitLabel = unitOfMeasure || "units";
+  const unitLabel = unitOfMeasure || "个";
   const isSubmitting = isFormProcessing(fetcher.state);
 
   /**
@@ -173,7 +173,7 @@ export function AdjustBookingAssetQuantityDialog({
     const qty = Number(formData.get("quantity"));
 
     if (!Number.isInteger(qty) || qty < 1) {
-      setQuantityError("Quantity must be a whole number greater than 0.");
+      setQuantityError("数量必须是大于 0 的整数。");
       return;
     }
 
@@ -185,7 +185,7 @@ export function AdjustBookingAssetQuantityDialog({
     // purely a client-side UX nicety.
     if (maxQuantity != null && qty > maxQuantity && qty > currentQuantity) {
       setQuantityError(
-        `Only ${maxQuantity} ${unitLabel} available. Please reduce the quantity.`
+        `最多可用 ${maxQuantity} ${unitLabel}，请减少数量。`
       );
       return;
     }
@@ -205,11 +205,11 @@ export function AdjustBookingAssetQuantityDialog({
 
       <AlertDialogContent onEscapeKeyDown={() => setOpen(false)}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Adjust booked quantity</AlertDialogTitle>
+          <AlertDialogTitle>调整预约数量</AlertDialogTitle>
           <AlertDialogDescription>
-            Set how many {unitLabel} of
-            {assetTitle ? ` "${assetTitle}"` : " this asset"} to reserve for
-            this booking.
+            {assetTitle
+              ? `设置本次预约为“${assetTitle}”预留多少个${unitLabel}。`
+              : `设置本次预约要预留多少个${unitLabel}。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -225,7 +225,7 @@ export function AdjustBookingAssetQuantityDialog({
               ref={quantityInputRef}
               name="quantity"
               type="number"
-              label={`Quantity (${unitLabel})`}
+              label={`数量（${unitLabel}）`}
               min={1}
               max={maxQuantity ?? undefined}
               step={1}
@@ -243,35 +243,34 @@ export function AdjustBookingAssetQuantityDialog({
                   {/* Hero: the number the user most needs — how many they can
                       book for these dates — reads first and boldest. */}
                   <p className="text-xs font-semibold text-gray-700">
-                    {maxQuantity} of {totalQuantity} {unitLabel} available
+                    可用 {maxQuantity} / {totalQuantity} {unitLabel}
                   </p>
                   <p className="text-xs text-gray-500">
                     {windowFrom && windowTo ? (
                       <>
-                        for <DateS date={windowFrom} /> to{" "}
+                        日期：<DateS date={windowFrom} /> 至{" "}
                         <DateS date={windowTo} />
                       </>
                     ) : (
-                      "for the selected dates"
+                      "所选日期内"
                     )}
                   </p>
                   {reservedByOthers != null && reservedByOthers > 0 ? (
                     canViewOtherBookings ? (
                       <p className="text-xs text-gray-500">
-                        {reservedByOthers} {unitLabel} reserved by other
-                        bookings.{" "}
+                        其他预约已预留 {reservedByOthers} {unitLabel}。{" "}
                         <Link
                           to={`/assets/${assetId}/bookings`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-medium text-primary underline"
                         >
-                          View bookings
+                          查看预约
                         </Link>
                       </p>
                     ) : (
                       <p className="text-xs text-gray-500">
-                        Some units are also reserved by other bookings.
+                        部分数量也被其他预约预留。
                       </p>
                     )
                   ) : null}
@@ -280,7 +279,7 @@ export function AdjustBookingAssetQuantityDialog({
                 // Non-booking usage (e.g. custody release) — no workspace
                 // total to compare against, so keep the plain figure.
                 <p className="-mt-2 text-xs text-gray-500">
-                  Max: {maxQuantity} {unitLabel}
+                  最多：{maxQuantity} {unitLabel}
                 </p>
               )
             ) : null}
@@ -290,7 +289,7 @@ export function AdjustBookingAssetQuantityDialog({
         <AlertDialogFooter className="mt-4 gap-2">
           <AlertDialogCancel asChild>
             <Button type="button" variant="secondary" disabled={isSubmitting}>
-              Cancel
+              取消
             </Button>
           </AlertDialogCancel>
 
@@ -300,7 +299,7 @@ export function AdjustBookingAssetQuantityDialog({
             onClick={handleSubmit}
             disabled={disabled}
           >
-            {isSubmitting ? "Saving..." : "Save"}
+            {isSubmitting ? "保存中…" : "保存"}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

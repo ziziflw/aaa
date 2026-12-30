@@ -1,12 +1,3 @@
-/**
- * Confirmation dialog for approving a booking request.
- *
- * Posts intent `approve-booking` to the booking route. Approval does not move
- * the booking out of RESERVED; it only clears the gate that keeps a pending
- * request from being checked out.
- *
- * @see {@link file://./../../../routes/_layout+/bookings.$bookingId.tsx}
- */
 import { useReducer, type ReactNode } from "react";
 import { BookingStatus, type Booking } from "@prisma/client";
 import { z } from "zod";
@@ -14,30 +5,19 @@ import { useDisabled } from "~/hooks/use-disabled";
 import { Dialog, DialogPortal } from "../../layout/dialog";
 import { Button } from "../../shared/button";
 
-/**
- * The approve form's fields: the version of the request the approver saw,
- * which the server compares before approving.
- */
 export const ApproveBookingSchema = z.object({
   reviewedVersion: z.string().min(1).optional(),
 });
 
 type ApproveBookingDialogProps = {
   booking: Pick<Booking, "name" | "status"> & {
-    /**
-     * The request version on screen (booking plus everything it holds), sent
-     * so a request that changed since is refused.
-     */
     requestVersion?: string | null;
   };
-  /** Render prop for the trigger so callers control its look (header button
-   *  vs dropdown row). */
   trigger?: (openDialog: () => void) => ReactNode;
 };
 
 type DialogState = {
   isDialogOpen: boolean;
-  /** Set on the first submit, so a double click posts once. */
   isSubmitting: boolean;
 };
 
@@ -48,11 +28,6 @@ type DialogAction =
 
 const CLOSED: DialogState = { isDialogOpen: false, isSubmitting: false };
 
-/**
- * Opening re-arms the dialog (a post still in flight keeps the button off
- * through `useDisabled`). Closing re-arms it only once nothing is in flight,
- * so closing mid-post does not allow a second post.
- */
 function dialogReducer(state: DialogState, action: DialogAction): DialogState {
   switch (action.type) {
     case "open":
@@ -67,20 +42,6 @@ function dialogReducer(state: DialogState, action: DialogAction): DialogState {
   }
 }
 
-/**
- * Renders the approval trigger and its confirmation dialog.
- *
- * The built-in trigger is disabled unless the booking is RESERVED, since
- * nothing else can be approved. Callers that need a different affordance (a
- * dropdown row rather than a header button) pass `trigger` and own that gating
- * themselves.
- *
- * @param props.booking - The booking being approved; its name is shown for
- *   confirmation and its status gates the default trigger.
- * @param props.trigger - Optional render prop receiving a function that opens
- *   the dialog.
- * @returns The trigger and dialog elements.
- */
 export default function ApproveBookingDialog({
   booking,
   trigger,
@@ -92,12 +53,10 @@ export default function ApproveBookingDialog({
   const isBusy = useDisabled();
   const disabled = isBusy || isSubmitting;
 
-  /** Opens the confirmation dialog, re-armed for a new submit. */
   function handleOpenDialog() {
     dispatch({ type: "open" });
   }
 
-  /** Closes the dialog; a post still in flight keeps Approve disabled. */
   function handleCloseDialog() {
     dispatch({ type: "close", isBusy });
   }
@@ -110,15 +69,13 @@ export default function ApproveBookingDialog({
         <Button
           type="button"
           onClick={handleOpenDialog}
-          // No version on the page means it was loaded before the request was
-          // pending: reload to review it first.
           disabled={
             booking.status !== BookingStatus.RESERVED || !booking.requestVersion
           }
           size="sm"
           className="grow"
         >
-          Approve
+          通过
         </Button>
       )}
       <DialogPortal>
@@ -128,15 +85,15 @@ export default function ApproveBookingDialog({
           onClose={handleCloseDialog}
           title={
             <div>
-              <h3>Approve booking request</h3>
+              <h3>通过预约申请</h3>
             </div>
           }
         >
           <div className="px-6 pb-4">
             <p className="mb-4">
-              Approve <span className="font-bold">{booking.name}</span>? The
-              custodian will be notified by email and the booking can then be
-              checked out.
+              确定通过预约「
+              <span className="font-bold">{booking.name}</span>
+              」吗？保管人会收到邮件通知，随后该预约可以办理借出。
             </p>
 
             <form
@@ -158,10 +115,10 @@ export default function ApproveBookingDialog({
                 type="button"
                 onClick={handleCloseDialog}
               >
-                Cancel
+                取消
               </Button>
               <Button className="flex-1" type="submit" disabled={disabled}>
-                Approve
+                通过
               </Button>
             </form>
           </div>

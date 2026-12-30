@@ -40,6 +40,15 @@ vi.mock("~/modules/team-member-note/service.server", () => ({
 // test pins what the loader hands it and what it does with the answer.
 vi.mock("~/modules/link-preview/service.server", () => ({ getLinkTitles }));
 
+// The personal notes tab is hidden in this deployment. These cases cover the
+// legacy notes loader behind that switch, so turn it on for this suite.
+vi.mock("~/utils/ui-visibility", () => ({
+  SHOW_ASSET_BARCODES: true,
+  SHOW_ASSET_CUSTOM_FIELDS: true,
+  SHOW_DESCRIPTIVE_TEXT: true,
+  SHOW_PROFILE_NOTES: true,
+}));
+
 import { loader } from "~/routes/_layout+/me.notes";
 
 describe("my notes loader: link titles", () => {

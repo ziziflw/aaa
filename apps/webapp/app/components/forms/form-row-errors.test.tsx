@@ -27,7 +27,7 @@ describe("FormRowErrors", () => {
           aria-describedby={rowErrorId("errors", "name")}
         />
         <input
-          aria-label="Color"
+          aria-label="颜色"
           aria-describedby={rowErrorId("errors", "color")}
         />
         <FormRowErrors
@@ -38,10 +38,10 @@ describe("FormRowErrors", () => {
     );
 
     expect(screen.getByLabelText("Name")).toHaveAccessibleDescription(
-      "Name is required"
+      "请输入名称"
     );
     expect(screen.getByLabelText("颜色")).toHaveAccessibleDescription(
-      "Enter a hex color"
+      "请输入十六进制颜色"
     );
   });
 
@@ -52,7 +52,7 @@ describe("FormRowErrors", () => {
         errors={{ name: undefined, color: "Enter a hex color" }}
       />
     );
-    expect(screen.getByText("Enter a hex color")).toBeInTheDocument();
+    expect(screen.getByText("请输入十六进制颜色")).toBeInTheDocument();
     expect(document.getElementById(rowErrorId("errors", "name"))).toBeNull();
   });
 });

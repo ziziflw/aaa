@@ -223,7 +223,9 @@ export function AuditPhotoPrintCaption({
 }: {
   image: Pick<AuditPhotoImage, "capturedAt" | "captureSource" | "createdAt">;
 }) {
-  const description = useAuditPhotoDescription(image);
+  const description = localizeAuditPhotoDescription(
+    useAuditPhotoDescription(image)
+  );
   return (
     <span className="flex flex-col items-start gap-1">
       <span className="flex items-start gap-1">
@@ -236,4 +238,52 @@ export function AuditPhotoPrintCaption({
       <AuditPhotoFlag description={description} />
     </span>
   );
+}
+
+/**
+ * Translates the shared photo wording for the printed receipt. The interactive
+ * audit pages keep the shared wording; only the exported sheet is localised.
+ */
+function localizeAuditPhotoDescription(
+  description: AuditPhotoDescription
+): AuditPhotoDescription {
+  const sourceLabels: Record<string, string> = {
+    "Shelf app camera": "Shelf 应用相机",
+    "Photo library": "相册",
+    "Web upload": "网页上传",
+    "Phone app": "手机应用",
+  };
+  const flagLabels: Record<string, string> = {
+    "Old photo": "旧照片",
+    "No date": "缺少拍摄日期",
+  };
+
+  let detail = description.detail
+    .replace(/^Uploaded /, "上传于 ")
+    .replace(/^uploaded /, "上传于 ")
+    .replace(/^Time taken unknown$/, "拍摄时间未知")
+    .replace(/^time taken unknown$/, "拍摄时间未知")
+    .replace(/^file says /, "文件记录为 ")
+    .replace(/^taken /, "拍摄于 ")
+    .replace(/^Taken /, "拍摄于 ");
+
+  for (const [english, chinese] of Object.entries(sourceLabels)) {
+    detail = detail.replace(new RegExp(english, "gi"), chinese);
+  }
+  detail = detail
+    .replace(/(\d+) days? before upload/g, "上传前 $1 天")
+    .replace(/(\d+) h before upload/g, "上传前 $1 小时")
+    .replace(/(\d+) min before upload/g, "上传前 $1 分钟")
+    .replace(/under a minute before upload/g, "上传前不到一分钟");
+
+  return {
+    ...description,
+    sourceLabel: description.sourceLabel
+      ? sourceLabels[description.sourceLabel] ?? description.sourceLabel
+      : null,
+    flagLabel: description.flagLabel
+      ? flagLabels[description.flagLabel] ?? description.flagLabel
+      : null,
+    detail,
+  };
 }

@@ -20,6 +20,14 @@ import {
 import { updateAsset } from "~/modules/asset/service.server";
 import { action } from "~/routes/_layout+/assets.$assetId_.edit";
 
+// Link-field cases run with custom fields enabled; the deployment hides that
+// section through `~/utils/ui-visibility`.
+vi.mock("~/utils/ui-visibility", () => ({
+  SHOW_ASSET_BARCODES: true,
+  SHOW_ASSET_CUSTOM_FIELDS: true,
+  SHOW_DESCRIPTIVE_TEXT: true,
+}));
+
 // why: the route pulls the whole asset service graph (Prisma client, Supabase
 // storage); the update it is handed is what each case asserts.
 vi.mock("~/modules/asset/service.server", () => ({

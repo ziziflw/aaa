@@ -19,7 +19,7 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 
 export const meta = () => [
-  { title: appendToMetaTitle("Custom fields settings") },
+  { title: appendToMetaTitle("自定义字段设置") },
 ];
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
@@ -102,7 +102,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings/custom-fields">Custom Fields</Link>,
+  breadcrumb: () => <Link to="/settings/custom-fields">自定义字段</Link>,
 };
 
 // export const shouldRevalidate = () => false;

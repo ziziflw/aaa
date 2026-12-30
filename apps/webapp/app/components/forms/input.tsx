@@ -2,6 +2,7 @@ import type { ChangeEvent, RefObject, InputHTMLAttributes } from "react";
 import { forwardRef, useId, useState } from "react";
 
 import { countCharacters } from "~/utils/count-characters";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 import { withNumberInputWheelGuard } from "~/utils/number-input-wheel-guard";
 import { tw } from "~/utils/tw";
@@ -234,7 +235,9 @@ const Input = forwardRef(function Input(
 
       {/* Error */}
       {!hideErrorText && error && (
-        <div className="text-sm text-error-500">{error}</div>
+        <div className="text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </div>
       )}
     </label>
   );

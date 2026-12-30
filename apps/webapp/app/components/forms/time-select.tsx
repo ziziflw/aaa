@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/forms/select";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 /**
  * Represents a time option for the select dropdown
@@ -268,7 +269,11 @@ export const TimeSelect: FC<TimeSelectProps> = ({
           </div>
         </SelectContent>
       </Select>
-      {error && <div className="mt-1 text-sm text-error-500">{error}</div>}
+      {error && (
+        <div className="mt-1 text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </div>
+      )}
     </div>
   );
 };

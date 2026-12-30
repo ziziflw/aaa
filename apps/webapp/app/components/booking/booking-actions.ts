@@ -106,16 +106,16 @@ export type BookingActionsViewer = {
 
 /** Why a RESERVED booking's Check out is disabled while model units are unassigned. */
 export const ASSIGN_UNITS_FIRST_REASON =
-  "Open the booking to assign the reserved units first.";
+  "请先打开预约并分配预留的设备。";
 
 /** The heading of that reason's hover card, naming the blocked action. */
-const CHECK_OUT_BLOCKED_TITLE = "Can't check out yet";
+const CHECK_OUT_BLOCKED_TITLE = "暂时无法借出";
 
 /** Why the booking document is disabled on a booking with no assets. */
-export const NO_ASSETS_PDF_REASON = "No assets in booking to generate a PDF.";
+export const NO_ASSETS_PDF_REASON = "预约中没有设备，无法生成 PDF。";
 
 /** Why the check-in receipt is disabled when no specific reason is given. */
-export const NO_CHECKIN_RECEIPT_REASON = "Nothing has been checked in yet.";
+export const NO_CHECKIN_RECEIPT_REASON = "尚未归还任何设备。";
 
 /**
  * Whether the viewer may act on this booking at all: they write every booking,

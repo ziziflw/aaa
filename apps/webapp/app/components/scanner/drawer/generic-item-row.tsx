@@ -21,6 +21,7 @@ import {
   RESTORED_LOOKUP_VALUE,
 } from "~/utils/restored-scan-lookup";
 import { tw } from "~/utils/tw";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 // Type for the QR API response
 type QrApiResponse = {
@@ -341,7 +342,9 @@ export function DefaultLoadingState({
         编码：<span className="font-semibold">{qrId}</span>
       </p>{" "}
       {error ? (
-        <p className="whitespace-normal text-[12px] text-error-500">{error}</p>
+        <p className="whitespace-normal text-[12px] text-error-500">
+          {translateValidationMessage(error)}
+        </p>
       ) : (
         <TextLoader
           text="正在获取项目…"

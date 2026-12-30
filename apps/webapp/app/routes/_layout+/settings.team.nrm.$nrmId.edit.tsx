@@ -17,6 +17,7 @@ import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { getNrmForEdit, renameNrm } from "~/modules/team-member/service.server";
 import styles from "~/styles/layout/custom-modal.css?url";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { makeShelfError } from "~/utils/error";
 import { isFormProcessing } from "~/utils/form";
@@ -58,7 +59,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     throw data(error(reason), { status: reason.status });
   }
 }
-export const meta = () => [{ title: appendToMetaTitle("Edit team member") }];
+export const meta = () => [{ title: appendToMetaTitle("编辑团队成员") }];
 
 /**
  * Renames a non-registered member.
@@ -148,7 +149,9 @@ export default function EditNrm() {
         </Button>
       </Form>
       {actionData?.error && (
-        <div className="text-sm text-error-500">{actionData.error.message}</div>
+        <div className="text-sm text-error-500">
+          {translateValidationMessage(actionData.error.message)}
+        </div>
       )}
     </div>
   );

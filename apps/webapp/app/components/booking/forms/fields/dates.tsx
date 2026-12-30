@@ -14,6 +14,7 @@ import type {
 } from "~/hooks/use-working-hours";
 import { DATE_TIME_FORMAT } from "~/utils/constants";
 import { tw } from "~/utils/tw";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export function DatesFields({
   startDate,
@@ -150,23 +151,27 @@ export function DatesFields({
           }}
         />
 
-        <p className="text-[14px] text-gray-600">
-          该时间段内，预约中的设备将被借出，其他预约不可再用。
-        </p>
-        {(maxBookingLength || bufferStartTime > 0) && (
-          <Separator className="my-2" />
-        )}
-        {maxBookingLength && (
-          <p className="text-[14px] text-gray-600">
-            Maximum booking length is <strong>{maxBookingLength} hours</strong>.
-          </p>
-        )}
-        {bufferStartTime > 0 && (
-          <p className="text-[14px] text-gray-600">
-            Minimum advance notice: <strong>{bufferStartTime} hours</strong>{" "}
-            before booking start time.
-          </p>
-        )}
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <>
+            <p className="text-[14px] text-gray-600">
+              该时间段内，预约中的设备将被借出，其他预约不可再用。
+            </p>
+            {(maxBookingLength || bufferStartTime > 0) && (
+              <Separator className="my-2" />
+            )}
+            {maxBookingLength && (
+              <p className="text-[14px] text-gray-600">
+                最长预约时长为{" "}
+                <strong>{maxBookingLength} 小时</strong>。
+              </p>
+            )}
+            {bufferStartTime > 0 && (
+              <p className="text-[14px] text-gray-600">
+                需至少提前 <strong>{bufferStartTime} 小时</strong> 预约。
+              </p>
+            )}
+          </>
+        ) : null}
       </FormRow>
       <WorkingHoursInfo
         workingHoursData={workingHoursData}
@@ -174,7 +179,7 @@ export function DatesFields({
       />
       {error && (
         <p className="mt-1 text-sm text-orange-600">
-          Working hours validation unavailable: {error}
+          无法校验工作时间：{error}
         </p>
       )}
     </>
@@ -194,7 +199,7 @@ export function WorkingHoursInfo({
     return (
       <InfoBox className={tw("py-2", className)}>
         <div className="flex items-center gap-2">
-          <div>Loading working hours</div>
+          <div>正在加载工作时间</div>
           <Spinner className="mt-1 size-4" />
         </div>
       </InfoBox>
@@ -207,13 +212,13 @@ export function WorkingHoursInfo({
   // Get working days from weekly schedule
   const workingDays: string[] = [];
   const dayNames = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
+    "周日",
+    "周一",
+    "周二",
+    "周三",
+    "周四",
+    "周五",
+    "周六",
   ];
 
   const workingDaySchedules: Array<{
@@ -250,34 +255,36 @@ export function WorkingHoursInfo({
     <InfoBox className={tw("py-2", className)}>
       {loading ? (
         <div className="flex items-center gap-2">
-          <div>Loading working hours</div>
+          <div>正在加载工作时间</div>
           <Spinner className="mt-1 size-4" />
         </div>
       ) : (
         <div className="mt-1 text-sm text-gray-600">
           <p>
-            <strong>Working days:</strong>{" "}
-            {workingDays.length > 0 ? workingDays.join(", ") : "None"}
+            <strong>工作日：</strong>{" "}
+            {workingDays.length > 0 ? workingDays.join("、") : "无"}
           </p>
           {hasUniformHours ? (
             <p>
-              <strong>Working hours:</strong>{" "}
+              <strong>工作时间：</strong>{" "}
               <TimeDisplay time={workingDaySchedules[0].openTime} /> -{" "}
               <TimeDisplay time={workingDaySchedules[0].closeTime} />
             </p>
           ) : (
             <p>
-              <strong>Working hours:</strong> Vary by day
+              <strong>工作时间：</strong>每天不同
             </p>
           )}
-          {workingHours.overrides.length > 0 && (
+          {SHOW_DESCRIPTIVE_TEXT && workingHours.overrides.length > 0 && (
             <p className="mt-1 text-xs text-gray-500">
-              Special dates and holidays are also considered
+              也会考虑特殊日期和节假日
             </p>
           )}
-          <p className="mt-1 text-xs text-gray-500">
-            Local hours of the physical location
-          </p>
+          {SHOW_DESCRIPTIVE_TEXT ? (
+            <p className="mt-1 text-xs text-gray-500">
+              按设备所在地点的当地时间计算
+            </p>
+          ) : null}
           <div className="shrink-0">
             <WorkingHoursPreviewDialog workingHoursData={workingHoursData} />
           </div>

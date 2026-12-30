@@ -19,6 +19,7 @@ import type { loader } from "~/routes/_layout+/assets.$assetId_.edit";
 import { getCustomFieldDisplayValue } from "~/utils/custom-fields";
 import { isFormProcessing } from "~/utils/form";
 import { handleActivationKeyPress } from "~/utils/keyboard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import type { ModelPrefill } from "./model-default-prefill";
 import {
@@ -103,7 +104,10 @@ export default function AssetCustomFields({
 
   // Get field errors from the plain object passed from parent
   // This avoids react-zorm + React 19 incompatibility
-  const getFieldError = (fieldId: string) => fieldErrors[fieldId];
+  const getFieldError = (fieldId: string) => {
+    const error = fieldErrors[fieldId];
+    return error ? translateValidationMessage(error) : undefined;
+  };
 
   // Get required status from the custom field definition itself
   const isFieldRequired = (fieldId: string) => {

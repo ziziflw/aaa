@@ -58,7 +58,7 @@ describe("ValueField for a custom field dropdown", () => {
     await user.click(await screen.findByRole("button", { name: "Sony" }));
 
     expect(
-      screen.queryByRole("textbox", { name: "Search options" })
+      screen.queryByRole("textbox", { name: "搜索选项" })
     ).not.toBeInTheDocument();
     expect(
       screen
@@ -74,7 +74,7 @@ describe("ValueField for a custom field dropdown", () => {
 
     await user.click(await screen.findByRole("button", { name: "Sony" }));
     await user.type(
-      screen.getByRole("textbox", { name: "Search options" }),
+      screen.getByRole("textbox", { name: "搜索选项" }),
       "can"
     );
 

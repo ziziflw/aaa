@@ -36,6 +36,7 @@ import {
 } from "~/utils/permissions/permission.data";
 import { userHasPermission } from "~/utils/permissions/permission.validator.client";
 import { requirePermission } from "~/utils/roles.server";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -128,9 +129,11 @@ export default function AssetModelsIndexPage() {
       <div className="mb-2.5 flex items-center justify-between bg-white md:rounded md:border md:border-gray-200 md:px-6 md:py-5">
         <div>
           <h2 className="text-lg text-gray-900">设备型号</h2>
-          <p className="text-sm text-gray-600">
-            设备型号用于归组同类设备，可设置默认字段并批量管理。
-          </p>
+          {SHOW_DESCRIPTIVE_TEXT ? (
+            <p className="text-sm text-gray-600">
+              设备型号用于归组同类设备，可设置默认字段并批量管理。
+            </p>
+          ) : null}
         </div>
         {canCreateAssetModel ? (
           <Button

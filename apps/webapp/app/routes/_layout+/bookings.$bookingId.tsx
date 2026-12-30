@@ -1,4 +1,3 @@
-import { BookingStatus } from "@prisma/client";
 import { useAtomValue } from "jotai";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import {
@@ -14,19 +13,9 @@ import { dynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { BookingStatusBadge } from "~/components/booking/booking-status-badge";
 import { TimeRemaining } from "~/components/booking/time-remaining";
 import { ErrorContent } from "~/components/errors";
-import { RecordNavigation } from "~/components/layout/header/record-navigation";
 import type { HeaderData } from "~/components/layout/header/types";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
-import { Button } from "~/components/shared/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "~/components/shared/tooltip";
 import { useBookingSettings } from "~/hooks/use-booking-settings";
-import { useDisabled } from "~/hooks/use-disabled";
-import { useRecordNavigation } from "~/hooks/use-list-context";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import { getBookingHeaderData } from "~/modules/booking/service.server";
 import { setSelectedOrganizationIdCookie } from "~/modules/organization/context.server";
@@ -154,12 +143,6 @@ export default function AssetDetailsPage() {
     approvedAt: booking.approvedAt,
     requireBookingApproval: isBookingApprovalEnabled(useBookingSettings()),
   });
-  const recordNavigation = useRecordNavigation({
-    entity: "booking",
-    id: booking.id,
-    enabled: !shouldHideHeader,
-  });
-
   return (
     <div className="relative">
       {!shouldHideHeader && (
@@ -184,8 +167,6 @@ export default function AssetDetailsPage() {
                   to={booking.to}
                   status={booking.status}
                 />
-                <AddToCalendar booking={booking} />
-                <RecordNavigation navigation={recordNavigation} />
               </div>
             </div>
           </div>
@@ -198,45 +179,5 @@ export default function AssetDetailsPage() {
     </div>
   );
 }
-
-const AddToCalendar = ({
-  booking,
-}: {
-  /** Only the booking status is needed to decide if the action is allowed. */
-  booking: { status: BookingStatus };
-}) => {
-  const disabled = useDisabled();
-  const isArchived = booking.status === BookingStatus.ARCHIVED;
-  return (
-    <div>
-      <TooltipProvider delayDuration={100}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              to={`overview/cal.ics`}
-              download={true}
-              reloadDocument={true}
-              disabled={disabled || isArchived}
-              variant="secondary"
-              icon="calendar"
-              className={"whitespace-nowrap"}
-            >
-              添加到日历
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">
-            <p className="text-xs">
-              {isArchived
-                ? "已归档预约无法添加到日历"
-                : disabled
-                ? "当前预约状态无法添加到日历"
-                : "将此预约下载为日历事件"}
-            </p>
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-    </div>
-  );
-};
 
 export const ErrorBoundary = () => <ErrorContent />;

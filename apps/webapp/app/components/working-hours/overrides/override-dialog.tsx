@@ -16,6 +16,7 @@ import { useDisabled } from "~/hooks/use-disabled";
 import { CreateOverrideFormSchema } from "~/modules/working-hours/zod-utils";
 import type { BookingSettingsActionData } from "~/routes/_layout+/settings.bookings";
 import { parseDateOnlyString } from "~/utils/client-hints";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 export function NewOverrideDialog() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -133,7 +134,7 @@ export const WorkingHoursOverrideForm = ({
           </div>
           {zo.errors.isOpen()?.message && (
             <div className="mt-1 text-sm text-error-500">
-              {zo.errors.isOpen()?.message}
+              {translateValidationMessage(zo.errors.isOpen()?.message)}
             </div>
           )}
         </FormRow>
@@ -191,8 +192,10 @@ export const WorkingHoursOverrideForm = ({
               {(zo.errors.openTime()?.message ||
                 zo.errors.closeTime()?.message) && (
                 <div className="text-sm text-error-500">
-                  {zo.errors.openTime()?.message ||
-                    zo.errors.closeTime()?.message}
+                  {translateValidationMessage(
+                    zo.errors.openTime()?.message ||
+                      zo.errors.closeTime()?.message
+                  )}
                 </div>
               )}
             </div>
@@ -224,7 +227,7 @@ export const WorkingHoursOverrideForm = ({
         <div className="mt-4 flex justify-between gap-3">
           <When truthy={!!fetcher?.data?.error}>
             <p className="text-sm text-error-500">
-              {fetcher.data?.error?.message}
+              {translateValidationMessage(fetcher.data?.error?.message)}
             </p>
           </When>
           <div className="ml-auto flex items-center gap-2">

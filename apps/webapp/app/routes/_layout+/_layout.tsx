@@ -6,7 +6,13 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
-import { data, redirect, Outlet, useLoaderData } from "react-router";
+import {
+  data,
+  isRouteErrorResponse,
+  redirect,
+  Outlet,
+  useLoaderData,
+} from "react-router";
 import { useHydrated } from "remix-utils/use-hydrated";
 import { AtomsResetHandler } from "~/atoms/atoms-reset-handler";
 import { feedbackModalOpenAtom } from "~/atoms/feedback";
@@ -386,9 +392,11 @@ export const meta: MetaFunction<typeof loader> = ({ error }) => {
     return [{ title: "" }];
   }
 
-  let title = "Something went wrong";
+  let title = "出错了";
 
-  if (isRouteError(error)) {
+  if (isRouteErrorResponse(error)) {
+    title = error.status === 429 ? "请求过于频繁" : "出错了";
+  } else if (isRouteError(error)) {
     title = error.data.error?.title ?? "";
   } else if (isLikeShelfError(error)) {
     title = error?.title ?? "";

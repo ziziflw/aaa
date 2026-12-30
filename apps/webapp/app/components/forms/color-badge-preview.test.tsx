@@ -2,10 +2,10 @@
  * ColorBadgePreview unit tests.
  *
  * Pins that the preview shows the badge as categories and tags draw it (the
- * picked color tinted, never as-is), falls back to a placeholder name, and
- * explains the tint only while a color is set. Also pins the preview state
- * hook: it follows the loaded record and color, and keeps what was typed when
- * neither changes.
+ * picked color tinted, never as-is) and falls back to a placeholder name.
+ * The tint explanation is hidden together with the other descriptive helper
+ * text. Also pins the preview state hook: it follows the loaded record and
+ * color, and keeps what was typed when neither changes.
  *
  * @see {@link file://./color-badge-preview.tsx}
  */
@@ -26,11 +26,11 @@ describe("ColorBadgePreview", () => {
     expect(screen.getByText("未命名")).toBeInTheDocument();
   });
 
-  it("explains why the badge differs from the picked color", () => {
+  it("hides the tint explanation while descriptive text is disabled", () => {
     render(<ColorBadgePreview name="Laptops" color="#ba2e66" />);
     expect(
-      screen.getByText(/标签会使用所选颜色的浅色底和深色文字/)
-    ).toBeInTheDocument();
+      screen.queryByText(/标签会使用所选颜色的浅色底和深色文字/)
+    ).not.toBeInTheDocument();
   });
 
   it("shows the plain gray badge and no tint explanation when there is no color", () => {

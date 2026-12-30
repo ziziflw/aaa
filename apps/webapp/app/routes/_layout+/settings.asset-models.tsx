@@ -31,7 +31,7 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 
 export const meta = () => [
-  { title: appendToMetaTitle("Asset models settings") },
+  { title: appendToMetaTitle("设备型号设置") },
 ];
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
@@ -131,7 +131,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings/asset-models">Asset Models</Link>,
+  breadcrumb: () => <Link to="/settings/asset-models">设备型号</Link>,
 };
 
 export default function AssetModelsLayout() {

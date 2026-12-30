@@ -41,6 +41,10 @@ import {
 import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { makeShelfError } from "~/utils/error";
 import {
+  SHOW_ASSET_BARCODES,
+  SHOW_ASSET_CUSTOM_FIELDS,
+} from "~/utils/ui-visibility";
+import {
   assertIsPost,
   payload,
   error,
@@ -70,14 +74,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       request,
       entity: PermissionEntity.asset,
       action: PermissionAction.create,
-      // The bulk-create page (`?bulk=1`) stays closed to the workspace
-      // switches: they open single-asset creation only.
       matrixOnly: isBulkCreate(new URL(request.url).searchParams.get("bulk")),
     });
-    /**
-     * We need to check if the QR code passed in the URL belongs to the current org
-     * This is relevant whenever the user is trying to link a new asset with an existing QR code
-     * */
     await assertWhetherQrBelongsToCurrentOrganization({
       request,
       organizationId,
@@ -122,10 +120,6 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       currency: currentOrganization?.currency,
       customFields,
       nextSequentialId,
-      /** Lets Cancel return the user to wherever they opened the form from
-       * (assets index, a location, a kit, …). Best-effort: `null` when the
-       * Referer header is absent, which the form resolves to its own
-       * fallback. @see AssetForm's `cancelTo` */
       referer: getRefererPathExcludingSelf(request),
     });
   } catch (cause) {
@@ -156,21 +150,12 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.create,
     });
 
-    /** Here we need to clone the request as we need 2 different streams:
-     * 1. Access form data for creating asset
-     * 2. Access form data via upload handler to be able to upload the file
-     *
-     * This solution is based on : https://github.com/remix-run/remix/issues/3971#issuecomment-1222127635
-     */
     const clonedRequest = request.clone();
 
     const formData = await clonedRequest.formData();
 
     const isBulkSubmit = isBulkCreate(formData.get("bulk"));
     if (isBulkSubmit) {
-      // Bulk create stays closed to the workspace switches: they open
-      // single-asset creation only. Checked before any other work, so a
-      // refused submit reads nothing.
       await requirePermission({
         userId,
         request,
@@ -180,11 +165,6 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       });
     }
 
-    /**
-     * An asset joining a model gets the model's defaults in its empty fields.
-     * Filled before validation, so the category decides which custom fields
-     * load and a required field the model fills passes.
-     */
     const joiningModelId = formData.get("assetModelId");
     if (typeof joiningModelId === "string" && joiningModelId) {
       const model = await getAssetModelDefaults({
@@ -196,19 +176,14 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       }
     }
 
-    const customFields = await getActiveCustomFields({
-      organizationId,
-      category: formData.get("category") as string | null,
-    });
+    const customFields = SHOW_ASSET_CUSTOM_FIELDS
+      ? await getActiveCustomFields({
+          organizationId,
+          category: formData.get("category") as string | null,
+        })
+      : [];
 
-    // Pick the same base schema the client used (NewAssetBulkFormSchema
-    // tightens assetModelId + nameTemplate + count when `bulk=1`). Both
-    // remain `ZodObject`s so `mergedSchema` can still layer the
-    // category-driven custom fields on top.
     const FormSchema = mergedSchema({
-      // Cast the union to the base schema's type — `mergedSchema`'s
-      // generic expects a single ZodObject shape. The bulk variant is
-      // structurally a superset (same fields, stricter rules).
       baseSchema: (isBulkSubmit
         ? NewAssetBulkFormSchema
         : NewAssetFormSchema) as typeof NewAssetFormSchema,
@@ -238,22 +213,9 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       unitOfMeasure,
     } = payload;
 
-    /** This checks if tags are passed and build the  */
     const tags = buildTagsSet(payload.tags);
 
-    // ── Bulk-create branch ────────────────────────────────────────────
-    // When the form was submitted in bulk mode (`bulk=1` hidden input),
-    // route through bulkCreateAssetsFromModel instead of createAsset.
-    // The `NewAssetBulkFormSchema` picked above already validated
-    // `assetModelId` (non-empty), `nameTemplate` (non-empty), and
-    // `count` (whole number 2..100). Reaching this branch means those
-    // are sound — we still surface server-level errors from
-    // `bulkCreateAssetsFromModel` (org-scope + per-row mid-loop).
     if (isBulkSubmit) {
-      // The bulk schema (`NewAssetBulkFormSchema`) guarantees these are
-      // non-empty / non-NaN by the time we reach here. TS can't narrow
-      // through the schema union, so assert locally with a single
-      // typed binding rather than `!`-ing each call site.
       const validatedModelId = assetModelId as string;
       const count =
         typeof payload.count === "number"
@@ -280,13 +242,10 @@ export async function action({ context, request }: LoaderFunctionArgs) {
         customFieldsValues,
       });
 
-      // Mid-loop failure: surface the partial-success info to the user.
       if (result.failedAt !== undefined && result.error) {
         return data(error(result.error), { status: result.error.status });
       }
 
-      // Resolve the model name once so the success modal can render
-      // "Created N assets in {Model}" without an extra round-trip.
       const model = await getAssetModel({
         id: validatedModelId,
         organizationId,
@@ -308,8 +267,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       });
     }
 
-    /** Extract barcode data from form only if barcodes are enabled */
-    const barcodes = canUseBarcodes
+    const barcodes =
+      SHOW_ASSET_BARCODES && canUseBarcodes
       ? extractBarcodesFromFormData(formData)
       : [];
 
@@ -333,12 +292,8 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       unitOfMeasure,
     });
 
-    // `asset.user` is the full User row (createAsset includes `user: true`), so
-    // it is passed whole: `wrapUserLinkForNote` prefers `displayName`, and
-    // hand-picking first+last renamed anyone who had set one.
     const actor = wrapUserLinkForNote(asset.user);
 
-    // Run independent post-creation tasks in parallel
     const postCreationTasks: Promise<unknown>[] = [
       updateAssetMainImage({
         request,
@@ -356,9 +311,6 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       }),
     ];
 
-    // Shared with the mobile create route — the primary-placement selection, the
-    // QT-aware phrasing and the actor mapping all live in the helper, so the two
-    // routes cannot drift on how they name the person or count the units.
     const placementNote = getInitialPlacementNoteContent(asset);
     if (placementNote) {
       postCreationTasks.push(
@@ -381,7 +333,6 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       senderId: authSession.userId,
     });
 
-    /** If the user used the add-another button, we reload the document to reset the form */
     if (addAnother) {
       return redirectDocument(`/assets/new?`);
     }
@@ -399,13 +350,8 @@ export default function NewAssetPage() {
   const [searchParams] = useSearchParams();
   const qrId = searchParams.get("qrId");
 
-  // Get category from URL params or use the default passed prop
   const categoryFromUrl = searchParams.get("category");
 
-  // Bulk-create mode flag, set via `?bulk=1` query param from the
-  // `+New` Popover dropdown on /assets, or from the asset form itself
-  // when the user enables bulk-create after selecting a model. The
-  // page header label and the form's field layout both branch on this.
   const bulkMode = isBulkCreate(searchParams.get("bulk"));
 
   return (

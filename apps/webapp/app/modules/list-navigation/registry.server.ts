@@ -250,6 +250,7 @@ async function fetchBookingPageIds({
       userId,
       custodianScope: selfServiceData?.custodianScope ?? null,
     }),
+    canSeeAllDrafts: access.bookings.writeAll,
     page,
     perPage,
     orderBy,

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useLoaderData } from "react-router";
 import Heading from "~/components/shared/heading";
 import SubHeading from "~/components/shared/sub-heading";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 import { tw } from "~/utils/tw";
 import { Breadcrumbs } from "../breadcrumbs";
 import { CommandPaletteButton } from "../command-palette";
@@ -95,7 +96,9 @@ export default function Header({
               </Heading>
               {slots?.["append-to-title"] || null}
             </div>
-            {subHeading ? <SubHeading>{subHeading}</SubHeading> : null}
+            {SHOW_DESCRIPTIVE_TEXT && subHeading ? (
+              <SubHeading>{subHeading}</SubHeading>
+            ) : null}
           </div>
           {slots?.["right-of-title"] || null}
         </div>

@@ -486,8 +486,8 @@ const REDUCED_MODELS_NAMED = 3;
  */
 function namedModels(names) {
   const more = names.length - REDUCED_MODELS_NAMED;
-  return `${names.slice(0, REDUCED_MODELS_NAMED).join(", ")}${
-    more > 0 ? ` and ${more} more` : ""
+  return `${names.slice(0, REDUCED_MODELS_NAMED).join("、")}${
+    more > 0 ? `等 ${names.length} 个` : ""
   }`;
 }
 
@@ -501,14 +501,14 @@ function reservedShort(models) {
   if (models.length === 1) {
     const [{ assetModelName, requested, reserved }] = models;
     return reserved === 0
-      ? `None of the ${requested} × ${assetModelName} could be reserved for the new dates.`
-      : `Only ${reserved} of ${requested} × ${assetModelName} could be reserved for the new dates.`;
+      ? `新日期内无法预留任何 ${requested} × ${assetModelName}。`
+      : `新日期内只能预留 ${reserved} / ${requested} × ${assetModelName}。`;
   }
-  return `Fewer units are free for the new dates, so ${
+  return `新日期内可用数量不足，${
     models.length
-  } models were reserved short: ${namedModels(
-    models.map((m) => `${m.assetModelName} (${m.reserved} of ${m.requested})`)
-  )}.`;
+  } 个型号未足额预留：${namedModels(
+    models.map((m) => `${m.assetModelName}（${m.reserved}/${m.requested}）`)
+  )}。`;
 }
 
 /**
@@ -521,11 +521,11 @@ function reservedShort(models) {
 function reservationFailed(models) {
   if (models.length === 1) {
     const [{ assetModelName, requested }] = models;
-    return `Could not reserve ${requested} × ${assetModelName}. Try again from the booking.`;
+    return `无法预留 ${requested} × ${assetModelName}。请返回预约重试。`;
   }
-  return `Could not reserve ${models.length} models (${namedModels(
+  return `无法预留 ${models.length} 个型号（${namedModels(
     models.map((m) => `${m.requested} × ${m.assetModelName}`)
-  )}). Try again from the booking.`;
+  )}）。请返回预约重试。`;
 }
 
 /**

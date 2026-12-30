@@ -232,7 +232,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
        * missing from the phone, for the very user it belonged to.
        */
       AND: [
-        bookingDraftVisibilityClause(user.id),
+        bookingDraftVisibilityClause(user.id, access.bookings.writeAll),
         ...(custodianScope ? [custodianScopeClause(custodianScope)] : []),
       ],
     };

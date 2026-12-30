@@ -24,6 +24,7 @@ import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { makeShelfError } from "~/utils/error";
 import { getRandomColor } from "~/utils/get-random-color";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { assertIsPost, payload, error, parseData } from "~/utils/http.server";
 import {
   labelNameSchema,
@@ -223,7 +224,7 @@ export default function NewTag() {
         {/* Any other failure (e.g. a duplicate name) has no field to point at */}
         {actionData?.error && !nameError && !colorError ? (
           <div className="mt-3 text-sm text-error-500">
-            {actionData.error.message}
+            {translateValidationMessage(actionData.error.message)}
           </div>
         ) : null}
       </Form>

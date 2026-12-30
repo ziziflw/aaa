@@ -8,7 +8,6 @@ import {
   ChartLineIcon,
   ClipboardCheckIcon,
   FileBarChartIcon,
-  HomeIcon,
   MapPinIcon,
   MessageCircleIcon,
   Package,
@@ -156,13 +155,6 @@ export function useSidebarNavItems() {
     {
       type: "label",
       title: "设备管理",
-    },
-    {
-      type: "child",
-      title: "总览",
-      to: "/home",
-      Icon: HomeIcon,
-      hidden: !can("home"),
     },
     {
       type: "child",

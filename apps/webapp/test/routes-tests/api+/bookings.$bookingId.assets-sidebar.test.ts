@@ -109,7 +109,7 @@ beforeEach(() => {
 });
 
 describe("api/bookings/:bookingId/assets-sidebar — read gate", () => {
-  it("scopes the lookup to the caller's organization and hides other people's drafts", async () => {
+  it("scopes the lookup to the caller's organization and lets an ADMIN manage drafts", async () => {
     dbMocks.bookingFindFirst.mockResolvedValue(bookingRow());
 
     await loader(buildArgs());
@@ -117,15 +117,8 @@ describe("api/bookings/:bookingId/assets-sidebar — read gate", () => {
     const where = dbMocks.bookingFindFirst.mock.calls[0][0].where;
     expect(where.id).toBe("booking-1");
     expect(where.organizationId).toBe("org-1");
-    // `bookingDraftVisibilityClause` — a DRAFT is visible to its creator only.
-    expect(where.AND).toEqual([
-      {
-        OR: [
-          { status: { not: "DRAFT" } },
-          { AND: [{ status: "DRAFT" }, { creatorId: CURRENT_USER }] },
-        ],
-      },
-    ]);
+    // Administrators manage every booking, including other people's drafts.
+    expect(where.AND).toEqual([{}]);
   });
 
   it("404s when the booking is outside the caller's organization", async () => {

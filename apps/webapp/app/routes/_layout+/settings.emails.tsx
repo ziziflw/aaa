@@ -30,6 +30,7 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 import { SECTION_ANCHOR_ATTRIBUTE } from "~/utils/section-anchor";
 import { EMAIL_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export const emailFooterSchema = z.object({
   customEmailFooter: z.string().max(500).optional().default(""),
@@ -168,9 +169,11 @@ export default function EmailSettingsPage() {
           <CardTitle anchorId={EMAIL_SETTINGS_ANCHORS.customEmailFooter}>
             自定义邮件页脚
           </CardTitle>
-          <p className="text-sm text-gray-600">
-            添加一段显示在所有工作空间成员邮件底部的自定义内容。
-          </p>
+          {SHOW_DESCRIPTIVE_TEXT ? (
+            <p className="text-sm text-gray-600">
+              添加一段显示在所有工作空间成员邮件底部的自定义内容。
+            </p>
+          ) : null}
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
@@ -231,18 +234,22 @@ export default function EmailSettingsPage() {
               </p>
             )}
             <div className="mt-1 flex items-center justify-between">
-              <p className="text-xs text-gray-500">
-                不允许链接；可填写邮箱地址和电话号码。
-              </p>
+              {SHOW_DESCRIPTIVE_TEXT ? (
+                <p className="text-xs text-gray-500">
+                  不允许链接；可填写邮箱地址和电话号码。
+                </p>
+              ) : null}
               <span className="text-xs text-gray-500">
                 {charCount} / {EMAIL_FOOTER_MAX_LENGTH} 字符
               </span>
             </div>
           </div>
 
-          <p className="text-xs text-gray-500">
-            注意：包含特定内容的页脚可能影响邮件送达率和垃圾邮件评分。
-          </p>
+          {SHOW_DESCRIPTIVE_TEXT ? (
+            <p className="text-xs text-gray-500">
+              注意：包含特定内容的页脚可能影响邮件送达率和垃圾邮件评分。
+            </p>
+          ) : null}
 
           <div>
             <Button type="submit" disabled={disabled}>

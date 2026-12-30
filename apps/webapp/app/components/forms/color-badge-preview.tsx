@@ -17,6 +17,7 @@
  */
 import { useState } from "react";
 import { tw } from "~/utils/tw";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 import { Tag } from "../shared/tag";
 
 /** Props for {@link ColorBadgePreview} */
@@ -46,7 +47,7 @@ export function ColorBadgePreview({
         <span className="text-sm font-medium text-gray-700">预览</span>
         <Tag color={color ?? undefined}>{name.trim() || "未命名"}</Tag>
       </div>
-      {color ? (
+      {SHOW_DESCRIPTIVE_TEXT && color ? (
         <p className="text-sm text-gray-600">
           标签会使用所选颜色的浅色底和深色文字，保证名称可读；实际颜色仍会原样保存。
         </p>

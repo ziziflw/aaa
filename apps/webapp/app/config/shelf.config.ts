@@ -21,9 +21,9 @@ export const config: Config = {
 
   logoPath: {
     fullLogo: "/static/images/logo-full-color(x2).png",
-    symbol: "/static/images/pineapple.svg",
+    symbol: "/static/images/shelf-symbol.png",
   },
-  faviconPath: "/static/images/pineapple.svg",
+  faviconPath: "/static/images/shelf-symbol.png",
   emailPrimaryColor: "#EF6820",
   showHowDidYouFindUs: SHOW_HOW_DID_YOU_FIND_US || false,
   collectBusinessIntel:

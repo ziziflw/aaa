@@ -13,19 +13,20 @@ const team = (roles: OrganizationRoles[], isPersonalOrg = false) =>
   visibleTeamTabs({ roles, isPersonalOrg }).map((t) => t.to);
 
 describe("visibleSettingsTabs", () => {
-  it.each<[OrganizationRoles]>([["OWNER"], ["ADMIN"]])(
-    "%s sees every tab in a team workspace",
-    (role) => {
-      expect(tabs([role])).toEqual([
-        "general",
-        "bookings",
-        "emails",
-        "custom-fields",
-        "asset-models",
-        "team",
-      ]);
-    }
-  );
+  it("OWNER sees every tab in a team workspace", () => {
+    expect(tabs(["OWNER"])).toEqual([
+      "general",
+      "bookings",
+      "emails",
+      "custom-fields",
+      "asset-models",
+      "team",
+    ]);
+  });
+
+  it("ADMIN does not see the owner-only settings tabs", () => {
+    expect(tabs(["ADMIN"])).toEqual(["general", "bookings", "team"]);
+  });
 
   it("personal workspaces hide Bookings and Emails", () => {
     expect(tabs(["OWNER"], true)).toEqual([
@@ -48,13 +49,10 @@ describe("visibleSettingsTabs", () => {
     }
   );
 
-  it("a mixed membership holding ADMIN sees every tab", () => {
+  it("a mixed membership holding ADMIN still hides the owner-only tabs", () => {
     expect(tabs(["SELF_SERVICE", "ADMIN"])).toEqual([
       "general",
       "bookings",
-      "emails",
-      "custom-fields",
-      "asset-models",
       "team",
     ]);
   });

@@ -181,7 +181,7 @@ export const BookingCheckinReceiptPDF = ({
             <div className="grow">
               {isFetchingReceipt ? (
                 <div className="flex h-full flex-col items-center justify-center gap-2">
-                  <div>Generating receipt preview...</div>
+                  <div>正在生成归还回执预览…</div>
                   <div>
                     <Spinner />
                   </div>
@@ -201,7 +201,7 @@ export const BookingCheckinReceiptPDF = ({
                 variant="secondary"
                 onClick={handleCloseDialog}
               >
-                Cancel
+                取消
               </Button>
             </div>
           </div>
@@ -256,14 +256,14 @@ function DispositionPill({
  */
 function ReturnedCell({ row }: { row: CheckinReceiptViewRow }) {
   if (row.state === "NEVER_CHECKED_OUT") {
-    return <span className="text-gray-500">Never checked out</span>;
+    return <span className="text-gray-500">从未借出</span>;
   }
 
   if (!row.isQuantityTracked) {
     return row.state === "RETURNED" ? (
-      <DispositionPill tone="returned">Returned</DispositionPill>
+      <DispositionPill tone="returned">已归还</DispositionPill>
     ) : (
-      <DispositionPill tone="out">Still out</DispositionPill>
+      <DispositionPill tone="out">尚未归还</DispositionPill>
     );
   }
 
@@ -271,22 +271,22 @@ function ReturnedCell({ row }: { row: CheckinReceiptViewRow }) {
     <div className="flex flex-wrap gap-1">
       <When truthy={row.returned > 0}>
         <DispositionPill tone="returned">
-          {row.returned} returned
+          已归还 {row.returned}
         </DispositionPill>
       </When>
       <When truthy={row.consumed > 0}>
         <DispositionPill tone="consumed">
-          {row.consumed} consumed
+          已消耗 {row.consumed}
         </DispositionPill>
       </When>
       <When truthy={row.lost > 0}>
-        <DispositionPill tone="lost">{row.lost} lost</DispositionPill>
+        <DispositionPill tone="lost">遗失 {row.lost}</DispositionPill>
       </When>
       <When truthy={row.damaged > 0}>
-        <DispositionPill tone="damaged">{row.damaged} damaged</DispositionPill>
+        <DispositionPill tone="damaged">损坏 {row.damaged}</DispositionPill>
       </When>
       <When truthy={row.stillOut > 0}>
-        <DispositionPill tone="out">{row.stillOut} still out</DispositionPill>
+        <DispositionPill tone="out">待归还 {row.stillOut}</DispositionPill>
       </When>
     </div>
   );
@@ -401,7 +401,7 @@ export const BookingCheckinReceiptPreview = ({
               <h3 className="m-0 p-0 text-gray-600">{organization?.name}</h3>
             </div>
             <h1 className="mt-0.5 text-xl font-medium">
-              Check-in receipt for {booking?.name}
+              归还回执 - {booking?.name}
             </h1>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-2">
@@ -410,21 +410,21 @@ export const BookingCheckinReceiptPreview = ({
               {pdfMeta.stamp}
             </span>
             <div className="text-sm text-gray-500">
-              Printed <DateS date={new Date()} />
+              打印时间 <DateS date={new Date()} />
             </div>
           </div>
         </div>
 
         <section className="mb-5 mt-2.5 border border-gray-300">
-          <ReceiptFact label="Booking">{booking?.name}</ReceiptFact>
-          <ReceiptFact label="Custodian">{custodianName}</ReceiptFact>
-          <ReceiptFact label="Planned period">{plannedPeriod}</ReceiptFact>
+          <ReceiptFact label="预约">{booking?.name}</ReceiptFact>
+          <ReceiptFact label="保管人">{custodianName}</ReceiptFact>
+          <ReceiptFact label="计划期间">{plannedPeriod}</ReceiptFact>
 
           <When truthy={!!pdfMeta.checkedOutAt}>
             <ReceiptFact label="已借出">
               {pdfMeta.checkedOutAt}
               <When truthy={!!pdfMeta.checkedOutByName}>
-                {` by ${pdfMeta.checkedOutByName}`}
+                {`，经手人：${pdfMeta.checkedOutByName}`}
               </When>
             </ReceiptFact>
           </When>
@@ -434,7 +434,7 @@ export const BookingCheckinReceiptPreview = ({
                 actually came back: a booking whose every unit was written off
                 as consumed, lost or damaged closed at this moment without
                 anything being returned, and the row must not say otherwise. */}
-            <ReceiptFact label={anyReturned ? "Returned" : "Accounted for"}>
+            <ReceiptFact label={anyReturned ? "归还时间" : "结清时间"}>
               {pdfMeta.returnedAt}
               <When truthy={!!pdfMeta.latenessNote}>
                 {" · "}
@@ -450,7 +450,7 @@ export const BookingCheckinReceiptPreview = ({
           </When>
 
           <When truthy={pdfMeta.checkedInByNames.length > 0}>
-            <ReceiptFact label="Checked in by">
+            <ReceiptFact label="归还登记人">
               {pdfMeta.checkedInByNames.join(", ")}
             </ReceiptFact>
           </When>
@@ -459,18 +459,18 @@ export const BookingCheckinReceiptPreview = ({
               mixed return says it per row instead. Nothing when no row
               recorded a method. */}
           <When truthy={!!pdfMeta.checkedInHow}>
-            <ReceiptFact label="Check-in method">
+            <ReceiptFact label="归还方式">
               {pdfMeta.checkedInHow}
             </ReceiptFact>
           </When>
 
           <When truthy={!!booking.description}>
-            <ReceiptFact label="Description">{booking.description}</ReceiptFact>
+            <ReceiptFact label="描述">{booking.description}</ReceiptFact>
           </When>
 
           <When truthy={booking.tags.length > 0}>
             <div className="flex items-center border-b border-gray-300 p-2 last:border-b-0">
-              <span className="min-w-[150px] text-sm font-medium">Tags</span>
+              <span className="min-w-[150px] text-sm font-medium">标签</span>
               <div className="flex flex-wrap items-center gap-2">
                 {booking.tags.map((tag) => (
                   <GrayBadge key={tag.id}>{tag.name}</GrayBadge>
@@ -500,13 +500,13 @@ export const BookingCheckinReceiptPreview = ({
                 编码
               </th>
               <th className="border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium">
-                Returned
+                归还情况
               </th>
               <th className="border-b border-r border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                Checked in on
+                归还时间
               </th>
               <th className="border-b border-gray-300 p-2.5 text-left text-xs font-medium">
-                Checked in by
+                归还登记人
               </th>
             </tr>
           </thead>
@@ -536,7 +536,7 @@ export const BookingCheckinReceiptPreview = ({
                       indistinguishable from a live kit member. */}
                   <When truthy={row.isRemovedFromKit}>
                     <span className="mt-1 block text-xs text-gray-500">
-                      Removed from kit, kept as a record of what was booked
+                      已从套装中移除，保留作为预约记录
                     </span>
                   </When>
                 </td>
@@ -569,32 +569,30 @@ export const BookingCheckinReceiptPreview = ({
         {/* Every line prints, zeros included: a zero is evidence that nothing
             was lost, and a missing line reads as a number nobody checked. */}
         <div className="ml-auto mt-3 grid w-[250px] grid-cols-[1fr_auto] gap-x-6 gap-y-0.5 text-sm tabular-nums">
-          <TotalsLine label="Items booked" value={totals.itemsBooked} />
-          <TotalsLine label="Units sent out" value={totals.unitsSentOut} />
-          <TotalsLine label="Returned" value={totals.returned} />
-          <TotalsLine label="Consumed" value={totals.consumed} />
-          <TotalsLine label="Lost" value={totals.lost} />
-          <TotalsLine label="Damaged" value={totals.damaged} />
+          <TotalsLine label="预约条目" value={totals.itemsBooked} />
+          <TotalsLine label="借出数量" value={totals.unitsSentOut} />
+          <TotalsLine label="已归还" value={totals.returned} />
+          <TotalsLine label="已消耗" value={totals.consumed} />
+          <TotalsLine label="遗失" value={totals.lost} />
+          <TotalsLine label="损坏" value={totals.damaged} />
           <div className="col-span-2 my-1 border-t border-black" />
-          <TotalsLine label="Still out" value={totals.stillOut} isSum />
+          <TotalsLine label="尚未归还" value={totals.stillOut} isSum />
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-6">
           <div className="border-t border-gray-400 pt-1.5 text-xs text-gray-600">
             {anyReturned
-              ? "Returned by (custodian)"
-              : "Confirmed by (custodian)"}{" "}
-            · name, signature, date
+              ? "归还人（保管人）"
+              : "确认人（保管人）"}{" "}
+            · 姓名、签名、日期
           </div>
           <div className="border-t border-gray-400 pt-1.5 text-xs text-gray-600">
-            {anyReturned ? "Received by" : "Recorded by"} · name, signature,
-            date
+            {anyReturned ? "接收人" : "记录人"} · 姓名、签名、日期
           </div>
         </div>
 
         <div className="mt-4 text-xs text-gray-400">
-          Times are the recorded check-in moments, in the printing user's date
-          format. Generated by Shelf.
+          时间为系统记录的归还时间，按打印用户的日期格式显示。由 Shelf 生成。
         </div>
       </div>
     </div>

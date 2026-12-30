@@ -22,6 +22,7 @@ import {
   normalizeBarcodeValue,
 } from "~/modules/barcode/validation";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { generateClientId } from "~/utils/id/client-id";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
@@ -359,7 +360,7 @@ const BarcodesInput = forwardRef<BarcodesInputRef, BarcodesInputProps>(
                   />
                   <When truthy={!!valueErrorMessage}>
                     <p className="mt-1 text-sm text-error-500">
-                      {valueErrorMessage}
+                      {translateValidationMessage(valueErrorMessage)}
                     </p>
                   </When>
                 </div>

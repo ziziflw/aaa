@@ -21,6 +21,7 @@ import {
 import { linkChipText, type LinkTitle, type ParsedLink } from "@shelf/links";
 import { TagIcon } from "lucide-react";
 import { useFetcher } from "react-router";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -114,7 +115,7 @@ export function RenameLinkPopover({
                 role="alert"
                 className="mt-1 text-sm text-error-500"
               >
-                {outcome.message}
+                {translateValidationMessage(outcome.message)}
               </p>
             ) : null}
             <div className="mt-3 flex justify-end gap-2">

@@ -57,6 +57,7 @@ import { resolveUserFormatPrefsById } from "~/utils/date-format.server";
 import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { makeShelfError } from "~/utils/error";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import {
   payload,
   error,
@@ -72,7 +73,7 @@ import { requirePermission } from "~/utils/roles.server";
 
 const paramsSchema = z.object({ bookingId: z.string() });
 
-export const meta = () => [{ title: appendToMetaTitle("Duplicate booking") }];
+export const meta = () => [{ title: appendToMetaTitle("复制预约") }];
 
 /**
  * Loads the source booking (for the modal heading and the duplicate copy) plus
@@ -311,17 +312,15 @@ export default function DuplicateBooking() {
 
   return (
     <div>
-      <h3 className="mb-2">Duplicate Booking: {booking.name}</h3>
+      <h3 className="mb-2">复制预约：{booking.name}</h3>
 
       <div className="mb-4 text-sm text-gray-500">
         <p className="mb-2">
-          You're about to duplicate the booking{" "}
-          <strong className="text-black">{booking.name}</strong>.
+          你即将复制预约{" "}
+          <strong className="text-black">{booking.name}</strong>。
         </p>
         <p>
-          All current booking details will be copied. Choose the start and end
-          dates for the new booking below — you can review and edit everything
-          else later.
+          当前预约的所有信息都会被复制。请在下方选择新预约的开始和结束日期，之后还可以查看并修改其他所有内容。
         </p>
       </div>
 
@@ -331,8 +330,7 @@ export default function DuplicateBooking() {
               info-box treatment so the modal feels consistent with other
               acknowledge-and-confirm surfaces. */}
           <p className="mb-3 rounded border border-warning-200 bg-warning-50 p-2 text-xs text-warning-800">
-            Kit changes since the original booking — these will be applied to
-            the duplicate. The original booking is unchanged.
+            自原预约以来套件发生了变化，这些变化将应用到复制后的预约。原预约保持不变。
           </p>
 
           <div className="space-y-3">
@@ -348,7 +346,7 @@ export default function DuplicateBooking() {
                 {kit.added.length > 0 && (
                   <div className="mb-2">
                     <p className="text-xs font-medium text-gray-500">
-                      Added since the original
+                      原预约之后新增
                     </p>
                     <ul className="mt-1 space-y-1">
                       {kit.added.map((item) => (
@@ -372,7 +370,7 @@ export default function DuplicateBooking() {
                 {kit.removed.length > 0 && (
                   <div>
                     <p className="text-xs font-medium text-gray-500">
-                      Removed since the original
+                      原预约之后移除
                     </p>
                     <ul className="mt-1 space-y-1">
                       {kit.removed.map((item) => (
@@ -424,7 +422,9 @@ export default function DuplicateBooking() {
           // role="alert" so non-field server errors are announced to screen
           // readers when the dialog re-renders after a failed submit.
           <div role="alert" className="mb-4 rounded-md bg-red-50 p-4">
-            <p className="text-sm text-red-500">{actionData.error.message}</p>
+            <p className="text-sm text-red-500">
+              {translateValidationMessage(actionData.error.message)}
+            </p>
           </div>
         )}
 
@@ -435,11 +435,11 @@ export default function DuplicateBooking() {
             disabled={disabled}
             to=".."
           >
-            Cancel
+            取消
           </Button>
 
           <Button type="submit" className="flex-1" disabled={disabled}>
-            Confirm
+            确认
           </Button>
         </div>
       </Form>

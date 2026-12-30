@@ -137,8 +137,8 @@ export default function BulkAssetModelUpdateDialog() {
               extraContent={({ onItemCreated, closePopover }) => (
                 <InlineEntityCreationDialog
                   type="assetModel"
-                  title="Create new asset model"
-                  buttonLabel="Create new asset model"
+                  title="创建设备型号"
+                  buttonLabel="创建设备型号"
                   onCreated={(created) => {
                     if (created?.type !== "assetModel") return;
                     const assetModel = created.entity;

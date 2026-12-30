@@ -10,6 +10,7 @@
  */
 import { Button } from "~/components/shared/button";
 import { DateTimePicker } from "~/components/shared/date-time-picker";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { EnumPreferenceSelect } from "~/components/user/language-region/enum-preference-select";
 import {
   REMINDER_REPEAT_PRESETS,
@@ -158,8 +159,8 @@ export default function ReminderRecurrenceFields({
                 there is no associated rendered input for screen readers. */}
             {endsAtError ? (
               <p role="alert" className="mt-1 text-sm text-error-500">
-                {endsAtError} (this reminder's end date is fixed on your current
-                plan)
+                {translateValidationMessage(endsAtError)}
+                （此提醒的结束日期在当前套餐中固定）
               </p>
             ) : null}
           </>

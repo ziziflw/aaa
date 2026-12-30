@@ -52,7 +52,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     await assertUserCanCreateMoreOrganizations(userId);
 
     const header: HeaderData = {
-      title: `New workspace`,
+      title: "新建工作空间",
     };
 
     return payload({
@@ -276,7 +276,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => "New workspace",
+  breadcrumb: () => "新建工作空间",
 };
 
 export default function NewWorkspace() {

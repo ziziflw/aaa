@@ -18,7 +18,7 @@ export const RevertToDraftSchema = z.object({
   revertReason: z
     .string()
     .trim()
-    .max(500, "Keep the reason under 500 characters")
+    .max(500, "原因不能超过 500 个字符")
     .optional()
     .transform((value) => (value ? value : undefined)),
 });
@@ -70,24 +70,24 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
           onClose={handleCloseDialog}
           title={
             <div>
-              <h3>Reverting to draft state</h3>
+              <h3>恢复为草稿</h3>
             </div>
           }
         >
           <div className="px-6 pb-4">
             <p className="mb-4">
-              Are you sure you want to revert{" "}
-              <span className="font-bold">{booking.name}</span> booking back to
-              draft?
+              确定要将预约{" "}
+              <span className="font-bold">{booking.name}</span>{" "}
+              恢复为草稿吗？
             </p>
 
             <form method="post" className="flex w-full flex-col gap-4">
               <input type="hidden" name="intent" value="revert-to-draft" />
               <Input
-                label="Reason (optional)"
+                label="原因（可选）"
                 name="revertReason"
                 inputType="textarea"
-                placeholder="Tell the custodian what to change before they submit it again"
+                placeholder="告诉保管人重新提交前需要修改什么"
                 maxLength={500}
                 rows={3}
                 error={validationErrors?.revertReason?.message}
@@ -99,10 +99,10 @@ export default function RevertToDraftDialog({ booking }: RevertToDraftProps) {
                   type="button"
                   onClick={handleCloseDialog}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button className="flex-1" type="submit" disabled={disabled}>
-                  Confirm
+                  确认
                 </Button>
               </div>
             </form>

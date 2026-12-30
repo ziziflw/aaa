@@ -26,6 +26,7 @@ vi.mock("zxing-wasm/reader", () => ({ readBarcodes }));
 /** The public env a server hands the browser: what `getBrowserEnv` ships. */
 window.env = {
   NODE_ENV: "production",
+  SERVER_URL: "http://shelf-server.test:3000",
   SUPABASE_URL: "https://supabase-project.supabase.co",
   SUPABASE_ANON_PUBLIC: "{ANON_PUBLIC}",
   MAPTILER_TOKEN: "{MAPTILER_TOKEN}",
@@ -103,6 +104,12 @@ describe("processFrame in the browser", () => {
   it("reads a label pointing at this app's own /qr route as a Shelf QR", async () => {
     await expect(
       scanQr(`${window.location.origin}/qr/${QR_ID}`)
+    ).resolves.toEqual({ value: QR_ID, type: "qr", error: undefined });
+  });
+
+  it("reads a label generated for the configured server URL when the browser reaches the app through an alias", async () => {
+    await expect(
+      scanQr(`http://shelf-server.test:3000/qr/${QR_ID}`)
     ).resolves.toEqual({ value: QR_ID, type: "qr", error: undefined });
   });
 

@@ -74,8 +74,8 @@ export const loader = async ({
       modelName,
       searchFieldLabel: "搜索设备",
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: "搜索设备",
+        text: "可按设备名称或描述、分类、标签、位置或保管人姓名搜索，多个关键词用空格分隔，例如：“笔记本 联想 2020”。",
       },
       totalCategories,
       totalTags,

@@ -7,7 +7,6 @@ import {
   ClipboardListIcon,
   CompassIcon,
   FilePlus2Icon,
-  HomeIcon,
   MapPinIcon,
   PackageIcon,
   SearchIcon,
@@ -206,15 +205,6 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
     keywords: ["preferences", "configuration"],
     icon: SettingsIcon,
     isVisible: ({ canSeeSettings }) => canSeeSettings,
-  },
-  {
-    id: "home",
-    label: "Home",
-    description: "See analytics and key metrics",
-    href: "/home",
-    keywords: ["overview", "analytics", "dashboard"],
-    icon: HomeIcon,
-    isVisible: ({ canSee }) => canSee("home"),
   },
 ];
 

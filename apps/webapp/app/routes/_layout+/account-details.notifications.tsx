@@ -16,7 +16,7 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
-import { data, useFetcher, useLoaderData } from "react-router";
+import { data, redirect, useFetcher, useLoaderData } from "react-router";
 import { z } from "zod";
 import { ErrorContent } from "~/components/errors";
 import { Switch } from "~/components/forms/switch";
@@ -71,6 +71,8 @@ const SWITCH_COPY: Record<
 
 /** Reads the switches and whether any of the person's workspaces has push. */
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  throw redirect("/account-details/general");
+
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -100,6 +102,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 
 /** Saves the one switch a row submitted. */
 export async function action({ context, request }: ActionFunctionArgs) {
+  throw redirect("/account-details/general");
+
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -148,7 +152,7 @@ export default function NotificationSettings() {
       <div className="border-b border-gray-200 px-4 py-5 md:px-6">
         <h3 className="text-text-lg font-semibold text-gray-900">推送通知</h3>
         <p className="mt-1 text-sm text-gray-600">
-          推送会发送到已登录菠萝应用的手机。
+          推送会发送到已登录共享设备系统的手机。
         </p>
         {pushAvailable ? null : (
           <p className="mt-4 rounded border border-warning-300 bg-warning-25 p-4 text-sm text-warning-700">

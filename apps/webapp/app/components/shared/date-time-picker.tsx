@@ -37,6 +37,7 @@ import "react-day-picker/style.css";
 
 import { InnerLabel } from "~/components/forms/inner-label";
 import { useDateFormatter } from "~/hooks/use-date-formatter";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import {
   calendarBounds,
@@ -409,7 +410,7 @@ export function DateTimePicker({
   // External (server/validation) error takes precedence; otherwise fall back to
   // the internal typed-validity error. Drives the red border, aria-invalid, and
   // the error message below the field — one rendering path for both sources.
-  const displayError = error || typedError;
+  const displayError = translateValidationMessage(error || typedError);
 
   // Placeholder: a caller-supplied override wins. Otherwise — because this is a
   // TYPEABLE input — show a concrete EXAMPLE date in the user's own format

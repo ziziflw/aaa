@@ -99,7 +99,7 @@ describe("ExtendBookingDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: "修改结束日期" }));
 
     const form = screen
-      .getByRole("button", { name: "Submit" })
+      .getByRole("button", { name: "提交" })
       .closest("form")!;
     expect(form.getAttribute("action")).toBe("/bookings/b1/overview");
     expect(form.querySelector('[name="intent"]')?.getAttribute("value")).toBe(
@@ -138,9 +138,9 @@ describe("ExtendBookingDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: "修改结束日期" }));
 
     expect(
-      (screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement)
+      (screen.getByRole("button", { name: "提交" }) as HTMLButtonElement)
         .disabled
     ).toBe(false);
-    expect(screen.queryByText(/No other booking has these items/)).toBeNull();
+    expect(screen.queryByText(/没有其他预约占用这些设备/)).toBeNull();
   });
 });

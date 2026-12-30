@@ -147,7 +147,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: `Edit | ${organization.name}`,
+      title: `编辑工作空间 | ${organization.name}`,
     };
 
     return payload({
@@ -172,7 +172,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => <span>Edit</span>,
+  breadcrumb: () => <span>编辑</span>,
 };
 
 export async function action({ context, request, params }: ActionFunctionArgs) {
@@ -380,7 +380,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         if (!isOrganizationOwner({ userOrganizations, organizationId: id })) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
+            title: "无权操作",
             message: "You are not allowed to edit SSO settings.",
             label: "Settings",
             status: 403,

@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef, ElementRef } from "react";
 import { OTPInput, OTPInputContext } from "input-otp";
 import { Minus } from "lucide-react";
 import { tw } from "~/utils/tw";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { InnerLabel } from "./inner-label";
 
 const InputOTP = React.forwardRef<
@@ -89,7 +90,9 @@ function ShelfOTP({
           </InputOTPGroup>
         </InputOTP>
       </label>
-      <div className="!mt-1  text-sm text-error-500">{error}</div>
+      <div className="!mt-1  text-sm text-error-500">
+        {translateValidationMessage(error)}
+      </div>
     </div>
   );
 }

@@ -56,6 +56,10 @@ import {
 } from "~/utils/http.server";
 import { userCanReinstateAssets } from "~/utils/org-validation.server";
 import {
+  SHOW_ASSET_BARCODES,
+  SHOW_ASSET_CUSTOM_FIELDS,
+} from "~/utils/ui-visibility";
+import {
   PermissionAction,
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
@@ -255,10 +259,12 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     // Fields load for the category the asset is saved with: the submitted
     // one, after the model fill above. The URL's `?category=` only drives the
     // form and can lag behind a category the model filled.
-    const customFields = await getActiveCustomFields({
-      organizationId,
-      category: formData.get("category") as string | null,
-    });
+    const customFields = SHOW_ASSET_CUSTOM_FIELDS
+      ? await getActiveCustomFields({
+          organizationId,
+          category: formData.get("category") as string | null,
+        })
+      : [];
 
     // A Link field may still hold a value saved before it became a Link
     // field; submitted unchanged, it is kept as stored instead of refused.
@@ -342,7 +348,8 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
      * existing barcodes untouched: `updateAsset` only reconciles a list it is
      * given, and an empty list would read as "remove every barcode".
      */
-    const barcodes = canUseBarcodes
+    const barcodes =
+      SHOW_ASSET_BARCODES && canUseBarcodes
       ? extractBarcodesFromFormData(formData)
       : undefined;
 
@@ -360,7 +367,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       barcodes,
       // Only honor preferredBarcodeId when the org has the barcode add-on.
       // The UI hides the selector otherwise; this is defense-in-depth.
-      preferredBarcodeId: canUseBarcodes ? preferredBarcodeId : undefined,
+      preferredBarcodeId:
+        SHOW_ASSET_BARCODES && canUseBarcodes
+          ? preferredBarcodeId
+          : undefined,
       valuation,
       organizationId,
       request,

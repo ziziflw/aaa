@@ -17,6 +17,7 @@ import FormRow from "~/components/forms/form-row";
 import { Switch } from "~/components/forms/switch";
 import { Card } from "~/components/shared/card";
 import { useDisabled } from "~/hooks/use-disabled";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 /**
  * Parses the switches' submission.
@@ -67,7 +68,9 @@ export function ApprovalSettings({
     <Card>
       <div className="mb-4 border-b pb-4">
         <h3 className="text-text-lg font-semibold">{header.title}</h3>
-        <p className="text-sm text-gray-600">{header.subHeading}</p>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <p className="text-sm text-gray-600">{header.subHeading}</p>
+        ) : null}
       </div>
       <div>
         <fetcher.Form

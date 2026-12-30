@@ -887,19 +887,19 @@ function categorizeBookings(
 function getPriorPeriodLabel(preset: string): string {
   switch (preset) {
     case "last_7d":
-      return "prior week";
+      return "上周";
     case "last_30d":
-      return "prior 30 days";
+      return "前 30 天";
     case "last_90d":
-      return "prior quarter";
+      return "上季度";
     case "this_quarter":
-      return "last quarter";
+      return "上一季度";
     case "last_quarter":
-      return "Q before";
+      return "再上一季度";
     case "this_year":
-      return "last year";
+      return "去年";
     default:
-      return "prior period";
+      return "上一周期";
   }
 }
 

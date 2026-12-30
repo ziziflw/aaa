@@ -12,6 +12,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import type { FetcherWithComponents } from "react-router";
 import { useFetcher } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { Button } from "./button";
 import Icon from "../icons/icon";
@@ -185,7 +186,7 @@ export function InlineEditableField({
     fetcher.data &&
     "error" in fetcher.data &&
     fetcher.data.error?.message
-      ? fetcher.data.error.message
+      ? translateValidationMessage(fetcher.data.error.message)
       : null;
 
   /** Hide entirely when there's no value AND user can't edit */

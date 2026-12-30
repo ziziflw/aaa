@@ -3,10 +3,11 @@
  * 统一登录、注册、OTP、忘记密码等页面的品牌与布局；认证逻辑仍由各路由
  * 的 loader/action 与 Supabase Auth 负责。
  */
-import { Link, Outlet, useMatches } from "react-router";
+import { Outlet, useMatches } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import { Card } from "~/components/ui/card";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export const loader = () => null;
 
@@ -34,8 +35,8 @@ export default function App() {
     ? {
         "Welcome back! Enter your details below to log in.":
           "欢迎回来，请输入账号信息登录。",
-        "Start your journey with Shelf": "开始使用菠萝管理共享设备。",
-        "Start your journey with Shelf.": "开始使用菠萝管理共享设备。",
+        "Start your journey with Shelf": "开始使用共享设备系统。",
+        "Start your journey with Shelf.": "开始使用共享设备系统。",
       }[data.subHeading] ?? data.subHeading
     : undefined;
 
@@ -46,26 +47,9 @@ export default function App() {
 
       <div className="relative z-10 w-full max-w-[440px]">
         <div className="mb-6 flex flex-col items-center text-center">
-          <Link
-            to="/"
-            reloadDocument
-            className="mb-3 grid size-16 place-items-center rounded-2xl border border-orange-100 bg-white shadow-sm"
-            aria-label="菠萝首页"
-          >
-            <img
-              src="/static/images/pineapple.svg"
-              alt="菠萝"
-              width={48}
-              height={48}
-              className="size-12 object-contain"
-            />
-          </Link>
           <h1 className="text-xl font-semibold tracking-wide text-gray-900">
-            菠萝
+            共享设备系统
           </h1>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            共享设备预约与借还管理系统
-          </p>
         </div>
 
         <Card className="border-border/70 p-6 shadow-sm sm:p-7">
@@ -73,7 +57,7 @@ export default function App() {
             <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
               {title}
             </h2>
-            {subHeading ? (
+            {SHOW_DESCRIPTIVE_TEXT && subHeading ? (
               <p className="text-sm text-muted-foreground">{subHeading}</p>
             ) : null}
           </div>

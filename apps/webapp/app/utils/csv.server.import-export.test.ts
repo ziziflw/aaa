@@ -272,7 +272,7 @@ describe("exportAssetsFromIndexToCsv", () => {
   it("keeps the column when audits are available", async () => {
     const csv = await exportStandard("visible");
 
-    expect(csv.split("\r\n")[0]).toContain("Last audit date");
+    expect(csv.split("\r\n")[0]).toContain("最近盘点日期");
   });
 
   it("leaves the column out when the caller may not see audits", async () => {
@@ -280,7 +280,7 @@ describe("exportAssetsFromIndexToCsv", () => {
 
     const csv = await exportStandard("visible");
 
-    expect(csv.split("\r\n")[0]).not.toContain("Last audit date");
+    expect(csv.split("\r\n")[0]).not.toContain("最近盘点日期");
     expect(getAdvancedPaginatedAndFilterableAssets).toHaveBeenLastCalledWith(
       expect.objectContaining({ lastAuditDateAccess: "hidden" })
     );

@@ -142,7 +142,7 @@ function settleWith(data: FetcherState["data"]) {
 }
 
 function quantityField() {
-  return screen.getByLabelText(/reserved units/i) as HTMLInputElement;
+  return screen.getByLabelText(/预留数量/) as HTMLInputElement;
 }
 
 describe("AdjustModelReservationDialog", () => {
@@ -155,7 +155,7 @@ describe("AdjustModelReservationDialog", () => {
     renderDialog();
 
     expect(quantityField().value).toBe("10");
-    expect(screen.getByText(/8 of 10 units assigned so far/i)).toBeTruthy();
+    expect(screen.getByText(/已分配 8 \/ 10 台/)).toBeTruthy();
   });
 
   it("releases the unassigned remainder in one tap", () => {
@@ -163,7 +163,7 @@ describe("AdjustModelReservationDialog", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: /release the 2 units still unassigned/i,
+        name: /释放尚未分配的 2 台/,
       })
     );
 
@@ -177,16 +177,16 @@ describe("AdjustModelReservationDialog", () => {
     // menu's Remove — offering it here would post a quantity of zero.
     renderDialog({ quantity: 4, fulfilledQuantity: 0 });
 
-    expect(screen.queryByRole("button", { name: /release/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /释放/ })).toBeNull();
   });
 
   it("refuses to go below the units already assigned", () => {
     renderDialog();
 
     fireEvent.change(quantityField(), { target: { value: "5" } });
-    fireEvent.click(screen.getByRole("button", { name: /save/i }));
+    fireEvent.click(screen.getByRole("button", { name: /保存/ }));
 
-    expect(screen.getByText(/8 is the lowest this can go/i)).toBeTruthy();
+    expect(screen.getByText(/最低只能设为 8/)).toBeTruthy();
     expect(mockSubmit).not.toHaveBeenCalled();
   });
 
@@ -194,7 +194,7 @@ describe("AdjustModelReservationDialog", () => {
     renderDialog();
 
     fireEvent.change(quantityField(), { target: { value: "8" } });
-    fireEvent.click(screen.getByRole("button", { name: /save/i }));
+    fireEvent.click(screen.getByRole("button", { name: /保存/ }));
 
     expect(mockSubmit).toHaveBeenCalledWith(
       { assetModelId: "model-1", quantity: "8" },

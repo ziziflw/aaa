@@ -28,6 +28,7 @@ import { getKit, updateKitLocation } from "~/modules/kit/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { makeShelfError } from "~/utils/error";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { payload, getParams, parseData, error } from "~/utils/http.server";
 import {
@@ -179,7 +180,7 @@ export default function UpdateKitLocation() {
 
         {actionData?.error ? (
           <div className="mb-8 text-sm text-error-500" role="alert">
-            {actionData.error.message}
+            {translateValidationMessage(actionData.error.message)}
           </div>
         ) : null}
 

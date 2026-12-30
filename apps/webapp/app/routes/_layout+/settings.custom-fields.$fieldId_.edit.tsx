@@ -39,7 +39,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => <span>Edit</span>,
+  breadcrumb: () => <span>编辑</span>,
 };
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {

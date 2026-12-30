@@ -228,6 +228,6 @@ describe("CodeScanner", () => {
     });
 
     expect(enumerateDevicesMock).toHaveBeenCalled();
-    expect(screen.queryByText(/Camera error/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/摄像头错误/)).not.toBeInTheDocument();
   });
 });

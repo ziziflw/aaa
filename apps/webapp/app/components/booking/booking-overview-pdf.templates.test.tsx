@@ -89,41 +89,41 @@ describe("booking PDF: the Check-out receipt template", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-      "Check-out receipt - Campaign Shoot"
+      "借出回执 - Campaign Shoot"
     );
-    expect(screen.queryByText("Asset Description")).not.toBeInTheDocument();
+    expect(screen.queryByText("设备描述")).not.toBeInTheDocument();
     expect(
       screen.queryByText("Cinema camera with Super 35 sensor.")
     ).not.toBeInTheDocument();
-    expect(screen.queryByText("Description")).not.toBeInTheDocument();
+    expect(screen.queryByText("描述")).not.toBeInTheDocument();
     expect(screen.queryByText(/Load the van first/)).not.toBeInTheDocument();
-    expect(screen.queryByText("Total assets value")).not.toBeInTheDocument();
+    expect(screen.queryByText("设备总价值")).not.toBeInTheDocument();
     expect(screen.queryByText("$11,077.95")).not.toBeInTheDocument();
     expect(headers(container)).toEqual([
       "#",
-      "Image",
-      "Name",
-      "Qty",
-      "Kit",
-      "Category",
-      "Location",
-      "Code",
+      "图片",
+      "名称",
+      "数量",
+      "套装",
+      "分类",
+      "存放位置",
+      "编码",
     ]);
   });
 
   it("ends with signature lines, the custodian's name printed under theirs", () => {
     renderTemplate("Check-out receipt", CHECKOUT_RECEIPT_CONFIG);
 
-    const signatures = within(screen.getByLabelText("Signatures"));
-    expect(signatures.getByText("Custodian signature · date")).toBeVisible();
+    const signatures = within(screen.getByLabelText("签名"));
+    expect(signatures.getByText("保管人签名 · 日期")).toBeVisible();
     expect(signatures.getByText("Ada Lovelace")).toBeVisible();
-    expect(signatures.getByText("Issued by · date")).toBeVisible();
+    expect(signatures.getByText("发放人 · 日期")).toBeVisible();
   });
 
   it("has no signature lines on the Checklist", () => {
     renderTemplate("Checklist", BOOKING_CHECKLIST_CONFIG);
 
-    expect(screen.queryByLabelText("Signatures")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("签名")).not.toBeInTheDocument();
   });
 });
 
@@ -153,13 +153,13 @@ describe("booking PDF: custom field columns", () => {
 
     expect(headers(container)).toEqual([
       "#",
-      "Name",
-      "Qty",
-      "Kit",
-      "Category",
-      "Location",
+      "名称",
+      "数量",
+      "套装",
+      "分类",
+      "存放位置",
       "Price per day",
-      "Code",
+      "编码",
     ]);
     const priceOf = (title: string) => {
       const cells = screen

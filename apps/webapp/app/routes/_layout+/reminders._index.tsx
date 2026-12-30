@@ -64,7 +64,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       searchFieldLabel: "搜索提醒",
       searchFieldTooltip: {
         title: "搜索提醒",
-        text: "Search reminders by reminder name, message, asset name or team member name. Separate your keywords by a comma(,) to search with OR condition. For example: searching 'Laptop, maintenance' will find reminders matching any of these terms.",
+        text: "可按提醒名称、提醒内容、设备名称或团队成员姓名搜索。多个关键词用逗号（,）分隔表示“或”关系。例如搜索“笔记本, 维护”会找到匹配任一关键词的提醒。",
       },
       search,
       canUseRecurringReminders: canUseRecurringReminders(tierLimit),

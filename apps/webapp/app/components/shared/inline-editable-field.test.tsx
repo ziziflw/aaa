@@ -202,13 +202,13 @@ describe("InlineEditableField", () => {
       // After clicking Edit, stale errors should be hidden until the user
       // submits again
       expect(
-        screen.queryByText("Value must be a valid number")
+        screen.queryByText("值必须是有效数字")
       ).not.toBeInTheDocument();
       // Submitting the form should surface the (still-present) error
       const form = container.querySelector("form")!;
       fireEvent.submit(form);
       expect(
-        screen.getByText("Value must be a valid number")
+      screen.getByText("值必须是有效数字")
       ).toBeInTheDocument();
     });
 

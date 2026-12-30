@@ -41,7 +41,7 @@ import {
   summariseCheckinMethods,
 } from "./checkin-receipt";
 import {
-  describeBookingMethodCapitalised,
+  describeBookingMethodForReceipt,
   readBookingMethodMeta,
 } from "./checkout-method";
 import {
@@ -303,7 +303,7 @@ export async function fetchCheckinReceiptData(
       }
       const meta = readBookingMethodMeta(event.meta);
       const phrase =
-        meta && meta.method ? describeBookingMethodCapitalised(meta) : null;
+        meta && meta.method ? describeBookingMethodForReceipt(meta) : null;
       const forAsset = checkedInHowEventsByAsset.get(event.assetId) ?? [];
       forAsset.push(phrase);
       checkedInHowEventsByAsset.set(event.assetId, forAsset);

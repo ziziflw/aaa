@@ -414,7 +414,7 @@ describe("CheckoutDialog opened from outside", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "设置新结束时间并借出" })
     );
-    expect(screen.getByRole("alert")).toHaveTextContent("Pick a new end date");
+    expect(screen.getByRole("alert")).toHaveTextContent("请选择新的结束日期");
 
     fireEvent.click(screen.getByRole("button", { name: "取消" }));
     fireEvent.click(screen.getByRole("button", { name: "Open from menu" }));
@@ -653,7 +653,7 @@ describe("CheckoutDialog From location question", () => {
       expect(submissions).toHaveLength(0);
       expect(screen.getByRole("alertdialog")).toBeInTheDocument();
       expect(screen.getByRole("alert")).toHaveTextContent(
-        "Pick a new end date"
+        "请选择新的结束日期"
       );
       expect(input).toHaveAttribute("aria-invalid", "true");
       expect(document.activeElement).toBe(input);

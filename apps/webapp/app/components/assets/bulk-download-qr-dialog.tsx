@@ -199,7 +199,7 @@ export default function BulkDownloadQrDialog({
         setDownloadState({
           status: "error",
           error:
-            error instanceof Error ? error.message : "Something went wrong.",
+            error instanceof Error ? error.message : "操作失败，请重试。",
         });
       }
     },
@@ -251,7 +251,7 @@ export default function BulkDownloadQrDialog({
       }
       setDownloadState({
         status: "error",
-        error: error instanceof Error ? error.message : "Something went wrong.",
+        error: error instanceof Error ? error.message : "操作失败，请重试。",
       });
     }
   }
@@ -262,7 +262,7 @@ export default function BulkDownloadQrDialog({
         open={isDialogOpen}
         onClose={handleClose}
         className={className}
-        ariaLabel="Download QR codes"
+        ariaLabel="下载二维码"
         title={
           <div className="flex items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 p-2 text-primary-600">
             <DownloadIcon />
@@ -273,7 +273,7 @@ export default function BulkDownloadQrDialog({
           {downloadState.status === "loading" ? (
             <div className="mb-6 flex flex-col items-center gap-4">
               <Spinner />
-              <h3>Generating Zip file ...</h3>
+              <h3>正在生成压缩包…</h3>
             </div>
           ) : (
             <>
@@ -281,24 +281,24 @@ export default function BulkDownloadQrDialog({
                 truthy={!isSelectingMoreThan100}
                 fallback={
                   <p className="mb-4">
-                    Bulk downloading QR codes is only available for maximum 100
-                    codes at a time. Please select less codes to download.
+                    批量下载二维码一次最多支持 100 个，请减少选择数量后再下载。
                   </p>
                 }
               >
                 <h4 className="mb-1">
-                  Download qr codes for{" "}
-                  {allAssetsSelected ? "all" : selectedAssets.length} asset(s).
+                  下载
+                  {allAssetsSelected ? "全部" : selectedAssets.length}{" "}
+                  台设备的二维码。
                 </h4>
                 <p className="mb-4">
-                  {allAssetsSelected ? "All" : selectedAssets.length} qr code(s)
-                  will be downloaded in a zip file.
+                  {allAssetsSelected ? "全部" : selectedAssets.length}{" "}
+                  个二维码将以压缩包形式下载。
                 </p>
               </When>
 
               <When truthy={downloadState.status === "success"}>
                 <p className="mb-4 text-success-500">
-                  Successfully downloaded qr codes.
+                  二维码已下载。
                 </p>
               </When>
 
@@ -314,7 +314,7 @@ export default function BulkDownloadQrDialog({
                   onClick={handleClose}
                   disabled={disabled}
                 >
-                  Close
+                  关闭
                 </Button>
 
                 <When truthy={downloadState.status !== "success"}>
@@ -324,7 +324,7 @@ export default function BulkDownloadQrDialog({
                     onClick={() => void handleBulkDownloadQr()}
                     disabled={disabled || isSelectingMoreThan100}
                   >
-                    Download
+                    下载
                   </Button>
                 </When>
               </div>

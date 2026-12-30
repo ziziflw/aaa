@@ -23,6 +23,14 @@ import { requirePermission } from "~/utils/roles.server";
 
 // @vitest-environment node
 
+// These cases cover the model-defaults pipeline while custom fields are
+// visible; the deployment hides that section through `~/utils/ui-visibility`.
+vi.mock("~/utils/ui-visibility", () => ({
+  SHOW_ASSET_BARCODES: true,
+  SHOW_ASSET_CUSTOM_FIELDS: true,
+  SHOW_DESCRIPTIVE_TEXT: true,
+}));
+
 // why: React Router v7 single fetch: `data()` outside a request context
 // returns an internal wrapper, not a Response. A real Response makes the
 // status directly assertable.

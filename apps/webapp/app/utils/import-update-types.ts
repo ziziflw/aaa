@@ -11,6 +11,7 @@ import type { AssetType, ConsumptionType, CustomField } from "@prisma/client";
 import type { ShelfAssetCustomFieldValueType } from "~/modules/asset/types";
 import {
   columnsLabelsMap,
+  columnsLabelsMapZh,
   type ColumnLabelKey,
 } from "~/modules/asset-index-settings/helpers";
 
@@ -42,6 +43,9 @@ import {
 export const EXPORT_HEADER_TO_FIELD_MAP: Record<string, string> = {
   ...(Object.fromEntries(
     Object.entries(columnsLabelsMap).map(([key, label]) => [label, key])
+  ) as Record<string, ColumnLabelKey>),
+  ...(Object.fromEntries(
+    Object.entries(columnsLabelsMapZh).map(([key, label]) => [label, key])
   ) as Record<string, ColumnLabelKey>),
   // Aliases for qty-tracked + consumption columns that don't live in
   // the asset-index export column system. Customers using the

@@ -27,6 +27,7 @@ import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
 import { getValidationErrors } from "~/utils/http";
 import type { DataOrErrorResponse } from "~/utils/http.server";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { BookingActionTrigger } from "./booking-action-trigger";
 import type { BookingActionTriggerVariant } from "./booking-action-trigger";
@@ -127,7 +128,7 @@ export function CancelBookingDialog({
             {outcome.status === "rejected" &&
               !validationErrors?.cancellationReason && (
                 <p className="text-sm text-error-500" role="alert">
-                  {outcome.message}
+                  {translateValidationMessage(outcome.message)}
                 </p>
               )}
             <p

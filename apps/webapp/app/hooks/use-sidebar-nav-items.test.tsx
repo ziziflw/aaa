@@ -62,7 +62,6 @@ function sidebarFor(roles: OrganizationRoles[]): string[] {
 
 const ADMIN_VIEW = [
   "设备管理",
-  "总览",
   "设备",
   "套件",
   "设备分类",
@@ -82,6 +81,10 @@ const ADMIN_VIEW = [
   "工作空间设置",
   "工作空间设置/常规",
   "工作空间设置/预约",
+];
+
+const OWNER_VIEW = [
+  ...ADMIN_VIEW,
   "工作空间设置/自定义字段",
   "工作空间设置/设备型号",
 ];
@@ -101,12 +104,13 @@ describe("useSidebarNavItems", () => {
     vi.clearAllMocks();
   });
 
-  it.each([[["OWNER"]], [["ADMIN"]]] as OrganizationRoles[][][])(
-    "%s sees every admin area",
-    (roles) => {
-      expect(sidebarFor(roles)).toEqual(ADMIN_VIEW);
-    }
-  );
+  it("OWNER sees every admin area", () => {
+    expect(sidebarFor(["OWNER"])).toEqual(OWNER_VIEW);
+  });
+
+  it("ADMIN does not see the owner-only settings pages", () => {
+    expect(sidebarFor(["ADMIN"])).toEqual(ADMIN_VIEW);
+  });
 
   it.each([[["SELF_SERVICE"]], [["BASE"]]] as OrganizationRoles[][][])(
     "%s sees assets, kits, audits and bookings only",

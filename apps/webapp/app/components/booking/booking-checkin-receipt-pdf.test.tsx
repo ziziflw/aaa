@@ -140,13 +140,13 @@ function viewWith(
       damaged: 0,
       stillOut: 0,
     },
-    stamp: "All items returned",
+    stamp: "全部物品已归还",
     plannedFrom: "01/09/2026 9:00 AM",
     plannedTo: "02/09/2026 6:00 PM",
     checkedOutAt: "01/09/2026 8:41 AM",
     checkedOutByName: "Marco Ruiz",
     returnedAt: "03/09/2026 5:30 PM",
-    latenessNote: { text: "16 hours after the planned end", isLate: true },
+    latenessNote: { text: "逾期 16 小时", isLate: true },
     checkedInByNames: ["Ada Lovelace"],
     checkedInHow: null,
     ...overrides,
@@ -182,10 +182,10 @@ describe("booking check-in receipt — the sheet", () => {
   it("states completeness in the header stamp and nowhere else", () => {
     // why: the stamp is the one sentence a reader takes away from the sheet,
     // and there is no status row to carry it instead.
-    renderReceipt({ stamp: "Partial return · 4 still out" });
+    renderReceipt({ stamp: "部分归还 · 尚有 4 未归还" });
 
     expect(
-      screen.getByText("Partial return · 4 still out")
+      screen.getByText("部分归还 · 尚有 4 未归还")
     ).toBeInTheDocument();
   });
 
@@ -193,11 +193,11 @@ describe("booking check-in receipt — the sheet", () => {
     const { container } = renderReceipt();
 
     const returnedFact = within(factsBlock(container))
-      .getByText("Returned")
+      .getByText("归还时间")
       .closest("div");
 
     expect(returnedFact).toHaveTextContent("03/09/2026 5:30 PM");
-    expect(returnedFact).toHaveTextContent("16 hours after the planned end");
+    expect(returnedFact).toHaveTextContent("逾期 16 小时");
   });
 
   it("does not call the closing moment a return when nothing came back", () => {
@@ -223,24 +223,24 @@ describe("booking check-in receipt — the sheet", () => {
         damaged: 0,
         stillOut: 0,
       },
-      stamp: "All items accounted for",
+      stamp: "全部物品已结清",
     });
 
     const facts = factsBlock(container);
-    expect(within(facts).queryByText("Returned")).not.toBeInTheDocument();
-    expect(within(facts).getByText("Accounted for")).toBeInTheDocument();
+    expect(within(facts).queryByText("归还时间")).not.toBeInTheDocument();
+    expect(within(facts).getByText("结清时间")).toBeInTheDocument();
 
     // why: the signature is what turns this sheet into evidence. Asking a
     // custodian to attest a return over a ledger reading zero returned is the
     // one claim on the page nobody can walk back.
     expect(
-      screen.getByText(/Confirmed by \(custodian\) · name, signature, date/)
+      screen.getByText(/确认人（保管人） · 姓名、签名、日期/)
     ).toBeInTheDocument();
     expect(
-      screen.queryByText(/Returned by \(custodian\)/)
+      screen.queryByText(/归还人（保管人）/)
     ).not.toBeInTheDocument();
     expect(
-      screen.getByText(/Recorded by · name, signature, date/)
+      screen.getByText(/记录人 · 姓名、签名、日期/)
     ).toBeInTheDocument();
   });
 
@@ -254,7 +254,7 @@ describe("booking check-in receipt — the sheet", () => {
     });
 
     expect(
-      within(factsBlock(container)).queryByText("Returned")
+      within(factsBlock(container)).queryByText("归还时间")
     ).not.toBeInTheDocument();
   });
 
@@ -274,8 +274,8 @@ describe("booking check-in receipt — the sheet", () => {
 
     const cells = cellsFor("XLR cable 5 m");
     const returnedCell = cells[5];
-    expect(returnedCell).toHaveTextContent("9 returned");
-    expect(returnedCell).toHaveTextContent("1 damaged");
+    expect(returnedCell).toHaveTextContent("已归还 9");
+    expect(returnedCell).toHaveTextContent("损坏 1");
   });
 
   it("names an item that never left as never checked out, not as missing", () => {
@@ -286,7 +286,7 @@ describe("booking check-in receipt — the sheet", () => {
       rows: [row({ state: "NEVER_CHECKED_OUT", sent: 0, returned: 0 })],
     });
 
-    expect(cellsFor("Tripod")[5]).toHaveTextContent("Never checked out");
+    expect(cellsFor("Tripod")[5]).toHaveTextContent("从未借出");
   });
 
   it("leaves the receiving user blank when the marker recorded none", () => {
@@ -308,13 +308,13 @@ describe("booking check-in receipt — the sheet", () => {
     renderReceipt();
 
     for (const label of [
-      "Items booked",
-      "Units sent out",
-      "Returned",
-      "Consumed",
-      "Lost",
-      "Damaged",
-      "Still out",
+      "预约条目",
+      "借出数量",
+      "已归还",
+      "已消耗",
+      "遗失",
+      "损坏",
+      "尚未归还",
     ]) {
       expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     }
@@ -324,10 +324,10 @@ describe("booking check-in receipt — the sheet", () => {
     renderReceipt();
 
     expect(
-      screen.getByText(/Returned by \(custodian\) · name, signature, date/)
+      screen.getByText(/归还人（保管人） · 姓名、签名、日期/)
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Received by · name, signature, date/)
+      screen.getByText(/接收人 · 姓名、签名、日期/)
     ).toBeInTheDocument();
   });
 
@@ -371,7 +371,7 @@ describe("booking check-in receipt — the sheet", () => {
     });
 
     expect(
-      within(cellsFor("Tripod")[3] as HTMLElement).getByText(/Removed from kit/)
+      within(cellsFor("Tripod")[3] as HTMLElement).getByText(/已从套装中移除/)
     ).toBeInTheDocument();
   });
 });
@@ -486,7 +486,7 @@ describe("booking check-in receipt — when the entry is offered", () => {
 
     expect(entryButton()).toHaveAttribute("aria-disabled", "true");
     expect(
-      screen.getAllByText("Nothing has been checked in yet.").length
+      screen.getAllByText("尚未归还任何设备。").length
     ).toBeGreaterThan(0);
   });
 });
@@ -494,45 +494,45 @@ describe("booking check-in receipt — when the entry is offered", () => {
 describe("booking check-in receipt: how the items came back", () => {
   it("prints one method line in the header when every row agrees", () => {
     const { container } = renderReceipt({
-      checkedInHow: "Scanned on the phone",
+      checkedInHow: "在手机端扫码",
       rows: [
-        row({ checkedInHow: "Scanned on the phone" }),
+        row({ checkedInHow: "在手机端扫码" }),
         row({
           bookingAssetId: "ba-2",
           assetId: "asset-2",
           title: "Monitor",
-          checkedInHow: "Scanned on the phone",
+          checkedInHow: "在手机端扫码",
         }),
       ],
     });
 
     const fact = within(factsBlock(container))
-      .getByText("Check-in method")
+      .getByText("归还方式")
       .closest("div");
-    expect(fact).toHaveTextContent("Scanned on the phone");
+    expect(fact).toHaveTextContent("在手机端扫码");
     // The rows do not repeat what the header already says.
-    expect(cellsFor("Tripod")[7]).not.toHaveTextContent("Scanned on the phone");
+    expect(cellsFor("Tripod")[7]).not.toHaveTextContent("在手机端扫码");
   });
 
   it("prints the method per row when the rows disagree", () => {
     const { container } = renderReceipt({
       checkedInHow: null,
       rows: [
-        row({ checkedInHow: "Scanned on the phone" }),
+        row({ checkedInHow: "在手机端扫码" }),
         row({
           bookingAssetId: "ba-2",
           assetId: "asset-2",
           title: "Monitor",
-          checkedInHow: "Selected on the web",
+          checkedInHow: "在网页端勾选",
         }),
       ],
     });
 
     expect(
-      within(factsBlock(container)).queryByText("Check-in method")
+      within(factsBlock(container)).queryByText("归还方式")
     ).not.toBeInTheDocument();
-    expect(cellsFor("Tripod")[7]).toHaveTextContent("Scanned on the phone");
-    expect(cellsFor("Monitor")[7]).toHaveTextContent("Selected on the web");
+    expect(cellsFor("Tripod")[7]).toHaveTextContent("在手机端扫码");
+    expect(cellsFor("Monitor")[7]).toHaveTextContent("在网页端勾选");
   });
 
   it("prints no method where none was recorded", () => {
@@ -541,7 +541,7 @@ describe("booking check-in receipt: how the items came back", () => {
     const { container } = renderReceipt();
 
     expect(
-      within(factsBlock(container)).queryByText("Check-in method")
+      within(factsBlock(container)).queryByText("归还方式")
     ).not.toBeInTheDocument();
     expect(cellsFor("Tripod")[7]).toHaveTextContent(/^Ada Lovelace$/);
   });

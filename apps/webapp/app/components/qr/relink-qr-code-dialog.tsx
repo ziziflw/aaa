@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Form, useNavigation } from "react-router";
 import { useScannerCameraId } from "~/hooks/use-scanner-camera-id";
 import { isFormProcessing } from "~/utils/form";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import Icon from "../icons/icon";
 import { ArrowLeftIcon, ArrowRightIcon } from "../icons/library";
 import { Dialog, DialogPortal } from "../layout/dialog";
@@ -192,7 +193,7 @@ export function RelinkQrCodeDialog({
 
             <When truthy={!!errorMessage}>
               <p className="mt-4 px-8 text-center text-sm text-error-500">
-                {errorMessage}
+                {translateValidationMessage(errorMessage)}
               </p>
             </When>
 

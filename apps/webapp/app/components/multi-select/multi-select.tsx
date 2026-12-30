@@ -4,6 +4,7 @@ import { InfoIcon } from "lucide-react";
 import { ReactTags } from "react-tag-autocomplete";
 import type { Tag } from "react-tag-autocomplete";
 import { tw } from "~/utils/tw";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { InnerLabel } from "../forms/inner-label";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../shared/tooltip";
 import When from "../when/when";
@@ -147,7 +148,9 @@ export default function MultiSelect<T>({
         />
 
         <When truthy={!!error}>
-          <p className="text-sm text-error-500">{error}</p>
+          <p className="text-sm text-error-500">
+            {translateValidationMessage(error)}
+          </p>
         </When>
       </div>
     </>

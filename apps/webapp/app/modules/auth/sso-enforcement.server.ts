@@ -307,7 +307,7 @@ export async function getLegacyLoginDecisionForUser({
 
 /** The message a refused email change shows the person. */
 export const SSO_EMAIL_CHANGE_REFUSED_MESSAGE =
-  "Your account signs in with single sign-on; ask your administrator to change your email.";
+  "你的账号使用单点登录，请联系管理员修改邮箱。";
 
 /**
  * Refuses a self-service email change for a standard account that the legacy

@@ -34,7 +34,7 @@ export const OTP_PAGE_MAP: OtpPageData = {
     title: "创建账户",
     SubHeading: () => (
       <SubHeading className="-mt-4 text-center">
-        开始使用菠萝管理共享设备。
+        开始使用共享设备系统。
       </SubHeading>
     ),
     buttonTitle: "创建账户",

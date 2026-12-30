@@ -95,22 +95,10 @@ import { getUserByID } from "../user/service.server";
 
 const label: ErrorLabel = "Location";
 
-/** Base-typed delegate: avoids the extended client's recursive include types. */
 const locationDb =
   db.location as unknown as Prisma.TransactionClient["location"];
 const MAX_LOCATION_DEPTH = 12;
 
-/**
- * SECURITY: Asserts that every supplied asset ID belongs to `organizationId`.
- *
- * Service-layer defense-in-depth guard for the location ↔ asset mutation
- * helpers (`updateLocationAssets`). Without this check, Prisma's 1:N
- * `connect`/`disconnect` on `Location.assets` happily accepts cross-org
- * `assetId`s supplied via the form payload — silently reparenting a victim's
- * asset out of their workspace (CWE-862 / IDOR).
- *
- * @throws {ShelfError} 403 if any of `ids` does not belong to `organizationId`
- */
 async function assertAssetsInOrganization({
   ids,
   organizationId,
@@ -123,7 +111,6 @@ async function assertAssetsInOrganization({
   if (ids.length === 0) return;
 
   const authorizedCount = await db.asset.count({
-    // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: org-ownership guard; must count archived assets too
     where: { id: { in: ids }, organizationId },
   });
 
@@ -141,17 +128,6 @@ async function assertAssetsInOrganization({
   }
 }
 
-/**
- * SECURITY: Asserts that every supplied kit ID belongs to `organizationId`.
- *
- * Service-layer defense-in-depth guard for the location ↔ kit mutation
- * helpers (`updateLocationKits`). Without this check, Prisma's 1:N
- * `connect`/`disconnect` on `Location.kits` happily accepts cross-org
- * `kitId`s supplied via the form payload — silently reparenting a victim's
- * kit (and its cascading assets) out of their workspace (CWE-862 / IDOR).
- *
- * @throws {ShelfError} 403 if any of `ids` does not belong to `organizationId`
- */
 async function assertKitsInOrganization({
   ids,
   organizationId,
@@ -184,33 +160,16 @@ async function assertKitsInOrganization({
 export async function getLocation(
   params: Pick<Location, "id"> & {
     organizationId: Organization["id"];
-    /** Page number. Starts at 1 */
     page?: number;
-    /** Assets to be loaded per page with the location */
     perPage?: number;
     search?: string | null;
     orderBy?: string;
     orderDirection?: "asc" | "desc";
     userOrganizations?: Pick<UserOrganization, "organizationId">[];
     request?: Request;
-    /**
-     * Extra relations to load on the location. Passing it asks for the
-     * location alone: neither the asset page nor the asset count is queried,
-     * and `assets` comes back empty with `totalAssetsWithinLocation` 0.
-     */
     include?: Prisma.LocationInclude;
-    /**
-     * Whether to load a page of the location's assets. `false` keeps the
-     * asset count without the page, for pages that show only the total.
-     * Defaults to `true`; ignored when `include` is passed.
-     */
     withAssetsPage?: boolean;
     teamMemberIds?: string[] | null;
-    /**
-     * Which of the location's assets to list by archive state. Pages that
-     * offer the view menu resolve it with `resolveArchivedViewForMember`;
-     * everything else lists them all.
-     */
     archivedFilter?: ArchivedFilter;
   }
 ) {
@@ -236,13 +195,7 @@ export async function getLocation(
     );
 
     const skip = page > 1 ? (page - 1) * perPage : 0;
-    const take = perPage >= 1 ? perPage : 8; // min 1 and max 25 per page
-
-    /**
-     * Where clause for the location's assets. The list and the count below
-     * share it, so the count always describes the rows the view shows.
-     * Archived assets that the view includes render with an "Archived" badge.
-     */
+    const take = perPage >= 1 ? perPage : 8;
     const assetsWhere: Prisma.AssetWhereInput = applyArchivedFilter(
       {},
       archivedFilter
@@ -255,12 +208,6 @@ export async function getLocation(
       };
     }
 
-    /**
-     * Custody that counts as "at this location": for a pool placed at two
-     * or more locations only custody taken from HERE, for every other asset
-     * all of it (see `custodyFromLocationWhere`). Used by the custody
-     * filters and the custodian column alike.
-     */
     const custodyFromHere = custodyFromLocationWhere({
       locationId: id,
       multiSourcePoolIds: await getMultiSourcePoolIdsAtLocation({
@@ -327,26 +274,16 @@ export async function getLocation(
       },
     } satisfies Prisma.LocationInclude["parent"];
 
-    /**
-     * Placement lives on the `AssetLocation` pivot; `Location` has no
-     * `assets` relation. The location's assets come from a separate
-     * `db.asset.findMany` scoped by `assetLocations` and are returned as
-     * `assets` beside `location` (see
-     * `app/routes/_layout+/locations.$locationId.assets.tsx`).
-     */
     const locationInclude: Prisma.LocationInclude = include
       ? { ...include, parent: parentInclude }
       : { parent: parentInclude };
 
-    // Scope the assets query to the location via the AssetLocation
-    // pivot. Search/teamMember filters are added on top.
     const assetsWhereForLocation: Prisma.AssetWhereInput = {
       assetLocations: { some: { locationId: id } },
       ...assetsWhere,
     };
 
     const [location, totalAssetsWithinLocation, assets] = await Promise.all([
-      /** Get the items */
       locationDb.findFirstOrThrow({
         where: {
           OR: [
@@ -359,20 +296,12 @@ export async function getLocation(
         include: locationInclude,
       }),
 
-      /** Count them */
       include
         ? Promise.resolve(0)
         : db.asset.count({
-            // Same where as the list (archived view, search, custodians), so
-            // the count and the pager built on it describe exactly the listed
-            // rows.
             where: assetsWhereForLocation,
           }),
 
-      /**
-       * One page of the assets placed at this location, returned as
-       * `assets` in `{ location, assets, totalAssetsWithinLocation }`.
-       */
       include || !withAssetsPage
         ? Promise.resolve([] as Awaited<ReturnType<typeof db.asset.findMany>>)
         : db.asset.findMany({
@@ -381,7 +310,6 @@ export async function getLocation(
             where: assetsWhereForLocation,
             orderBy: { [orderBy]: orderDirection },
             include: {
-              // Model cover image for assets with no image of their own
               ...ASSET_MODEL_IMAGE_SELECT,
               category: {
                 select: {
@@ -396,15 +324,6 @@ export async function getLocation(
                   name: true,
                 },
               },
-              /**
-               * Pull the pivot rows for THIS location only. An asset
-               * can have both a manual row AND one or more kit-driven
-               * rows at the same location (`(assetId, locationId)` is
-               * not unique), so the renderer aggregates `quantity`
-               * across rows and reads `assetKitId` / `assetKit.kit`
-               * to surface the "via kit" badge when any row at this
-               * location is kit-driven.
-               */
               assetLocations: {
                 where: { locationId: id },
                 select: {
@@ -419,20 +338,9 @@ export async function getLocation(
                   },
                 },
               },
-              // Asset-code resolution relations — see
-              // `app/modules/barcode/display.ts`. Scalar fields
-              // (sequentialId, preferredBarcodeId) are automatically included
-              // because this is an `include`, not a `select`.
               qrCodes: { take: 1, select: { id: true } },
               barcodes: { select: { id: true, type: true, value: true } },
               custody: {
-                // Only custody taken from this location (see
-                // `custodyFromHere`). The list column shows ONE custodian,
-                // chosen as `custody[0]` by `getPrimaryCustody`. Without an
-                // order the database is free to return the rows differently
-                // between requests, so a multi-custodian asset would show a
-                // different holder on refresh. `id` breaks ties on identical
-                // timestamps.
                 where: custodyFromHere,
                 orderBy: [{ createdAt: "asc" }, { id: "asc" }],
                 select: {
@@ -459,7 +367,6 @@ export async function getLocation(
           }),
     ]);
 
-    /* User is accessing the location in the wrong organization. In that case we need special 404 handling. */
     if (
       userOrganizations?.length &&
       location.organizationId !== organizationId &&
@@ -487,14 +394,6 @@ export async function getLocation(
       });
     }
 
-    /**
-     * Contract: `assets` is a sibling of `location` on the return
-     * value (synthesized from a separate `db.asset.findMany` filtered
-     * by the `AssetLocation` pivot). The `location.assets` relation
-     * does not exist — placement lives on the pivot. Route consumers
-     * (e.g. `app/routes/_layout+/locations.$locationId.assets.tsx`)
-     * must read `assets` from this wrapper, not from `location.assets`.
-     */
     return { location, totalAssetsWithinLocation, assets };
   } catch (cause) {
     const isShelfError = isLikeShelfError(cause);
@@ -524,9 +423,6 @@ export type LocationHierarchyEntry = Pick<
   depth: number;
 };
 
-/**
- * Returns the ancestor chain for a given location ordered from the root down to the provided node.
- */
 export async function getLocationHierarchy(params: {
   organizationId: Organization["id"];
   locationId: Location["id"];
@@ -560,20 +456,13 @@ export async function getLocationHierarchy(params: {
   `;
 }
 
-/** Represents a node in the descendant tree rendered on location detail pages. */
 export type LocationTreeNode = Pick<Location, "id" | "name"> & {
   children: LocationTreeNode[];
 };
 
-/** Raw row returned when querying descendants via recursive CTE. */
 type LocationDescendantRow = Pick<Location, "id" | "name" | "parentId">;
-/** Aggregate row holding the maximum depth returned from subtree depth query. */
 type SubtreeDepthRow = { maxDepth: number | null };
 
-/**
- * Fetches a nested tree of all descendants for the provided location.
- * Used to render the hierarchical child list on the location page sidebar.
- */
 export async function getLocationDescendantsTree(params: {
   organizationId: Organization["id"];
   locationId: Location["id"];
@@ -627,10 +516,6 @@ export async function getLocationDescendantsTree(params: {
   return rootNodes;
 }
 
-/**
- * Returns the maximum depth (root node counted as 0) for a location's subtree.
- * Used by validation to ensure re-parent operations do not exceed the configured max depth.
- */
 export async function getLocationSubtreeDepth(params: {
   organizationId: Organization["id"];
   locationId: Location["id"];
@@ -664,9 +549,6 @@ export async function getLocationSubtreeDepth(params: {
 }
 
 export const LOCATION_LIST_INCLUDE = {
-  // Asset count comes from the `AssetLocation` pivot rather than a
-  // direct `Location.assets` relation (which doesn't exist). Archived assets
-  // are out of service and left out, the same as every other inventory count.
   _count: {
     select: {
       kits: true,
@@ -687,14 +569,10 @@ export const LOCATION_LIST_INCLUDE = {
 
 export async function getLocations(params: {
   organizationId: Organization["id"];
-  /** Page number. Starts at 1 */
   page?: number;
-  /** Items to be loaded per page */
   perPage?: number;
   search?: string | null;
-  /** Sort field. Must be a key of LOCATION_SORTING_OPTIONS; falls back to "createdAt". */
   orderBy?: string;
-  /** Sort direction. Defaults to "desc". */
   orderDirection?: "asc" | "desc";
 }) {
   const {
@@ -708,20 +586,9 @@ export async function getLocations(params: {
 
   try {
     const skip = page > 1 ? (page - 1) * perPage : 0;
-    const take = perPage >= 1 ? perPage : 8; // min 1 and max 25 per page
-
-    /**
-     * Org scope plus the search predicate, from the builder a bulk "select all"
-     * also uses — so the set this list shows and the set a bulk action resolves
-     * cannot search different fields.
-     */
+    const take = perPage >= 1 ? perPage : 8;
     const where = getLocationsWhereInput({ organizationId, search });
 
-    /**
-     * orderBy is user-supplied via the URL. Guard against arbitrary values
-     * reaching Prisma by restricting to known sort keys; otherwise fall back
-     * to "createdAt".
-     */
     const safeOrderBy = Object.prototype.hasOwnProperty.call(
       LOCATION_SORTING_OPTIONS,
       orderBy
@@ -729,39 +596,23 @@ export async function getLocations(params: {
       ? orderBy
       : "createdAt";
 
-    /**
-     * orderDirection is also user-supplied via the URL (typed at the boundary
-     * but not validated by getParamsValues). Normalize to a safe Prisma sort
-     * order so a malformed value (e.g. "sideways") can't reach Prisma and 500
-     * the index. Anything other than "asc" falls back to "desc".
-     */
     const safeOrderDirection: Prisma.SortOrder =
       orderDirection === "asc" ? "asc" : "desc";
 
-    /**
-     * "Number of assets" sorts on a relation count, which requires the
-     * _count shape rather than a scalar field. Post-pivot, asset placement
-     * lives on the `AssetLocation` pivot — sort on its row count instead of
-     * the removed implicit `assets` relation.
-     */
     const orderByClause: Prisma.LocationOrderByWithRelationInput =
       safeOrderBy === "assets"
         ? { assetLocations: { _count: safeOrderDirection } }
         : { [safeOrderBy]: safeOrderDirection };
 
     const [locations, totalLocations] = await Promise.all([
-      /** Get the items */
       locationDb.findMany({
         skip,
         take,
         where,
-        // `id` breaks ties between rows with the same sort key, so a page
-        // boundary never moves between requests.
         orderBy: [orderByClause, { id: "asc" }],
         include: LOCATION_LIST_INCLUDE,
       }),
 
-      /** Count them */
       locationDb.count({ where }),
     ]);
 
@@ -776,21 +627,6 @@ export async function getLocations(params: {
   }
 }
 
-/**
- * Total value of the assets stored at one location.
- *
- * Each asset is valued at the units it has HERE, not its whole stock: a pool
- * of 14 with 10 here and 4 elsewhere is worth 10 units at this location.
- * Units here follow `getUnitsAtLocation` (`./utils`): every `AssetLocation`
- * row of the asset at this location (manual and kit-driven) is summed, then
- * capped at `Asset.quantity`, because a kit slice and a manual placement
- * describe the same physical units. An INDIVIDUAL asset has one row and
- * counts as 1.
- *
- * @param locationId - The location to value
- * @param organizationId - The workspace that owns the location; rows outside it are ignored
- * @returns The total value, 0 when nothing is placed here
- */
 export async function getLocationTotalValuation({
   locationId,
   organizationId,
@@ -798,11 +634,6 @@ export async function getLocationTotalValuation({
   locationId: Location["id"];
   organizationId: Location["organizationId"];
 }) {
-  // Prisma's `aggregate({_sum})` cannot multiply across the join, hence
-  // `$queryRaw`. Column is `value` (Asset.valuation is `@map("value")`).
-  // No `::bigint` cast, it truncates floats.
-  // Archived assets are out of service, so they add nothing to the value
-  // stored here, matching the dashboard and the inventory reports.
   const rows = await db.$queryRaw<{ total: number | null }[]>(
     Prisma.sql`
       SELECT COALESCE(SUM(
@@ -823,10 +654,6 @@ export async function getLocationTotalValuation({
   return Number(rows[0]?.total ?? 0);
 }
 
-/**
- * Validates that a parent location belongs to the same organization, does not create cycles,
- * and keeps the tree depth under {@link MAX_LOCATION_DEPTH}.
- */
 async function validateParentLocation({
   organizationId,
   parentId,
@@ -929,7 +756,6 @@ export async function createLocation({
   parentId?: Location["parentId"];
 }) {
   try {
-    // Geocode the address if provided
     let coordinates: { lat: number; lon: number } | null = null;
     if (address) {
       coordinates = await geolocate(address);
@@ -940,7 +766,6 @@ export async function createLocation({
       parentId,
     });
 
-    // Use transaction to ensure location creation and activity event are atomic
     const created = await db.$transaction(async (tx) => {
       const location = await tx.location.create({
         data: {
@@ -969,7 +794,6 @@ export async function createLocation({
         },
       });
 
-      // Activity event must be inside transaction for atomicity
       await recordEvent(
         {
           organizationId,
@@ -996,30 +820,11 @@ export async function createLocation({
   }
 }
 
-/** A location's id and the public URLs of its stored image files. */
 type LocationImageFiles = Pick<Location, "id" | "imageUrl" | "thumbnailUrl">;
 
-/**
- * Removes the image and thumbnail files of deleted locations from the public
- * storage bucket.
- *
- * Call this only after the location rows are deleted. Files are removed in one
- * storage request per chunk of locations, one request after another, so even a select-all delete makes only a handful of
- * requests. Best effort: a failed request is logged and the next one still
- * runs, because a stale storage object can be cleaned up later, while failing
- * would report a delete that already happened as an error. Never rejects.
- *
- * @param locations - The deleted locations and their stored image URLs
- */
 async function safeRemoveImageFilesOfLocations(
   locations: LocationImageFiles[]
 ): Promise<void> {
-  /**
-   * Each location has at most two files, so a chunk of this size stays within
-   * the storage API's per-request limit. Read at call time rather than module
-   * load, so tests that mock the storage module without it can still import
-   * this service.
-   */
   const LOCATIONS_PER_STORAGE_REMOVE = MAX_PUBLIC_FILES_PER_REMOVE / 2;
   const locationsWithFiles = locations.filter(
     (location) => !!location.imageUrl || !!location.thumbnailUrl
@@ -1036,8 +841,6 @@ async function safeRemoveImageFilesOfLocations(
         (url): url is string => !!url
       )
     );
-    // The raw URLs stay out of the logs: they contain the storage object
-    // keys. The location ids are enough to trace the files.
     const locationIds = chunk.map((location) => location.id);
 
     try {
@@ -1068,16 +871,6 @@ async function safeRemoveImageFilesOfLocations(
   }
 }
 
-/**
- * Refuses a single location delete unless the user typed its name, as the delete
- * dialog asks. A location that is already gone passes, so the delete itself
- * reports it.
- *
- * @param params.id - The location to delete
- * @param params.organizationId - The caller's organization
- * @param params.confirmation - What the user typed in the dialog
- * @throws {ShelfError} 400 when the confirmation does not match
- */
 export async function assertLocationDeleteConfirmed({
   id,
   organizationId,
@@ -1097,27 +890,11 @@ export async function assertLocationDeleteConfirmed({
   });
 }
 
-/**
- * Deletes a location, its legacy `Image` row, and its stored image files.
- *
- * The location and its `Image` row are deleted in one transaction. The image
- * and thumbnail files are removed after it commits, see
- * {@link safeRemoveImageFilesOfLocations}.
- *
- * @param id - ID of the location to delete
- * @param organizationId - Organization the location must belong to
- * @returns The deleted location
- * @throws {ShelfError} When the database delete fails
- */
 export async function deleteLocation({
   id,
   organizationId,
 }: Pick<Location, "id" | "organizationId">) {
   try {
-    /**
-     * Both deletes commit together, so the cleanup below always runs once the
-     * location is gone. Its URLs cannot be read back after the row is deleted.
-     */
     const location = await db.$transaction(async (tx) => {
       const deleted = await tx.location.delete({
         where: { id, organizationId },
@@ -1158,7 +935,6 @@ export async function updateLocation(payload: {
     payload;
 
   try {
-    // Get the current location to check for changes
     const currentLocation = await locationDb.findUniqueOrThrow({
       where: { id, organizationId },
       select: {
@@ -1172,12 +948,10 @@ export async function updateLocation(payload: {
       },
     });
 
-    // Check if address has changed and geocode if necessary
     let coordinates: { lat: number; lon: number } | null = null;
     let shouldUpdateCoordinates = false;
 
     if (address !== undefined) {
-      // address is being updated (could be null or string)
       if (address !== currentLocation.address) {
         shouldUpdateCoordinates = true;
         if (address) {
@@ -1195,7 +969,6 @@ export async function updateLocation(payload: {
             currentLocationId: id,
           });
 
-    // Use transaction to ensure location update and activity event are atomic
     const updatedLocation = await db.$transaction(async (tx) => {
       const location = await tx.location.update({
         where: { id, organizationId },
@@ -1219,7 +992,6 @@ export async function updateLocation(payload: {
         },
       });
 
-      // Activity event must be inside transaction for atomicity
       await recordEvent(
         {
           organizationId,
@@ -1235,7 +1007,6 @@ export async function updateLocation(payload: {
       return location;
     });
 
-    // Create location activity notes for changed fields (not critical for atomicity)
     await createLocationEditNotes({
       locationId: id,
       userId,
@@ -1288,11 +1059,8 @@ async function createLocationEditNotes({
     parentId?: string | null;
   };
 }) {
-  // Location name and address are free-form user input, so each goes inside
-  // a `name` tag: never bare text, where a URL-shaped value would become a link.
   const changes: string[] = [];
 
-  // Name change
   if (next.name !== undefined && next.name !== previous.name) {
     changes.push(
       `- **Name:** ${wrapNameForNote(previous.name)} → ${wrapNameForNote(
@@ -1301,7 +1069,6 @@ async function createLocationEditNotes({
     );
   }
 
-  // Description change
   if (next.description !== undefined) {
     const prev = previous.description?.trim() || null;
     const curr = next.description?.trim() || null;
@@ -1311,7 +1078,6 @@ async function createLocationEditNotes({
     }
   }
 
-  // Address change
   if (next.address !== undefined) {
     const prev = previous.address?.trim() || null;
     const curr = next.address?.trim() || null;
@@ -1322,7 +1088,6 @@ async function createLocationEditNotes({
     }
   }
 
-  // Parent location change
   if (next.parentId !== undefined && next.parentId !== previous.parentId) {
     const prevParent = previous.parent
       ? wrapLinkForNote(
@@ -1378,14 +1143,12 @@ export async function createLocationsIfNotExists({
   organizationId: Organization["id"];
 }): Promise<Record<string, Location["id"]>> {
   try {
-    // first we get all the locations from the assets and make then into an object where the category is the key and the value is an empty string
     const locations = new Map(
       data
         .filter((asset) => asset.location)
         .map((asset) => [asset.location, ""])
     );
 
-    // now we loop through the locations and check if they exist
     for (const [location, _] of locations) {
       const trimmedLocation = (location as string).trim();
       const existingLocation = await locationDb.findFirst({
@@ -1396,7 +1159,6 @@ export async function createLocationsIfNotExists({
       });
 
       if (!existingLocation) {
-        // if the location doesn't exist, we create a new one
         const newLocation = await locationDb.create({
           data: {
             name: trimmedLocation,
@@ -1414,7 +1176,6 @@ export async function createLocationsIfNotExists({
         });
         locations.set(location, newLocation.id);
       } else {
-        // if the location exists, we just update the id
         locations.set(location, existingLocation.id);
       }
     }
@@ -1427,26 +1188,11 @@ export async function createLocationsIfNotExists({
         "Something went wrong while creating locations. Seems like some of the location data in your import file is invalid. Please check and try again.",
       additionalData: { userId, organizationId },
       label,
-      /** No need to capture those. They are mostly related to malformed CSV data */
       shouldBeCaptured: false,
     });
   }
 }
 
-/**
- * Deletes the selected locations of an organization, their legacy `Image`
- * rows, and their stored image files.
- *
- * The locations and `Image` rows are deleted in one transaction. The image and
- * thumbnail files are removed in the background after it commits, so this
- * resolves without waiting on storage, see
- * {@link safeRemoveImageFilesOfLocations}.
- *
- * @param locationIds - IDs to delete, or `ALL_SELECTED_KEY` for every location
- *   in the organization
- * @param organizationId - Organization the locations must belong to
- * @throws {ShelfError} When the database delete fails
- */
 export async function bulkDeleteLocations({
   locationIds,
   organizationId,
@@ -1455,21 +1201,10 @@ export async function bulkDeleteLocations({
 }: {
   locationIds: Location["id"][];
   organizationId: Organization["id"];
-  /** The index's search params; a "select all" deletes only what they match. */
   currentSearchParams?: string | null;
-  /**
-   * The number the user typed in the delete dialog. Must equal the number of
-   * locations this call removes, see {@link assertBulkDeleteConfirmed}.
-   */
   confirmation: string | null | undefined;
 }) {
   try {
-    /**
-     * Read before the delete: the `Image` row ids and the storage URLs are
-     * gone once the location rows are deleted. A "select all" resolves through
-     * the index's own builder, so it removes exactly the locations the list
-     * shows for the active search.
-     */
     const locations = await locationDb.findMany({
       where: locationIds.includes(ALL_SELECTED_KEY)
         ? getLocationsWhereInput({ organizationId, currentSearchParams })
@@ -1477,7 +1212,6 @@ export async function bulkDeleteLocations({
       select: { id: true, imageId: true, imageUrl: true, thumbnailUrl: true },
     });
 
-    // Before any write: the typed count must be the number about to go.
     assertBulkDeleteConfirmed({
       selectedIds: locationIds,
       confirmation,
@@ -1487,13 +1221,10 @@ export async function bulkDeleteLocations({
     });
 
     await db.$transaction(async (tx) => {
-      /** Deleting all locations */
       await tx.location.deleteMany({
-        // eslint-disable-next-line local-rules/require-org-scope-on-id-queries -- idor-safe: ids come from `locations` fetched above with `organizationId` in the where clause, so they are already org-proven before this delete
         where: { id: { in: locations.map((location) => location.id) } },
       });
 
-      /** Deleting images of locations */
       const locationWithImages = locations.filter(
         (location) => !!location.imageId
       );
@@ -1509,15 +1240,8 @@ export async function bulkDeleteLocations({
       });
     });
 
-    /**
-     * Not awaited: the transaction has committed, so the response does not wait
-     * on storage. A select-all delete can mean thousands of files. Cleanup is
-     * best effort either way: a run cut short leaves an orphaned file, the same
-     * outcome as a storage failure.
-     */
     void safeRemoveImageFilesOfLocations(locations);
   } catch (cause) {
-    // A refused confirmation carries the count to type in its additionalData.
     rethrowIfClientError(cause);
 
     throw new ShelfError({
@@ -1633,12 +1357,7 @@ export async function generateLocationWithImages({
   image: File;
 }) {
   try {
-    // Every generated location shares the one uploaded file, so the bytes are
-    // read and validated once rather than per iteration.
     const blob = Buffer.from(await image.arrayBuffer());
-    // Derived from the bytes, never from the caller's `File.type`: these rows
-    // are served back inline by `api+/image.$imageId`, so the stored content
-    // type decides how a browser renders them.
     const contentType = assertUploadedImageContentType(blob, {
       userId,
       organizationId,
@@ -1657,16 +1376,7 @@ export async function generateLocationWithImages({
 
       await locationDb.create({
         data: {
-          /**
-           * We are using id() for names because location names are unique.
-           * This location is going to be created for testing purposes only so the name in this case
-           * doesn't matter.
-           */
           name: id(),
-          /**
-           * This approach is @deprecated and will not be used in the future.
-           * Instead, we will store images in supabase storage and use the public URL.
-           */
           image: { connect: { id: imageCreated.id } },
           user: {
             connect: {
@@ -1696,9 +1406,7 @@ export async function generateLocationWithImages({
 export async function getLocationKits(
   params: Pick<Location, "id"> & {
     organizationId: Organization["id"];
-    /** Page number. Starts at 1 */
     page?: number;
-    /** Assets to be loaded per page with the location */
     perPage?: number;
     search?: string | null;
     orderBy?: string;
@@ -1719,10 +1427,7 @@ export async function getLocationKits(
 
   try {
     const skip = page > 1 ? (page - 1) * perPage : 0;
-    const take = perPage >= 1 ? perPage : 8; // min 1 and max 25 per page
-
-    // Shared with `resolveLocationKitIds` so a "select all" removal resolves
-    // exactly the rows this list renders.
+    const take = perPage >= 1 ? perPage : 8;
     const kitWhere = getLocationKitsWhereInput({
       organizationId,
       locationId: id,
@@ -1735,11 +1440,6 @@ export async function getLocationKits(
         where: kitWhere,
         include: {
           category: true,
-          // Code-resolution relations for AssetCodeBadge / resolveDisplayCode.
-          // Kits are code-bearing entities (Qr.kitId and Barcode.kitId exist),
-          // so a kit-listing surface that omits these can never render the
-          // chip — see `.claude/rules/code-bearing-entity-list-consistency.md`.
-          // Same tight shape as KITS_INCLUDE_FIELDS in `~/modules/kit/types`.
           qrCodes: { take: 1, select: { id: true } },
           barcodes: { select: { id: true, type: true, value: true } },
           custody: {
@@ -1782,27 +1482,6 @@ export async function getLocationKits(
   }
 }
 
-/**
- * Persists a system note on an asset describing a location add/change/remove.
- *
- * `organizationId` is required and forwarded to `createNote`, which asserts
- * the target asset belongs to that org before writing — preventing a caller
- * from attaching a note to another tenant's asset (cross-org IDOR).
- *
- * @param params.currentLocation - The asset's location before the change
- * @param params.newLocation - The asset's location after the change
- * @param params.firstName - Acting user's first name (for the note link)
- * @param params.lastName - Acting user's last name (for the note link)
- * @param params.displayName - Acting user's display name, or `null` when they
- *   have none. Required, not optional: when set it REPLACES first + last as the
- *   name the note shows, and an omitted one is indistinguishable at runtime
- *   from a user who simply has none.
- * @param params.assetId - The asset the note is written against
- * @param params.userId - The acting user's ID
- * @param params.isRemoving - Whether the location is being removed
- * @param params.organizationId - Caller's validated organization ID
- * @throws {ShelfError} If the asset is not in `organizationId` or the write fails
- */
 export async function createLocationChangeNote({
   currentLocation,
   newLocation,
@@ -1821,20 +1500,13 @@ export async function createLocationChangeNote({
   newLocation: Pick<Location, "id" | "name"> | null;
   firstName: string;
   lastName: string;
-  /** The user's display name, or `null`. Replaces first + last when set. */
   displayName: string | null;
   assetId: Asset["id"];
   userId: User["id"];
   isRemoving: boolean;
   organizationId: string;
-  /** Asset type — only QUANTITY_TRACKED gets the "N units" phrasing. */
   type?: AssetType;
-  /** Unit label for the count; defaults to "units". */
   unitOfMeasure?: string | null;
-  /**
-   * The affected per-row `AssetLocation.quantity` (units placed / moved /
-   * removed at this location) — NOT `Asset.quantity`.
-   */
   quantity?: number | null;
 }) {
   try {
@@ -1856,8 +1528,6 @@ export async function createLocationChangeNote({
       type: "UPDATE",
       userId,
       assetId,
-      // why: scope the note's asset to the caller's org so a crafted
-      // assetId cannot attach a note to another tenant's asset (IDOR)
       organizationId,
     });
   } catch (cause) {
@@ -1880,15 +1550,6 @@ async function createBulkLocationChangeNotes({
   organizationId,
   assetQuantities = {},
 }: {
-  // Assets have no direct `Asset.location` relation; placement is read
-  // through the `AssetLocation` pivot. We surface the pivot's location
-  // via `assetLocations.select.location` and read the primary placement
-  // with `getPrimaryLocation` in the body below.
-  //
-  // `type` + `unitOfMeasure` drive the QUANTITY_TRACKED unit-count phrasing
-  // in the per-asset note; the full pivot rows (`quantity` + `assetKitId` +
-  // `locationId`) let us read the manual-row qty being removed at THIS
-  // location without a second fetch.
   modifiedAssets: Prisma.AssetGetPayload<{
     select: {
       title: true;
@@ -1923,15 +1584,7 @@ async function createBulkLocationChangeNotes({
   removedAssetIds: Asset["id"][];
   userId: User["id"];
   location: Pick<Location, "id" | "name">;
-  /** Caller's validated org — forwarded to each per-asset note for the IDOR guard */
   organizationId: string;
-  /**
-   * Per-asset submitted quantities from the location picker. Used to label
-   * the QUANTITY_TRACKED unit count in the "placed N units" note. Mirrors
-   * the createMany derivation in `updateLocationAssets`
-   * (`assetQuantities[id] ?? Asset.quantity ?? 1`). Defaults to `{}` so
-   * back-compat callers (mobile API) fall back to the asset's full pool.
-   */
   assetQuantities?: Record<string, number>;
 }) {
   try {
@@ -1955,10 +1608,8 @@ async function createBulkLocationChangeNotes({
         });
       });
 
-    /** What the location activity log records, one move per changed asset. */
     const moves: AssetLocationMove[] = [];
 
-    // Iterate over the modified assets
     for (const asset of modifiedAssets) {
       const isRemoving = removedAssetIds.includes(asset.id);
       const isNew = assetIds.includes(asset.id);
@@ -1966,22 +1617,6 @@ async function createBulkLocationChangeNotes({
       const isQtyTracked = asset.type === AssetType.QUANTITY_TRACKED;
       const assetPrimaryLocation = getPrimaryLocation(asset);
 
-      /**
-       * INDIVIDUAL assets have at most one placement, so adding to L
-       * implicitly relocates from their primary — render "moved from
-       * primary to L" (or "set the location to L" if there was no
-       * prior placement). For QUANTITY_TRACKED the picker adds a NEW
-       * AssetLocation row at L while leaving any other manual rows
-       * untouched, so referencing the primary in the note is wrong —
-       * pass `currentLocation = null` and the helper renders "placed
-       * N units at L".
-       *
-       * REMOVE path: the location being removed FROM is `location`
-       * (the picker's context), not the asset's primary — for
-       * INDIVIDUAL those are the same row anyway, but for
-       * QUANTITY_TRACKED the primary may be a different (untouched)
-       * placement. Always use `location` for the remove note.
-       */
       let currentLocation: { id: string; name: string } | null = null;
       if (isRemoving) {
         currentLocation = { id: location.id, name: location.name };
@@ -1993,12 +1628,6 @@ async function createBulkLocationChangeNotes({
       }
 
       if (isNew || isRemoving) {
-        // Affected per-row `AssetLocation.quantity` for the note count.
-        // ADD: the qty written to the new pivot row (submitted picker value,
-        // falling back to the asset's full pool) — mirrors the createMany in
-        // `updateLocationAssets`. REMOVE: the MANUAL row qty dropped at THIS
-        // location (kit-driven rows aren't touched by this flow). `null` for
-        // INDIVIDUAL keeps the original phrasing via `formatUnitCount`.
         const affectedQuantity = isRemoving
           ? asset.assetLocations.find(
               (al) => al.locationId === location.id && al.assetKitId == null
@@ -2014,8 +1643,6 @@ async function createBulkLocationChangeNotes({
           assetId: asset.id,
           userId,
           isRemoving,
-          // why: forward the caller's org so each per-asset note is
-          // validated against the asset's true org (cross-org IDOR guard)
           organizationId,
           type: asset.type,
           unitOfMeasure: asset.unitOfMeasure,
@@ -2045,30 +1672,6 @@ async function createBulkLocationChangeNotes({
   }
 }
 
-/**
- * Updates the assets placed at a given location, with optional per-asset
- * quantity for QUANTITY_TRACKED rows.
- *
- * Three diff branches are handled in a single transaction:
- *
- *  - **Add** (asset id in `assetIds` but not yet in the location's pivot
- *    rows): `tx.assetLocation.createMany` with `quantity =
- *    assetQuantities[assetId] ?? Asset.quantity ?? 1`.
- *  - **Remove** (asset id in `removedAssetIds`): `tx.assetLocation.deleteMany`.
- *  - **Qty edit** (asset id in `assetIds` AND already at this location AND
- *    submitted qty differs from the existing pivot row): per-row
- *    `tx.assetLocation.update` to set the new qty.
- *
- * Server-side strict-available re-validation runs BEFORE the transaction
- * using the **orthogonal MAX formula** (no custody / booking subtraction —
- * see `getLocationPickerMeta` for the rationale). The DEFERRED constraint
- * trigger `enforce_asset_location_sum_within_total` is the underlying
- * safety net at COMMIT; this re-validation just surfaces a clean 400
- * instead of a trigger-fired 500.
- *
- * @see {@link file://./picker-meta.server.ts} — `getLocationPickerMeta` uses the same formula
- * @see {@link file://./../../routes/_layout+/locations.$locationId.assets.manage-assets.tsx}
- */
 export async function updateLocationAssets({
   assetIds,
   organizationId,
@@ -2084,20 +1687,9 @@ export async function updateLocationAssets({
   userId: User["id"];
   request: Request;
   removedAssetIds: Asset["id"][];
-  /**
-   * JSON map of QUANTITY_TRACKED asset id → submitted quantity from the
-   * location manage-assets picker. INDIVIDUAL rows are absent; missing
-   * entries fall back to `Asset.quantity` (full pool) for back-compat
-   * with paths that don't expose the qty input yet (bulk + scan +
-   * mobile API still call this helper without `assetQuantities`).
-   */
   assetQuantities?: Record<string, number>;
 }) {
   try {
-    // Load the location alongside the assets currently placed at it via
-    // the `AssetLocation` pivot. We need the assets list for ALL_SELECTED
-    // expansion, to skip no-op connects below, and to detect qty edits
-    // against the existing pivot rows.
     const location = await locationDb
       .findUniqueOrThrow({
         where: {
@@ -2111,9 +1703,6 @@ export async function updateLocationAssets({
         },
       })
       .catch((cause) => {
-        // Only the genuine "record not found" path should become a
-        // user-facing 404. Re-throw anything else so the outer try/catch
-        // (or `makeShelfError`) can wrap it as a 5xx with capture enabled.
         if (isNotFoundError(cause)) {
           throw new ShelfError({
             cause,
@@ -2127,27 +1716,13 @@ export async function updateLocationAssets({
         throw cause;
       });
 
-    /**
-     * If user has selected all assets, then we have to get ids of all those assets
-     * with respect to the filters applied.
-     * */
     const hasSelectedAll = assetIds.includes(ALL_SELECTED_KEY);
     if (hasSelectedAll) {
       const searchParams = getCurrentSearchParams(request);
-      /**
-       * Re-runs the picker list's own query, with the options its loader
-       * (`locations.$locationId.assets.manage-assets.tsx`) passes to
-       * `getPaginatedAndFilterableAssets`, so select-all adds exactly the
-       * assets the picker showed. That list refuses every custodian filter
-       * (`canSeeAllCustody: false` with no user), hence `[]`; it is not
-       * scoped to a role and shows active assets, ignoring low stock.
-       */
       const assetsWhere = await getAssetListWhereForSelectAll({
         organizationId,
         currentSearchParams: searchParams.toString(),
         allowedTeamMemberIds: [],
-        // Updating a location's assets needs `location: update`, which only roles
-        // that see all custody hold, so the search matches every custodian.
         custodySearchScope: "all",
         bookableScope: null,
         locationIdsOverride: undefined,
@@ -2160,13 +1735,7 @@ export async function updateLocationAssets({
         select: { id: true },
       });
 
-      // Derive currently-placed asset IDs from the AssetLocation pivot.
       const locationAssets = location.assetLocations.map((al) => al.assetId);
-      /**
-       * New assets that needs to be added are
-       * - Previously added assets
-       * - All assets with applied filters
-       */
       assetIds = [
         ...new Set([
           ...allAssets.map((asset) => asset.id),
@@ -2175,23 +1744,12 @@ export async function updateLocationAssets({
       ];
     }
 
-    /**
-     * SECURITY: every submitted asset ID (add or remove) must belong to the
-     * caller's organization. Without this guard, Prisma's `connect`/`disconnect`
-     * on `Location.assets` accepts cross-org IDs, silently reparenting another
-     * workspace's asset to the caller's location (CWE-862).
-     */
     await assertAssetsInOrganization({
       ids: Array.from(new Set([...assetIds, ...removedAssetIds])),
       organizationId,
       additionalData: { userId, locationId },
     });
 
-    /**
-     * Filter out assets already at this location - they don't need notes
-     * since no actual change is happening for them. Existing placements
-     * come from the pivot rows we loaded above (`location.assetLocations`).
-     */
     const existingAssetIdQtyMap = new Map(
       location.assetLocations.map((al) => [al.assetId, al.quantity])
     );
@@ -2200,21 +1758,12 @@ export async function updateLocationAssets({
       (id) => !existingAssetIds.has(id)
     );
 
-    // Archived assets are frozen (issue #382): none can be moved INTO this
-    // location. Ones already placed here stay listed (the location page shows
-    // them with a badge), and removing them stays allowed.
     await assertAssetsAreNotArchived({
       assetIds: actuallyNewAssetIds,
       organizationId,
       actorUserId: userId,
     });
 
-    /**
-     * Qty-edit set: assets already at this location whose submitted
-     * quantity differs from the existing pivot row. The picker pre-fills
-     * the qty input from `AssetLocation.quantity`, so a "no-op confirm"
-     * surfaces here as an empty set — only genuine changes hit the DB.
-     */
     const alreadyAtLocationIds = assetIds.filter((id) =>
       existingAssetIds.has(id)
     );
@@ -2224,21 +1773,8 @@ export async function updateLocationAssets({
       return existingAssetIdQtyMap.get(id) !== submitted;
     });
 
-    /**
-     * We need to query all the modified assets so we know their
-     * location before the change so we can later create notes for all
-     * the location changes, AND so we can run strict-available
-     * re-validation for any qty-tracked submission.
-     *
-     * Select `type` + `quantity` (needed to compute the pivot row's
-     * `quantity` on create) and the FULL `assetLocations` (locationId +
-     * quantity, plus the nested `location.name/id` for the note text)
-     * so the orthogonal-MAX formula can sum "other locations'" qty
-     * without a second fetch.
-     */
     const modifiedAssets = await db.asset
       .findMany({
-        // eslint-disable-next-line local-rules/require-archived-at-check-on-asset-queries -- why: before-state read for assets moved in or out; archived assets can still be removed from a location
         where: {
           id: {
             in: [
@@ -2254,19 +1790,11 @@ export async function updateLocationAssets({
           id: true,
           type: true,
           quantity: true,
-          // Labels the qty-tracked unit count in the per-asset location note
-          // ("placed 50 boxes at …"). Selected here so the note builder
-          // doesn't need a second fetch.
           unitOfMeasure: true,
           assetLocations: {
             select: {
               locationId: true,
               quantity: true,
-              // Discriminate manual vs kit-driven so the sum-within-total
-              // validator below can treat them correctly. Manual rows
-              // at THIS location are editable; kit-driven rows at THIS
-              // location aren't, but their qty still counts against
-              // the asset's pool.
               assetKitId: true,
               location: {
                 select: {
@@ -2296,32 +1824,6 @@ export async function updateLocationAssets({
         });
       });
 
-    /**
-     * Strict-available re-validation for every qty-tracked submission.
-     * Uses the orthogonal MAX formula:
-     *
-     *     spaceWithoutMe = Asset.quantity
-     *                    − sum(rows at OTHER locations)
-     *                    − sum(kit-driven rows at THIS location)
-     *     max            = max(manualAtThisLocation, spaceWithoutMe)
-     *
-     * Kit-driven rows AT this location aren't being edited by the
-     * picker (they're owned by the kit's flow) but their qty still
-     * eats into the asset's total pool. They must be subtracted from
-     * the picker's MAX explicitly — lumping them into "other
-     * locations" overshoots reality and would surface as a generic
-     * 500 from the DEFERRED sum-within-total trigger at COMMIT
-     * instead of a clean 400 here.
-     *
-     * Why "max(manual, spaceWithoutMe)": if the asset is already
-     * over-committed across locations, the picker shouldn't lock the
-     * user out of submitting the existing manual slice — the DEFERRED
-     * trigger is the ultimate guard. See {@link getLocationPickerMeta}
-     * for the same formula.
-     *
-     * The submission set covers both new placements and qty edits;
-     * INDIVIDUAL rows are skipped (their qty is always 1, no input).
-     */
     const oversubscribed: Array<{
       assetId: string;
       title: string;
@@ -2344,14 +1846,9 @@ export async function updateLocationAssets({
       const otherLocationsQty = asset.assetLocations
         .filter((al) => al.locationId !== locationId)
         .reduce((sum, al) => sum + (al.quantity ?? 0), 0);
-      // Kit-driven rows at this location (untouched by the picker but
-      // still claiming part of the asset's pool). `== null` covers
-      // both null and undefined so fixtures without `assetKitId` read
-      // as manual.
       const kitDrivenAtThisLocation = asset.assetLocations
         .filter((al) => al.locationId === locationId && al.assetKitId != null)
         .reduce((sum, al) => sum + (al.quantity ?? 0), 0);
-      // The manual row at this location is what the picker edits.
       const manualAtThisLocation =
         asset.assetLocations.find(
           (al) => al.locationId === locationId && al.assetKitId == null
@@ -2409,23 +1906,6 @@ export async function updateLocationAssets({
       });
     }
 
-    // Use transaction to ensure all location updates and activity events are atomic
-    /**
-     * Cross-location MOVE for INDIVIDUAL assets — collected here so
-     * the activity events below can carry the proper `fromValue`
-     * (old location) instead of `null`. Computed pre-tx from the
-     * `modifiedAssets` fetch which already includes each asset's
-     * current `assetLocations`.
-     *
-     * An INDIVIDUAL asset is capped at one `AssetLocation` row by the
-     * `enforce_individual_asset_single_location` BEFORE trigger. If
-     * the user selects an INDIVIDUAL that's already at another
-     * location, a naked `createMany` would trip the trigger and roll
-     * back the whole tx with a generic check_violation. Instead, we
-     * delete the asset's existing manual row inside the same tx so
-     * the new row at this location passes the trigger. Mirror of the
-     * cross-kit move at `updateKitAssets`.
-     */
     const movedIndividualPriorLocations = new Map<
       string,
       { id: string; name: string }
@@ -2444,22 +1924,12 @@ export async function updateLocationAssets({
       movedIndividualPriorLocations.keys()
     );
 
-    /** Custody re-homes per pool, for the notes after the commit. */
     const rehomes: Array<{
       assetId: string;
       result: CustodyRehomeResult;
     }> = [];
 
     await db.$transaction(async (tx) => {
-      /**
-       * Lock every quantity-tracked asset this call touches before any
-       * placement write, in one statement and in sorted id order: the same
-       * order the booking check-out and check-in paths lock assets in, so
-       * the two can never deadlock. The lock serializes these placement
-       * writes against custody and stock changes on the same pools, and the
-       * custody sources read right after it are what the re-home below
-       * compares against. Constant work however many pools are selected.
-       */
       const poolIds = modifiedAssets
         .filter((asset) => asset.type === AssetType.QUANTITY_TRACKED)
         .map((asset) => asset.id);
@@ -2475,19 +1945,11 @@ export async function updateLocationAssets({
         tx,
         lockedPools.map((pool) => ({ id: pool.id, total: pool.quantity ?? 0 }))
       );
-      /** The pools' stock before the writes, for the ledger's MOVE rows. */
       const stockBefore = await readStockStates(tx, {
         assetIds: lockedPools.map((pool) => pool.id),
         organizationId,
       });
 
-      // Drop the prior manual row for each INDIVIDUAL being moved
-      // across locations, done BEFORE the createMany below so the
-      // INDIVIDUAL single-row trigger sees zero rows for these
-      // assets when the new INSERT runs. Scoped to `assetKitId: null`
-      // because INDIVIDUAL assets can't have kit-driven rows (the
-      // trigger caps them at one row period). Defensive belt-and-
-      // braces.
       if (crossLocationMovedIds.length > 0) {
         await tx.assetLocation.deleteMany({
           where: {
@@ -2498,17 +1960,6 @@ export async function updateLocationAssets({
       }
 
       if (assetIds.length > 0) {
-        /**
-         * Connect-by-pivot. Build `AssetLocation` rows for every asset
-         * being attached to this location. Quantity is the asset's
-         * `quantity` for QUANTITY_TRACKED, otherwise 1 (matches the bulk
-         * `updateAssetsWithNewLocation` pattern in
-         * `asset/service.server.ts`).
-         *
-         * INDIVIDUALs that were moved across locations have already
-         * had their prior row dropped above, so the new row at this
-         * location passes the single-row trigger.
-         */
         if (actuallyNewAssetIds.length > 0) {
           const newPivotRows = modifiedAssets
             .filter((a) => actuallyNewAssetIds.includes(a.id))
@@ -2530,22 +1981,10 @@ export async function updateLocationAssets({
         }
       }
 
-      /**
-       * Qty edits on already-placed pivot rows. One `update` per
-       * affected (assetId, locationId) — bulk `updateMany` is no good
-       * because each row gets its own qty. Mirrors the kit-side
-       * `updateKitAssets` pattern.
-       */
       if (qtyEditedAssetIds.length > 0) {
         for (const assetId of qtyEditedAssetIds) {
           const submitted = assetQuantities[assetId];
           if (submitted == null) continue;
-          // Manual-row only. The (assetId, locationId) composite isn't
-          // unique on its own (a manual + kit-driven row can coexist
-          // at the same location), so we use `updateMany` scoped to
-          // `assetKitId IS NULL`. The partial unique
-          // `AssetLocation_manual_unique` ensures at most one matching
-          // row per (assetId, locationId).
           await tx.assetLocation.updateMany({
             where: { assetId, locationId, assetKitId: null },
             data: { quantity: submitted },
@@ -2553,13 +1992,7 @@ export async function updateLocationAssets({
         }
       }
 
-      /** If some assets were removed, we also need to handle those */
       if (removedAssetIds.length > 0) {
-        // Disconnect-by-pivot. Drop the MANUAL `AssetLocation` rows
-        // tying these assets to this location (kit-driven rows must
-        // be managed through the kit's flow — they're untouched
-        // here). Org scope is defense-in-depth; the location lookup
-        // above already confirmed org ownership.
         await tx.assetLocation.deleteMany({
           where: {
             assetKitId: null,
@@ -2570,20 +2003,12 @@ export async function updateLocationAssets({
         });
       }
 
-      // Asset lookup so each event can attach `meta.quantity` (qty-tracked
-      // only) sourced from the per-row `AssetLocation.quantity` it touched.
       const assetById = new Map(modifiedAssets.map((a) => [a.id, a]));
 
-      // Activity events — one ASSET_LOCATION_CHANGED per affected
-      // asset, inside tx. For cross-location-moved INDIVIDUALs the
-      // `fromValue` is the prior location id (not null) so reports
-      // can render the move correctly.
       const locEvents: Parameters<typeof recordEvents>[0] = [
         ...actuallyNewAssetIds.map((assetId) => {
           const movedFrom = movedIndividualPriorLocations.get(assetId);
           const asset = assetById.get(assetId);
-          // Placed qty = the value written to the new pivot row (mirrors the
-          // createMany above). `assetQtyMeta` no-ops for INDIVIDUAL.
           const placedQty =
             assetQuantities[assetId] ?? asset?.quantity ?? undefined;
           return {
@@ -2602,7 +2027,6 @@ export async function updateLocationAssets({
         }),
         ...removedAssetIds.map((assetId) => {
           const asset = assetById.get(assetId);
-          // Removed qty = the MANUAL pivot row dropped at THIS location.
           const removedQty = asset?.assetLocations.find(
             (al) => al.locationId === locationId && al.assetKitId == null
           )?.quantity;
@@ -2624,13 +2048,6 @@ export async function updateLocationAssets({
         await recordEvents(locEvents, tx);
       }
 
-      /**
-       * Custody follows the units. A pool removed from this location, or
-       * lowered here below what is in custody from here, has that excess
-       * custody made unplaced. A pool added here or raised here took the
-       * units from its unplaced pile, so unplaced custody beyond what is
-       * left unplaced now belongs here. Never refused.
-       */
       rehomes.push(
         ...(await rehomeCustodyForPlacementChanges(tx, {
           before: custodyBefore,
@@ -2640,11 +2057,6 @@ export async function updateLocationAssets({
         }))
       );
 
-      /**
-       * Totals never change here, so every unit placed at, raised at,
-       * lowered at or removed from this location is a MOVE to or from the
-       * pool's unplaced units.
-       */
       await recordStockChanges(tx, {
         organizationId,
         userId,
@@ -2670,31 +2082,20 @@ export async function updateLocationAssets({
       });
     }
 
-    /** Creates the relevant notes for all the changed assets (not critical for atomicity) */
     await createBulkLocationChangeNotes({
       modifiedAssets,
       assetIds: actuallyNewAssetIds,
       removedAssetIds,
       userId,
       location,
-      // why: assets were loaded scoped to organizationId — forward it so
-      // each per-asset note is validated against the asset's true org
       organizationId,
-      // Per-asset picker qty so the qty-tracked "placed N units" note count
-      // matches the value written to the pivot row.
       assetQuantities,
     });
   } catch (cause) {
-    // Translate the DB `AssetLocation total ... exceeds Asset.quantity` trigger
-    // violation into a friendly 400 (user tried to place more units across
-    // locations than the asset has). No-ops for every other error. See
-    // SHELF-WEBAPP-21N.
     throwIfAssetQuantityOverAllocation(cause, {
       label,
       additionalData: { assetIds, organizationId, locationId },
     });
-    // Likewise translate the single-location trigger: an INDIVIDUAL asset added
-    // here while it's still placed at another location. See SHELF-WEBAPP-1P4.
     throwIfIndividualAssetAlreadyPlaced(cause, {
       label,
       additionalData: { assetIds, organizationId, locationId },
@@ -2741,9 +2142,6 @@ export async function updateLocationKits({
         },
       })
       .catch((cause) => {
-        // Only the genuine "record not found" path should become a
-        // user-facing 404. Re-throw anything else so the outer try/catch
-        // (or `makeShelfError`) can wrap it as a 5xx with capture enabled.
         if (isNotFoundError(cause)) {
           throw new ShelfError({
             cause,
@@ -2757,18 +2155,12 @@ export async function updateLocationKits({
         throw cause;
       });
 
-    /**
-     * If user has selected all kits, then we have to get ids of all those kits
-     * with respect to the filters applied.
-     * */
     const hasSelectedAll = kitIds.includes(ALL_SELECTED_KEY);
     if (hasSelectedAll) {
       const searchParams = getCurrentSearchParams(request);
       const kitWhere = getKitsWhereInput({
         organizationId,
         currentSearchParams: searchParams.toString(),
-        // Location writes are ADMIN/OWNER-only, so the custodian filter
-        // here can never come from a restricted viewer.
         allowedTeamMemberIds: "all",
       });
 
@@ -2781,11 +2173,6 @@ export async function updateLocationKits({
       });
 
       const locationKits = location.kits.map((kit) => kit.id);
-      /**
-       * New kits that needs to be added are
-       * - Previously added kits
-       * - All kits with applied filters
-       */
       kitIds = [
         ...new Set([
           ...allKits.map((kit) => kit.id),
@@ -2794,39 +2181,20 @@ export async function updateLocationKits({
       ];
     }
 
-    /**
-     * SECURITY: every submitted kit ID (add or remove) must belong to the
-     * caller's organization. Without this guard, Prisma's `connect`/`disconnect`
-     * on `Location.kits` accepts cross-org IDs, silently reparenting another
-     * workspace's kit (and its cascading assets) to the caller's location
-     * (CWE-862).
-     */
     await assertKitsInOrganization({
       ids: Array.from(new Set([...kitIds, ...removedKitIds])),
       organizationId,
       additionalData: { userId, locationId },
     });
 
-    /**
-     * Filter out kits already at this location - they don't need notes
-     * since no actual change is happening for them.
-     */
     const existingKitIds = new Set(location.kits.map((k) => k.id));
     const actuallyNewKitIds = kitIds.filter((id) => !existingKitIds.has(id));
 
-    /**
-     * Also compute asset IDs that are already at this location via existing kits
-     * so we don't create duplicate notes for them.
-     */
     const existingKitAssetIds = new Set(
       location.kits.flatMap((kit) => kit.assetKits.map((ak) => ak.asset.id))
     );
 
     if (kitIds.length > 0) {
-      // Get all asset IDs from the kits that are being added to this
-      // location. Pull `type` + `quantity` on the kit's assets to compute
-      // the new `AssetLocation.quantity`, and read each asset's previous
-      // placement through the `assetLocations` pivot.
       const kitsToAdd = await db.kit.findMany({
         where: { id: { in: kitIds }, organizationId },
         select: {
@@ -2834,9 +2202,6 @@ export async function updateLocationKits({
           name: true,
           locationId: true,
           location: { select: { id: true, name: true } },
-          // Archived members are frozen (issue #382): their placement stays
-          // where it was and they get no "moved" note, the same as the
-          // kit-side cascade (`cascadeKitLocationToAssets`).
           assetKits: {
             where: { asset: { archivedAt: null } },
             select: {
@@ -2862,15 +2227,6 @@ export async function updateLocationKits({
         kit.assetKits.map((ak) => ak.asset.id)
       );
 
-      /**
-       * Kits remain a direct relation on Location, but assets are placed
-       * via the `AssetLocation` pivot. We wrap the `kits.connect`
-       * mutation and the pivot inserts in a single transaction so the
-       * cascade is atomic. `skipDuplicates` matters because an asset
-       * already placed at this location (e.g. added solo before its kit
-       * was reparented) would violate `@@unique([assetId, locationId])`
-       * — the no-op is the desired behaviour.
-       */
       const flattenedKitAssets = kitsToAdd.flatMap((kit) => kit.assetKits);
       await db
         .$transaction(async (tx) => {
@@ -2887,15 +2243,7 @@ export async function updateLocationKits({
           });
 
           if (flattenedKitAssets.length > 0) {
-            // A kit being attached to this location should drive
-            // kit-driven AssetLocation rows (`assetKitId` set) rather
-            // than manual ones, so the "via kit" badge and the
-            // kit-cascade flow downstream still work. Drop any
-            // pre-existing kit-driven rows for these AssetKits (the
-            // kit might be moving in from another location), then
-            // create fresh kit-driven rows here.
             const newKitIds = kitsToAdd.map((k) => k.id);
-            // Active members only: an archived member's placement is frozen.
             await tx.assetLocation.deleteMany({
               where: {
                 assetKit: {
@@ -2925,12 +2273,6 @@ export async function updateLocationKits({
           }
         })
         .catch((cause) => {
-          // Adding kit-driven `AssetLocation` rows can trip two DB triggers.
-          // Translate both into friendly 400s (no-op for any other error):
-          // - a QUANTITY_TRACKED member exceeding Asset.quantity across
-          //   locations, and
-          // - an INDIVIDUAL member still placed at another location.
-          // See SHELF-WEBAPP-1P4.
           throwIfAssetQuantityOverAllocation(cause, {
             label,
             additionalData: { kitIds, userId, locationId },
@@ -2957,7 +2299,6 @@ export async function updateLocationKits({
         } satisfies Prisma.UserSelect,
       });
 
-      // Only include actually new kits in the summary note
       const kitsSummary = kitsToAdd
         .filter((kit) => actuallyNewKitIds.includes(kit.id))
         .map((kit) => ({
@@ -2968,7 +2309,6 @@ export async function updateLocationKits({
       if (kitsSummary.length > 0) {
         const userLink = wrapUserLinkForNote({ ...user, id: userId });
 
-        // Build "Moved from" context for kits coming from other locations
         const actuallyNewKits = kitsToAdd.filter((kit) =>
           actuallyNewKitIds.includes(kit.id)
         );
@@ -2999,7 +2339,6 @@ export async function updateLocationKits({
           userId,
         });
 
-        // Create removal notes on previous locations
         const byPrevLoc = new Map<
           string,
           { name: string; kits: Array<{ id: string; name: string }> }
@@ -3029,15 +2368,11 @@ export async function updateLocationKits({
         }
       }
 
-      // Add notes to the assets that their location was updated via their parent kit
-      // Only include assets not already at this location
       if (assetIds.length > 0) {
         const allAssets = kitsToAdd
           .flatMap((kit) => kit.assetKits.map((ak) => ak.asset))
           .filter((asset) => !existingKitAssetIds.has(asset.id));
 
-        // Create individual notes for each asset — previous placement
-        // comes from the `AssetLocation` pivot.
         await Promise.all(
           allAssets.map((asset) =>
             createNote({
@@ -3052,9 +2387,6 @@ export async function updateLocationKits({
               type: "UPDATE",
               userId,
               assetId: asset.id,
-              // why: asset belongs to a kit loaded scoped to
-              // organizationId — pass the org so the note is validated
-              // against the asset's true org (cross-org IDOR guard)
               organizationId,
             })
           )
@@ -3062,15 +2394,12 @@ export async function updateLocationKits({
       }
     }
 
-    /** If some kits were removed, we also need to handle those */
     if (removedKitIds.length > 0) {
-      // Get asset IDs from the kits being removed
       const kitsBeingRemoved = await db.kit.findMany({
         where: { id: { in: removedKitIds }, organizationId },
         select: {
           id: true,
           name: true,
-          // Archived members keep their placement and get no note.
           assetKits: {
             where: { asset: { archivedAt: null } },
             select: { asset: { select: { id: true, title: true } } },
@@ -3082,9 +2411,6 @@ export async function updateLocationKits({
         kit.assetKits.map((ak) => ak.asset.id)
       );
 
-      // Detach kits via the direct relation and drop the corresponding
-      // `AssetLocation` pivot rows for the kit's assets, atomically in
-      // one transaction.
       await db
         .$transaction(async (tx) => {
           await tx.location.update({
@@ -3100,9 +2426,6 @@ export async function updateLocationKits({
           });
 
           if (removedAssetIds.length > 0) {
-            // Only drop the kit-driven rows for the kits being
-            // detached from this location. Manual rows the user
-            // created at this location for the same assets survive.
             await tx.assetLocation.deleteMany({
               where: {
                 assetKit: {
@@ -3125,7 +2448,6 @@ export async function updateLocationKits({
           });
         });
 
-      // Add notes to the assets that their location was removed via their parent kit
       if (removedAssetIds.length > 0) {
         const user = await getUserByID(userId, {
           select: {
@@ -3139,7 +2461,6 @@ export async function updateLocationKits({
           kit.assetKits.map((ak) => ak.asset)
         );
 
-        // Create location activity note for removed kits
         const removedKitsSummary = kitsBeingRemoved.map((kit) => ({
           id: kit.id,
           name: kit.name ?? kit.id,
@@ -3158,7 +2479,6 @@ export async function updateLocationKits({
           });
         }
 
-        // Create individual notes for each asset
         await Promise.all(
           allRemovedAssets.map((asset) =>
             createNote({
@@ -3173,9 +2493,6 @@ export async function updateLocationKits({
               type: "UPDATE",
               userId,
               assetId: asset.id,
-              // why: asset belongs to a kit loaded scoped to
-              // organizationId — pass the org so the note is validated
-              // against the asset's true org (cross-org IDOR guard)
               organizationId,
             })
           )

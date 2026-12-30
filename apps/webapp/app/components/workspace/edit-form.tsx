@@ -76,6 +76,7 @@ interface Props {
    * selected workspace, which is the one that route edits.
    */
   showManagersSwitch?: boolean;
+  hideAdvancedSettings?: boolean;
 }
 
 export const EditGeneralWorkspaceSettingsFormSchema = (
@@ -85,7 +86,7 @@ export const EditGeneralWorkspaceSettingsFormSchema = (
     id: z.string(),
     name: personalOrg
       ? z.string().optional()
-      : z.string().min(2, "Name is required"),
+      : z.string().min(2, "名称不能少于 2 个字符"),
     logo: z.any().optional(),
     currency: z.custom<Currency>(),
     qrIdDisplayPreference: z.custom<QrIdDisplayPreference>(),
@@ -113,14 +114,18 @@ export const WorkspaceEditForms = ({
   scimEnabled,
   scimTokens,
   showManagersSwitch,
+  hideAdvancedSettings,
 }: Props) => (
   <div className={tw("flex flex-col gap-3", className)}>
     <WorkspaceGeneralEditForms
       name={name}
       currency={currency}
       qrIdDisplayPreference={qrIdDisplayPreference}
+      hideAdvancedSettings={hideAdvancedSettings}
     />
-    <WorkspacePermissionsEditForm showManagersSwitch={showManagersSwitch} />
+    {hideAdvancedSettings ? null : (
+      <WorkspacePermissionsEditForm showManagersSwitch={showManagersSwitch} />
+    )}
     <WorkspaceSSOEditForm />
     <WorkspaceScimTokensSection
       scimEnabled={scimEnabled}
@@ -134,6 +139,7 @@ const WorkspaceGeneralEditForms = ({
   currency,
   qrIdDisplayPreference,
   className,
+  hideAdvancedSettings,
 }: Props) => {
   const { organization, isPersonalWorkspace, canHideShelfBranding } =
     useLoaderData<typeof loader>();
@@ -218,9 +224,11 @@ const WorkspaceGeneralEditForms = ({
           />
         </FormRow>
 
-        <div>
-          <FormRow
-            rowLabel={"货币"}
+        {hideAdvancedSettings ? null : (
+          <>
+            <div>
+              <FormRow
+                rowLabel={"货币"}
             className={"border-b-0"}
             subHeading="选择工作空间使用的货币，支持所有 ISO 4217 货币。"
           >
@@ -342,6 +350,35 @@ const WorkspaceGeneralEditForms = ({
             </div>
           </div>
         </FormRow>
+          </>
+        )}
+
+        {hideAdvancedSettings ? (
+          <>
+            <input
+              type="hidden"
+              name={zo.fields.currency()}
+              value={currency || "USD"}
+            />
+            <input
+              type="hidden"
+              name={zo.fields.qrIdDisplayPreference()}
+              value={qrIdDisplayPreference || "QR_ID"}
+            />
+            <input
+              type="hidden"
+              name={zo.fields.showShelfBranding()}
+              value={
+                (organization.showShelfBranding ?? true) ? "on" : "off"
+              }
+            />
+            <input
+              type="hidden"
+              name={zo.fields.showQrCodesOnPdfs()}
+              value={(organization.showQrCodesOnPdfs ?? true) ? "on" : "off"}
+            />
+          </>
+        ) : null}
 
         <div className="text-right">
           <Button
@@ -591,7 +628,7 @@ export const EditWorkspaceSSOSettingsFormSchema = (sso: boolean = false) =>
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message:
-            "Map at least one group to a role. Only the roles you use need a group.",
+            "请至少将一个用户组映射到一个角色；只需映射实际使用的角色。",
           path: ["adminGroupId"],
         });
       }
@@ -618,9 +655,9 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
     <fetcher.Form ref={zo.ref} method="post" className="flex flex-col gap-2">
       <Card id={GENERAL_SETTINGS_ANCHORS.sso} className={tw("my-0", className)}>
         <div className=" border-b pb-5">
-          <CardTitle as="h2">SSO details</CardTitle>
+          <CardTitle as="h2">SSO 设置</CardTitle>
           <p>
-            This workspace has SSO enabled so you can see your SSO settings.
+            此工作空间已启用单点登录（SSO），你可以在此查看并配置相关设置。
           </p>
         </div>
         <input type="hidden" value={organization.id} name="id" />
@@ -630,40 +667,37 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
             Spell out the convention so owners don't paste the wrong value. */}
         <div className="rounded border border-gray-200 bg-gray-50 p-3 text-[14px] text-gray-600">
           <p>
-            Map your identity provider's groups to Shelf roles below. You only
-            need to map the roles you use — <b>at least one</b> mapping is
-            required, the rest can be left blank.
+            请在下方将身份提供商的用户组映射到系统角色。只需映射实际使用的角色——
+            至少需要<b>一组</b>映射，其余可留空。
           </p>
           <p className="mt-2">
-            Enter the value(s) your identity provider sends in the user's{" "}
-            <b>groups</b> claim. <b>Google Workspace</b> returns group{" "}
-            <b>names</b>. <b>Microsoft Entra</b> returns the group{" "}
-            <b>Object ID</b>. <b>Okta</b> and most other providers return the
-            group <b>name</b> (depending on how your groups attribute statement
-            is configured). <b>Shibboleth</b> releases the value from your{" "}
-            <b>isMemberOf</b>, <b>eduPersonEntitlement</b>, or{" "}
-            <b>eduPersonScopedAffiliation</b> attribute (e.g.{" "}
-            <b>staff@your.edu</b>, a Grouper path, or a group name/DN). Matching
-            is trimmed and case-insensitive, but paste the value(s) exactly as
-            your IdP sends them.
+            输入身份提供商在用户的 <b>groups</b> 声明中发送的值。
+            <b>Google Workspace</b> 返回组<b>名称</b>；
+            <b>Microsoft Entra</b> 返回组 <b>Object ID</b>；
+            <b>Okta</b>{" "}
+            及大多数其他提供商返回组<b>名称</b>（取决于 groups
+            属性语句的配置方式）；<b>Shibboleth</b> 从{" "}
+            <b>isMemberOf</b>、<b>eduPersonEntitlement</b> 或{" "}
+            <b>eduPersonScopedAffiliation</b>{" "}
+            属性中提供值（例如 <b>staff@your.edu</b>、Grouper
+            路径或组名/DN）。匹配时会去除首尾空白且不区分大小写，但请按身份提供商发送的原样粘贴值。
           </p>
           <p className="mt-2">
-            Each field accepts <b>one or more group IDs, separated by commas</b>{" "}
-            (e.g. <b>it-admins, shelf-admins</b>) — useful when more than one
-            IdP group should map to the same role.
+            每个字段接受<b>一个或多个组 ID，以逗号分隔</b>（例如{" "}
+            <b>it-admins, shelf-admins</b>）；当多个身份提供商用户组需要映射到同一角色时很有用。
           </p>
         </div>
 
         <FormRow
-          rowLabel={"SSO Domain"}
+          rowLabel={"SSO 域名"}
           className="border-b-0 pb-[10px]"
           subHeading={
-            "The domain that this workspace is linked to. If you want it changed, please contact support."
+            "此工作空间关联的域名。如需修改，请联系技术支持。"
           }
           required
         >
           <Input
-            label="SSO Domain"
+            label="SSO 域名"
             hideLabel
             disabled={true}
             className="disabled w-full"
@@ -673,17 +707,16 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Administrator role group`}
+          rowLabel={"管理员角色组"}
           subHeading={
             <div>
-              The group identifier that should be mapped to the{" "}
-              <b>Administrator</b> role.
+              应映射到<b>管理员</b>角色的组标识符。
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Administrator role group"}
+            label={"管理员角色组"}
             hideLabel
             className="w-full"
             name={zo.fields.adminGroupId()}
@@ -696,17 +729,16 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Manager role group`}
+          rowLabel={"设备管理员角色组"}
           subHeading={
             <div>
-              The group identifier that should be mapped to the <b>Manager</b>{" "}
-              role.
+              应映射到<b>设备管理员</b>角色的组标识符。
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Manager role group"}
+            label={"设备管理员角色组"}
             hideLabel
             className="w-full"
             name={zo.fields.managerGroupId()}
@@ -719,17 +751,16 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Self service role group`}
+          rowLabel={"自助用户角色组"}
           subHeading={
             <div>
-              The group identifier that should be mapped to the{" "}
-              <b>Self service</b> role.
+              应映射到<b>自助用户</b>角色的组标识符。
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Self service role group"}
+            label={"自助用户角色组"}
             hideLabel
             name={zo.fields.selfServiceGroupId()}
             error={
@@ -743,17 +774,16 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
           />
         </FormRow>
         <FormRow
-          rowLabel={`Base user role group`}
+          rowLabel={"普通用户角色组"}
           subHeading={
             <div>
-              The group identifier that should be mapped to the <b>Base</b>{" "}
-              role.
+              应映射到<b>普通用户</b>角色的组标识符。
             </div>
           }
           className="border-b-0 pb-[10px]"
         >
           <Input
-            label={"Base user role group"}
+            label={"普通用户角色组"}
             hideLabel
             name={zo.fields.baseUserGroupId()}
             error={

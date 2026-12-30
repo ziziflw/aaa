@@ -32,6 +32,7 @@ import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
 
 import { useDateFormatter } from "~/hooks/use-date-formatter";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import {
   calendarBounds,
@@ -232,7 +233,7 @@ export function DateRangePicker({
 
       {error ? (
         <div id={errorId} className="mt-1 text-sm text-error-500">
-          {error}
+          {translateValidationMessage(error)}
         </div>
       ) : null}
     </div>

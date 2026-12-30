@@ -128,7 +128,7 @@ export default function InlineEntityCreationDialog({
               }
               failed={
                 <p className="py-10 text-center text-sm text-error-500">
-                  The form could not be loaded. Reload the page and try again.
+                  表单加载失败，请刷新页面后重试。
                 </p>
               }
             >

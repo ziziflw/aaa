@@ -14,6 +14,7 @@ import type { Currency } from "@prisma/client";
 import type { ICustomFieldValueJson } from "~/modules/asset/types";
 import type { ModelDefaultFieldOption } from "~/modules/asset-model/defaults.server";
 import { getCurrencySymbol } from "~/utils/currency";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { OptionSelect } from "../assets/custom-fields-inputs";
 import FormRow from "../forms/form-row";
 import Input from "../forms/input";
@@ -120,7 +121,9 @@ export function AssetModelCustomFieldDefaults({
                   maxLength={5000}
                 />
                 {error ? (
-                  <p className="mt-1 text-sm text-error-500">{error}</p>
+                  <p className="mt-1 text-sm text-error-500">
+                    {translateValidationMessage(error)}
+                  </p>
                 ) : null}
               </div>
             ) : field.type === "AMOUNT" ? (

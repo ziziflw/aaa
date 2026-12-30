@@ -24,6 +24,7 @@ import { getBookingDefaultStartEndTimes } from "~/modules/working-hours/utils";
 import type { AssetIndexLoaderData } from "~/routes/_layout+/assets._index";
 import { bookingCustodianIsSelf } from "~/utils/bookings";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { userCanViewSpecificCustody } from "~/utils/permissions/custody-and-bookings-permissions.validator.client";
 
 export default function CreateBookingForSelectedAssetsDialog() {
@@ -186,7 +187,9 @@ export default function CreateBookingForSelectedAssetsDialog() {
             </Card>
 
             {fetcherError && !validationErrors ? (
-              <p className="mt-2 text-sm text-error-500">{fetcherError}</p>
+              <p className="mt-2 text-sm text-error-500">
+                {translateValidationMessage(fetcherError)}
+              </p>
             ) : null}
 
             <div className="flex items-center gap-3">

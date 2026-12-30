@@ -11,6 +11,7 @@ import {
 import type { UnassignedModelUnits } from "~/utils/booking-model-requests";
 import { summarizeUnassignedUnits } from "~/utils/booking-model-requests";
 import { DATE_TIME_FORMAT } from "~/utils/constants";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { CheckoutSourceSelect } from "./checkout-source-select";
 import type { ButtonProps } from "../shared/button";
@@ -538,7 +539,7 @@ export default function CheckoutDialog({
                 role="alert"
                 className="text-sm text-error-500"
               >
-                {newEndDateError}
+                {translateValidationMessage(newEndDateError)}
               </p>
             ) : null}
           </div>

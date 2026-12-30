@@ -31,7 +31,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
   const userId = authSession.userId;
 
   try {
-    const { organizationId } = await requirePermission({
+    const { organizationId, access } = await requirePermission({
       userId,
       request,
       entity: PermissionEntity.booking,
@@ -75,6 +75,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         search,
         userId,
         custodianScope,
+        canSeeAllDrafts: access.bookings.writeAll,
         // The picked status, if any ("Expired" = RESERVED past its end).
         ...bookingStatusFilterWhereParams(status),
         tags: filterTags,
@@ -133,7 +134,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         ...tagsData,
         searchFieldTooltip: {
-          title: "Search your bookings",
+          title: "搜索预约",
           text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
         },
       })

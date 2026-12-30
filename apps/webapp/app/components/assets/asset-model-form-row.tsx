@@ -23,6 +23,7 @@
  * @see {@link file://./form.tsx} consumer
  */
 import { useInlineCreatePermissions } from "~/hooks/use-inline-create-permissions";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import type { FormAssetModel } from "./picked-asset-model";
 import { formModelFromPickerItem } from "./picked-asset-model";
 import DynamicSelect from "../dynamic-select/dynamic-select";
@@ -92,7 +93,7 @@ export function AssetModelFormRow({
           model={{ name: "assetModel", queryKey: "name", withDefaults: "true" }}
           triggerWrapperClassName="flex flex-col !gap-0 justify-start items-start [&_.inner-label]:w-full [&_.inner-label]:text-left "
           placeholder="选择设备型号"
-          contentLabel="设备型号s"
+          contentLabel="设备型号"
           label="设备型号"
           hideLabel
           initialDataKey="assetModels"
@@ -105,9 +106,9 @@ export function AssetModelFormRow({
           }
           extraContent={({ onItemCreated, closePopover }) => (
             <InlineEntityCreationDialog
-              title="Create new asset model"
+              title="创建设备型号"
               type="assetModel"
-              buttonLabel="Create new asset model"
+              buttonLabel="创建设备型号"
               onCreated={(created) => {
                 if (created?.type !== "assetModel") return;
                 const model = created.entity;
@@ -121,7 +122,11 @@ export function AssetModelFormRow({
             />
           )}
         />
-        {error ? <p className="mt-1 text-sm text-error-500">{error}</p> : null}
+        {error ? (
+          <p className="mt-1 text-sm text-error-500">
+            {translateValidationMessage(error)}
+          </p>
+        ) : null}
       </div>
     </FormRow>
   );

@@ -9,6 +9,7 @@ import { getValidationErrors } from "~/utils/http";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { GENERAL_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
 import type { OwnerSubscriptionInfo } from "~/utils/stripe.server";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import type { UserNameFields } from "~/utils/user";
 import { resolveTeamMemberName } from "~/utils/user";
@@ -83,15 +84,15 @@ function LearnMoreLink() {
 }
 
 export const TransferOwnershipSchema = z.object({
-  newOwner: z.string().min(1, "New owner is required"),
+        newOwner: z.string().min(1, "请选择新所有者"),
   agreeConditions: z
     .string({
-      required_error: "You must agree to changing the owner of the workspace",
+        required_error: "你必须同意转移工作空间所有权",
     })
     .transform((value) => value === "on")
     .pipe(
       z.boolean().refine((value) => value, {
-        message: "You must agree to changing the owner of the workspace",
+        message: "你必须同意转移工作空间所有权",
       })
     ),
   transferSubscription: z
@@ -240,7 +241,9 @@ export default function TransferOwnershipCard({
 
               {/* Server error display */}
               <When truthy={!!serverError}>
-                <p className="mb-4 text-sm text-error-500">{serverError}</p>
+                <p className="mb-4 text-sm text-error-500">
+                  {translateValidationMessage(serverError)}
+                </p>
               </When>
 
               <InnerLabel>新所有者</InnerLabel>
@@ -298,7 +301,7 @@ export default function TransferOwnershipCard({
                           <span className="font-semibold">
                             {sub.subscriptionName}
                           </span>
-                          {sub.type === "addon" ? " (add-on)" : ""}
+                          {sub.type === "addon" ? "（附加组件）" : ""}
                         </li>
                       ))}
                     </ul>
@@ -321,20 +324,15 @@ export default function TransferOwnershipCard({
                             htmlFor="transferSubscription"
                             className="font-medium"
                           >
-                            Transfer my{" "}
-                            {subscriptionCount === 1
-                              ? "subscription"
-                              : "subscriptions"}{" "}
-                            to the new owner
+                            将我的
+                            {subscriptionCount === 1 ? "订阅" : "订阅"}
+                            转移给新所有者
                           </label>
                           <p
                             id="transferSubscription-description"
                             className="mt-1 text-gray-500"
                           >
-                            The new owner will continue with the current billing{" "}
-                            {subscriptionCount === 1 ? "cycle" : "cycles"}. They
-                            will need to add their own payment method before the
-                            next billing date.
+                            新所有者将继续使用当前计费周期。他们需要在下一次计费日期前添加自己的付款方式。
                           </p>
                         </div>
                       </div>
@@ -349,15 +347,11 @@ export default function TransferOwnershipCard({
                   >
                     <WarningBox className="mt-3">
                       <span className="font-semibold">
-                        Multiple workspaces affected
+                        多个工作空间将受影响
                       </span>
                       <p className="mt-1 text-sm">
-                        You own {ownerOtherTeamWorkspacesCount} other team{" "}
-                        {ownerOtherTeamWorkspacesCount === 1
-                          ? "workspace"
-                          : "workspaces"}
-                        . If you transfer your subscription, those workspaces
-                        will lose premium features until you subscribe again.
+                        你拥有 {ownerOtherTeamWorkspacesCount}{" "}
+                        个其他团队工作空间。如果你转移订阅，这些工作空间在你重新订阅前将无法使用高级功能。
                       </p>
                     </WarningBox>
                   </When>
@@ -419,7 +413,7 @@ export default function TransferOwnershipCard({
                       className="rounded-sm checked:bg-primary focus-within:ring-primary checked:hover:bg-primary checked:focus:bg-primary"
                     />
 
-                    <span>I understand this action cannot be undone.</span>
+                    <span>我了解此操作无法撤销。</span>
                   </label>
                   <When
                     truthy={
@@ -445,7 +439,7 @@ export default function TransferOwnershipCard({
                     variant="secondary"
                     type="button"
                   >
-                    Cancel
+                    取消
                   </Button>
                 </AlertDialogCancel>
 
@@ -454,10 +448,10 @@ export default function TransferOwnershipCard({
                   className="flex-1"
                   disabled={
                     !selectedOwner
-                      ? { reason: "Please select a new owner." }
+                      ? { reason: "请选择新所有者。" }
                       : confirmationInput !== confirmationOrgName
                       ? {
-                          reason: "Please type the workspace name to confirm.",
+                          reason: "请输入工作空间名称以确认。",
                         }
                       : disabled
                   }

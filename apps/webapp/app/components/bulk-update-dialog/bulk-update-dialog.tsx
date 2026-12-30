@@ -15,6 +15,7 @@ import {
 import { useSearchParams } from "~/hooks/search-params";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
 import { isFormProcessing } from "~/utils/form";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import Icon from "../icons/icon";
 import { Dialog, DialogPortal } from "../layout/dialog";
@@ -319,7 +320,7 @@ const BulkUpdateDialogContent = forwardRef<
     disabled,
     handleCloseDialog,
     fetcherData: fetcher?.data,
-    fetcherError: fetcher?.data?.error?.message,
+    fetcherError: translateValidationMessage(fetcher?.data?.error?.message),
     fetcherErrorAdditionalData: fetcher?.data?.error?.additionalData,
   };
 

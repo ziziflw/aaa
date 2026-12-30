@@ -34,6 +34,7 @@ import {
 } from "~/components/shared/type-to-confirm";
 import type { action as deleteAction } from "~/routes/_layout+/settings.custom-fields";
 import { isFormProcessing } from "~/utils/form";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 export function DeleteCustomFieldDialog({
   customField,
@@ -122,7 +123,9 @@ export function DeleteCustomFieldDialog({
               disabled={disabled}
             />
             {formError ? (
-              <p className="text-sm text-error-500">{formError}</p>
+              <p className="text-sm text-error-500">
+                {translateValidationMessage(formError)}
+              </p>
             ) : null}
           </div>
 

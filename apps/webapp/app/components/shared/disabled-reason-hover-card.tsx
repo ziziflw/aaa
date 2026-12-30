@@ -17,6 +17,7 @@
  */
 import type { ReactNode } from "react";
 import { useState } from "react";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card";
 
 /** Props for {@link DisabledReasonHoverCard} */
@@ -60,6 +61,8 @@ export function DisabledReasonHoverCard({
   children,
 }: DisabledReasonHoverCardProps) {
   const [open, setOpen] = useState(false);
+  const displayReason =
+    typeof reason === "string" ? translateValidationMessage(reason) : reason;
 
   return (
     <HoverCard
@@ -92,7 +95,7 @@ export function DisabledReasonHoverCard({
       resolves against. */}
       {descriptionId ? (
         <div id={descriptionId} className="sr-only">
-          {reason}
+          {displayReason}
         </div>
       ) : null}
 
@@ -106,7 +109,7 @@ export function DisabledReasonHoverCard({
       invalid markup the browser silently reflows. */}
       <HoverCardContent collisionPadding={8} aria-hidden>
         <h5 className="text-left text-[14px]">{title}</h5>
-        <div className="text-left text-[14px]">{reason}</div>
+        <div className="text-left text-[14px]">{displayReason}</div>
       </HoverCardContent>
     </HoverCard>
   );

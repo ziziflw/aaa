@@ -7,16 +7,33 @@ function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** Trims trailing slashes from a configured base URL. */
+function normalizeBaseUrl(value: string | undefined | null): string {
+  return (value ?? "").replace(/\/+$/, "");
+}
+
 /**
- * The origin Shelf QR links point at.
+ * Bases a Shelf QR's `/qr/<id>` link may use.
  *
- * `SERVER_URL` is not shipped to the browser (`getEnv` answers `""` there), so
- * the browser uses its own origin: the app is served from the address its
- * labels link to. The camera scanner runs client-side, so this branch is the
- * one that classifies every scanned label.
+ * Generated labels encode `SERVER_URL`, but the scanner runs on the page's own
+ * origin. The two can differ when the same instance is reached through an
+ * alias: `127.0.0.1` versus `localhost`, a LAN IP, or a reverse proxy. Accept
+ * the configured base and the current origin so our own label is never
+ * mistaken for an external barcode.
  */
-function getAppOrigin(): string {
-  return isBrowser ? window.location.origin : SERVER_URL;
+function getQrBases(): string[] {
+  const bases = new Set<string>();
+  const configuredServerUrl = isBrowser ? window.env?.SERVER_URL : SERVER_URL;
+
+  if (configuredServerUrl) {
+    bases.add(normalizeBaseUrl(configuredServerUrl));
+  }
+
+  if (isBrowser && typeof window !== "undefined" && window.location?.origin) {
+    bases.add(normalizeBaseUrl(window.location.origin));
+  }
+
+  return Array.from(bases).filter(Boolean);
 }
 
 /**
@@ -38,8 +55,7 @@ export function getShelfQrId(value: string): string | null {
     return value;
   }
 
-  const appOrigin = getAppOrigin();
-  if (appOrigin) {
+  for (const appOrigin of getQrBases()) {
     const serverMatch = value.match(
       new RegExp(`^${escapeRegExp(appOrigin)}/qr/([a-zA-Z0-9]+)$`)
     );

@@ -51,18 +51,32 @@ vi.mock("~/modules/organization/context.server", () => ({
 // was passed rather than inferring it from "some error that wasn't a 403".
 // Symbol keys and `then` are answered with `undefined` so that inspecting or
 // awaiting the client does not count as a query.
-vi.mock("~/database/db.server", () => ({
-  db: new Proxy(
-    {},
-    {
-      get: (_target, key) => {
-        if (typeof key === "symbol" || key === "then") return undefined;
-        state.dbReached = true;
-        throw new Error("database reached");
-      },
-    }
-  ),
-}));
+vi.mock("~/database/db.server", () => {
+  const reached = () => {
+    state.dbReached = true;
+    throw new Error("database reached");
+  };
+  const model: unknown = new Proxy(function () {}, {
+    get(_target, key) {
+      if (typeof key === "symbol" || key === "then") return undefined;
+      return model;
+    },
+    apply: reached,
+    construct: reached,
+  });
+
+  return {
+    db: new Proxy(
+      {},
+      {
+        get: (_target, key) => {
+          if (typeof key === "symbol" || key === "then") return undefined;
+          return model;
+        },
+      }
+    ),
+  };
+});
 
 // why: Stripe is initialised at import by billing helpers some settings pages import
 vi.mock("~/utils/stripe.server", () => ({
@@ -154,18 +168,27 @@ describe("settings hierarchy", () => {
     state.type = "TEAM";
   });
 
-  it.each([["OWNER"], ["ADMIN"], ["SELF_SERVICE", "ADMIN"]])(
-    "%s: layout lists every tab and every child admits",
+  it("OWNER: layout lists every tab and every child admits", async () => {
+    state.roles = ["OWNER"];
+    expect(await layoutTabs()).toEqual([
+      "general",
+      "bookings",
+      "emails",
+      "custom-fields",
+      "asset-models",
+      "team",
+    ]);
+    const outcomes = await childOutcomes();
+    for (const outcome of Object.values(outcomes)) {
+      expect(outcome).toBe("allowed");
+    }
+  });
+
+  it.each([["ADMIN"], ["SELF_SERVICE", "ADMIN"]])(
+    "%s: layout hides the owner-only tabs and every child admits via the layout gate",
     async (...roles) => {
       state.roles = roles;
-      expect(await layoutTabs()).toEqual([
-        "general",
-        "bookings",
-        "emails",
-        "custom-fields",
-        "asset-models",
-        "team",
-      ]);
+      expect(await layoutTabs()).toEqual(["general", "bookings", "team"]);
       const outcomes = await childOutcomes();
       for (const outcome of Object.values(outcomes)) {
         expect(outcome).toBe("allowed");

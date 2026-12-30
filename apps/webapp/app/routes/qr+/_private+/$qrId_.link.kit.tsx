@@ -175,7 +175,7 @@ export const loader = async ({
       modelName,
       searchFieldLabel: "搜索套装",
       searchFieldTooltip: {
-        title: "Search your kits database",
+        title: "搜索套件",
         text: "Search kits based on name or description.",
       },
       teamMembers,

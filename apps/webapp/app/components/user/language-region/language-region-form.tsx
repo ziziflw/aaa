@@ -42,6 +42,7 @@ import type { UserPageActionData } from "~/routes/_layout+/account-details.gener
 import { formatDate, isValidTimeZone } from "~/utils/date-format";
 import type { ResolvedFormatPrefs } from "~/utils/date-format";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { DateFormatSelect } from "./date-format-select";
 import { TimeFormatSelect } from "./time-format-select";
 import { TimezoneSelect } from "./timezone-select";
@@ -118,7 +119,7 @@ function FormatPrefField({
       </label>
       {error ? (
         <p role="alert" className="mt-1 w-full text-sm text-error-500">
-          {error}
+          {translateValidationMessage(error)}
         </p>
       ) : null}
     </>

@@ -29,6 +29,14 @@ import { requirePermission } from "~/utils/roles.server";
 
 // @vitest-environment node
 
+// These cases cover the model-defaults pipeline while custom fields are
+// visible; the deployment hides that section through `~/utils/ui-visibility`.
+vi.mock("~/utils/ui-visibility", () => ({
+  SHOW_ASSET_BARCODES: true,
+  SHOW_ASSET_CUSTOM_FIELDS: true,
+  SHOW_DESCRIPTIVE_TEXT: true,
+}));
+
 // why: the action reads the saved asset to decide what is empty; each test
 // states that row. Nothing else here reaches Prisma.
 vi.mock("~/database/db.server", () => ({

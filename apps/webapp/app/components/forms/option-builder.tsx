@@ -32,6 +32,7 @@ import {
   summarizeOptionUsage,
 } from "~/modules/custom-field/option-list";
 import { generateClientId } from "~/utils/id/client-id";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import Input from "./input";
 import { PenIcon } from "../icons/library";
@@ -493,7 +494,7 @@ function OptionRenameInput({
       />
       {error ? (
         <p id={errorId} className="text-sm text-error-500">
-          {error}
+          {translateValidationMessage(error)}
         </p>
       ) : null}
     </div>

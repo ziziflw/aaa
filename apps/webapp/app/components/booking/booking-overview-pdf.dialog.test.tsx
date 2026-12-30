@@ -107,7 +107,7 @@ describe("Generate PDF dialog", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: "Checklist - Campaign Shoot",
+      name: "清单 - Campaign Shoot",
       })
     ).toBeInTheDocument();
     expect(screen.getByText("为“Campaign Shoot”生成 PDF")).toBeVisible();
@@ -129,7 +129,7 @@ describe("Generate PDF dialog", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: "Booking checklist for Campaign Shoot",
+      name: "预约清单 - Campaign Shoot",
       })
     ).toBeInTheDocument();
     expect(screen.queryByText("模板")).not.toBeInTheDocument();
@@ -167,7 +167,7 @@ describe("Generate PDF dialog", () => {
     ).not.toBeInTheDocument();
 
     refuse = false;
-    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    fireEvent.click(screen.getByRole("button", { name: "重试" }));
 
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "下载 PDF" })).toBeVisible()

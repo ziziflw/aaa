@@ -227,9 +227,7 @@ export function NotificationSettings({
                 <div className="flex h-10 w-full items-center justify-between rounded border border-gray-300 bg-white px-3 text-sm hover:bg-gray-50">
                   <span className="truncate text-gray-500">
                     {selectedIds.length > 0
-                      ? `${selectedIds.length} user${
-                          selectedIds.length !== 1 ? "s" : ""
-                        } selected`
+                      ? `已选择 ${selectedIds.length} 位用户`
                       : "选择用户…"}
                   </span>
                   <ChevronDownIcon className="size-4 shrink-0 text-gray-400" />
@@ -259,7 +257,7 @@ export function NotificationSettings({
               defaultValues={selectedIds}
               onSelectionChange={setSelectedIds}
               renderItem={renderItem}
-              label="Always notify"
+              label="始终通知"
               placeholder="搜索团队成员…"
             />
 
@@ -269,7 +267,7 @@ export function NotificationSettings({
 
             {hasUnsavedChanges ? (
               <p className="mt-1.5 text-[13px] font-medium text-warning-600">
-                You have unsaved changes.
+                你有未保存的更改。
               </p>
             ) : null}
 

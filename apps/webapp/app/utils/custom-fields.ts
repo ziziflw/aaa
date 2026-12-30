@@ -503,8 +503,8 @@ export function isImportableCustomFieldDate(value: string): boolean {
  */
 export function parseYesNo(value: string): boolean | undefined {
   const lower = value.trim().toLowerCase();
-  if (lower === "yes") return true;
-  if (lower === "no") return false;
+  if (lower === "yes" || lower === "是") return true;
+  if (lower === "no" || lower === "否") return false;
   return undefined;
 }
 

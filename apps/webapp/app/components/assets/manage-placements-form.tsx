@@ -29,6 +29,7 @@ import { Form } from "~/components/custom-form";
 import { Button } from "~/components/shared/button";
 import { useDisabled } from "~/hooks/use-disabled";
 import { numberInputWheelGuard } from "~/utils/number-input-wheel-guard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 type LocationOption = {
   id: string;
@@ -397,7 +398,7 @@ export function ManagePlacementsForm({
 
       {clientError ? (
         <div className="mb-4 rounded-md border border-error-200 bg-error-50 px-3 py-2 text-sm text-error-800">
-          {clientError}
+          {translateValidationMessage(clientError)}
         </div>
       ) : null}
 

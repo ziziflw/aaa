@@ -52,7 +52,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
   );
 
   try {
-    const { organizationId } = await requirePermission({
+    const { organizationId, access } = await requirePermission({
       userId,
       request,
       entity: PermissionEntity.teamMemberProfile,
@@ -101,6 +101,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         search,
         userId: authSession?.userId,
         custodianScope,
+        canSeeAllDrafts: access.bookings.writeAll,
         // The picked status, if any ("Expired" = RESERVED past its end).
         ...bookingStatusFilterWhereParams(status),
         tags: filterTags,
@@ -140,7 +141,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(bookingCount / perPage);
 
     const header: HeaderData = {
-      title: "Team member bookings",
+    title: "团队成员预约",
     };
     const modelName = {
       singular: "预约",
@@ -159,7 +160,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         modelName,
         ...tagsData,
         searchFieldTooltip: {
-          title: "Search your bookings",
+          title: "搜索预约",
           text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
         },
       }),

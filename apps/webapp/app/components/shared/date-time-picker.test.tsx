@@ -206,7 +206,7 @@ describe("DateTimePicker", () => {
     // The invalid text stays visible for the user to correct (not reverted).
     expect(text?.value).toBe("invalid");
     // An internal error is surfaced, rendered like the external `error` prop.
-    expect(screen.getByText("Please enter a valid date")).toBeTruthy();
+    expect(screen.getByText("请输入有效的日期")).toBeTruthy();
     // The stale prior wire is cleared — the form won't submit the old value.
     expect(hidden()?.value).toBe("");
   });
@@ -243,7 +243,7 @@ describe("DateTimePicker", () => {
     // Invalid text survives the value="" echo (was wiped before the fix).
     expect(text?.value).toBe("invalid");
     // Inline error survives the controlled round-trip.
-    expect(screen.getByText("Please enter a valid date")).toBeTruthy();
+    expect(screen.getByText("请输入有效的日期")).toBeTruthy();
     // Submitted wire is empty so the form rejects the stale prior value.
     expect(hidden()?.value).toBe("");
   });

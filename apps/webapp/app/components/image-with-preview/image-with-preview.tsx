@@ -116,6 +116,9 @@ export default function ImageWithPreview({
   const currentImage = hasNavigation
     ? images![currentIndex]
     : { imageUrl: imageUrl!, alt, thumbnailUrl, caption };
+  const previewTitle = currentImage.alt.startsWith("Image of ")
+    ? `${currentImage.alt.slice("Image of ".length)} 的图片`
+    : currentImage.alt;
 
   const canGoPrevious = hasNavigation && currentIndex > 0;
   const canGoNext = hasNavigation && currentIndex < images!.length - 1;
@@ -215,15 +218,15 @@ export default function ImageWithPreview({
               "bg-gray-100 text-gray-500"
             )}
           >
-            <div className="px-2 text-center text-xs">Failed to load</div>
+            <div className="px-2 text-center text-xs">图片加载失败</div>
             <button
               type="button"
               onClick={handleRetry}
               className="flex items-center gap-1 rounded bg-gray-200 px-2 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-300"
-              title="Retry loading image"
+              title="重新加载图片"
             >
               <RefreshCwIcon className="size-4" />
-              Retry
+              重试
             </button>
           </div>
         ) : null}
@@ -244,7 +247,7 @@ export default function ImageWithPreview({
           }
           role={withPreview ? "button" : undefined}
           tabIndex={withPreview ? 0 : undefined}
-          aria-label={withPreview ? `Open preview for ${alt}` : undefined}
+          aria-label={withPreview ? `打开${previewTitle}预览` : undefined}
           key={retryKey}
           src={
             thumbnailUrl ?? imageUrl ?? "/static/images/asset-placeholder.jpg"
@@ -272,12 +275,12 @@ export default function ImageWithPreview({
               title={
                 <div>
                   <div className="text-lg font-semibold text-gray-900">
-                    {currentImage.alt}
+                    {previewTitle}
                   </div>
                   <div className="text-sm font-normal text-gray-600">
                     {hasNavigation
-                      ? `${currentIndex + 1} of ${images!.length} image(s)`
-                      : "1 image(s)"}
+                      ? `第 ${currentIndex + 1} 张，共 ${images!.length} 张`
+                      : "1 张图片"}
                   </div>
                   {currentImage.caption ? (
                     <div className="mt-1 text-sm font-normal text-gray-700">
@@ -300,7 +303,7 @@ export default function ImageWithPreview({
                       type="button"
                       onClick={handlePrevious}
                       className="absolute left-4 top-1/2 z-10 -translate-y-1/2 text-gray-900 transition-all hover:text-gray-600"
-                      aria-label="Previous"
+                      aria-label="上一张"
                     >
                       <ChevronRight className="size-8 rotate-180" />
                     </button>
@@ -317,7 +320,7 @@ export default function ImageWithPreview({
                       type="button"
                       onClick={handleNext}
                       className="absolute right-4 top-1/2 z-10 -translate-y-1/2 text-gray-900 transition-all hover:text-gray-600"
-                      aria-label="Next"
+                      aria-label="下一张"
                     >
                       <ChevronRight className="size-8" />
                     </button>
@@ -327,7 +330,7 @@ export default function ImageWithPreview({
                 <div className="flex w-full justify-center gap-3 px-6 py-3 md:justify-end">
                   {editImageUrl ? (
                     <Button to={editImageUrl} variant="secondary">
-                      Edit image(s)
+                      编辑图片
                     </Button>
                   ) : null}
 
@@ -336,7 +339,7 @@ export default function ImageWithPreview({
                     variant="secondary"
                     onClick={handleCloseDialog}
                   >
-                    Close
+                    关闭
                   </Button>
                 </div>
               </div>

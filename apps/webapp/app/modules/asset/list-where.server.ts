@@ -68,6 +68,12 @@ export type AssetListFilters = {
   bookingTo?: Booking["to"];
   unhideAssetsBookigIds?: Booking["id"][];
   teamMemberIds?: TeamMember["id"][] | null;
+  /**
+   * 让保管人过滤同时匹配这些 id 创建的设备（`Asset.userId`）。
+   * 仅个人“我的设备”使用：它的空状态承诺同时显示“我创建的”和“分配给我的”
+   * 设备；普通保管人过滤仍只匹配保管关系。
+   */
+  includeCreatedByForTeamMemberIds?: boolean;
   assetKitFilter?: string | null;
   /** QUANTITY_TRACKED assets at or below their minimum only. */
   lowStockOnly?: boolean;
@@ -108,6 +114,7 @@ export async function buildAssetListWhere(
     hideUnavailable,
     unhideAssetsBookigIds,
     teamMemberIds,
+    includeCreatedByForTeamMemberIds = false,
     assetKitFilter,
     lowStockOnly,
     bookableScope,
@@ -358,6 +365,9 @@ export async function buildAssetListWhere(
             },
           },
         },
+        ...(includeCreatedByForTeamMemberIds
+          ? [{ userId: { in: teamMemberIds } }]
+          : []),
         ...(teamMemberIds.includes("without-custody")
           ? [{ custody: { none: {} } }]
           : []),
@@ -405,6 +415,8 @@ type ResolveAssetListFiltersArgs = {
   honorArchivedView: boolean;
   /** Read the `?lowStockOnly=true` param; otherwise it is ignored. */
   honorLowStockFilter: boolean;
+  /** See {@link AssetListFilters.includeCreatedByForTeamMemberIds}. */
+  includeCreatedByForTeamMemberIds?: boolean;
 };
 
 /**
@@ -426,6 +438,7 @@ export function resolveAssetListFilters({
   locationIdsOverride,
   honorArchivedView,
   honorLowStockFilter,
+  includeCreatedByForTeamMemberIds,
 }: ResolveAssetListFiltersArgs): AssetListFilters {
   const {
     search,
@@ -464,6 +477,7 @@ export function resolveAssetListFilters({
     unhideAssetsBookigIds,
     locationIds: locationIdsOverride ?? locationIds,
     teamMemberIds,
+    includeCreatedByForTeamMemberIds,
     assetKitFilter,
     bookableScope,
     archivedFilter: honorArchivedView

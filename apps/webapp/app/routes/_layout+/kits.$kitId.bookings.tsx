@@ -81,6 +81,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
             userId,
             custodianScope,
           }),
+          canSeeAllDrafts: access.bookings.writeAll,
           page,
           perPage,
           // PERF: the list renders booking-level fields plus an asset COUNT. The
@@ -160,7 +161,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       ...teamMembersData,
       ...tagsData,
       searchFieldTooltip: {
-        title: "Search your bookings",
+        title: "搜索预约",
         text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
       },
     });

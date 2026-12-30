@@ -39,7 +39,7 @@ import {
 import { cn } from "~/utils/cn";
 import { NAV_GROUPS, filterNavForRole, pageTitleForPath } from "./nav";
 import type { PineappleRole } from "./role";
-import { ROLE_LABELS, getPineappleRole } from "./role";
+import { ROLE_LABELS, getPineappleRole, isManagerLike } from "./role";
 
 type OrganizationLite = {
   id: string;
@@ -82,23 +82,11 @@ function isItemActive(pathname: string, href: string) {
 function Brand() {
   return (
     <Link
-      to="/home"
-      className="flex items-center gap-2.5 px-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:px-0"
+      to="/assets"
+      className="flex items-center px-2 py-1 group-data-[collapsible=icon]:hidden"
     >
-      <img
-        src="/static/images/pineapple.svg"
-        alt="菠萝"
-        width={36}
-        height={36}
-        className="size-9 shrink-0 object-contain group-data-[collapsible=icon]:size-8"
-      />
-      <span className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
-        <span className="text-base font-semibold tracking-wide text-foreground">
-          菠萝
-        </span>
-        <span className="text-[11px] text-muted-foreground">
-          共享设备预约与借还
-        </span>
+      <span className="whitespace-nowrap text-sm font-semibold leading-snug tracking-wide text-foreground">
+        共享设备系统
       </span>
     </Link>
   );
@@ -107,9 +95,11 @@ function Brand() {
 function WorkspaceSwitcher({
   organizations,
   currentOrganization,
+  canSwitch,
 }: {
   organizations: OrganizationLite[];
   currentOrganization: OrganizationLite;
+  canSwitch: boolean;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const orgInputRef = useRef<HTMLInputElement>(null);
@@ -118,6 +108,26 @@ function WorkspaceSwitcher({
     if (!formRef.current || !orgInputRef.current) return;
     orgInputRef.current.value = id;
     formRef.current.submit();
+  }
+
+  if (!canSwitch) {
+    return (
+      <div className="flex w-full items-center gap-2 rounded-lg border border-border bg-white px-2.5 py-2 text-left group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-1">
+        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-orange-50 text-primary">
+          <Building2 className="size-4" />
+        </span>
+        <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
+          <span className="block truncate text-sm font-medium text-foreground">
+            {currentOrganization.name}
+          </span>
+          <span className="block text-[11px] text-muted-foreground">
+            {currentOrganization.type === "PERSONAL"
+              ? "个人空间"
+              : "团队工作空间"}
+          </span>
+        </span>
+      </div>
+    );
   }
 
   return (
@@ -350,6 +360,7 @@ function SidebarBody({
         <WorkspaceSwitcher
           organizations={organizations}
           currentOrganization={currentOrganization}
+          canSwitch={isManagerLike(role)}
         />
       </div>
       <Separator />
@@ -381,6 +392,7 @@ export function PineappleShell({
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const title = pageTitleForPath(pathname);
+  const isAssetSubpage = pathname.startsWith("/assets/");
 
   return (
     <>
@@ -402,10 +414,21 @@ export function PineappleShell({
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-white/95 px-4 backdrop-blur md:px-6">
           <SidebarTrigger className="-ml-1" />
           <div className="hidden items-center gap-1.5 text-sm text-muted-foreground md:flex">
-            <Link to="/home" className="transition hover:text-foreground">
-              菠萝
+            <Link to="/assets" className="transition hover:text-foreground">
+              共享设备系统
             </Link>
             <ChevronRight className="size-3.5" />
+            {isAssetSubpage ? (
+              <>
+                <Link
+                  to="/assets"
+                  className="transition hover:text-foreground"
+                >
+                  设备列表
+                </Link>
+                <ChevronRight className="size-3.5" />
+              </>
+            ) : null}
             <span className="font-medium text-foreground">{title}</span>
           </div>
 

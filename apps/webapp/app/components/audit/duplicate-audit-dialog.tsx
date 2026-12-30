@@ -10,6 +10,7 @@
  */
 import { Form, useActionData, useLoaderData } from "react-router";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import type { loader } from "~/routes/_layout+/audits.$auditId.duplicate";
 import { Button } from "../shared/button";
 
@@ -68,7 +69,9 @@ export function DuplicateAuditDialog() {
           warning/error banners above it isn't present on initial paint. */}
       {actionData?.error && (
         <div role="alert" className="mb-4 rounded-md bg-red-50 p-4">
-          <p className="text-sm text-red-500">{actionData.error.message}</p>
+          <p className="text-sm text-red-500">
+            {translateValidationMessage(actionData.error.message)}
+          </p>
         </div>
       )}
 

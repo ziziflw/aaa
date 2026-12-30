@@ -6,6 +6,7 @@ import When from "~/components/when/when";
 import useApiQuery from "~/hooks/use-api-query";
 import type { ReminderTeamMember } from "~/routes/api+/reminders.team-members";
 import { handleActivationKeyPress } from "~/utils/keyboard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { resolveTeamMemberName } from "~/utils/user";
 
@@ -85,7 +86,9 @@ export default function TeamMembersSelector({
         />
       </div>
       <When truthy={!!error}>
-        <p className="px-3 pb-2 text-error-500">{error}</p>
+        <p className="px-3 pb-2 text-error-500">
+          {translateValidationMessage(error)}
+        </p>
       </When>
 
       <Separator />

@@ -292,14 +292,14 @@ describe("BookingActionsMenu", () => {
     ).toHaveLength(1);
   });
 
-  it("icon trigger has the accessible name More actions", () => {
+  it("icon trigger has the accessible name 更多操作", () => {
     render(
       <BookingActionsMenu trigger="icon">
         <button type="button">Duplicate</button>
       </BookingActionsMenu>
     );
 
-    expect(getTrigger("More actions")).toBeInTheDocument();
+    expect(getTrigger("更多操作")).toBeInTheDocument();
   });
 
   it("returns focus to the visible mobile trigger when the sheet is dismissed", async () => {
@@ -311,7 +311,7 @@ describe("BookingActionsMenu", () => {
     );
 
     const [desktopTrigger, mobileTrigger] = screen.getAllByRole("button", {
-      name: "More actions",
+      name: "更多操作",
     });
     // why: happy-dom applies no CSS, so `hidden md:flex` never hides the
     // desktop trigger; reporting no boxes is how a browser shows display:none.
@@ -339,7 +339,7 @@ describe("BookingActionsMenu", () => {
       </BookingActionsMenu>
     );
 
-    const trigger = getTrigger("More actions");
+    const trigger = getTrigger("更多操作");
     trigger.focus();
     await user.keyboard("{Enter}");
 
@@ -382,8 +382,8 @@ function openPageMenu(): string[] {
     within(content)
       .getAllByRole("button")
       .map((entry) => entry.textContent?.trim() ?? "")
-      // The sheet's own Close button is not an entry.
-      .filter((label) => label !== "Close")
+      // The sheet's own 关闭 button is not an entry.
+      .filter((label) => label !== "关闭")
   );
 }
 

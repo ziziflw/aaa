@@ -34,6 +34,7 @@ import type { AddTemplateFormSchema } from "~/modules/pdf-template/form";
 import { EMPTY_SLOT } from "~/modules/pdf-template/form";
 import { FIELD_TYPE_NAME } from "~/utils/custom-fields";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
 import Input from "../forms/input";
@@ -212,7 +213,7 @@ function TemplateRow({
       </div>
       {error ? (
         <p className="text-sm text-error-500" role="alert">
-          {error}
+          {translateValidationMessage(error)}
         </p>
       ) : null}
 

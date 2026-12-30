@@ -33,7 +33,7 @@ describe("EditWorkspaceSSOSettingsFormSchema", () => {
         const issue = result.error.issues.find((i) =>
           i.path.includes("adminGroupId")
         );
-        expect(issue?.message).toMatch(/at least one group/i);
+        expect(issue?.message).toMatch(/至少将一个用户组映射/);
       }
     });
 

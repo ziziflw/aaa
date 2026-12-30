@@ -15,7 +15,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "~/database/db.server";
 import { CUSTODY_FILTER_REFUSED } from "~/utils/custody-filter";
 import { bookableListScopeWhere } from "./list-scope.server";
-import { getAssetListWhereForSelectAll } from "./list-where.server";
+import {
+  buildAssetListWhere,
+  getAssetListWhereForSelectAll,
+  resolveAssetListFilters,
+} from "./list-where.server";
 import { buildLowStockWhere } from "./utils.server";
 
 // why: the search UNION runs as raw SQL and low stock reads a field
@@ -148,5 +152,53 @@ describe("getAssetListWhereForSelectAll", () => {
     });
 
     expect(where.status).toBeUndefined();
+  });
+});
+
+describe("personal assets: created by me or assigned to me", () => {
+  function filtersWithTeamMember(includeCreatedByForTeamMemberIds: boolean) {
+    return resolveAssetListFilters({
+      custodySearchScope: "all",
+      organizationId: ORG,
+      searchParams: new URLSearchParams("teamMember=user-1"),
+      teamMemberIds: ["user-1"],
+      bookableScope: null,
+      locationIdsOverride: undefined,
+      honorArchivedView: false,
+      honorLowStockFilter: false,
+      includeCreatedByForTeamMemberIds,
+    });
+  }
+
+  /**
+   * The flat OR branches of the custodian/creator filter group. Checking the
+   * branches directly matters: the ordinary custody branch itself contains a
+   * nested `custodian.userId` condition, which is not the same as a created-by
+   * branch at the OR's top level.
+   */
+  function teamMemberBranches(where: Prisma.AssetWhereInput) {
+    const group = andGroups(where).find(
+      (candidate) =>
+        Array.isArray(candidate.OR) &&
+        candidate.OR.some((branch) => "custody" in branch)
+    );
+
+    return (group?.OR ?? []) as Prisma.AssetWhereInput[];
+  }
+
+  it("includes assets the user created when the option is enabled", async () => {
+    const where = await buildAssetListWhere(filtersWithTeamMember(true));
+
+    expect(teamMemberBranches(where)).toContainEqual({
+      userId: { in: ["user-1"] },
+    });
+  });
+
+  it("keeps ordinary custodian filters limited to custody", async () => {
+    const where = await buildAssetListWhere(filtersWithTeamMember(false));
+
+    expect(teamMemberBranches(where)).not.toContainEqual({
+      userId: { in: ["user-1"] },
+    });
   });
 });

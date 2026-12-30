@@ -202,6 +202,51 @@ export const columnsLabelsMap: { [key in ColumnLabelKey]: string } = {
   lastAuditDate: "Last audit date",
 };
 
+/**
+ * Chinese labels for the human-readable CSV export.
+ *
+ * Kept apart from {@link columnsLabelsMap}; the latter also drives on-screen
+ * labels and the update importer's existing English aliases. Both vocabularies
+ * are accepted by the update importer so an exported file can still be edited
+ * and re-imported after the export headers were localised.
+ */
+export const columnsLabelsMapZh: { [key in ColumnLabelKey]: string } = {
+  id: "ID",
+  sequentialId: "设备编号",
+  qrId: "二维码 ID",
+  qrUrl: "二维码链接",
+  name: "名称",
+  status: "状态",
+  description: "描述",
+  valuation: "单价",
+  total_value: "总价值",
+  availableToBook: "可预约",
+  createdAt: "创建时间",
+  updatedAt: "更新时间",
+  category: "分类",
+  tags: "标签",
+  location: "存放位置",
+  kit: "套装",
+  custody: "保管人",
+  upcomingReminder: "到期提醒",
+  actions: "操作",
+  barcode_Code128: "Code128",
+  barcode_Code39: "Code39",
+  barcode_DataMatrix: "DataMatrix",
+  barcode_ExternalQR: "外部二维码",
+  barcode_EAN13: "EAN-13",
+  quantity: "总数量",
+  unitOfMeasure: "计量单位",
+  minQuantity: "最低数量",
+  available: "当前可用",
+  reserved: "已预留",
+  stockStatus: "库存状态",
+  type: "管理方式",
+  upcomingBookings: "即将开始的预约",
+  assetModel: "设备型号",
+  lastAuditDate: "最近盘点日期",
+};
+
 export const defaultFields: Column[] = [
   // The quantity columns sit together right after `status`, in
   // QUANTITY_COLUMN_BLOCK order. Only Free now and Stock status start visible:

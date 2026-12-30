@@ -47,6 +47,7 @@ import {
 } from "~/utils/date-fns";
 import { generateClientId } from "~/utils/id/client-id";
 import { handleActivationKeyPress } from "~/utils/keyboard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { resolveTeamMemberName } from "~/utils/user";
 import { extractQrIdFromValue } from "./helpers";
@@ -61,7 +62,9 @@ import { userFriendlyAssetStatus } from "../../asset-status-badge";
  */
 function ErrorDisplay({ error }: { error?: string }) {
   return error ? (
-    <div className="mt-1 text-sm text-red-500">{error}</div>
+    <div className="mt-1 text-sm text-red-500">
+      {translateValidationMessage(error)}
+    </div>
   ) : null;
 }
 

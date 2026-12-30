@@ -124,6 +124,9 @@ describe("user Assets tab — viewer vs subject", () => {
       expect(assetService.getUserAssetsTabLoaderData).toHaveBeenCalledWith(
         expect.objectContaining({ canSeeAllCustody: true })
       );
+      expect(assetService.getUserAssetsTabLoaderData).toHaveBeenCalledWith(
+        expect.objectContaining({ includeCreatedAssets: true })
+      );
     });
   });
 
@@ -159,6 +162,10 @@ describe("user Assets tab — viewer vs subject", () => {
       expect(assetService.getUserAssetsTabLoaderData).toHaveBeenCalledWith(
         expect.objectContaining({ canSeeAllCustody: true })
       );
+      expect(
+        vi.mocked(assetService.getUserAssetsTabLoaderData).mock.calls[0][0]
+          .includeCreatedAssets
+      ).toBeUndefined();
     });
   });
 });

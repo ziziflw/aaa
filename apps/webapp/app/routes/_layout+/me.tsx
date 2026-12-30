@@ -15,6 +15,7 @@ import {
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
 import { userHasPermission } from "~/utils/permissions/permission.validator.client";
+import { SHOW_PROFILE_NOTES } from "~/utils/ui-visibility";
 import { resolveUserDisplayName } from "~/utils/user";
 
 export async function loader({ context }: LoaderFunctionArgs) {
@@ -47,13 +48,15 @@ export default function Me() {
   const { user } = useLoaderData<typeof loader>();
   const roles = useOrganizationRoles();
 
-  /* Notes tab is only visible to ADMIN/OWNER roles.
-   * Allows admins to see notes other admins have placed on their profile. */
-  const canReadNotes = userHasPermission({
-    roles,
-    entity: PermissionEntity.teamMemberNote,
-    action: PermissionAction.read,
-  });
+  /* Notes tab is hidden for now via SHOW_PROFILE_NOTES. When shown, it is
+   * only visible to ADMIN/OWNER roles and lists notes on the user's profile. */
+  const canReadNotes =
+    SHOW_PROFILE_NOTES &&
+    userHasPermission({
+      roles,
+      entity: PermissionEntity.teamMemberNote,
+      action: PermissionAction.read,
+    });
 
   const TABS: Item[] = [
     { to: "assets", content: "设备" },

@@ -4,15 +4,14 @@ import type { AuditStatus, AuditAssetStatus } from "@prisma/client";
 import {
   AUDIT_ASSET_STATUS_LABELS,
   auditAssetStatusLabel,
-  auditCountLabel,
   isAuditCompleted,
 } from "@shelf/labels";
-import { AUDIT_PHOTO_KEY } from "@shelf/labels";
 import { useReactToPrint } from "react-to-print";
 import useApiQuery from "~/hooks/use-api-query";
 import { getAuditStatusLabel } from "~/modules/audit/audit-filter-utils";
 import type { AuditPdfDbResult } from "~/modules/audit/pdf-helpers";
-import { describeAuditUnits, totalAuditUnits } from "~/modules/audit/quantity";
+import { totalAuditUnits } from "~/modules/audit/quantity";
+import type { AuditUnitTotals } from "~/modules/audit/quantity";
 import { PDF_CODE_COLUMN_PERCENT } from "~/modules/barcode/pdf-code-image";
 import { sanitizeFilename } from "~/utils/sanitize-filename";
 import { tw } from "~/utils/tw";
@@ -144,12 +143,12 @@ export const AuditReceiptPDF = ({
         className="h-dvh w-full md:h-[calc(100vh-4rem)] md:w-[90%] md:py-0"
         title={
           <div className="mx-auto w-full max-w-[210mm] border p-4 text-center">
-            <h3>Generate audit receipt for "{audit.name}"</h3>
-            <p>You can preview the receipt and then download the PDF.</p>
+            <h3>为“{audit.name}”生成盘点回执</h3>
+            <p>可先预览回执，再下载 PDF。</p>
             {!isFetchingReceipt && (
               <div className="mt-4">
                 <Button type="button" onClick={handlePrint}>
-                  Download PDF
+                  下载 PDF
                 </Button>
               </div>
             )}
@@ -160,7 +159,7 @@ export const AuditReceiptPDF = ({
           <div className="grow">
             {isFetchingReceipt ? (
               <div className="flex h-full flex-col items-center justify-center gap-2">
-                <div>Generating receipt preview...</div>
+                <div>正在生成回执预览…</div>
                 <div>
                   <Spinner />
                 </div>
@@ -168,10 +167,10 @@ export const AuditReceiptPDF = ({
             ) : error ? (
               <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
                 <div className="text-sm text-gray-600">
-                  We couldn't load the receipt preview.
+                  无法加载回执预览。
                 </div>
                 <div className="text-xs text-gray-500">
-                  Please close the dialog and try again.
+                  请关闭弹窗后重试。
                 </div>
               </div>
             ) : (
@@ -187,7 +186,7 @@ export const AuditReceiptPDF = ({
           </div>
           <div className="flex justify-end gap-3 py-4">
             <Button type="button" variant="secondary" onClick={onClose}>
-              Close
+              关闭
             </Button>
           </div>
         </div>
@@ -253,11 +252,65 @@ export const AuditPDFContent = ({
     ? ASSET_TABLE_COLUMNS_WITH_QUANTITY
     : ASSET_TABLE_COLUMNS;
 
+  /** Localised units summary for the printed statistics section. */
+  const describeUnits = (totals: AuditUnitTotals): string => {
+    const uncounted =
+      totals.uncountedRows > 0
+        ? `，其中 ${totals.uncountedRows} 条尚未盘点`
+        : "";
+    const expected =
+      totals.quantityRows > 0
+        ? `已盘点：${totals.foundUnits} / ${totals.expectedUnits}，涉及 ${totals.quantityRows} 个按数量管理的设备${uncounted}`
+        : "";
+    const extraUncounted =
+      totals.unexpectedUncountedRows > 0
+        ? `，其中 ${totals.unexpectedUncountedRows} 条尚未盘点`
+        : "";
+    const unexpected =
+      totals.unexpectedRows > 0
+        ? `另有 ${totals.unexpectedUnits} 个位于未列入清单的 ${totals.unexpectedRows} 个按数量管理的设备上${extraUncounted}`
+        : "";
+    return `${[expected, unexpected].filter(Boolean).join("；")}。`;
+  };
+
+  /** Localised unit count for one audit row. */
+  const describeCount = (
+    row: {
+      status: string;
+      expectedQuantity: number | null | undefined;
+      foundQuantity: number | null | undefined;
+    },
+    unit?: string | null
+  ): string | null => {
+    if (row.expectedQuantity === null || row.expectedQuantity === undefined) {
+      return null;
+    }
+    const unitWord = unit && unit !== "units" ? unit : "单位";
+    const expected = row.expectedQuantity;
+    const counted =
+      row.foundQuantity !== null && row.foundQuantity !== undefined;
+    switch (row.status) {
+      case "FOUND": {
+        if (!counted) return "未盘点";
+        const surplus = row.foundQuantity! - expected;
+        return `${row.foundQuantity} / ${expected} ${unitWord}${
+          surplus > 0 ? `（多 ${surplus}）` : ""
+        }`;
+      }
+      case "UNEXPECTED":
+        return counted ? `已盘点 ${row.foundQuantity} ${unitWord}` : "未盘点";
+      case "MISSING":
+        return `0 / ${expected} ${unitWord}`;
+      default:
+        return `应盘点 ${expected} ${unitWord}`;
+    }
+  };
+
   // Format creator name from user data or fallback to email
   const creatorName =
     resolveUserDisplayName(session.createdBy) ||
     session.createdBy?.email ||
-    "Unknown";
+    "未知";
 
   // Format assignee names as comma-separated list
   const assigneeNames =
@@ -268,7 +321,7 @@ export const AuditPDFContent = ({
             return resolveUserDisplayName(user) || user.email;
           })
           .join(", ")
-      : "Not assigned";
+      : "未分配";
 
   /**
    * One entry per asset somebody recorded something about, holding BOTH what
@@ -298,7 +351,7 @@ export const AuditPDFContent = ({
   for (const img of assetImages) {
     const assetId = img.auditAsset?.asset?.id;
     if (!assetId) continue;
-    findingFor(assetId, img.auditAsset?.asset?.title || "Unknown").images.push(
+    findingFor(assetId, img.auditAsset?.asset?.title || "未知").images.push(
       img
     );
   }
@@ -307,7 +360,7 @@ export const AuditPDFContent = ({
     const assetId = note.auditAsset?.asset?.id;
     // Audit-wide notes have no asset; they print above, with the general images.
     if (!assetId) continue;
-    findingFor(assetId, note.auditAsset?.asset?.title || "Unknown").notes.push(
+    findingFor(assetId, note.auditAsset?.asset?.title || "未知").notes.push(
       note
     );
   }
@@ -357,7 +410,7 @@ export const AuditPDFContent = ({
             <h3 className="m-0 p-0 text-gray-600">{organization?.name}</h3>
           </div>
           <h1 className="mt-0.5 text-xl font-medium">
-            Audit Receipt for {session?.name}
+            盘点回执 - {session?.name}
           </h1>
         </div>
         <div className="text-gray-500">
@@ -368,11 +421,11 @@ export const AuditPDFContent = ({
       {/* Audit Information Section - Key-value pairs */}
       <section className="mb-5 mt-2.5 border border-gray-300">
         <div className="flex border-b border-gray-300 p-2">
-          <span className="min-w-[150px] text-sm font-medium">Audit Name</span>
+          <span className="min-w-[150px] text-sm font-medium">盘点名称</span>
           <span className="grow text-gray-600">{session?.name}</span>
         </div>
         <div className="flex border-b border-gray-300 p-2">
-          <span className="min-w-[150px] text-sm font-medium">Status</span>
+          <span className="min-w-[150px] text-sm font-medium">状态</span>
           <span className="grow text-gray-600">
             <AuditStatusBadgeWithOverdue
               status={session.status}
@@ -381,15 +434,15 @@ export const AuditPDFContent = ({
           </span>
         </div>
         <div className="flex border-b border-gray-300 p-2">
-          <span className="min-w-[150px] text-sm font-medium">Created by</span>
+          <span className="min-w-[150px] text-sm font-medium">创建人</span>
           <span className="grow text-gray-600">{creatorName}</span>
         </div>
         <div className="flex border-b border-gray-300 p-2">
-          <span className="min-w-[150px] text-sm font-medium">Assigned to</span>
+          <span className="min-w-[150px] text-sm font-medium">负责人</span>
           <span className="grow text-gray-600">{assigneeNames}</span>
         </div>
         <div className="flex border-b border-gray-300 p-2">
-          <span className="min-w-[150px] text-sm font-medium">Created</span>
+          <span className="min-w-[150px] text-sm font-medium">创建时间</span>
           <span className="grow text-gray-600">
             {pdfMeta.from || <DateS date={session.createdAt} />}
           </span>
@@ -397,7 +450,7 @@ export const AuditPDFContent = ({
         {/* Conditionally render optional date fields */}
         <When truthy={!!session.dueDate}>
           <div className="flex border-b border-gray-300 p-2">
-            <span className="min-w-[150px] text-sm font-medium">Due date</span>
+            <span className="min-w-[150px] text-sm font-medium">截止日期</span>
             <span className="grow text-gray-600">
               <DateS date={session.dueDate!} includeTime />
             </span>
@@ -405,7 +458,7 @@ export const AuditPDFContent = ({
         </When>
         <When truthy={!!session.startedAt}>
           <div className="flex border-b border-gray-300 p-2">
-            <span className="min-w-[150px] text-sm font-medium">Started</span>
+            <span className="min-w-[150px] text-sm font-medium">开始时间</span>
             <span className="grow text-gray-600">
               <DateS date={session.startedAt!} includeTime />
             </span>
@@ -413,7 +466,7 @@ export const AuditPDFContent = ({
         </When>
         <When truthy={!!session.completedAt}>
           <div className="flex border-b border-gray-300 p-2">
-            <span className="min-w-[150px] text-sm font-medium">Completed</span>
+            <span className="min-w-[150px] text-sm font-medium">完成时间</span>
             <span className="grow text-gray-600">
               {pdfMeta.to || <DateS date={session.completedAt!} includeTime />}
             </span>
@@ -422,7 +475,7 @@ export const AuditPDFContent = ({
         <When truthy={!!session.description}>
           <div className="flex p-2">
             <span className="min-w-[150px] text-sm font-medium">
-              Description
+              描述
             </span>
             <span className="grow whitespace-pre-wrap text-gray-600">
               {session?.description}
@@ -433,13 +486,13 @@ export const AuditPDFContent = ({
 
       {/* Statistics Section - Grid layout with counts */}
       <section className="mb-5">
-        <h2 className="mb-2 text-lg font-medium">Statistics</h2>
+        <h2 className="mb-2 text-lg font-medium">统计</h2>
         <div className="grid grid-cols-4 gap-4">
           <div className="border border-gray-300 p-3 text-center">
             <div className="text-2xl font-bold">
               {session.expectedAssetCount}
             </div>
-            <div className="text-sm text-gray-600">Expected</div>
+            <div className="text-sm text-gray-600">应盘点</div>
           </div>
           <div className="border border-gray-300 p-3 text-center">
             <div className="text-2xl font-bold">
@@ -466,7 +519,7 @@ export const AuditPDFContent = ({
         </div>
         {unitTotals ? (
           <p className="mt-2 text-sm text-gray-700">
-            {describeAuditUnits(unitTotals)}
+            {describeUnits(unitTotals)}
           </p>
         ) : null}
       </section>
@@ -482,15 +535,17 @@ export const AuditPDFContent = ({
       */}
       <When truthy={hasFindings}>
         <section className="mb-5">
-          <h2 className="mb-2 text-lg font-medium">Findings</h2>
+          <h2 className="mb-2 text-lg font-medium">盘点发现</h2>
           <When truthy={generalImages.length + assetImages.length > 0}>
-            <p className="mb-2 text-[10px] text-gray-600">{AUDIT_PHOTO_KEY}</p>
+            <p className="mb-2 text-[10px] text-gray-600">
+              每张照片会显示来源（Shelf 应用相机、相册、网页上传或手机应用）和拍摄时间。旧照片：拍摄时间比上传时间早一天以上。缺少拍摄日期：照片没有拍摄时间。
+            </p>
           </When>
 
           {/* About the audit as a whole — completion note and its photos. */}
           <When truthy={generalNotes.length > 0 || generalImages.length > 0}>
             <div className="mb-4">
-              <h3 className="mb-2 text-sm font-medium">About this audit</h3>
+              <h3 className="mb-2 text-sm font-medium">关于本次盘点</h3>
 
               {generalNotes.map((note) => (
                 <div key={note.id} className="mb-2 border border-gray-300 p-2">
@@ -505,7 +560,7 @@ export const AuditPDFContent = ({
                   <p className="mt-1 text-xs text-gray-500">
                     {note.user
                       ? resolveUserDisplayName(note.user) || note.user.email
-                      : "System"}{" "}
+                      : "系统"}{" "}
                     &middot; <DateS date={note.createdAt} includeTime />
                   </p>
                 </div>
@@ -517,7 +572,7 @@ export const AuditPDFContent = ({
                     <div key={img.id} className="border border-gray-300 p-1">
                       <img
                         src={img.thumbnailUrl || img.imageUrl}
-                        alt={img.description || "Audit image"}
+                        alt={img.description || "盘点图片"}
                         className="h-24 w-full object-cover"
                       />
                       <div className="mt-1 text-[10px] leading-tight text-gray-700">
@@ -555,7 +610,7 @@ export const AuditPDFContent = ({
                   <p className="mt-1 text-xs text-gray-500">
                     {note.user
                       ? resolveUserDisplayName(note.user) || note.user.email
-                      : "System"}{" "}
+                      : "系统"}{" "}
                     &middot; <DateS date={note.createdAt} includeTime />
                   </p>
                 </div>
@@ -567,7 +622,7 @@ export const AuditPDFContent = ({
                     <div key={img.id} className="border border-gray-300 p-1">
                       <img
                         src={img.thumbnailUrl || img.imageUrl}
-                        alt={img.description || `Photo of ${assetName}`}
+                        alt={img.description || `${assetName} 的照片`}
                         className="h-24 w-full object-cover"
                       />
                       <div className="mt-1 text-[10px] leading-tight text-gray-700">
@@ -590,7 +645,7 @@ export const AuditPDFContent = ({
       {/* Assets Table - Detailed asset information */}
       <When truthy={assets.length > 0}>
         <section className="mb-5">
-          <h2 className="mb-2 text-lg font-medium">Assets</h2>
+          <h2 className="mb-2 text-lg font-medium">设备</h2>
           <table className="audit-assets-table w-full table-fixed border border-gray-300">
             <PrintColGroup columns={tableColumns} />
             <thead>
@@ -599,31 +654,31 @@ export const AuditPDFContent = ({
                   #
                 </th>
                 <th className="border border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                  Image
+                  图片
                 </th>
                 <th className="border border-gray-300 p-2.5 text-left text-xs font-medium">
-                  Name
+                  名称
                 </th>
                 <th className="border border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                  Category
+                  分类
                 </th>
                 <th className="border border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                  Location
+                  存放位置
                 </th>
                 <th className="border border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                  Status
+                  状态
                 </th>
                 {/* Units of quantity-tracked assets; empty for individual
                     assets, which count as one. */}
                 {showQuantity ? (
                   <th className="border border-gray-300 px-1.5 py-2.5 text-left text-xs font-medium">
-                    Quantity
+                    数量
                   </th>
                 ) : null}
                 {/* Wide enough for an 11-character Code 128 picture at 0.25mm
                     per bar, with the code text under it. */}
                 <th className="border border-gray-300 p-2.5 text-left text-xs font-medium">
-                  Code
+                  编码
                 </th>
               </tr>
             </thead>
@@ -686,7 +741,7 @@ export const AuditPDFContent = ({
                     </td>
                     {showQuantity ? (
                       <td className="break-words border border-gray-300 px-1.5 py-2.5 align-top text-xs">
-                        {auditCountLabel(
+                        {describeCount(
                           {
                             status: asset.auditData.auditStatus ?? "PENDING",
                             expectedQuantity: asset.auditData.expectedQuantity,
@@ -701,7 +756,7 @@ export const AuditPDFContent = ({
                         <When truthy={!printsCodeOnLine}>
                           <AssetCodePrintImage
                             image={codeImage}
-                            alt={`Code for ${asset.title}`}
+                            alt={`${asset.title} 的编码`}
                             squareClassName="size-16"
                           />
                         </When>
@@ -722,7 +777,7 @@ export const AuditPDFContent = ({
                       >
                         <AssetCodePrintImage
                           image={codeImage}
-                          alt={`Code for ${asset.title}`}
+                          alt={`${asset.title} 的编码`}
                           squareClassName="size-16"
                         />
                       </td>
@@ -738,13 +793,13 @@ export const AuditPDFContent = ({
       {/* Activity Log - Recent notes and updates */}
       <When truthy={activityNotes.length > 0}>
         <section className="mb-5">
-          <h2 className="mb-2 text-lg font-medium">Activity Log</h2>
+          <h2 className="mb-2 text-lg font-medium">活动记录</h2>
           <div className="border border-gray-300">
             {activityNotes.map((note, index) => {
               // Format user name from note data
               const userName = note.user
                 ? resolveUserDisplayName(note.user) || note.user.email
-                : "System";
+                : "系统";
 
               // Note content is already sanitized server-side to remove markdoc tags
 
@@ -775,7 +830,7 @@ export const AuditPDFContent = ({
 
       {/* Footer */}
       <div className="mt-8 border-t border-gray-300 pt-4 text-center text-xs text-gray-500">
-        Generated on <DateS date={new Date()} /> | Powered by shelf.nu
+        生成时间：<DateS date={new Date()} /> | 由 shelf.nu 提供支持
       </div>
     </div>
   );

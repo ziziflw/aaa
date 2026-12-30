@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { Form } from "react-router";
 import { CHANGE_CURRENT_ORGANIZATION_ACTION } from "~/modules/organization/constants";
+import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { tw } from "~/utils/tw";
 import type { Error404AdditionalData } from "./utils";
 import { getModelLabelForEnumValue } from "./utils";
@@ -179,6 +180,7 @@ export default function Error404Handler({
       className={tw("flex size-full items-center justify-center", className)}
       style={style}
     >
+      <title>{appendToMetaTitle("切换工作空间")}</title>
       {content}
     </div>
   );

@@ -59,6 +59,7 @@ import {
   TableRow,
 } from "~/components/ui/table";
 import { db } from "~/database/db.server";
+import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import { ASSET_MODEL_IMAGE_SELECT } from "~/modules/asset/image-select";
 import { getUpcomingRemindersForHomePage } from "~/modules/asset-reminder/service.server";
 import { getBookings } from "~/modules/booking/service.server";
@@ -82,9 +83,18 @@ import {
   PermissionAction,
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
+import { userHasPermission } from "~/utils/permissions/permission.validator.client";
 import { requirePermission } from "~/utils/roles.server";
 
+function shouldServeLegacyHomePage() {
+  return false;
+}
+
 export async function loader({ context, request }: LoaderFunctionArgs) {
+  if (!shouldServeLegacyHomePage()) {
+    return redirect("/assets");
+  }
+
   const authSession = context.getSession();
   const { userId } = authSession;
 
@@ -519,6 +529,12 @@ export default function HomePage() {
   const role = getPineappleRole(roles);
   const isAdmin = isAdminLike(role);
   const isManager = isManagerLike(role);
+  const organizationRoles = useOrganizationRoles();
+  const canCreateAsset = userHasPermission({
+    roles: organizationRoles,
+    entity: PermissionEntity.asset,
+    action: PermissionAction.create,
+  });
 
   const statusData = assetsByStatus?.chartData ?? [];
   const statusTotal = statusData.reduce((sum, item) => sum + item.assets, 0);
@@ -535,9 +551,11 @@ export default function HomePage() {
     <div className="space-y-6">
       <section className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-100 md:flex-row md:items-center md:justify-between md:p-6">
         <div>
-          <p className="text-xs font-medium text-primary">菠萝 · 工作台</p>
+          <p className="text-xs font-medium text-primary">
+            共享设备系统 · 工作台
+          </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900">
-            共享设备预约与借还总览
+            共享设备系统总览
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {layoutData?.currentOrganization?.name ?? "当前工作空间"} ·{" "}
@@ -545,12 +563,14 @@ export default function HomePage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button asChild>
-            <Link to="/assets/new">
-              <Plus className="mr-1.5 size-4" />
-              新增设备
-            </Link>
-          </Button>
+          {canCreateAsset ? (
+            <Button asChild>
+              <Link to="/assets/new">
+                <Plus className="mr-1.5 size-4" />
+                新增设备
+              </Link>
+            </Button>
+          ) : null}
           {isManager ? (
             <Button asChild variant="outline">
               <Link to="/bookings">

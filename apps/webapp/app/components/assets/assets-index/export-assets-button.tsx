@@ -28,6 +28,7 @@ import { Spinner } from "~/components/shared/spinner";
 import { useSearchParams } from "~/hooks/search-params";
 import type { AssetIndexLoaderData } from "~/routes/_layout+/assets._index";
 import { isSelectingAllItems } from "~/utils/list";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 type ExportFormat = "standard" | "import";
 type ExportColumnScope = "visible" | "all";
@@ -127,8 +128,8 @@ export function ExportAssetsButton() {
 
   const disabled = selectedAssets.length === 0;
   const allSelected = isSelectingAllItems(selectedAssets);
-  const title = `Export selection ${
-    disabled ? "" : allSelected ? "(All)" : `(${selectedAssets.length})`
+  const title = `导出所选${
+    disabled ? "" : allSelected ? "（全部）" : `（${selectedAssets.length}）`
   }`;
 
   /** Flip the scope default when the format changes (import → all columns). */
@@ -156,7 +157,7 @@ export function ExportAssetsButton() {
       const response = await fetch(`/assets/export/${fileName}?${qs}`);
       // Don't save an error/auth payload under a .csv filename — surface it.
       if (!response.ok) {
-        setExportError("Export failed. Please try again.");
+        setExportError("导出失败，请重试。");
         return;
       }
       const blob = await response.blob();
@@ -171,7 +172,7 @@ export function ExportAssetsButton() {
       window.URL.revokeObjectURL(downloadUrl);
       setOpen(false);
     } catch {
-      setExportError("Export failed. Please try again.");
+      setExportError("导出失败，请重试。");
     } finally {
       setIsDownloading(false);
     }
@@ -187,7 +188,7 @@ export function ExportAssetsButton() {
         disabled={{
           reason: (
             <>
-              Exporting is not available on the free tier of shelf.{" "}
+              当前免费方案不支持导出设备。{" "}
               <UpgradeMessage />
             </>
           ),
@@ -214,7 +215,7 @@ export function ExportAssetsButton() {
           title={title}
           disabled={
             disabled
-              ? { reason: "You must select at least 1 asset to export" }
+              ? { reason: "请至少选择一台设备再导出" }
               : isDownloading
           }
         >
@@ -236,52 +237,51 @@ export function ExportAssetsButton() {
         >
           <fieldset className="mb-4">
             <legend className="mb-2 text-sm font-semibold text-gray-900">
-              Format
+              导出格式
             </legend>
             <RadioRow
               name="export-format"
               checked={format === "standard"}
               onChange={() => handleFormatChange("standard")}
-              label="Standard"
-              hint="Readable spreadsheet, matches your columns"
+              label="标准格式"
+              hint="可直接查看的表格，内容与当前显示的列一致"
             />
             <RadioRow
               name="export-format"
               checked={format === "import"}
               onChange={() => handleFormatChange("import")}
-              label="Import-ready"
-              hint="Recreate elsewhere, or re-import to update these"
+              label="导入格式"
+              hint="可在其他工作空间重新创建设备，也可重新导入以更新现有设备"
             />
           </fieldset>
 
           <fieldset className="mb-4">
             <legend className="mb-2 text-sm font-semibold text-gray-900">
-              Columns
+              导出列
             </legend>
             <RadioRow
               name="export-scope"
               checked={columnScope === "visible"}
               onChange={() => setColumnScope("visible")}
-              label="Visible columns"
+              label="当前显示的列"
             />
             <RadioRow
               name="export-scope"
               checked={columnScope === "all"}
               onChange={() => setColumnScope("all")}
-              label="All columns"
+              label="全部列"
             />
           </fieldset>
 
           {format === "import" ? (
             <p className="mb-4 text-xs text-gray-500">
-              Includes asset IDs plus every field needed to recreate assets —
-              the same file also works to update these assets later.
+              包含设备 ID 及重新创建设备所需的全部字段；同一文件之后也可用于更新这些设备。
             </p>
           ) : null}
 
           {exportError ? (
             <p className="mb-4 text-xs text-error-500" role="alert">
-              {exportError}
+              {translateValidationMessage(exportError)}
             </p>
           ) : null}
 
@@ -291,7 +291,7 @@ export function ExportAssetsButton() {
             onClick={handleExport}
             disabled={isDownloading}
           >
-            {isDownloading ? "Preparing…" : "Download CSV"}
+            {isDownloading ? "准备中…" : "下载 CSV"}
           </Button>
         </PopoverContent>
       </PopoverPortal>

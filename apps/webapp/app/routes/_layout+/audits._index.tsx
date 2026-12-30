@@ -159,7 +159,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         }),
         searchFieldTooltip: {
           title: "搜索盘点",
-          text: "Search audits by name or description.",
+          text: "按盘点名称或描述搜索。",
         },
       }),
       {

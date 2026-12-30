@@ -47,20 +47,6 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: scannerCss },
 ];
 
-/**
- * Check-in guard shared by the loader and the action of the partial
- * check-in page.
- *
- * `canPartialCheckInOut` answers it: the manage-items rule, or, for roles
- * whose policy has `bookings.partialScanAsCustodian`, an ONGOING or OVERDUE
- * booking the caller is the custodian of. Creating the booking is not
- * enough. It MUST run in the action as well as the loader: an action can be
- * POSTed directly, and `booking:checkin` alone lets SELF_SERVICE reach any
- * booking in the workspace.
- *
- * @throws {ShelfError} 403 when the caller may not check in this booking
- * @returns the loaded booking, so the loader can reuse it
- */
 async function assertUserCanCheckinBooking({
   bookingId,
   organizationId,
@@ -135,14 +121,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       request,
     });
 
-    // Always fetch partial check-in data for scanner validation
-    // We need this data to detect blockers for already checked-in assets/kits
     const { checkedInAssetIds, partialCheckinDetails } =
       await getDetailedPartialCheckinData(booking.id);
 
-    // Calculate partial check-in progress
-    // For progress calculation, we need the TOTAL number of assets in the booking,
-    // not the filtered count from booking.assets (which may be filtered by status)
     const totalBookingAssets = await db.bookingAsset.count({
       where: {
         bookingId: booking.id,
@@ -155,29 +136,11 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       booking.status
     );
 
-    /**
-     * Phase 3c: compute per-asset "remaining" for QUANTITY_TRACKED assets
-     * in this booking. `remaining = BookingAsset.quantity − Σ(RETURN +
-     * CONSUME + LOSS + DAMAGE ConsumptionLog entries for this pair)`.
-     *
-     * Sent to the drawer so the UI can cap the per-row inputs, drive the
-     * auto-expand of the shortfall disclosure, and render a "fully
-     * reconciled → hidden" state. We compute with a single aggregate
-     * query + a lookup against the booking's already-loaded
-     * `bookingAssets` to avoid an N+1.
-     */
     const qtyTrackedAssets = booking.bookingAssets.filter((ba) =>
       isQuantityTracked(ba.asset)
     );
     const qtyAssetIds = qtyTrackedAssets.map((ba) => ba.assetId);
 
-    /**
-     * Per-row attribution: ConsumptionLog now carries `bookingAssetId`,
-     * letting us split a (booking, asset)'s dispositions across its
-     * multiple BookingAsset slices (kit-driven + standalone). Legacy
-     * NULL-bookingAssetId rows get greedy-attributed (standalone first)
-     * by `attributeDispositionsByBookingAsset`.
-     */
     const dispositionLogs =
       qtyAssetIds.length > 0
         ? await db.consumptionLog.findMany({
@@ -213,13 +176,6 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       logsByAsset.set(log.assetId, arr);
     }
 
-    /**
-     * Per-bookingAssetId "logged" total + category breakdown. The drawer
-     * consumes these via the bookingAssetId key so two slices of the
-     * same asset display separately (kit-driven fully reconciled vs
-     * standalone still pending), each with its own Booked/Returned/
-     * Consumed/Lost/Remaining tooltip.
-     */
     const loggedByBookingAssetId = new Map<string, number>();
     const breakdownByBookingAssetId = new Map<
       string,
@@ -256,12 +212,6 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       }
     }
 
-    /**
-     * Shape consumed by `partial-checkin-drawer.tsx`:
-     *   { [bookingAssetId]: { booked, logged, remaining, consumptionType } }
-     * `consumptionType` lets the drawer pick between "Returned" (TWO_WAY)
-     * and "Consumed" (ONE_WAY) as the primary input label.
-     */
     const qtyRemainingByBookingAssetId: Record<
       string,
       {
@@ -272,15 +222,6 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       }
     > = {};
 
-    /**
-     * Asset-level rollup of the per-row map. Used by the drawer's
-     * legacy lookups that still key by `assetId` (e.g. pool-drain
-     * validation, "all units of this asset still pending" checks).
-     * For QUANTITY_TRACKED assets with multiple slices, `booked` and
-     * `logged` are summed across rows; `remaining` is the asset's
-     * total outstanding. The new per-bookingAssetId map below is the
-     * source of truth for per-row UI.
-     */
     const qtyRemainingByAssetId: Record<
       string,
       {
@@ -315,24 +256,9 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       qtyRemainingByAssetId[ba.assetId] = aggregate;
     }
 
-    /**
-     * Drawer "expected assets" list — one entry per BookingAsset row.
-     * Polish-6 multi-row slices get separate entries so the user can
-     * see "kit-driven slice done" alongside "standalone slice still
-     * pending" instead of an aggregated half-truth.
-     */
     const expectedAssets: BookingExpectedAsset[] = booking.bookingAssets.map(
       (ba) => {
         const asset = ba.asset;
-        // Resolve the kit attribution for THIS slice (kit-driven row
-        // has `assetKitId`; standalone rows fall back to null even when
-        // the asset happens to belong to other kits).
-        //
-        // why: out of this rule — deliberately no `sourceKitId` fallback here.
-        // The booking overview renders detached residue under its original
-        // kit because it describes what the booking WAS; this drawer drives a
-        // live physical operation, where CURRENT membership is the more
-        // useful grouping for the person holding the items.
         const sourceKit = ba.assetKitId
           ? asset.assetKits.find((ak) => ak.id === ba.assetKitId)?.kit ?? null
           : null;
@@ -340,11 +266,6 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
           id: asset.id,
           bookingAssetId: ba.id,
           title: asset.title,
-          // Collapse the model-image cascade into the flat fields the
-          // scanner drawer reads (`thumbnailImage || mainImage`), so an
-          // asset with no image of its own renders its model's cover.
-          // `null` stays `null` for the true no-image case — the drawer's
-          // own placeholder branch handles it.
           ...(() => {
             const image = resolveAssetImage({
               mainImage: asset.mainImage ?? null,
@@ -390,11 +311,6 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       }
     );
 
-    /**
-     * Bucket expected assets by kit so the drawer can render a kit
-     * summary row (kit name, image, asset count) rather than N
-     * individual rows for each kitted asset.
-     */
     const kitMap = new Map<
       string,
       {
@@ -405,10 +321,6 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       }
     >();
     for (const ba of booking.bookingAssets) {
-      // Resolve the kit for THIS slice via its `assetKitId` discriminator
-      // (not `assetKits[0]`, which is just the asset's first membership).
-      // Standalone slices (`assetKitId === null`) contribute no kit — the
-      // drawer renders them as loose rows.
       const kit = ba.assetKitId
         ? ba.asset.assetKits.find((ak) => ak.id === ba.assetKitId)?.kit ?? null
         : null;
@@ -464,7 +376,6 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         action: PermissionAction.checkin,
       });
 
-    // The action is directly POST-able, so it re-applies the loader's guard.
     await assertUserCanCheckinBooking({
       bookingId,
       organizationId,
@@ -476,9 +387,6 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
 
     const formData = await request.formData();
 
-    // Everything on this page went through the scanner, except the slices the
-    // drawer names in `selectedBookingAssetIds`: those were checked "without
-    // scanning" and are recorded as selected.
     return await checkinAssets({
       formData,
       request,
@@ -494,12 +402,6 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
   }
 }
 
-/**
- * Keeps the scanner, and the list on it, on screen when the save request gets
- * no answer (a gateway timeout, an unreachable server, a dropped connection).
- * The drawer then tells the operator to check before confirming again,
- * because a request cut off in transit may still have been saved.
- */
 export const clientAction = keepScanListOnSubmitFailure;
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
@@ -517,12 +419,6 @@ export default function CheckinAssetsFromBooking() {
   const navigation = useNavigation();
   const isLoading = isFormProcessing(navigation.state);
 
-  /**
-   * Seed the partial-checkin atoms with the loader's expected-asset
-   * list. The drawer reads `bookingExpectedAssetsAtom` to render the
-   * pending / scanned / already-reconciled buckets (mirrors the
-   * audits drawer pattern).
-   */
   useBookingCheckinSessionInitialization({
     draftScope: "checkin",
     session: {
@@ -534,8 +430,6 @@ export default function CheckinAssetsFromBooking() {
     expectedAssets,
   });
 
-  // Fills the screen below wherever the layout's chrome ends, measured rather
-  // than subtracted, so the page itself never scrolls behind the drawer.
   const { ref: scannerContainerRef, height } =
     useFillViewportHeight<HTMLDivElement>();
 
@@ -546,7 +440,6 @@ export default function CheckinAssetsFromBooking() {
     error,
     type,
   }: OnCodeDetectionSuccessProps) {
-    /** Send the scanned data to the item. addItem will automatically handle the data based on its value */
     addItem(qrId, error, type);
   }
 
@@ -565,7 +458,6 @@ export default function CheckinAssetsFromBooking() {
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
           backButtonText="预约"
-          // backButtonUrl={`/bookings/${booking.id}?state=${AssetStatus.CHECKED_OUT}`}
           allowNonShelfCodes
           paused={false}
           setPaused={() => {}}

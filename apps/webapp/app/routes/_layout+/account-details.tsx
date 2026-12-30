@@ -3,6 +3,10 @@ import { data, Link, Outlet, useRouteLoaderData } from "react-router";
 import { ErrorContent } from "~/components/errors";
 import Header from "~/components/layout/header";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
+import {
+  getPineappleRole,
+  isManagerLike,
+} from "~/components/pineapple/role";
 import type { loader as layoutLoader } from "~/routes/_layout+/_layout";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError } from "~/utils/error";
@@ -49,16 +53,20 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 export const shouldRevalidate = () => false;
 
 export default function AccountDetailsPage() {
+  const layoutData = useRouteLoaderData<typeof layoutLoader>(
+    "routes/_layout+/_layout"
+  );
+  const enablePremium = layoutData?.enablePremium;
+  const canManageWorkspaces = isManagerLike(
+    getPineappleRole(layoutData?.currentOrganizationUserRoles)
+  );
+
   const items = [
     { to: "general", content: "常规" },
-    { to: "workspace", content: "工作空间" },
-    { to: "calendars", content: "日历" },
-    { to: "notifications", content: "通知" },
+    ...(canManageWorkspaces
+      ? [{ to: "workspace", content: "工作空间" }]
+      : []),
   ];
-
-  const enablePremium = useRouteLoaderData<typeof layoutLoader>(
-    "routes/_layout+/_layout"
-  )?.enablePremium;
 
   if (enablePremium) {
     items.push({ to: "subscription", content: "订阅" });

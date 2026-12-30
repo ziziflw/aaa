@@ -380,3 +380,26 @@ export function describeBookingMethodCapitalised(
   const phrase = describeBookingMethod(meta);
   return phrase.charAt(0).toUpperCase() + phrase.slice(1);
 }
+
+/**
+ * The check-in method as the printed receipt states it, in Chinese.
+ *
+ * Kept separate from {@link describeBookingMethod} because activity notes keep
+ * the English phrase they have always shown; only the receipt is localised.
+ *
+ * @param meta - The recorded method and surface
+ * @returns The localised phrase, with no leading comma or full stop
+ */
+export function describeBookingMethodForReceipt(meta: BookingMethodMeta): string {
+  const where = meta.surface === "phone" ? "手机端" : "网页端";
+  switch (meta.method) {
+    case "quick":
+      return `在${where}一键操作`;
+    case "scanned":
+      return `在${where}扫码`;
+    case "selected":
+      return `在${where}勾选`;
+    default:
+      return `在${where}操作`;
+  }
+}

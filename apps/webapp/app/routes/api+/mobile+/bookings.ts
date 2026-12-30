@@ -111,7 +111,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
        * level would widen the search clause instead of restricting it.
        */
       AND: [
-        bookingDraftVisibilityClause(user.id),
+        bookingDraftVisibilityClause(user.id, access.bookings.writeAll),
         ...(custodianScope ? [custodianScopeClause(custodianScope)] : []),
       ],
       // Keyword search over booking name + description (the field-tech "find my

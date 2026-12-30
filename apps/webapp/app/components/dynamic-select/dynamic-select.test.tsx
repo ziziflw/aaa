@@ -910,7 +910,7 @@ describe("DynamicSelect", () => {
       await waitFor(() => {
         expect(screen.getByRole("dialog")).toBeInTheDocument();
       });
-      expect(screen.getByPlaceholderText("Search Category")).toHaveValue("");
+      expect(screen.getByPlaceholderText("搜索分类")).toHaveValue("");
     });
 
     it("keeps the typed search after selecting an item when resetSearchOnClose is not set (regression guard)", async () => {
@@ -954,7 +954,7 @@ describe("DynamicSelect", () => {
       await waitFor(() => {
         expect(screen.getByRole("dialog")).toBeInTheDocument();
       });
-      expect(screen.getByPlaceholderText("Search Category")).toHaveValue("da");
+      expect(screen.getByPlaceholderText("搜索分类")).toHaveValue("da");
     });
 
     it("keeps the selected label after the fetcher reset when the selection came from typeahead", async () => {
@@ -1054,7 +1054,7 @@ describe("DynamicSelect", () => {
       // `role="alert"` is what makes submit-time validation audible — without
       // it a screen-reader user only experiences the form not submitting.
       expect(screen.getByRole("alert")).toHaveTextContent(
-        "Please select an asset model"
+        "请选择设备型号"
       );
     });
 

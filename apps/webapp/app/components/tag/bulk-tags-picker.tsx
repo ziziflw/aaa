@@ -14,6 +14,7 @@
 import type { TagUseFor } from "@prisma/client";
 import { TagsAutocomplete } from "./tags-autocomplete";
 import { TAG_SEARCHING_TEXT, useTagSuggestions } from "./use-tag-suggestions";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 /**
  * Searchable tag picker with the search's error shown under it.
@@ -35,7 +36,11 @@ export function BulkTagsPicker({ useFor }: { useFor?: TagUseFor }) {
         noOptionsText={isSearching ? TAG_SEARCHING_TEXT : undefined}
       />
 
-      {error && <p className="text-sm text-error-500">{error}</p>}
+      {error && (
+        <p className="text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </p>
+      )}
     </>
   );
 }

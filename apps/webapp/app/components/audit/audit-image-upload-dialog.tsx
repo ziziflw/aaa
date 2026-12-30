@@ -15,6 +15,7 @@ import {
   AlertDialogTitle,
 } from "~/components/shared/modal";
 import { useDisabled } from "~/hooks/use-disabled";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 export type SelectedImage = {
   id: string;
@@ -185,7 +186,9 @@ export function AuditImageUploadDialog({
                   </p>
                 )}
                 {fileError && (
-                  <p className="text-sm text-error-500">{fileError}</p>
+                  <p className="text-sm text-error-500">
+                    {translateValidationMessage(fileError)}
+                  </p>
                 )}
                 <div className="flex flex-wrap gap-2">
                   {selectedImages.map((image) => (

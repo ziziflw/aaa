@@ -58,7 +58,7 @@ import { passwordSchema } from "~/utils/zod";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const title = "创建账户";
-  const subHeading = "开始使用菠萝管理共享设备。";
+  const subHeading = "开始使用共享设备系统。";
 
   try {
     assertSignupEnabled();

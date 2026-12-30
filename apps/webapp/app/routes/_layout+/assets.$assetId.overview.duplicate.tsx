@@ -28,6 +28,7 @@ import { sendNotification } from "~/utils/emitter/send-notification.server";
 import { makeShelfError } from "~/utils/error";
 import { isFormProcessing } from "~/utils/form";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { payload, error, getParams, parseData } from "~/utils/http.server";
 import {
   PermissionAction,
@@ -299,7 +300,9 @@ export default function DuplicateAsset() {
         {actionData?.error ? (
           <div className="text-error-500">
             <p className="font-medium">{actionData.error?.title || ""}</p>
-            <p>{actionData?.error?.message}</p>
+            <p>
+              {translateValidationMessage(actionData?.error?.message)}
+            </p>
           </div>
         ) : null}
       </div>

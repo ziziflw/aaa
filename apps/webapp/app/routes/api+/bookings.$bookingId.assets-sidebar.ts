@@ -75,7 +75,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         organizationId,
         // Drafts are visible to their creator only — the same clause the index
         // applies, so this route cannot serve a row the list would hide.
-        AND: [bookingDraftVisibilityClause(userId)],
+        AND: [bookingDraftVisibilityClause(userId, access.bookings.writeAll)],
       },
       select: {
         id: true,

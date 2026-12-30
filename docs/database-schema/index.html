@@ -1,0 +1,2218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf 核心业务表结构：真实字段、类型与外键</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 40px 60px; background: #f5f6f8; color: #1f2937;
+  font-family: "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.65; font-size: 15px;
+}
+main { max-width: 1320px; margin: 0 auto; background: #fff; padding: 44px 56px 60px; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+h1 { margin: 0 0 18px; font-size: 32px; line-height: 1.25; color: #111827; }
+h2 { margin: 52px 0 16px; padding-top: 18px; border-top: 2px solid #e5e7eb; font-size: 25px; color: #111827; }
+h3 { margin: 30px 0 10px; font-size: 19px; color: #1f4d3f; }
+blockquote { margin: 16px 0; padding: 12px 18px; border-left: 4px solid #f97316; background: #fff7ed; color: #374151; }
+blockquote p { margin: 4px 0; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+pre { background: #111827; color: #e5e7eb; padding: 16px; border-radius: 8px; overflow-x: auto; }
+pre code { background: transparent; padding: 0; color: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 14px 0 22px; font-size: 13.5px; }
+th, td { border: 1px solid #d1d5db; padding: 7px 10px; vertical-align: top; text-align: left; }
+th { background: #f3f4f6; }
+tr:nth-child(even) td { background: #fafafa; }
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; width: 100%; height: auto; border: 1px solid #d1d5db; border-radius: 6px; margin-top: 14px; }
+img + em { display: block; margin: 6px 0 28px; text-align: center; color: #6b7280; font-size: 13px; }
+li { margin: 5px 0; }
+hr { border: 0; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; padding: 0; font-size: 10.5pt; }
+  main { max-width: none; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 18pt; page-break-after: avoid; }
+  h3 { font-size: 13pt; page-break-after: avoid; }
+  table { font-size: 9pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  img { max-height: 170mm; object-fit: contain; page-break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body><main><h1 id="shelf-核心业务表结构真实字段类型与外键">Shelf 核心业务表结构：真实字段、类型与外键</h1>
+<blockquote>
+<p>数据来源：本地 Supabase PostgreSQL（<code>postgres</code> 数据库，<code>public</code> schema）
+核对日期：2026-12-24（Asia/Shanghai）
+截图来源：pgAdmin 4 中直接打开对应表的 <code>Properties → Columns</code> 页面</p>
+</blockquote>
+<h2 id="1-说明">1. 说明</h2>
+<ul>
+<li>本文只展开 10 张与核心业务关系最紧密的表，字段、类型、可空性、默认值、外键、唯一索引都直接取自当前 PostgreSQL 系统目录和实际约束，而不是按 Prisma 模型推测。</li>
+<li>类型名称按 PostgreSQL 原始类型显示：例如 <code>timestamp(3) with time zone</code>、<code>double precision</code>，以及枚举类型 <code>AssetStatus</code>、<code>BookingStatus</code> 等。</li>
+<li>截图是在 pgAdmin 4 的 <strong>Shelf Local → Databases → postgres → Schemas → public → Tables → &lt;表&gt; → 属性 → 列</strong> 中直接截取的。字段较多的表按页面从上到下滚动截成连续的几张。</li>
+<li>pgAdmin 的“数据类型”列宽有限，截图里长类型如 <code>timestamp with time zone</code> 会被截断为 <code>timestamp with...</code>；<strong>完整且精确的类型以各表下方的文字字段表为准</strong>。</li>
+</ul>
+<h2 id="2-核心表总览">2. 核心表总览</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>表</th>
+<th align="right">当前行数</th>
+<th align="right">字段数</th>
+<th align="right">外键数</th>
+<th>业务定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="#1-organization"><code>Organization</code></a></td>
+<td align="right">6</td>
+<td align="right">27</td>
+<td align="right">3</td>
+<td>工作空间（租户）根实体；所有核心业务记录通过 <code>organizationId</code> 归属到这里。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-user"><code>User</code></a></td>
+<td align="right">68</td>
+<td align="right">26</td>
+<td align="right">2</td>
+<td><code>public</code> schema 的用户资料表；业务表通过 <code>userId</code>、<code>creatorId</code>、<code>custodianUserId</code> 等字段引用它。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-teammember"><code>TeamMember</code></a></td>
+<td align="right">82</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td>工作空间内的团队成员/保管人档案，可绑定到一个登录 <code>User</code>；<code>Booking.custodianTeamMemberId</code> 指向本表。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-asset"><code>Asset</code></a></td>
+<td align="right">485</td>
+<td align="right">25</td>
+<td align="right">5</td>
+<td>设备/库存主表，支持单件设备（<code>INDIVIDUAL</code>）和数量型库存（<code>QUANTITY_TRACKED</code>）。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-location"><code>Location</code></a></td>
+<td align="right">24</td>
+<td align="right">14</td>
+<td align="right">4</td>
+<td>存放位置；通过 <code>AssetLocation</code> 与设备关联，通过自身 <code>parentId</code> 可形成父子层级。</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-assetlocation"><code>AssetLocation</code></a></td>
+<td align="right">485</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td>设备与位置的关联表，也是“某设备在某位置的库存数量”的落点。</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#7-kit"><code>Kit</code></a></td>
+<td align="right">20</td>
+<td align="right">12</td>
+<td align="right">4</td>
+<td>套件主表；套件成员通过 <code>AssetKit</code> 关联。</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#8-assetkit"><code>AssetKit</code></a></td>
+<td align="right">79</td>
+<td align="right">7</td>
+<td align="right">3</td>
+<td>套件与设备的成员（关联）表，记录套件内设备及数量。</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#9-booking"><code>Booking</code></a></td>
+<td align="right">552</td>
+<td align="right">20</td>
+<td align="right">5</td>
+<td>预约/借还单头表，记录时间范围、状态、创建人、保管人和审批人；设备行在 <code>BookingAsset</code>。</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#10-bookingasset"><code>BookingAsset</code></a></td>
+<td align="right">1371</td>
+<td align="right">13</td>
+<td align="right">6</td>
+<td>预约行（Booking–Asset 的关联表），数量、借出/归还状态、操作人都记录在这张表。</td>
+</tr>
+</tbody></table>
+<h3 id="关系结构速览">关系结构速览</h3>
+<pre><code class="language-text">User 1 ─── N Organization                  (Organization.userId = 创建者/所有者)
+User 1 ─── 0..N TeamMember                 (TeamMember.userId 可选，SET NULL)
+Organization 1 ─── N TeamMember / Asset / Location / Kit / Booking
+Location 1 ─── 0..N Location               (Location.parentId 自关联层级)
+Asset 1 ─── N AssetLocation N ─── 1 Location
+Asset 1 ─── N AssetKit N ─── 1 Kit
+Kit 0..1 ─── N Location                    (Kit.locationId 可选)
+Booking 1 ─── N BookingAsset N ─── 1 Asset
+Organization 1 ─── N Booking
+User 1 ─── N Booking                       (creatorId)
+TeamMember 1 ─── 0..N Booking             (custodianTeamMemberId)
+User 0..1 ─── N Booking                    (custodianUserId，可与上一项同时存在)
+User 0..1 ─── N Booking                    (approvedById)
+BookingAsset ── 可选 → AssetKit / sourceKit / sourceLocation / BookingModelRequest
+</code></pre>
+<p>需要特别注意的是：</p>
+<ul>
+<li><strong><code>Asset</code> 没有 <code>locationId</code> 字段</strong>，设备位置只能通过 <code>AssetLocation</code> 查询：<code>Asset → AssetLocation → Location</code>。</li>
+<li><strong><code>Booking</code> 没有 <code>assetId</code> 字段</strong>，预约与设备的真实关联在 <code>BookingAsset</code>：<code>Booking → BookingAsset → Asset</code>。</li>
+<li><strong><code>AssetKit</code> 是套件与设备的多对多成员表</strong>，不是设备表也不是套件表；数量在成员表的 <code>quantity</code> 上。</li>
+<li>只有 3 张是显式的“中间表”：<code>AssetLocation</code>、<code>AssetKit</code>、<code>BookingAsset</code>。其余核心关系主要靠各实体表上的外键。</li>
+</ul>
+<h3 id="外键总则">外键总则</h3>
+<ul>
+<li>这 10 张表共 <strong>38 条数据库外键</strong>，全部为 <code>ON UPDATE CASCADE</code>。</li>
+<li><code>ON DELETE</code> 分布：<code>CASCADE</code> 20 条、<code>SET NULL</code> 16 条、<code>RESTRICT</code> 2 条。</li>
+<li><code>BookingAsset.checkedOutById</code>、<code>checkedInById</code> 只有 <code>text</code> 列，<strong>没有数据库外键</strong>；应用层把它当日志用户 ID 使用。类似地，<code>User.customerId</code> 是外部客户编号，不指向当前库中的表。</li>
+<li>本文表集之外被外键引用的表包括：<code>Category</code>、<code>AssetModel</code>、<code>Barcode</code>、<code>Image</code>、<code>Tier</code>、<code>SsoDetails</code>、<code>BookingModelRequest</code>。</li>
+</ul>
+<h2 id="1-organization">1. Organization</h2>
+<p><strong>当前行数：6　字段数：27　外键数：3</strong></p>
+<p><strong>业务定位</strong>：工作空间（租户）根实体；所有核心业务记录通过 <code>organizationId</code> 归属到这里。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>userId → User.id</code> 是创建者/所有者字段，不是“成员关系”；工作空间成员与角色另有 <code>UserOrganization</code> 维护（不在本文 10 张表范围内）。</li>
+<li><code>User.lastSelectedOrganizationId</code> 反向指向本表，只表示用户最后选择/当前选中的工作空间，不决定数据归属。</li>
+<li><code>type</code> 是 <code>OrganizationType</code> 枚举；当前数据为 <code>PERSONAL</code> 2 个、<code>TEAM</code> 4 个。</li>
+<li><code>currency</code>、<code>qrIdDisplayPreference</code> 等为设置型枚举字段；默认值取自数据库列默认值。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>name</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td><code>&#39;Personal&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>type</code></td>
+<td><code>OrganizationType</code></td>
+<td align="center">否</td>
+<td><code>&#39;PERSONAL&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>userId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>imageId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>currency</code></td>
+<td><code>Currency</code></td>
+<td align="center">否</td>
+<td><code>&#39;USD&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>enabledSso</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>ssoDetailsId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>workspaceDisabled</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>baseUserCanSeeBookings</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><code>baseUserCanSeeCustody</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><code>selfServiceCanSeeBookings</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><code>selfServiceCanSeeCustody</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><code>barcodesEnabled</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><code>barcodesEnabledAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><code>hasSequentialIdsMigrated</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td><code>qrIdDisplayPreference</code></td>
+<td><code>QrIdDisplayPreference</code></td>
+<td align="center">否</td>
+<td><code>&#39;QR_ID&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><code>showShelfBranding</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>true</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">21</td>
+<td><code>auditsEnabled</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">22</td>
+<td><code>auditsEnabledAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">23</td>
+<td><code>usedAuditTrial</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">24</td>
+<td><code>customEmailFooter</code></td>
+<td><code>character varying(500)</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">25</td>
+<td><code>usedBarcodeTrial</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">26</td>
+<td><code>showQrCodesOnPdfs</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>true</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">27</td>
+<td><code>managersCanEditAssets</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>imageId</code></td>
+<td><code>Image.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Organization_imageId_fkey</code></td>
+</tr>
+<tr>
+<td><code>ssoDetailsId</code></td>
+<td><code>SsoDetails.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Organization_ssoDetailsId_fkey</code></td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>User.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Organization_userId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li><code>Organization_imageId_key</code>：<code>(imageId)</code></li>
+</ul>
+<blockquote>
+<p><code>User</code> 与 <code>Organization</code> 的成员/角色关系不由这里的 <code>Organization.userId</code> 表示；<code>Organization.userId</code> 只是创建者/所有者。</p>
+</blockquote>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → Organization → 属性 → 列</code></p>
+<p><img src="images/01-organization-1.png" alt="Organization Columns 1">
+<em>Organization 字段截图（1/3）</em></p>
+<p><img src="images/01-organization-2.png" alt="Organization Columns 2">
+<em>Organization 字段截图（2/3）</em></p>
+<p><img src="images/01-organization-3.png" alt="Organization Columns 3">
+<em>Organization 字段截图（3/3）</em></p>
+<h2 id="2-user">2. User</h2>
+<p><strong>当前行数：68　字段数：26　外键数：2</strong></p>
+<p><strong>业务定位</strong>：<code>public</code> schema 的用户资料表；业务表通过 <code>userId</code>、<code>creatorId</code>、<code>custodianUserId</code> 等字段引用它。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li>这里只列 <code>public.User</code> 的数据库外键；Supabase Auth 的 <code>auth.users</code>、密码和 refresh token 不在这个范围内。</li>
+<li><code>tierId → Tier.id</code> 为 <code>ON DELETE RESTRICT</code>；<code>lastSelectedOrganizationId → Organization.id</code> 可选，删除组织时置空。</li>
+<li><code>email</code>、<code>username</code>、<code>customerId</code> 为单列唯一；另有 <code>(email, username)</code> 组合唯一索引。</li>
+<li><strong>没有 <code>organizationId</code> 字段</strong>；账号与工作空间的成员关系不在本表。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>email</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>profilePicture</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>firstName</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>lastName</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>username</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>onboarded</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>customerId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>tierId</code></td>
+<td><code>TierId</code></td>
+<td align="center">否</td>
+<td><code>&#39;free&#39;</code></td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>usedFreeTrial</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><code>sso</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><code>createdWithInvite</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><code>deletedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><code>referralSource</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><code>skipSubscriptionCheck</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><code>hasUnpaidInvoice</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td><code>warnForNoPaymentMethod</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><code>lastSelectedOrganizationId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">21</td>
+<td><code>displayName</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">22</td>
+<td><code>lastMobileActiveAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">23</td>
+<td><code>dateFormat</code></td>
+<td><code>DateFormatPreference</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">24</td>
+<td><code>timeFormat</code></td>
+<td><code>TimeFormatPreference</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">25</td>
+<td><code>weekStart</code></td>
+<td><code>WeekStartPreference</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">26</td>
+<td><code>timeZone</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lastSelectedOrganizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>User_lastSelectedOrganizationId_fkey</code></td>
+</tr>
+<tr>
+<td><code>tierId</code></td>
+<td><code>Tier.id</code></td>
+<td>RESTRICT</td>
+<td>CASCADE</td>
+<td><code>User_tierId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li><code>User_customerId_key</code>：<code>(customerId)</code></li>
+<li><code>User_email_key</code>：<code>(email)</code></li>
+<li><code>User_email_username_key</code>：<code>(email, username)</code></li>
+<li><code>User_username_key</code>：<code>(username)</code></li>
+</ul>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → User → 属性 → 列</code></p>
+<p><img src="images/02-user-1.png" alt="User Columns 1">
+<em>User 字段截图（1/3）</em></p>
+<p><img src="images/02-user-2.png" alt="User Columns 2">
+<em>User 字段截图（2/3）</em></p>
+<p><img src="images/02-user-3.png" alt="User Columns 3">
+<em>User 字段截图（3/3）</em></p>
+<h2 id="3-teammember">3. TeamMember</h2>
+<p><strong>当前行数：82　字段数：7　外键数：2</strong></p>
+<p><strong>业务定位</strong>：工作空间内的团队成员/保管人档案，可绑定到一个登录 <code>User</code>；<code>Booking.custodianTeamMemberId</code> 指向本表。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>userId → User.id</code> 允许 NULL（<code>ON DELETE SET NULL</code>）；当前 82 行全部都有 <code>userId</code>。</li>
+<li><code>organizationId → Organization.id</code> 必填，删除组织时 CASCADE。</li>
+<li><code>deletedAt</code> 为软删除时间；<code>name</code> 是此成员档案的显示名。</li>
+<li>TeamMember 不等同于权限成员关系；权限/角色仍走 <code>UserOrganization</code>。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>name</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>userId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>deletedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>organizationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>organizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>TeamMember_organizationId_fkey</code></td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>User.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>TeamMember_userId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li>无额外唯一索引（仅主键）。</li>
+</ul>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → TeamMember → 属性 → 列</code></p>
+<p><img src="images/03-team-member.png" alt="TeamMember Columns 1">
+<em>TeamMember 字段截图</em></p>
+<h2 id="4-asset">4. Asset</h2>
+<p><strong>当前行数：485　字段数：25　外键数：5</strong></p>
+<p><strong>业务定位</strong>：设备/库存主表，支持单件设备（<code>INDIVIDUAL</code>）和数量型库存（<code>QUANTITY_TRACKED</code>）。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><strong>没有 <code>locationId</code> 字段</strong></li>
+<li>位置关系完全通过 <code>AssetLocation</code> 中转；套件关系通过 <code>AssetKit</code>，预约关系通过 <code>BookingAsset</code>。</li>
+<li><code>organizationId</code>、<code>userId</code> 为必填外键；<code>categoryId</code>、<code>assetModelId</code>、<code>preferredBarcodeId</code> 为可选外键，删除目标时 SET NULL。</li>
+<li><code>quantity</code>、<code>minQuantity</code>、<code>unitOfMeasure</code>、<code>consumptionType</code> 与数量型库存相关；<code>type</code> 当前数据：INDIVIDUAL 401 条、QUANTITY_TRACKED 84 条。</li>
+<li>唯一约束：<code>(organizationId, sequentialId)</code>、<code>preferredBarcodeId</code>。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>title</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>userId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>mainImage</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>mainImageExpiration</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>categoryId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>organizationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>status</code></td>
+<td><code>AssetStatus</code></td>
+<td align="center">否</td>
+<td><code>&#39;AVAILABLE&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>value</code></td>
+<td><code>double precision</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><code>availableToBook</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>true</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><code>thumbnailImage</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><code>sequentialId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><code>assetModelId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><code>consumptionType</code></td>
+<td><code>ConsumptionType</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><code>minQuantity</code></td>
+<td><code>integer</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td><code>quantity</code></td>
+<td><code>integer</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><code>type</code></td>
+<td><code>AssetType</code></td>
+<td align="center">否</td>
+<td><code>&#39;INDIVIDUAL&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">21</td>
+<td><code>unitOfMeasure</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">22</td>
+<td><code>preferredBarcodeId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">23</td>
+<td><code>archivedAt</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">24</td>
+<td><code>lowStockNotifiedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">25</td>
+<td><code>stockLedgerStartedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assetModelId</code></td>
+<td><code>AssetModel.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Asset_assetModelId_fkey</code></td>
+</tr>
+<tr>
+<td><code>categoryId</code></td>
+<td><code>Category.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Asset_categoryId_fkey</code></td>
+</tr>
+<tr>
+<td><code>organizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Asset_organizationId_fkey</code></td>
+</tr>
+<tr>
+<td><code>preferredBarcodeId</code></td>
+<td><code>Barcode.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Asset_preferredBarcodeId_fkey</code></td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>User.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Asset_userId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li><code>Asset_organizationId_sequentialId_key</code>：<code>(organizationId, sequentialId)</code></li>
+<li><code>Asset_preferredBarcodeId_key</code>：<code>(preferredBarcodeId)</code></li>
+</ul>
+<blockquote>
+<p><code>Asset.categoryId</code>、<code>Asset.assetModelId</code>、<code>Asset.preferredBarcodeId</code> 分别引用本文表集之外的 <code>Category</code>、<code>AssetModel</code>、<code>Barcode</code>。</p>
+</blockquote>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → Asset → 属性 → 列</code></p>
+<p><img src="images/04-asset-1.png" alt="Asset Columns 1">
+<em>Asset 字段截图（1/3）</em></p>
+<p><img src="images/04-asset-2.png" alt="Asset Columns 2">
+<em>Asset 字段截图（2/3）</em></p>
+<p><img src="images/04-asset-3.png" alt="Asset Columns 3">
+<em>Asset 字段截图（3/3）</em></p>
+<h2 id="5-location">5. Location</h2>
+<p><strong>当前行数：24　字段数：14　外键数：4</strong></p>
+<p><strong>业务定位</strong>：存放位置；通过 <code>AssetLocation</code> 与设备关联，通过自身 <code>parentId</code> 可形成父子层级。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>parentId → Location.id</code> 是自关联，可选，<code>ON DELETE SET NULL</code>。</li>
+<li><code>organizationId</code>、<code>userId</code> 必填（CASCADE）；<code>imageId → Image.id</code> 可选（SET NULL）。</li>
+<li>唯一索引 <code>(lower(name), organizationId)</code> 限制同一组织下位置名（忽略大小写）不重复；<code>imageId</code> 也唯一。</li>
+<li>当前 24 行。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>name</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>address</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>userId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>imageId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>organizationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>imageUrl</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>thumbnailUrl</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>latitude</code></td>
+<td><code>double precision</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><code>longitude</code></td>
+<td><code>double precision</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><code>parentId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>imageId</code></td>
+<td><code>Image.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Location_imageId_fkey</code></td>
+</tr>
+<tr>
+<td><code>organizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Location_organizationId_fkey</code></td>
+</tr>
+<tr>
+<td><code>parentId</code></td>
+<td><code>Location.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Location_parentId_fkey</code></td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>User.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Location_userId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li><code>Location_imageId_key</code>：<code>(imageId)</code></li>
+<li><code>Location_name_organizationId_key</code>：<code>(lower(name), organizationId)</code></li>
+</ul>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → Location → 属性 → 列</code></p>
+<p><img src="images/05-location-1.png" alt="Location Columns 1">
+<em>Location 字段截图（1/2）</em></p>
+<p><img src="images/05-location-2.png" alt="Location Columns 2">
+<em>Location 字段截图（2/2）</em></p>
+<h2 id="6-assetlocation">6. AssetLocation</h2>
+<p><strong>当前行数：485　字段数：8　外键数：4</strong></p>
+<p><strong>业务定位</strong>：设备与位置的关联表，也是“某设备在某位置的库存数量”的落点。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>assetId → Asset.id</code>、<code>locationId → Location.id</code>、<code>organizationId → Organization.id</code> 均必填并 CASCADE；<code>assetKitId → AssetKit.id</code> 可选，套件驱动行的来源标识。</li>
+<li>条件唯一约束：<code>assetKitId IS NULL</code> 时唯一 <code>(assetId, locationId)</code>；<code>assetKitId IS NOT NULL</code> 时唯一 <code>(assetKitId)</code>。即手动摆放按设备+位置聚合数量，套件成员单独成行。</li>
+<li>当前 485 行全部 <code>assetKitId IS NULL</code>，且 485 台设备每个正好 1 条；<code>quantity &gt; 1</code> 的 84 条对应 84 台数量型设备。</li>
+<li><code>organizationId</code> 为冗余反范式字段，数据库不会自动验证它与 Asset/Location 的组织相同，需应用层保持一致。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>assetId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>locationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>organizationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>quantity</code></td>
+<td><code>integer</code></td>
+<td align="center">否</td>
+<td><code>1</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>assetKitId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assetId</code></td>
+<td><code>Asset.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>AssetLocation_assetId_fkey</code></td>
+</tr>
+<tr>
+<td><code>assetKitId</code></td>
+<td><code>AssetKit.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>AssetLocation_assetKitId_fkey</code></td>
+</tr>
+<tr>
+<td><code>locationId</code></td>
+<td><code>Location.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>AssetLocation_locationId_fkey</code></td>
+</tr>
+<tr>
+<td><code>organizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>AssetLocation_organizationId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li><code>AssetLocation_kit_unique</code>：<code>(assetKitId) WHERE (assetKitId IS NOT NULL)</code></li>
+<li><code>AssetLocation_manual_unique</code>：<code>(assetId, locationId) WHERE (assetKitId IS NULL)</code></li>
+</ul>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → AssetLocation → 属性 → 列</code></p>
+<p><img src="images/06-asset-location.png" alt="AssetLocation Columns 1">
+<em>AssetLocation 字段截图</em></p>
+<h2 id="7-kit">7. Kit</h2>
+<p><strong>当前行数：20　字段数：12　外键数：4</strong></p>
+<p><strong>业务定位</strong>：套件主表；套件成员通过 <code>AssetKit</code> 关联。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>organizationId → Organization.id</code> 必填 CASCADE；<code>createdById → User.id</code> 必填 RESTRICT（有/曾有套件时创建人不能被直接删）。</li>
+<li><code>locationId → Location.id</code>、<code>categoryId → Category.id</code> 可选，删除目标时 SET NULL；<code>locationId</code> 是套件自身的位置，当前 20 行全部非空。</li>
+<li><code>status</code> 为 <code>KitStatus</code> 枚举。套件包含哪些设备不在此表，而在 <code>AssetKit</code>。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>name</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>status</code></td>
+<td><code>KitStatus</code></td>
+<td align="center">否</td>
+<td><code>&#39;AVAILABLE&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>image</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>imageExpiration</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>organizationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>createdById</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>categoryId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>locationId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>categoryId</code></td>
+<td><code>Category.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Kit_categoryId_fkey</code></td>
+</tr>
+<tr>
+<td><code>createdById</code></td>
+<td><code>User.id</code></td>
+<td>RESTRICT</td>
+<td>CASCADE</td>
+<td><code>Kit_createdById_fkey</code></td>
+</tr>
+<tr>
+<td><code>locationId</code></td>
+<td><code>Location.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Kit_locationId_fkey</code></td>
+</tr>
+<tr>
+<td><code>organizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Kit_organizationId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li>无额外唯一索引（仅主键）。</li>
+</ul>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → Kit → 属性 → 列</code></p>
+<p><img src="images/07-kit-1.png" alt="Kit Columns 1">
+<em>Kit 字段截图（1/2）</em></p>
+<p><img src="images/07-kit-2.png" alt="Kit Columns 2">
+<em>Kit 字段截图（2/2）</em></p>
+<h2 id="8-assetkit">8. AssetKit</h2>
+<p><strong>当前行数：79　字段数：7　外键数：3</strong></p>
+<p><strong>业务定位</strong>：套件与设备的成员（关联）表，记录套件内设备及数量。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>assetId → Asset.id</code>、<code>kitId → Kit.id</code>、<code>organizationId → Organization.id</code> 均必填并 CASCADE。</li>
+<li>唯一约束 <code>(assetId, kitId)</code>：同一设备在同一套件中只一条成员记录，数量在 <code>quantity</code> 中。</li>
+<li>当前 79 行、20 个套件，当前 <code>quantity</code> 全为 1。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>assetId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>kitId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>organizationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>quantity</code></td>
+<td><code>integer</code></td>
+<td align="center">否</td>
+<td><code>1</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) without time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assetId</code></td>
+<td><code>Asset.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>AssetKit_assetId_fkey</code></td>
+</tr>
+<tr>
+<td><code>kitId</code></td>
+<td><code>Kit.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>AssetKit_kitId_fkey</code></td>
+</tr>
+<tr>
+<td><code>organizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>AssetKit_organizationId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li><code>AssetKit_assetId_kitId_key</code>：<code>(assetId, kitId)</code></li>
+</ul>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → AssetKit → 属性 → 列</code></p>
+<p><img src="images/08-asset-kit.png" alt="AssetKit Columns 1">
+<em>AssetKit 字段截图</em></p>
+<h2 id="9-booking">9. Booking</h2>
+<p><strong>当前行数：552　字段数：20　外键数：5</strong></p>
+<p><strong>业务定位</strong>：预约/借还单头表，记录时间范围、状态、创建人、保管人和审批人；设备行在 <code>BookingAsset</code>。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>organizationId → Organization.id</code>、<code>creatorId → User.id</code> 必填；<code>custodianTeamMemberId → TeamMember.id</code>、<code>custodianUserId → User.id</code> 均可选；<code>approvedById → User.id</code> 可选。</li>
+<li><strong>两个 custodian 字段不是互斥选择</strong>：当前 552 行全部有 <code>custodianTeamMemberId</code>，其中 101 行同时有 <code>custodianUserId</code>；不要只按其中一个字段判定保管人。</li>
+<li>当前 552 行中 536 行 <code>approvedById</code> 非空。<code>approvedById</code> 删除时 SET NULL；<code>creatorId</code>、<code>custodian*Id</code> 删除时 CASCADE。</li>
+<li><code>from</code>、<code>to</code>、<code>approvedAt</code> 等为带时区的 time(3) 时间戳；<code>status</code> 默认 DRAFT。Booking 不直接持有设备外键。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>PK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>name</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>status</code></td>
+<td><code>BookingStatus</code></td>
+<td align="center">否</td>
+<td><code>&#39;DRAFT&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>creatorId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>organizationId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>createdAt</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">否</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>updatedAt</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>from</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>to</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>custodianTeamMemberId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>custodianUserId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>activeSchedulerReference</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td><code>&#39;&#39;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><code>originalFrom</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><code>originalTo</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><code>cancellationReason</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><code>autoArchivedAt</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><code>archivedWithoutCheckin</code></td>
+<td><code>boolean</code></td>
+<td align="center">否</td>
+<td><code>false</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td><code>approvedAt</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><code>approvedById</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>approvedById</code></td>
+<td><code>User.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>Booking_approvedById_fkey</code></td>
+</tr>
+<tr>
+<td><code>creatorId</code></td>
+<td><code>User.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Booking_creatorId_fkey</code></td>
+</tr>
+<tr>
+<td><code>custodianTeamMemberId</code></td>
+<td><code>TeamMember.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Booking_custodianTeamMemberId_fkey</code></td>
+</tr>
+<tr>
+<td><code>custodianUserId</code></td>
+<td><code>User.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Booking_custodianUserId_fkey</code></td>
+</tr>
+<tr>
+<td><code>organizationId</code></td>
+<td><code>Organization.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>Booking_organizationId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li>无额外唯一索引（仅主键）。</li>
+</ul>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → Booking → 属性 → 列</code></p>
+<p><img src="images/09-booking-1.png" alt="Booking Columns 1">
+<em>Booking 字段截图（1/3）</em></p>
+<p><img src="images/09-booking-2.png" alt="Booking Columns 2">
+<em>Booking 字段截图（2/3）</em></p>
+<p><img src="images/09-booking-3.png" alt="Booking Columns 3">
+<em>Booking 字段截图（3/3）</em></p>
+<h2 id="10-bookingasset">10. BookingAsset</h2>
+<p><strong>当前行数：1371　字段数：13　外键数：6</strong></p>
+<p><strong>业务定位</strong>：预约行（Booking–Asset 的关联表），数量、借出/归还状态、操作人都记录在这张表。</p>
+<p><strong>关键关系与字段语义</strong>：</p>
+<ul>
+<li><code>bookingId → Booking.id</code>、<code>assetId → Asset.id</code> 必填 CASCADE；<code>assetKitId → AssetKit.id</code>、<code>sourceKitId → Kit.id</code>、<code>sourceLocationId → Location.id</code>、<code>bookingModelRequestId → BookingModelRequest.id</code> 可选 SET NULL。</li>
+<li><code>checkedOutById</code> 和 <code>checkedInById</code> 只是 text 字段，<strong>数据库中没有外键</strong>；它们是逻辑上的 User ID，应用层写入。</li>
+<li>条件唯一：<code>assetKitId IS NULL</code> 时唯一 <code>(bookingId, assetId)</code>；<code>assetKitId IS NOT NULL</code> 时唯一 <code>(bookingId, assetKitId)</code>。</li>
+<li>当前 1371 行；<code>assetKitId</code>、<code>sourceKitId</code>、<code>sourceLocationId</code> 全部为 NULL（目前全是手动直接加入预约的行）；<code>quantity &gt; 1</code> 的 261 行；<code>checkedOutAt</code> 非空 1177 行。</li>
+<li>表内没有 <code>organizationId</code>，组织要从 <code>Booking</code> 或 <code>Asset</code> 推导。</li>
+</ul>
+<h3 id="字段">字段</h3>
+<table>
+<thead>
+<tr>
+<th align="right">列序</th>
+<th>字段名</th>
+<th>数据类型</th>
+<th align="center">可空</th>
+<th>默认值</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><code>assetId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>bookingId</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>quantity</code></td>
+<td><code>integer</code></td>
+<td align="center">否</td>
+<td><code>1</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>id</code></td>
+<td><code>text</code></td>
+<td align="center">否</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>assetKitId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>sourceKitId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>bookingModelRequestId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>checkedOutAt</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>checkedOutById</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>checkedInAt</code></td>
+<td><code>timestamp(3) with time zone</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>checkedInById</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>checkedOutQuantity</code></td>
+<td><code>integer</code></td>
+<td align="center">否</td>
+<td><code>0</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><code>sourceLocationId</code></td>
+<td><code>text</code></td>
+<td align="center">是</td>
+<td>—</td>
+<td>FK</td>
+</tr>
+</tbody></table>
+<h3 id="外键数据库真实约束">外键（数据库真实约束）</h3>
+<table>
+<thead>
+<tr>
+<th>源字段</th>
+<th>目标字段</th>
+<th>ON DELETE</th>
+<th>ON UPDATE</th>
+<th>约束名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assetId</code></td>
+<td><code>Asset.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>BookingAsset_assetId_fkey</code></td>
+</tr>
+<tr>
+<td><code>assetKitId</code></td>
+<td><code>AssetKit.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>BookingAsset_assetKitId_fkey</code></td>
+</tr>
+<tr>
+<td><code>bookingId</code></td>
+<td><code>Booking.id</code></td>
+<td>CASCADE</td>
+<td>CASCADE</td>
+<td><code>BookingAsset_bookingId_fkey</code></td>
+</tr>
+<tr>
+<td><code>bookingModelRequestId</code></td>
+<td><code>BookingModelRequest.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>BookingAsset_bookingModelRequestId_fkey</code></td>
+</tr>
+<tr>
+<td><code>sourceKitId</code></td>
+<td><code>Kit.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>BookingAsset_sourceKitId_fkey</code></td>
+</tr>
+<tr>
+<td><code>sourceLocationId</code></td>
+<td><code>Location.id</code></td>
+<td>SET NULL</td>
+<td>CASCADE</td>
+<td><code>BookingAsset_sourceLocationId_fkey</code></td>
+</tr>
+</tbody></table>
+<h3 id="唯一索引不含主键">唯一索引（不含主键）</h3>
+<ul>
+<li><code>BookingAsset_kit_unique</code>：<code>(bookingId, assetKitId) WHERE (assetKitId IS NOT NULL)</code></li>
+<li><code>BookingAsset_manual_unique</code>：<code>(bookingId, assetId) WHERE (assetKitId IS NULL)</code></li>
+</ul>
+<blockquote>
+<p><code>checkedOutById</code>、<code>checkedInById</code> 均<strong>不是外键</strong>，只是可选 <code>text</code> 列。</p>
+</blockquote>
+<h3 id="pgadmin-字段截图">pgAdmin 字段截图</h3>
+<p>路径：<code>pgAdmin 4 → Shelf Local → Databases → postgres → Schemas → public → Tables → BookingAsset → 属性 → 列</code></p>
+<p><img src="images/10-booking-asset-1.png" alt="BookingAsset Columns 1">
+<em>BookingAsset 字段截图（1/2）</em></p>
+<p><img src="images/10-booking-asset-2.png" alt="BookingAsset Columns 2">
+<em>BookingAsset 字段截图（2/2）</em></p>
+<h2 id="4-当前数据快照里的实际用法">4. 当前数据快照里的实际用法</h2>
+<p>以下是当前数据库中真实数据如何落在外键上的观察（2026-12-24）：</p>
+<ul>
+<li><strong>Organization</strong>：共 6 行，其中 TEAM 4 个、PERSONAL 2 个。</li>
+<li><strong>TeamMember</strong>：共 82 行，<code>userId</code> 非空 82 行（名义上可空，当前全部已绑定 User）。</li>
+<li><strong>Asset</strong>：INDIVIDUAL 401 行、QUANTITY_TRACKED 84 行；有 <code>assetModelId</code> 484 行、有 <code>categoryId</code> 484 行；有位置关联的设备 485 台。</li>
+<li><strong>AssetLocation</strong>：共 485 行，当前 <code>assetKitId</code> 非空 0 行（全部是手动位置），每台设备的位置行数范围 1–1，<code>quantity &gt; 1</code> 84 行。</li>
+<li><strong>Kit</strong>：共 20 行，<code>locationId</code> 非空 20 行。</li>
+<li><strong>AssetKit</strong>：共 79 行，<code>quantity &gt; 1</code> 0 行（当前成员数量全为 1）。</li>
+<li><strong>Booking</strong>：共 552 行；<code>custodianTeamMemberId</code> 非空 552 行，<code>custodianUserId</code> 非空 101 行，<code>approvedById</code> 非空 536 行。两个 custodian 字段会同时出现。</li>
+<li><strong>BookingAsset</strong>：共 1371 行；<code>assetKitId</code> 非空 0 行、<code>sourceKitId</code> 非空 0 行、<code>sourceLocationId</code> 非空 0 行（当前全部为手动直加的行）；<code>quantity &gt; 1</code> 261 行；<code>checkedOutAt</code> 非空 1177 行。</li>
+</ul>
+<h2 id="5-复现查询">5. 复现查询</h2>
+<p>字段、类型、约束可以从下面的 PostgreSQL catalog 查询核对：</p>
+<pre><code class="language-sql">-- 字段和精确类型
+SELECT attname, format_type(atttypid, atttypmod) AS type, NOT attnotnull AS nullable,
+       pg_get_expr(adbin, adrelid) AS default_expr
+FROM pg_attribute
+WHERE attrelid = &#39;public.&quot;Asset&quot;&#39;::regclass AND attnum &gt; 0 AND NOT attisdropped;
+
+-- 外键
+SELECT conname, pg_get_constraintdef(oid)
+FROM pg_constraint
+WHERE conrelid = &#39;public.&quot;Asset&quot;&#39;::regclass AND contype = &#39;f&#39;;
+</code></pre>
+<p>完整截图清单见 <code>docs/database-schema/images/</code>，字段表与本文件中的数据库元数据一一对应。</p>
+</main></body>
+</html>

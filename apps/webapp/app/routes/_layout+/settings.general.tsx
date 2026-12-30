@@ -64,7 +64,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
   const { userId } = authSession;
 
   try {
-    const { organizationId, organizations, currentOrganization } =
+    const { organizationId, organizations, currentOrganization, access } =
       await requirePermission({
         userId: authSession.userId,
         request,
@@ -178,6 +178,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       ownerSubscriptionInfo,
       ownerOtherTeamWorkspacesCount,
       premiumIsEnabled,
+      isOwner: access.ownsWorkspace,
       // Surfaced through the loader (not read from `config` in the component):
       // ENABLE_SCIM is server-only and absent from `getBrowserEnv()`, so a
       // client-side `config.enableScim` would always be false.
@@ -196,7 +197,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => "General",
+  breadcrumb: () => "常规",
 };
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
@@ -675,11 +676,16 @@ export default function GeneralPage() {
     ownerOtherTeamWorkspacesCount,
     premiumIsEnabled: premiumEnabled,
     isPersonalWorkspace,
+    isOwner,
   } = useLoaderData<typeof loader>();
   return (
     <ContentSection
       title="常规设置"
-      desc="管理工作空间名称、货币、品牌与权限开关。"
+      desc={
+        isOwner
+          ? "管理工作空间名称、货币、品牌与权限开关。"
+          : "管理工作空间名称和主图。"
+      }
     >
       <div className="flex flex-col">
         <WorkspaceEditForms
@@ -689,15 +695,18 @@ export default function GeneralPage() {
           scimEnabled={scimEnabled}
           scimTokens={scimTokens}
           showManagersSwitch
+          hideAdvancedSettings={!isOwner}
         />
 
-        <TransferOwnershipCard
-          admins={admins}
-          ownerSubscriptionInfo={ownerSubscriptionInfo}
-          ownerOtherTeamWorkspacesCount={ownerOtherTeamWorkspacesCount}
-          premiumIsEnabled={premiumEnabled}
-          isPersonalWorkspace={isPersonalWorkspace}
-        />
+        {isOwner ? (
+          <TransferOwnershipCard
+            admins={admins}
+            ownerSubscriptionInfo={ownerSubscriptionInfo}
+            ownerOtherTeamWorkspacesCount={ownerOtherTeamWorkspacesCount}
+            premiumIsEnabled={premiumEnabled}
+            isPersonalWorkspace={isPersonalWorkspace}
+          />
+        ) : null}
       </div>
     </ContentSection>
   );

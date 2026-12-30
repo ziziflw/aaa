@@ -427,8 +427,8 @@ test("the archived refusal names the assets and the way out for this reader", ()
 });
 
 test("left-out counts agree in number", () => {
-  assert.equal(archivedAssetsLeftOut(1), "1 archived asset was left out.");
-  assert.equal(archivedAssetsLeftOut(3), "3 archived assets were left out.");
+  assert.equal(archivedAssetsLeftOut(1), "1 台已归档设备未加入。");
+  assert.equal(archivedAssetsLeftOut(3), "3 台已归档设备未加入。");
 });
 
 test("a copied booking names the models it reserved short", () => {
@@ -436,20 +436,20 @@ test("a copied booking names the models it reserved short", () => {
     modelReservationsReduced([
       { assetModelName: "Camera", requested: 10, reserved: 6 },
     ]),
-    "Only 6 of 10 × Camera could be reserved for the new dates."
+    "新日期内只能预留 6 / 10 × Camera。"
   );
   assert.equal(
     modelReservationsReduced([
       { assetModelName: "Tripod", requested: 4, reserved: 0 },
     ]),
-    "None of the 4 × Tripod could be reserved for the new dates."
+    "新日期内无法预留任何 4 × Tripod。"
   );
   assert.equal(
     modelReservationsReduced([
       { assetModelName: "Camera", requested: 10, reserved: 6 },
       { assetModelName: "Tripod", requested: 4, reserved: 0 },
     ]),
-    "Fewer units are free for the new dates, so 2 models were reserved short: Camera (6 of 10), Tripod (0 of 4)."
+    "新日期内可用数量不足，2 个型号未足额预留：Camera（6/10）、Tripod（0/4）。"
   );
   assert.equal(
     modelReservationsReduced(
@@ -459,7 +459,7 @@ test("a copied booking names the models it reserved short", () => {
         reserved: 1,
       }))
     ),
-    "Fewer units are free for the new dates, so 5 models were reserved short: A (1 of 2), B (1 of 2), C (1 of 2) and 2 more."
+    "新日期内可用数量不足，5 个型号未足额预留：A（1/2）、B（1/2）、C（1/2）等 5 个。"
   );
 });
 
@@ -468,7 +468,7 @@ test("a reservation that failed is worded as an error, not a shortfall", () => {
     modelReservationsReduced([
       { assetModelName: "Camera", requested: 4, reserved: 0, failed: true },
     ]),
-    "Could not reserve 4 × Camera. Try again from the booking."
+    "无法预留 4 × Camera。请返回预约重试。"
   );
   assert.equal(
     modelReservationsReduced([
@@ -476,7 +476,7 @@ test("a reservation that failed is worded as an error, not a shortfall", () => {
       { assetModelName: "Tripod", requested: 2, reserved: 0, failed: true },
       { assetModelName: "Lens", requested: 1, reserved: 0, failed: true },
     ]),
-    "Only 6 of 10 × Camera could be reserved for the new dates. Could not reserve 2 models (2 × Tripod, 1 × Lens). Try again from the booking."
+    "新日期内只能预留 6 / 10 × Camera。 无法预留 2 个型号（2 × Tripod、1 × Lens）。请返回预约重试。"
   ); // Twenty models from one failed batch still fit in a toast: the first three
   // are named with their quantities, the rest counted.
   assert.equal(
@@ -488,7 +488,7 @@ test("a reservation that failed is worded as an error, not a shortfall", () => {
         failed: true,
       }))
     ),
-    "Could not reserve 5 models (2 × A, 2 × B, 2 × C and 2 more). Try again from the booking."
+    "无法预留 5 个型号（2 × A、2 × B、2 × C等 5 个）。请返回预约重试。"
   );
 });
 

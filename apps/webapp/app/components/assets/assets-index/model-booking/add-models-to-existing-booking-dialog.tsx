@@ -54,6 +54,7 @@ import type { BookingModelAvailabilityRow } from "~/routes/api+/bookings.$bookin
 import { canEditModelReservations } from "~/utils/booking-model-requests";
 import { sortPickerBookings } from "~/utils/booking-picker-order";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { ALL_SELECTED_KEY } from "~/utils/list";
 import { tw } from "~/utils/tw";
@@ -320,7 +321,9 @@ function BookingSelect({
       </Popover>
 
       <When truthy={Boolean(errorMessage)}>
-        <p className="mt-2 text-sm text-error-500">{errorMessage}</p>
+        <p className="mt-2 text-sm text-error-500">
+          {translateValidationMessage(errorMessage)}
+        </p>
       </When>
     </div>
   );

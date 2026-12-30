@@ -97,7 +97,7 @@ export function ComplianceReportPdf({
         variant="secondary"
         onClick={() => setIsDialogOpen(true)}
         disabled={disabled}
-        title={!hasData ? "没有可导出的数据" : "Generate PDF report"}
+        title={!hasData ? "没有可导出的数据" : "生成 PDF 报表"}
       >
         导出 PDF
       </Button>
@@ -110,15 +110,15 @@ export function ComplianceReportPdf({
           title={
             <div className="mx-auto w-full max-w-[210mm] border-b p-4 text-center">
               <h3 className="text-lg font-semibold">
-                Export Compliance Report
+                导出合规报表
               </h3>
               <p className="text-sm text-gray-500">
-                Preview and download as PDF
+                预览并下载为 PDF
               </p>
               {!isLoading && !error && (
                 <div className="mt-4">
                   <Button type="button" onClick={handlePrint}>
-                    Download PDF
+                    下载 PDF
                   </Button>
                 </div>
               )}
@@ -130,7 +130,7 @@ export function ComplianceReportPdf({
               {isLoading ? (
                 <div className="flex h-full flex-col items-center justify-center gap-2">
                   <Spinner />
-                  <p className="text-sm text-gray-500">Generating preview...</p>
+                  <p className="text-sm text-gray-500">正在生成预览…</p>
                 </div>
               ) : error ? (
                 <div className="flex h-full flex-col items-center justify-center gap-2">
@@ -149,7 +149,7 @@ export function ComplianceReportPdf({
                 variant="secondary"
                 onClick={() => setIsDialogOpen(false)}
               >
-                Close
+                关闭
               </Button>
             </div>
           </div>
@@ -212,7 +212,7 @@ function ComplianceReportPreview({
             <div className="flex items-center gap-2">
               <Image
                 imageId={pdfMeta.organizationImageId}
-                alt="Organization"
+                alt="组织"
                 className="size-6 rounded object-cover"
                 updatedAt={pdfMeta.organizationUpdatedAt}
               />
@@ -226,7 +226,7 @@ function ComplianceReportPreview({
             <p className="text-sm text-gray-500">{pdfMeta.timeframeLabel}</p>
           </div>
           <div className="text-right text-xs text-gray-400">
-            <p>Generated {pdfMeta.generatedAt}</p>
+            <p>生成于 {pdfMeta.generatedAt}</p>
             <p>
               {pdfMeta.timeframeFrom} – {pdfMeta.timeframeTo}
             </p>
@@ -235,19 +235,19 @@ function ComplianceReportPreview({
 
         {/* Summary Metrics */}
         <section className="mb-6">
-          <h2 className="mb-3 text-sm font-semibold text-gray-700">Summary</h2>
+          <h2 className="mb-3 text-sm font-semibold text-gray-700">汇总</h2>
           <div className="flex gap-6">
             <MetricBox
-              label="Compliance Rate"
+              label="合规率"
               value={`${pdfMeta.complianceRate}%`}
               highlight
             />
-            <MetricBox label="On-time" value={pdfMeta.onTimeCount} />
-            <MetricBox label="Late" value={pdfMeta.lateCount} />
-            <MetricBox label="Total" value={pdfMeta.totalCount} />
+            <MetricBox label="准时" value={pdfMeta.onTimeCount} />
+            <MetricBox label="延误" value={pdfMeta.lateCount} />
+            <MetricBox label="总计" value={pdfMeta.totalCount} />
             {pdfMeta.overdueCount > 0 && (
               <MetricBox
-                label="Currently Overdue"
+                label="当前超期"
                 value={pdfMeta.overdueCount}
                 warning
               />
@@ -258,7 +258,7 @@ function ComplianceReportPreview({
           {pdfMeta.priorPeriod && pdfMeta.priorPeriod.delta !== 0 && (
             <p className="mt-2 text-xs text-gray-500">
               {pdfMeta.priorPeriod.delta > 0 ? "+" : ""}
-              {pdfMeta.priorPeriod.delta}% vs {pdfMeta.priorPeriod.periodLabel}
+              较{pdfMeta.priorPeriod.periodLabel} {pdfMeta.priorPeriod.delta}%
             </p>
           )}
         </section>
@@ -267,16 +267,16 @@ function ComplianceReportPreview({
         {pdfMeta.custodianPerformance.length > 0 && (
           <section className="mb-6">
             <h2 className="mb-3 text-sm font-semibold text-gray-700">
-              Team Member Performance
+              成员履约表现
             </h2>
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-200 text-left text-xs text-gray-500">
-                  <th className="pb-2">Name</th>
-                  <th className="pb-2 text-right">Rate</th>
-                  <th className="pb-2 text-right">On-time</th>
-                  <th className="pb-2 text-right">Late</th>
-                  <th className="pb-2 text-right">Total</th>
+                  <th className="pb-2">姓名</th>
+                  <th className="pb-2 text-right">合规率</th>
+                  <th className="pb-2 text-right">准时</th>
+                  <th className="pb-2 text-right">延误</th>
+                  <th className="pb-2 text-right">总计</th>
                 </tr>
               </thead>
               <tbody>
@@ -300,33 +300,32 @@ function ComplianceReportPreview({
         {/* Bookings Table */}
         <section>
           <h2 className="mb-3 text-sm font-semibold text-gray-700">
-            Booking Details
+            预约明细
             {pdfMeta.rows.length < pdfMeta.totalCount && (
               <span className="ml-2 font-normal text-gray-400">
-                (showing {pdfMeta.rows.length.toLocaleString()} of{" "}
-                {pdfMeta.totalCount.toLocaleString()})
+                （显示 {pdfMeta.rows.length.toLocaleString()} /{" "}
+                {pdfMeta.totalCount.toLocaleString()} 条）
               </span>
             )}
           </h2>
           {pdfMeta.rows.length < pdfMeta.totalCount && (
             <p className="mb-3 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-              This PDF includes the first {pdfMeta.rows.length.toLocaleString()}{" "}
-              bookings. For complete data, use the CSV export option which has
-              no row limit.
+              此 PDF 仅包含前 {pdfMeta.rows.length.toLocaleString()}{" "}
+              条预约。如需完整数据，请使用不限行数的 CSV 导出。
             </p>
           )}
           <table className="report-table w-full border border-gray-200 text-xs">
             <thead>
               <tr className="bg-gray-50 text-left">
-                <th className="border-b border-gray-200 p-2">Booking</th>
-                <th className="border-b border-gray-200 p-2">Status</th>
-                <th className="border-b border-gray-200 p-2">Custodian</th>
+                <th className="border-b border-gray-200 p-2">预约</th>
+                <th className="border-b border-gray-200 p-2">状态</th>
+                <th className="border-b border-gray-200 p-2">保管人</th>
                 <th className="border-b border-gray-200 p-2 text-right">
-                  Assets
+                  设备数
                 </th>
-                <th className="border-b border-gray-200 p-2">Start</th>
-                <th className="border-b border-gray-200 p-2">End</th>
-                <th className="border-b border-gray-200 p-2">Return Status</th>
+                <th className="border-b border-gray-200 p-2">开始日期</th>
+                <th className="border-b border-gray-200 p-2">结束日期</th>
+                <th className="border-b border-gray-200 p-2">归还状态</th>
               </tr>
             </thead>
             <tbody>
@@ -365,7 +364,7 @@ function ComplianceReportPreview({
         {/* Footer */}
         <div className="mt-8 border-t border-gray-200 pt-4 text-center text-xs text-gray-400">
           <p>
-            Generated by Shelf · {pdfMeta.organizationName} ·{" "}
+            由 Shelf 生成 · {pdfMeta.organizationName} ·{" "}
             {pdfMeta.generatedAt}
           </p>
         </div>
@@ -437,13 +436,13 @@ function ReturnStatusBadge({
  */
 function StatusBadge({ status }: { status: string }) {
   const labels: Record<string, string> = {
-    DRAFT: "Draft",
-    RESERVED: "Reserved",
-    ONGOING: "Ongoing",
-    OVERDUE: "Overdue",
-    COMPLETE: "Complete",
-    CANCELLED: "Cancelled",
-    ARCHIVED: "Archived",
+    DRAFT: "草稿",
+    RESERVED: "已预留",
+    ONGOING: "借用中",
+    OVERDUE: "已超期",
+    COMPLETE: "已完成",
+    CANCELLED: "已取消",
+    ARCHIVED: "已归档",
   };
 
   // Use darker text colors for better WCAG AA contrast (4.5:1 minimum)

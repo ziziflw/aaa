@@ -14,6 +14,7 @@ import { db } from "~/database/db.server";
 import { setSelectedOrganizationIdCookie } from "~/modules/organization/context.server";
 import { claimQrCode } from "~/modules/qr/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { setCookie } from "~/utils/cookies.server";
 import { makeShelfError, notAllowedMethod, ShelfError } from "~/utils/error";
 import { isFormProcessing } from "~/utils/form";
@@ -202,7 +203,7 @@ export default function QrLink() {
                 <OrganizationSelect />
                 {actionData?.error ? (
                   <p className="text-sm text-error-500" role="alert">
-                    {actionData.error.message}
+                    {translateValidationMessage(actionData.error.message)}
                   </p>
                 ) : null}
                 <Button

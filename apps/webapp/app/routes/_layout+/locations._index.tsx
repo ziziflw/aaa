@@ -1,9 +1,9 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import type { Prisma } from "@prisma/client";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
-import { data, useLoaderData } from "react-router";
+import { data, useLoaderData, useSearchParams } from "react-router";
 import { Link } from "react-router";
 import ImageWithPreview from "~/components/image-with-preview/image-with-preview";
 
@@ -184,8 +184,18 @@ const columns: ColumnDef<LocationRow>[] = [
 ];
 
 export default function LocationsIndexPage() {
-  const { items, page, totalPages, totalItems, search } =
+  const { items, page, totalPages, totalItems, search, hasActiveFilters } =
     useLoaderData<typeof loader>();
+  const [params] = useSearchParams();
+  const searchTerm = search?.trim() ?? "";
+  const hasSearch = searchTerm.length > 0;
+  const clearSearchParams = new URLSearchParams(params);
+  clearSearchParams.delete("s");
+  clearSearchParams.delete("page");
+  const clearSearchQuery = clearSearchParams.toString();
+  const clearSearchHref = clearSearchQuery
+    ? `/locations?${clearSearchQuery}`
+    : "/locations";
 
   return (
     <div>
@@ -212,6 +222,18 @@ export default function LocationsIndexPage() {
       <div className="overflow-hidden rounded-xl border bg-white">
         {items.length > 0 ? (
           <DataTable columns={columns} data={items} showPagination={false} />
+        ) : hasSearch ? (
+          <EmptyState
+            title="没有找到匹配的存放位置"
+            description={`没有找到与“${searchTerm}”匹配的存放位置，请检查关键词后重试。`}
+            actionHref={clearSearchHref}
+            actionLabel="清除搜索"
+          />
+        ) : hasActiveFilters ? (
+          <EmptyState
+            title="当前筛选条件下没有存放位置"
+            description="请调整筛选条件后再试。"
+          />
         ) : (
           <EmptyState
             title="还没有存放位置"

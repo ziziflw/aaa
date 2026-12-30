@@ -9,6 +9,7 @@ import { FileUploadIcon } from "~/components/icons/library";
 import { isFormProcessing } from "~/utils/form";
 import { formatBytes } from "~/utils/format-bytes";
 import type { DataOrErrorResponse } from "~/utils/http.server";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import { derivedFileInfoAtom } from "./atoms";
 
@@ -44,7 +45,7 @@ export function FileDropzone({
     if (serverError) {
       updateAllFileInfo({
         filename,
-        message: serverError,
+        message: translateValidationMessage(serverError),
         error: true,
       });
     }
@@ -64,7 +65,9 @@ export function FileDropzone({
       /** Set the status state needed to show the status message */
       updateAllFileInfo({
         filename: fileRejections?.[0]?.file?.name,
-        message: fileRejections?.[0]?.errors?.[0].message,
+        message: translateValidationMessage(
+          fileRejections?.[0]?.errors?.[0].message
+        ),
         error: true,
       });
     },
@@ -113,12 +116,11 @@ export function FileDropzone({
         <input {...getInputProps()} disabled={isPending} name={fileInputName} />
         <FileUploadIcon />
         <p>
-          <span className={fakeLinkStyles}>Click to upload</span> or drag and
-          drop
+          <span className={fakeLinkStyles}>点击上传</span>，或拖拽文件到此处
         </p>
         <p>
-          PNG, JPG, JPEG, or WebP (max.{" "}
-          {formatBytes(mergedDropzoneOptions?.maxSize as number)})
+          PNG、JPG、JPEG 或 WebP（最大{" "}
+          {formatBytes(mergedDropzoneOptions?.maxSize as number)}）
         </p>
       </div>
       <StatusMessage

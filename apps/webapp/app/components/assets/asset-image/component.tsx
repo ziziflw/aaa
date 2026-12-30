@@ -172,6 +172,9 @@ export const AssetImage = ({
 
   const isPreviewAsset = isAssetForPreview(asset);
   const mainImageExpiration = isPreviewAsset ? asset.mainImageExpiration : null;
+  const previewTitle = alt.startsWith("Image of ")
+    ? `${alt.slice("Image of ".length)} 的图片`
+    : alt;
 
   // Resolve the cascade once: the asset's own image, else its model's cover
   // image, else the placeholder. `source` decides both what renders and whether
@@ -499,7 +502,7 @@ export const AssetImage = ({
           }
           role={withPreview ? "button" : undefined}
           tabIndex={withPreview ? 0 : undefined}
-          aria-label={withPreview ? `Open preview for ${alt}` : undefined}
+          aria-label={withPreview ? `打开${previewTitle}预览` : undefined}
           src={imageUrl}
           width={108}
           height={108}
@@ -523,9 +526,11 @@ export const AssetImage = ({
             className="h-dvh w-full md:h-[calc(100vh-4rem)] md:w-[90%] md:p-0"
             title={
               <div>
-                <div className="text-lg font-semibold text-gray-900">{alt}</div>
+                <div className="text-lg font-semibold text-gray-900">
+                  {previewTitle}
+                </div>
                 <div className="text-sm font-normal text-gray-600">
-                  1 image(s)
+                  1 张图片
                 </div>
               </div>
             }
@@ -541,14 +546,14 @@ export const AssetImage = ({
               </div>
               <div className="flex w-full justify-center gap-3 px-6 py-3 md:justify-end">
                 <Button to={`/assets/${assetId}/edit`} variant="secondary">
-                  Edit image(s)
+                  编辑图片
                 </Button>
                 <Button
                   type="button"
                   variant="secondary"
                   onClick={handleCloseDialog}
                 >
-                  Close
+                  关闭
                 </Button>
               </div>
             </div>

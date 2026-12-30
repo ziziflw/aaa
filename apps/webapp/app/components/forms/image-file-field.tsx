@@ -31,6 +31,7 @@ import type { WritableAtom } from "jotai";
 import { useSetAtom } from "jotai";
 import { defaultValidateFileAtom } from "~/atoms/file";
 import { ACCEPT_SUPPORTED_IMAGES } from "~/utils/constants";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 
 /** Hint for the default 4 MB limit of {@link defaultValidateFileAtom}. */
@@ -175,7 +176,11 @@ export function ImageFileField({
             {fileName ?? "未选择文件"}
           </span>
         </div>
-        {error ? <p className="mt-1 text-sm text-red-600">{error}</p> : null}
+        {error ? (
+          <p className="mt-1 text-sm text-red-600">
+            {translateValidationMessage(error)}
+          </p>
+        ) : null}
         {belowInput ? <div className="order-last">{belowInput}</div> : null}
       </div>
     </div>

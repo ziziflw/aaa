@@ -20,6 +20,7 @@ import {
   customFieldNameSchema,
 } from "~/modules/import-mapping/types";
 import { FIELD_TYPE_NAME } from "~/utils/custom-fields";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 type CustomFieldTargetValue = Extract<ColumnTarget, { kind: "customField" }>;
 
@@ -73,7 +74,7 @@ export function CustomFieldTarget({
         />
         {nameError ? (
           <p id={`${id}-name-error`} className="mt-1 text-xs text-error-600">
-            {nameError}
+            {translateValidationMessage(nameError)}
           </p>
         ) : null}
       </div>

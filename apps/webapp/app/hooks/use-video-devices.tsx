@@ -17,7 +17,7 @@ function DevicesPermissionContent({
   if (!error) {
     return (
       <>
-        <Spinner /> Waiting for permission to access camera/s.
+        <Spinner /> 正在等待摄像头权限…
       </>
     );
   }
@@ -26,8 +26,7 @@ function DevicesPermissionContent({
     return (
       <>
         <p>
-          Permissions have been denied. You need to allow shelf to use your
-          device's camera to scan QR codes.
+          摄像头权限已被拒绝。需要允许 Shelf 使用设备摄像头才能扫描二维码。
         </p>
         <Button
           type="button"
@@ -38,7 +37,7 @@ function DevicesPermissionContent({
           className="mt-4"
         >
           {/* NOTE: this doesnt work in chrome or firefox on the web, only on mobile. Only tested on iPhone */}
-          Request permissions again
+          重新请求权限
         </Button>
       </>
     );
@@ -46,10 +45,7 @@ function DevicesPermissionContent({
 
   if (error.name === "NotFoundError") {
     return (
-      <p>
-        No media devices found. Please ensure you have a camera connected to
-        your device.
-      </p>
+      <p>未检测到摄像头，请确认设备已连接摄像头或虚拟摄像头。</p>
     );
   }
 
@@ -117,7 +113,7 @@ export const useVideoDevices = () => {
     } catch (err) {
       if (isMountedRef.current) {
         setError(
-          err instanceof Error ? err : new Error("Failed to get devices")
+          err instanceof Error ? err : new Error("获取摄像头失败")
         );
         setDevices(null);
       }

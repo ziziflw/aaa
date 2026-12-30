@@ -410,14 +410,14 @@ function generateBookingComplianceCsv(
   prefs: ResolvedFormatPrefs
 ): string {
   const headers = [
-    "Booking ID",
-    "Booking Name",
-    "Status",
-    "Booked By",
-    "Asset Count",
-    "Scheduled Start",
-    "Due Date",
-    "Return Status",
+    "预约 ID",
+    "预约名称",
+    "状态",
+    "预约人",
+    "设备数",
+    "计划开始时间",
+    "应还时间",
+    "归还状态",
   ];
 
   const csvRows = rows.map((row) => [
@@ -443,16 +443,16 @@ function generateCustodySnapshotCsv(
   prefs: ResolvedFormatPrefs
 ): string {
   const headers = [
-    "Asset ID",
-    "Asset Name",
-    "Category",
-    "Location",
-    "Assigned To",
-    "Assigned Date",
-    "Days Held",
-    "Units Held",
-    "Unit Value",
-    "Total Value",
+    "设备 ID",
+    "设备名称",
+    "分类",
+    "存放位置",
+    "保管人",
+    "保管开始日期",
+    "已保管天数",
+    "保管数量",
+    "单价",
+    "总价值",
   ];
 
   const csvRows = rows.map((row) => [
@@ -481,13 +481,13 @@ function generateCustodySnapshotCsv(
  */
 function formatStatus(status: string): string {
   const labels: Record<string, string> = {
-    DRAFT: "Draft",
-    RESERVED: "Reserved",
-    ONGOING: "Ongoing",
-    OVERDUE: "Overdue",
-    COMPLETE: "Complete",
-    CANCELLED: "Cancelled",
-    ARCHIVED: "Archived",
+    DRAFT: "草稿",
+    RESERVED: "已预留",
+    ONGOING: "借用中",
+    OVERDUE: "已超期",
+    COMPLETE: "已完成",
+    CANCELLED: "已取消",
+    ARCHIVED: "已归档",
   };
   return labels[status] || status;
 }
@@ -501,11 +501,11 @@ function formatReturnStatus(
   latenessMs: number | null
 ): string {
   if (isOnTime) {
-    return "On time";
+    return "准时";
   }
 
   if (latenessMs === null) {
-    return "Pending";
+    return "待确认";
   }
 
   // Format lateness as human-readable
@@ -517,16 +517,18 @@ function formatReturnStatus(
   let value: string;
   if (days > 0) {
     const remainingHours = hours % 24;
-    value = remainingHours > 0 ? `${days}d ${remainingHours}h` : `${days}d`;
+    value = remainingHours > 0 ? `${days}天 ${remainingHours}小时` : `${days}天`;
   } else if (hours > 0) {
     const remainingMinutes = minutes % 60;
     value =
-      remainingMinutes > 0 ? `${hours}h ${remainingMinutes}m` : `${hours}h`;
+      remainingMinutes > 0
+        ? `${hours}小时 ${remainingMinutes}分钟`
+        : `${hours}小时`;
   } else {
-    value = `${minutes}m`;
+    value = `${minutes}分钟`;
   }
 
-  return latenessMs > 0 ? `${value} late` : `${value} early`;
+  return latenessMs > 0 ? `延误 ${value}` : `提前 ${value}`;
 }
 
 /**
@@ -582,13 +584,13 @@ function generateOverdueItemsCsv(
   prefs: ResolvedFormatPrefs
 ): string {
   const headers = [
-    "Booking ID",
-    "Booking Name",
-    "Booked By",
-    "Asset Count",
-    "Due Date",
-    "Days Overdue",
-    "Value at Risk",
+    "预约 ID",
+    "预约名称",
+    "预约人",
+    "设备数",
+    "应还时间",
+    "超期天数",
+    "风险价值",
   ];
 
   const csvRows = rows.map((row) => [
@@ -613,13 +615,13 @@ function generateIdleAssetsCsv(
   prefs: ResolvedFormatPrefs
 ): string {
   const headers = [
-    "Asset ID",
-    "Asset Name",
-    "Category",
-    "Location",
-    "Last Booked",
-    "Days Idle",
-    "Valuation",
+    "设备 ID",
+    "设备名称",
+    "分类",
+    "存放位置",
+    "最近预约日期",
+    "闲置天数",
+    "估值",
   ];
 
   const csvRows = rows.map((row) => [
@@ -628,7 +630,7 @@ function generateIdleAssetsCsv(
     row.category || "",
     row.location || "",
     // Date-only column: no time part.
-    row.lastBookedAt ? formatDateForCsv(row.lastBookedAt, prefs) : "Never",
+    row.lastBookedAt ? formatDateForCsv(row.lastBookedAt, prefs) : "从未",
     row.daysSinceLastUse.toString(),
     row.valuation?.toString() || "",
   ]);
@@ -641,14 +643,14 @@ function generateIdleAssetsCsv(
  */
 function generateTopBookedAssetsCsv(rows: TopBookedAssetRow[]): string {
   const headers = [
-    "Rank",
-    "Asset ID",
-    "Asset Name",
-    "Category",
-    "Location",
-    "Booking Count",
-    "Total Days Booked",
-    "Avg Days per Booking",
+    "排名",
+    "设备 ID",
+    "设备名称",
+    "分类",
+    "存放位置",
+    "预约次数",
+    "预约总天数",
+    "平均每次预约天数",
   ];
 
   const csvRows = rows.map((row, index) => [
@@ -672,14 +674,14 @@ function generateTopBookedAssetsCsv(rows: TopBookedAssetRow[]): string {
  */
 function generateTopBookedKitsCsv(rows: TopBookedKitRow[]): string {
   const headers = [
-    "Rank",
-    "Kit ID",
-    "Kit Name",
-    "Category",
-    "Location",
-    "Booking Count",
-    "Total Days Booked",
-    "Avg Days per Booking",
+    "排名",
+    "套件 ID",
+    "套件名称",
+    "分类",
+    "存放位置",
+    "预约次数",
+    "预约总天数",
+    "平均每次预约天数",
   ];
 
   const csvRows = rows.map((row, index) => [
@@ -706,18 +708,18 @@ function generateAssetInventoryCsv(
   prefs: ResolvedFormatPrefs
 ): string {
   const headers = [
-    "Asset ID",
-    "Asset Name",
-    "Category",
-    "Location",
-    "Status",
-    "Custodian",
-    "Quantity",
-    "Unit Value",
-    "Total Value",
-    "Created Date",
-    "QR Code ID",
-    "QR Code URL",
+    "设备 ID",
+    "设备名称",
+    "分类",
+    "存放位置",
+    "状态",
+    "保管人",
+    "数量",
+    "单价",
+    "总价值",
+    "创建日期",
+    "二维码 ID",
+    "二维码链接",
   ];
 
   const csvRows = rows.map((row) => [
@@ -748,14 +750,14 @@ function generateAssetInventoryCsv(
  */
 function generateAssetUtilizationCsv(rows: AssetUtilizationRow[]): string {
   const headers = [
-    "Asset ID",
-    "Asset Name",
-    "Category",
-    "Location",
-    "Booking Count",
-    "Days in Use",
-    "Total Days",
-    "Utilization Rate",
+    "设备 ID",
+    "设备名称",
+    "分类",
+    "存放位置",
+    "预约次数",
+    "使用天数",
+    "总天数",
+    "利用率",
   ];
 
   const csvRows = rows.map((row) => [
@@ -781,16 +783,16 @@ function generateAssetActivityCsv(
   prefs: ResolvedFormatPrefs
 ): string {
   const headers = [
-    "Date",
-    "Asset ID",
+    "日期",
+    "设备 ID",
     "SAM ID",
-    "QR Code ID",
-    "Asset Name",
-    "Activity Type",
-    "Description",
-    "From",
-    "To",
-    "Performed By",
+    "二维码 ID",
+    "设备名称",
+    "活动类型",
+    "描述",
+    "原值",
+    "新值",
+    "操作人",
   ];
 
   const csvRows = rows.map((row) => [
@@ -806,7 +808,7 @@ function generateAssetActivityCsv(
     // "every move into Warehouse B" without parsing the description.
     row.changedFrom || "",
     row.changedTo || "",
-    row.performedBy || "System",
+    row.performedBy || "系统",
   ]);
 
   // A file that does not hold every counted event says why, rather than
@@ -816,17 +818,17 @@ function generateAssetActivityCsv(
   const written = rows.length.toLocaleString("en-US");
   const total = totalRows.toLocaleString("en-US");
   const noteRow = (sentence: string) =>
-    headers.map((header) => (header === "Description" ? sentence : ""));
+    headers.map((header) => (header === "描述" ? sentence : ""));
   if (rows.length >= ACTIVITY_EXPORT_MAX_ROWS && totalRows > rows.length) {
     csvRows.push(
       noteRow(
-        `Export stopped at ${written} of ${total} rows. Narrow the date range to export the rest.`
+        `导出在 ${total} 条中的第 ${written} 条停止。请缩小日期范围后导出剩余数据。`
       )
     );
   } else if (rows.length !== totalRows) {
     csvRows.push(
       noteRow(
-        `Rows in this file: ${written}. Rows counted when the export started: ${total}. Assets changed while it ran; export again for a matching file.`
+        `本文件包含 ${written} 条记录，导出开始时统计为 ${total} 条。导出期间设备数据发生了变化；请重新导出以获取一致的文件。`
       )
     );
   }
@@ -840,8 +842,8 @@ function generateAssetActivityCsv(
  */
 function formatAssetStatus(status: string): string {
   const labels: Record<string, string> = {
-    AVAILABLE: "Available",
-    IN_CUSTODY: "In custody",
+    AVAILABLE: "可借出",
+    IN_CUSTODY: "保管中",
     CHECKED_OUT: "已借出",
   };
   return labels[status] || status;
@@ -854,14 +856,14 @@ function formatActivityType(type: AssetActivityType): string {
   const labels: Record<AssetActivityType, string> = {
     CREATED: "设备已创建",
     UPDATED: "设备已更新",
-    CUSTODY_ASSIGNED: "Custody assigned",
-    CUSTODY_RELEASED: "Custody released",
+    CUSTODY_ASSIGNED: "已分配保管",
+    CUSTODY_RELEASED: "已解除保管",
     BOOKING_CHECKED_OUT: "已借出",
-    BOOKING_CHECKED_IN: "Checked in",
-    LOCATION_CHANGED: "Location changed",
-    CATEGORY_CHANGED: "Category changed",
-    ARCHIVED: "Archived",
-    REINSTATED: "Reinstated",
+    BOOKING_CHECKED_IN: "已归还",
+    LOCATION_CHANGED: "存放位置已变更",
+    CATEGORY_CHANGED: "分类已变更",
+    ARCHIVED: "已归档",
+    REINSTATED: "已恢复",
   };
   return labels[type] || type;
 }
@@ -875,11 +877,11 @@ function formatActivityType(type: AssetActivityType): string {
  */
 function generateDistributionCsv(breakdown: DistributionBreakdown): string {
   const headers = [
-    "Breakdown Type",
-    "Group",
-    "Asset Count",
-    "Percentage",
-    "Total Valuation",
+    "统计维度",
+    "分组",
+    "设备数",
+    "占比",
+    "总估值",
   ];
 
   const formatRows = (
@@ -895,10 +897,10 @@ function generateDistributionCsv(breakdown: DistributionBreakdown): string {
     ]);
 
   const allRows = [
-    ...formatRows("Category", breakdown.byCategory),
-    ...formatRows("Location", breakdown.byLocation),
-    ...formatRows("Status", breakdown.byStatus),
-    ...formatRows("Asset model", breakdown.byAssetModel),
+    ...formatRows("分类", breakdown.byCategory),
+    ...formatRows("存放位置", breakdown.byLocation),
+    ...formatRows("状态", breakdown.byStatus),
+    ...formatRows("设备型号", breakdown.byAssetModel),
   ];
 
   return buildCsv(headers, allRows);
@@ -916,18 +918,18 @@ function generateAuditCompletionCsv(
   prefs: ResolvedFormatPrefs
 ): string {
   const headers = [
-    "Audit ID",
-    "Name",
-    "Status",
-    "Expected",
-    "Found",
-    "Missing",
-    "Unexpected",
-    "Accuracy",
-    "Created By",
-    "Started",
-    "Due Date",
-    "Completed",
+    "盘点 ID",
+    "名称",
+    "状态",
+    "应盘点",
+    "已找到",
+    "缺失",
+    "异常",
+    "准确率",
+    "创建人",
+    "开始时间",
+    "截止日期",
+    "完成时间",
   ];
 
   const csvRows = rows.map((row) => [
@@ -964,11 +966,11 @@ function generateMonthlyBookingTrendsCsv(
   rows: MonthlyBookingTrendRow[]
 ): string {
   const headers = [
-    "Month",
-    "Bookings Created",
-    "Bookings Completed",
-    "Unique Assets Booked",
-    "Month-over-Month Change",
+    "月份",
+    "新建预约数",
+    "完成预约数",
+    "预约设备数",
+    "环比变化",
   ];
 
   const csvRows = rows.map((row) => [

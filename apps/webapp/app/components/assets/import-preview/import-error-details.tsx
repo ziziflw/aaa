@@ -12,6 +12,7 @@
 import type { DuplicateBarcode } from "~/modules/barcode/service.server";
 import type { QRCodePerImportedAsset } from "~/modules/qr/service.server";
 import { readImportRowErrors } from "~/utils/import-row-errors";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { ImportRowErrorsTable } from "../../shared/import-row-errors-table";
 import { Table, Td, Th, Tr } from "../../table";
 
@@ -51,8 +52,12 @@ export function ImportErrorDetails({ error }: ImportErrorDetailsProps) {
 
   return (
     <div className="overflow-y-scroll">
-      <h5 className="text-red-500">{error.title}</h5>
-      <p className="text-red-500">{error.message}</p>
+      <h5 className="text-red-500">
+        {translateValidationMessage(error.title)}
+      </h5>
+      <p className="text-red-500">
+        {translateValidationMessage(error.message)}
+      </p>
       {additionalData.duplicateCodes ? (
         <BrokenQrCodesTable
           title="Duplicate codes"

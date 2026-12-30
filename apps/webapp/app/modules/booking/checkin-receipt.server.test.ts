@@ -211,7 +211,7 @@ describe("fetchCheckinReceiptData", () => {
       "RETURNED",
       "RETURNED",
     ]);
-    expect(receipt.stamp).toBe("All items returned");
+    expect(receipt.stamp).toBe("全部物品已归还");
     // The recorded completion event, not the marker and never `updatedAt`.
     expect(receipt.returnedAt).toEqual(COMPLETED_AT);
     expect(receipt.checkedInByNames).toEqual(["Ada Lovelace"]);
@@ -268,7 +268,7 @@ describe("fetchCheckinReceiptData", () => {
       "RETURNED",
       "RETURNED",
     ]);
-    expect(receipt.stamp).toBe("All items returned");
+    expect(receipt.stamp).toBe("全部物品已归还");
     expect(receipt.totals.stillOut).toBe(0);
     expect(receipt.rows.map((row) => row.checkedInAt)).toEqual([
       sessionAt,
@@ -317,7 +317,7 @@ describe("fetchCheckinReceiptData", () => {
     const receipt = await run();
 
     expect(receipt.rows[0].state).toBe("RETURNED");
-    expect(receipt.stamp).toBe("All items returned");
+    expect(receipt.stamp).toBe("全部物品已归还");
     expect(receipt.checkedOutAt).toBeNull();
     expect(receipt.checkedOutByName).toBe("");
     // The row is dated, so its moment still stands in for the return.
@@ -382,7 +382,7 @@ describe("fetchCheckinReceiptData", () => {
     expect(row.sent).toBe(6);
     expect(row.returned).toBe(3);
     expect(row.checkedInAt).toEqual(firstReturnAt);
-    expect(receipt.stamp).toBe("Partial return · 3 still out");
+    expect(receipt.stamp).toBe("部分归还 · 尚有 3 未归还");
     expect(receipt.checkedOutAt).toEqual(secondDepartureAt);
     expect(receipt.checkedOutByName).toBe("Ada Lovelace");
     // No completion event on a live booking: the dated row stands in, it names
@@ -453,9 +453,9 @@ describe("fetchCheckinReceiptData", () => {
       "RETURNED",
       "RETURNED",
     ]);
-    expect(receipt.stamp).toBe("All items returned");
+    expect(receipt.stamp).toBe("全部物品已归还");
     expect(receipt.returnedAt).toEqual(COMPLETED_AT);
-    expect(receipt.latenessNote).toEqual({ text: "early", isLate: false });
+    expect(receipt.latenessNote).toEqual({ text: "提前", isLate: false });
     // The departure names who made it, so it stays on the sheet.
     expect(receipt.checkedOutAt).toEqual(CHECKED_OUT_AT);
     expect(receipt.checkedOutByName).toBe("Ada Lovelace");
@@ -466,9 +466,9 @@ describe("fetchCheckinReceiptData", () => {
     // Every returned row says how, dated or not. They disagree, so the header
     // carries no single line.
     expect(receipt.rows.map((row) => row.checkedInHow)).toEqual([
-      "Scanned on the phone",
-      "In one click on the web",
-      "In one click on the web",
+      "在手机端扫码",
+      "在网页端一键操作",
+      "在网页端一键操作",
     ]);
     expect(receipt.checkedInHow).toBeNull();
   });
@@ -538,8 +538,8 @@ describe("fetchCheckinReceiptData", () => {
     const receipt = await run();
 
     expect(receipt.rows.map((row) => row.checkedInHow)).toEqual([
-      "Scanned on the phone",
-      "Selected on the web",
+      "在手机端扫码",
+      "在网页端勾选",
       null,
     ]);
     // The rows disagree, so there is no single line for the header.
@@ -641,7 +641,7 @@ describe("fetchCheckinReceiptData", () => {
     expect(receipt.rows.map((row) => row.checkedInHow)).toEqual([
       null,
       null,
-      "Scanned on the web",
+      "在网页端扫码",
     ]);
     // A returned row without a phrase keeps the header line away too.
     expect(receipt.checkedInHow).toBeNull();
@@ -916,7 +916,7 @@ describe("fetchCheckinReceiptData", () => {
 
     const receipt = await run();
 
-    expect(receipt.checkedInHow).toBe("In one click on the web");
+    expect(receipt.checkedInHow).toBe("在网页端一键操作");
   });
 
   it("dates a partly returned quantity slice from the log that recorded it", async () => {
@@ -989,7 +989,7 @@ describe("fetchCheckinReceiptData", () => {
     expect(row.checkedInAt).toEqual(LOGGED_AT);
     // The returner, at the moment of the return — never the later write-off.
     expect(row.checkedInByName).toBe("Grace Hopper");
-    expect(receipt.stamp).toBe("Partial return · 2 still out");
+    expect(receipt.stamp).toBe("部分归还 · 尚有 2 未归还");
     // No completion event on a live booking, so the summary falls back to what
     // the rows carry.
     expect(receipt.returnedAt).toEqual(LOGGED_AT);

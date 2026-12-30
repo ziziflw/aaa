@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { cn } from "~/utils/cn";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export function PageHeader({
   title,
@@ -22,7 +23,7 @@ export function PageHeader({
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h1 className="text-xl font-semibold tracking-tight text-gray-900">{title}</h1>
-        {description ? (
+        {SHOW_DESCRIPTIVE_TEXT && description ? (
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         ) : null}
       </div>

@@ -110,8 +110,8 @@ export const LocationSelect = ({
               : ({ onItemCreated, closePopover }) => (
                   <InlineEntityCreationDialog
                     type="location"
-                    title="Create new location"
-                    buttonLabel="Create new location"
+                    title="创建位置"
+                    buttonLabel="创建位置"
                     onCreated={(created) => {
                       if (created?.type !== "location") return;
                       const createdLocation = created.entity;

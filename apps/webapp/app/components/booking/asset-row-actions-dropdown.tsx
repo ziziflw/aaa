@@ -87,7 +87,7 @@ const TriggerButton = forwardRef<HTMLButtonElement, TriggerButtonProps>(
     <button
       ref={ref}
       type="button"
-      aria-label="Actions Trigger"
+      aria-label="操作菜单"
       {...props}
       className={tw("asset-actions", fullWidth ? "w-full" : "", className)}
     >
@@ -212,7 +212,7 @@ const ConditionalActionsDropdown = ({
                       handleMenuClose();
                     }}
                   >
-                    Adjust quantity
+                    调整数量
                   </Button>
                 </div>
               ) : null}
@@ -229,7 +229,7 @@ const ConditionalActionsDropdown = ({
                       className="justify-start px-4 py-3 text-gray-700 hover:bg-slate-100 hover:text-gray-700"
                       width="full"
                     >
-                      Remove
+                      移除
                     </Button>
                   }
                 />
@@ -244,7 +244,7 @@ const ConditionalActionsDropdown = ({
                   width="full"
                   onClick={handleMenuClose}
                 >
-                  Close
+                  关闭
                 </Button>
               </div>
             </div>

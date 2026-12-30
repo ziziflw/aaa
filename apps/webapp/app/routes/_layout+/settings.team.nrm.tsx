@@ -34,6 +34,7 @@ import {
 import { userHasPermission } from "~/utils/permissions/permission.validator.client";
 import { requirePermission } from "~/utils/roles.server";
 import { canImportNRM } from "~/utils/subscription.server";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
   const authSession = context.getSession();
@@ -63,7 +64,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     ]);
 
     const header: HeaderData = {
-      title: `Settings - Manage Team Members`,
+      title: `团队设置 - 管理团队成员`,
     };
 
     const modelName = {
@@ -182,9 +183,11 @@ export default function NrmSettings() {
 
   return (
     <div>
-      <p className="mb-6 text-xs text-gray-600">
-        非注册成员可用于分配设备保管权；如需接收提醒，请通过邮箱邀请他们。
-      </p>
+      {SHOW_DESCRIPTIVE_TEXT ? (
+        <p className="mb-6 text-xs text-gray-600">
+          非注册成员可用于分配设备保管权；如需接收提醒，请通过邮箱邀请他们。
+        </p>
+      ) : null}
 
       <ListContentWrapper>
         <Filters>

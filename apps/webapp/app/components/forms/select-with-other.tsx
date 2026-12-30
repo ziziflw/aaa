@@ -14,6 +14,7 @@ import Input from "~/components/forms/input";
 import When from "~/components/when/when";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { resolveSelectState } from "~/utils/options";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 
 export const OTHER_OPTION_VALUE = "other";
@@ -160,7 +161,11 @@ function UnhydratedSelectWithOther({
         ) : null}
         <option value={OTHER_FALLBACK_VALUE}>{OTHER_FALLBACK_VALUE}</option>
       </select>
-      {error ? <p className="text-sm text-error-500">{error}</p> : null}
+      {error ? (
+        <p className="text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </p>
+      ) : null}
       {children}
     </div>
   );
@@ -400,7 +405,11 @@ function EnhancedSelectWithOther({
           />
         </div>
       </When>
-      {error ? <p className="text-sm text-error-500">{error}</p> : null}
+      {error ? (
+        <p className="text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </p>
+      ) : null}
       {children}
     </div>
   );

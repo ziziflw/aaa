@@ -11,6 +11,7 @@ import {
 import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { handleActivationKeyPress } from "~/utils/keyboard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 import When from "../when/when";
 
@@ -203,7 +204,11 @@ export default function KitSelector({
         </PopoverPortal>
       </Popover>
 
-      {error && <p className="mt-1 text-sm text-error-500">{error}</p>}
+      {error && (
+        <p className="mt-1 text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </p>
+      )}
     </div>
   );
 }

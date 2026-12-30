@@ -32,10 +32,11 @@ import {
   PermissionEntity,
 } from "~/utils/permissions/permission.data";
 import { requirePermission } from "~/utils/roles.server";
+import { SHOW_PROFILE_NOTES } from "~/utils/ui-visibility";
 
 /** Redirects to the notes tab — this route only handles actions */
 export function loader(_args: LoaderFunctionArgs) {
-  return redirect("/me/notes");
+  return redirect(SHOW_PROFILE_NOTES ? "/me/notes" : "/me/assets");
 }
 
 /**

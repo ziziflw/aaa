@@ -489,9 +489,26 @@ export default function AssetIndexPage() {
     totalPages: number;
     totalItems: number;
     search: string;
+    hasActiveFilters: boolean;
   };
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const roles = useOrganizationRoles();
+  const canCreateAsset = userHasPermission({
+    roles,
+    entity: PermissionEntity.asset,
+    action: PermissionAction.create,
+  });
   const status = params.get("status") ?? "";
+  const searchTerm = data.search?.trim() ?? "";
+  const hasSearch = searchTerm.length > 0;
+  const hasActiveFilters = Boolean(data.hasActiveFilters);
+  const clearSearchParams = new URLSearchParams(params);
+  clearSearchParams.delete("s");
+  clearSearchParams.delete("page");
+  const clearSearchQuery = clearSearchParams.toString();
+  const clearSearchHref = clearSearchQuery
+    ? `/assets?${clearSearchQuery}`
+    : "/assets";
   const tabs = [
     { label: "全部设备", value: "" },
     { label: "可借出", value: "AVAILABLE" },
@@ -499,19 +516,29 @@ export default function AssetIndexPage() {
     { label: "保管中", value: "IN_CUSTODY" },
   ];
 
+  function selectStatus(value: string) {
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (value) next.set("status", value);
+      else next.delete("status");
+      next.delete("page");
+      return next;
+    });
+  }
+
   return (
     <div>
       <PageHeader
         title="设备列表"
         description="查看、搜索并管理当前工作空间的全部设备。"
-        actions={
+        actions={canCreateAsset ? (
           <Button type="button" asChild>
             <Link to="/assets/new">
               <Plus className="mr-1.5 size-4" />
               新增设备
             </Link>
           </Button>
-        }
+        ) : undefined}
       />
 
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -521,15 +548,13 @@ export default function AssetIndexPage() {
         />
         <div className="flex flex-wrap gap-1 rounded-lg border bg-white p-1">
           {tabs.map((tab) => {
-            const next = new URLSearchParams(params);
-            if (tab.value) next.set("status", tab.value);
-            else next.delete("status");
-            next.delete("page");
             const active = status === tab.value;
             return (
-              <Link
+              <button
                 key={tab.value || "all"}
-                to={`/assets?${next.toString()}`}
+                type="button"
+                onClick={() => selectStatus(tab.value)}
+                aria-pressed={active}
                 className={
                   active
                     ? "rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-white"
@@ -537,7 +562,7 @@ export default function AssetIndexPage() {
                 }
               >
                 {tab.label}
-              </Link>
+              </button>
             );
           })}
         </div>
@@ -550,12 +575,28 @@ export default function AssetIndexPage() {
             data={data.items}
             showPagination={false}
           />
+        ) : hasSearch ? (
+          <EmptyState
+            title="没有找到匹配的设备"
+            description={`没有找到与“${searchTerm}”匹配的设备，请检查关键词或调整筛选条件后重试。`}
+            actionHref={clearSearchHref}
+            actionLabel="清除搜索"
+          />
+        ) : hasActiveFilters ? (
+          <EmptyState
+            title="当前筛选条件下没有设备"
+            description="请调整筛选条件后再试。"
+          />
         ) : (
           <EmptyState
             title="还没有设备"
-            description="登记第一台设备后，就可以创建预约、借出和归还记录。"
-            actionHref="/assets/new"
-            actionLabel="登记第一台设备"
+            description={
+              canCreateAsset
+                ? "登记第一台设备后，就可以创建预约、借出和归还记录。"
+                : "当前工作空间还没有设备，请联系管理员登记设备。"
+            }
+            actionHref={canCreateAsset ? "/assets/new" : undefined}
+            actionLabel={canCreateAsset ? "登记第一台设备" : undefined}
           />
         )}
         <Pagination

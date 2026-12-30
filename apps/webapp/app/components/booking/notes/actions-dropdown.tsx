@@ -61,7 +61,7 @@ export const BookingActionsDropdown = ({ noteId }: { noteId: string }) => {
               <DropdownMenuItem className="w-full cursor-pointer rounded  py-2 text-left text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-700">
                 <span className="flex items-center gap-2">
                   <TrashIcon />
-                  Delete
+                  删除
                 </span>
               </DropdownMenuItem>
             </AlertDialogTrigger>
@@ -72,15 +72,14 @@ export const BookingActionsDropdown = ({ noteId }: { noteId: string }) => {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            Are you sure you want to delete this note?
+            确定要删除这条备注吗？
           </AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently remove this note
-            from our servers.
+            此操作不可撤销。该备注将从服务器永久删除。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={disabled}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={disabled}>取消</AlertDialogCancel>
           <fetcher.Form
             action={`/bookings/${params.bookingId}/activity`}
             method="DELETE"
@@ -92,7 +91,7 @@ export const BookingActionsDropdown = ({ noteId }: { noteId: string }) => {
               size="sm"
               disabled={disabled}
             >
-              Delete
+              删除
             </Button>
           </fetcher.Form>
         </AlertDialogFooter>

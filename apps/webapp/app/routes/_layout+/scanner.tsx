@@ -8,6 +8,7 @@ import type {
 import { data, Link, redirect, useNavigate } from "react-router";
 import { addScannedItemAtom } from "~/atoms/qr-scanner";
 import { ErrorContent } from "~/components/errors";
+import { LockIcon } from "~/components/icons/library";
 import Header from "~/components/layout/header";
 import type { HeaderData } from "~/components/layout/header/types";
 import type { OnCodeDetectionSuccessProps } from "~/components/scanner/code-scanner";
@@ -52,6 +53,7 @@ import {
 import type { AllowedModelNames } from "../api+/model-filters";
 
 const DEFAULT_ERROR_TITLE = "不支持的条码";
+const BARCODE_DISABLED_TITLE = "备用条码功能未启用";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: scannerCss },
@@ -291,9 +293,9 @@ const QRScanner = () => {
         if (type === "barcode") {
           if (!canUseBarcodes) {
             triggerError();
-            setErrorTitle("Barcode scanning disabled");
+            setErrorTitle(BARCODE_DISABLED_TITLE);
             setErrorMessage(
-              "Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a Shelf QR code."
+              "当前工作空间未启用备用条码功能，无法识别外部条码或非 Shelf 二维码。请让工作空间所有者开启“备用条码”，或者扫描 Shelf 二维码。"
             );
             setScanMessage("");
             isNavigating.current = false;
@@ -376,6 +378,13 @@ const QRScanner = () => {
           scanMessage={scanMessage}
           errorMessage={errorMessage}
           errorTitle={errorTitle}
+          errorIcon={
+            errorTitle === BARCODE_DISABLED_TITLE ? (
+              <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-primary-50 p-3 text-primary">
+                <LockIcon />
+              </span>
+            ) : undefined
+          }
           actionSwitcher={<ActionSwitcher />}
           savedCameraId={savedCameraId}
         />

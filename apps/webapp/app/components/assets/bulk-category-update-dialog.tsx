@@ -35,8 +35,8 @@ export default function BulkCategoryUpdateDialog() {
               extraContent={({ onItemCreated, closePopover }) => (
                 <InlineEntityCreationDialog
                   type="category"
-                  title="Create new category"
-                  buttonLabel="Create new category"
+                  title="创建分类"
+                  buttonLabel="创建分类"
                   onCreated={(created) => {
                     if (created?.type !== "category") return;
                     const category = created.entity;

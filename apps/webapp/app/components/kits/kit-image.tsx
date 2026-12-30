@@ -50,6 +50,9 @@ export default function KitImage({
 
   const updatedKitImage = fetcher.data?.error ? null : fetcher.data?.kit.image;
   const [isLoading, setIsLoading] = useState(true);
+  const previewTitle = kit.alt.startsWith("Image of ")
+    ? `${kit.alt.slice("Image of ".length)} 的图片`
+    : kit.alt;
   // Settles the spinner on load AND on error: a URL that fails (an expired
   // signed URL, waiting for its refresh) would otherwise spin forever.
   const handleImageSettled = () => {
@@ -167,10 +170,10 @@ export default function KitImage({
             title={
               <div>
                 <div className=" text-lg font-semibold text-gray-900">
-                  {kit.alt}
+                  {previewTitle}
                 </div>
                 <div className="text-sm font-normal text-gray-600">
-                  1 image(s)
+                  1 张图片
                 </div>
               </div>
             }
@@ -185,14 +188,14 @@ export default function KitImage({
               </div>
               <div className="flex w-full justify-center gap-3 px-6 py-3 md:justify-end">
                 <Button to={`/kits/${kitId}/edit`} variant="secondary">
-                  Edit image(s)
+                  编辑图片
                 </Button>
                 <Button
                   type="button"
                   variant="secondary"
                   onClick={handleCloseDialog}
                 >
-                  Close
+                  关闭
                 </Button>
               </div>
             </div>

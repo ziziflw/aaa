@@ -107,7 +107,7 @@ describe("buildCheckinReceipt — individual slices", () => {
     expect(rowFor(result, "ba-2").state).toBe("RETURNED");
     expect(result.totals.returned).toBe(2);
     expect(result.totals.stillOut).toBe(0);
-    expect(result.stamp).toBe("All items returned");
+    expect(result.stamp).toBe("全部物品已归还");
   });
 
   it("counts the unreturned slice in the stamp while a scan check-in is in progress", () => {
@@ -131,7 +131,7 @@ describe("buildCheckinReceipt — individual slices", () => {
 
     expect(rowFor(result, "ba-2").state).toBe("STILL_OUT");
     expect(result.totals.stillOut).toBe(1);
-    expect(result.stamp).toBe("Partial return · 1 still out");
+    expect(result.stamp).toBe("部分归还 · 尚有 1 未归还");
   });
 
   it("reports a slice that never went out as never checked out, neither returned nor still out", () => {
@@ -156,7 +156,7 @@ describe("buildCheckinReceipt — individual slices", () => {
     expect(never.sent).toBe(0);
     expect(never.returned).toBe(0);
     expect(never.stillOut).toBe(0);
-    expect(result.stamp).toBe("All items returned");
+    expect(result.stamp).toBe("全部物品已归还");
   });
 
   it("reports a slice sent out again after its return as still out while the booking runs", () => {
@@ -272,7 +272,7 @@ describe("buildCheckinReceipt on a finished booking", () => {
     expect(row.stillOut).toBe(0);
     expect(row.checkedInAt).toBeNull();
     expect(row.checkedInByIds).toEqual([]);
-    expect(result.stamp).toBe("All items returned");
+    expect(result.stamp).toBe("全部物品已归还");
   });
 
   it("states every item returned when a kit member carries no check-in marker", () => {
@@ -317,7 +317,7 @@ describe("buildCheckinReceipt on a finished booking", () => {
     ]);
     expect(result.totals.returned).toBe(3);
     expect(result.totals.stillOut).toBe(0);
-    expect(result.stamp).toBe("All items returned");
+    expect(result.stamp).toBe("全部物品已归还");
   });
 
   it("keeps a quantity slice's unaccounted units outstanding", () => {
@@ -345,7 +345,7 @@ describe("buildCheckinReceipt on a finished booking", () => {
     expect(row.stillOut).toBe(2);
     // The marker dates the whole slice, and the slice still owes units.
     expect(row.checkedInAt).toBeNull();
-    expect(result.stamp).toBe("Partial return · 2 still out");
+    expect(result.stamp).toBe("部分归还 · 尚有 2 未归还");
   });
 
   it("dates a quantity row from its return logs, not from a marker older than its departure", () => {
@@ -712,7 +712,7 @@ describe("buildCheckinReceipt — status stamp", () => {
     });
 
     expect(result.totals.unitsSentOut).toBe(0);
-    expect(result.stamp).toBe("Nothing was checked out");
+    expect(result.stamp).toBe("未借出任何物品");
   });
 
   it("refuses to call a write-off a return", () => {
@@ -733,7 +733,7 @@ describe("buildCheckinReceipt — status stamp", () => {
 
     expect(result.totals.returned).toBe(0);
     expect(result.totals.stillOut).toBe(0);
-    expect(result.stamp).toBe("All items accounted for");
+    expect(result.stamp).toBe("全部物品已结清");
   });
 
   it("says items returned only when every dispatched unit came back", () => {
@@ -749,7 +749,7 @@ describe("buildCheckinReceipt — status stamp", () => {
       breakdownByBookingAsset: new Map([["ba-1", breakdown({ returned: 4 })]]),
     });
 
-    expect(result.stamp).toBe("All items returned");
+    expect(result.stamp).toBe("全部物品已归还");
   });
 
   it("does not call an outstanding write-off a partial return", () => {
@@ -769,7 +769,7 @@ describe("buildCheckinReceipt — status stamp", () => {
     });
 
     expect(result.totals.returned).toBe(0);
-    expect(result.stamp).toBe("Nothing returned · 4 still out");
+    expect(result.stamp).toBe("未归还任何物品 · 尚有 4 未归还");
   });
 
   it("calls it a partial return once some units have come back", () => {
@@ -787,7 +787,7 @@ describe("buildCheckinReceipt — status stamp", () => {
       ]),
     });
 
-    expect(result.stamp).toBe("Partial return · 4 still out");
+    expect(result.stamp).toBe("部分归还 · 尚有 4 未归还");
   });
 
   it("states the outstanding total in units, not in rows", () => {
@@ -813,7 +813,7 @@ describe("buildCheckinReceipt — status stamp", () => {
     expect(result.totals.stillOut).toBe(4);
     // Two rows, four units. Nothing came back, so the sentence in front of the
     // count says so.
-    expect(result.stamp).toBe("Nothing returned · 4 still out");
+    expect(result.stamp).toBe("未归还任何物品 · 尚有 4 未归还");
   });
 });
 
@@ -996,29 +996,29 @@ describe("formatLatenessNote", () => {
     // The same 15 minutes the Booking Compliance report allows, so the sheet
     // and the report never disagree.
     expect(formatLatenessNote(10 * ONE_MINUTE_MS)).toEqual({
-      text: "on time",
+      text: "准时",
       isLate: false,
     });
     expect(formatLatenessNote(-10 * ONE_MINUTE_MS)).toEqual({
-      text: "on time",
+      text: "准时",
       isLate: false,
     });
   });
 
   it("states an early return as early rather than as a negative lateness", () => {
     expect(formatLatenessNote(-3 * ONE_HOUR_MS)).toEqual({
-      text: "early",
+      text: "提前",
       isLate: false,
     });
   });
 
   it("measures a late return against the planned end", () => {
     expect(formatLatenessNote(16 * ONE_HOUR_MS)).toEqual({
-      text: "16 hours after the planned end",
+      text: "逾期 16 小时",
       isLate: true,
     });
     expect(formatLatenessNote(ONE_HOUR_MS + 30 * ONE_MINUTE_MS)).toEqual({
-      text: "1 hour 30 minutes after the planned end",
+      text: "逾期 1 小时 30 分钟",
       isLate: true,
     });
   });
@@ -1031,7 +1031,7 @@ describe("formatLatenessNote", () => {
         12 * ONE_DAY_MS + 20 * ONE_HOUR_MS + 42 * ONE_MINUTE_MS
       )
     ).toEqual({
-      text: "12 days 20 hours after the planned end",
+      text: "逾期 12 天 20 小时",
       isLate: true,
     });
   });

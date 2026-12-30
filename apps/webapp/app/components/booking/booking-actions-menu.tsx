@@ -123,7 +123,7 @@ const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
         <button
           ref={ref}
           type="button"
-          aria-label="More actions"
+          aria-label="更多操作"
           {...props}
           className={tw(
             "flex rounded outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
@@ -429,7 +429,7 @@ function InteractiveBookingActionsMenu({
                   width="full"
                   onClick={() => setOpen(false)}
                 >
-                  Close
+                  关闭
                 </Button>
               </div>
             </div>

@@ -10,7 +10,6 @@ import {
   CalendarDays,
   ClipboardList,
   History,
-  LayoutDashboard,
   MapPin,
   Package,
   ScanLine,
@@ -40,18 +39,6 @@ export type PineappleNavGroup = {
 };
 
 export const NAV_GROUPS: PineappleNavGroup[] = [
-  {
-    title: "工作台",
-    items: [
-      {
-        title: "总览",
-        href: "/home",
-        icon: LayoutDashboard,
-        // 与权限矩阵一致：只有 Owner / Admin 拥有 dashboard:read
-        roles: ["OWNER", "ADMIN"],
-      },
-    ],
-  },
   {
     title: "设备",
     items: [
@@ -103,7 +90,7 @@ export const NAV_GROUPS: PineappleNavGroup[] = [
         icon: Users,
         roles: ["OWNER", "ADMIN"],
       },
-      { title: "我的借用", href: "/me/bookings", icon: History },
+      { title: "我的预约", href: "/me/bookings", icon: History },
       { title: "我的设备", href: "/me/assets", icon: UserRound },
     ],
   },
@@ -165,7 +152,7 @@ export const PAGE_TITLES: Record<string, string> = {
   "/settings/team/invites": "邀请记录",
   "/settings/general": "工作空间设置",
   "/reports": "统计报表",
-  "/me/bookings": "我的借用",
+  "/me/bookings": "我的预约",
   "/me/assets": "我的设备",
   "/account-details": "账户设置",
 };

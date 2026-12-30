@@ -105,7 +105,7 @@ export function resolveTimeframe(
         // machine-local components of the Date it receives — pass a local
         // wall-clock date built from the pref-tz month so the label names the
         // correct month regardless of the machine's timezone.
-        label: formatMonthLabel(new Date(from.year, from.month - 1, 1), prefs),
+        label: formatMonthLabel(new Date(from.year, from.month - 1, 1)),
       };
     }
 
@@ -117,7 +117,7 @@ export function resolveTimeframe(
         from: from.toJSDate(),
         to: to.toJSDate(),
         // See this_month: label date is a machine-local wall-clock proxy.
-        label: formatMonthLabel(new Date(from.year, from.month - 1, 1), prefs),
+        label: formatMonthLabel(new Date(from.year, from.month - 1, 1)),
       };
     }
 
@@ -195,20 +195,13 @@ export function resolveTimeframe(
 }
 
 /**
- * Format a full month + year label (e.g. "April 2026") in the caller's
- * configured date-part order. Month/year names stay English by design; only
- * ORDER is prefs-driven.
+ * Format a full month + year label in Chinese (e.g. "2026年4月").
  *
  * @param date - The month to label (first-of-month date)
- * @param prefs - Resolved user format prefs
  * @returns the assembled month label
  */
-function formatMonthLabel(date: Date, prefs: ResolvedFormatPrefs): string {
-  return formatDate(date, prefs, {
-    month: "long",
-    year: "numeric",
-    localeOnly: true,
-  });
+function formatMonthLabel(date: Date): string {
+  return `${date.getFullYear()}年${date.getMonth() + 1}月`;
 }
 
 /**

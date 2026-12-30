@@ -50,7 +50,7 @@ export function useCsvExport(reportId: string, timeframePreset: string) {
       const response = await fetch(exportUrl);
 
       if (!response.ok) {
-        throw new Error("Export failed");
+        throw new Error("导出失败");
       }
 
       // Create blob and trigger download
@@ -66,15 +66,15 @@ export function useCsvExport(reportId: string, timeframePreset: string) {
 
       // Show success notification
       showNotification({
-        title: "Export complete",
-        message: `Downloaded ${fileName}`,
+        title: "导出完成",
+        message: `已下载 ${fileName}`,
         icon: { name: "success", variant: "success" },
         senderId: null,
       });
     } catch (_error) {
       showNotification({
-        title: "Export failed",
-        message: "Unable to download the report. Please try again.",
+        title: "导出失败",
+        message: "无法下载报表，请重试。",
         icon: { name: "trash", variant: "error" },
         senderId: null,
       });

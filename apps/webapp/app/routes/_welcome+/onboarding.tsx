@@ -112,7 +112,7 @@ function createOnboardingSchema({
     .object({
       username: z
         .string()
-        .min(4, { message: "Must be at least 4 characters long" }),
+        .min(2, { message: "用户名至少需要 2 个字符" }),
       firstName: z.string().min(1, { message: "First name is required" }),
       lastName: z.string().min(1, { message: "Last name is required" }),
       // When the user already has a password (e.g. signed up via email/pass),

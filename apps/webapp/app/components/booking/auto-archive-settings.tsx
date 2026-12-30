@@ -13,6 +13,7 @@ import { useDisabled } from "~/hooks/use-disabled";
 import type { BookingSettingsActionData } from "~/routes/_layout+/settings.bookings";
 import { getValidationErrors } from "~/utils/http";
 import { BOOKING_SETTINGS_ANCHORS } from "~/utils/settings-card-anchors";
+import { SHOW_DESCRIPTIVE_TEXT } from "~/utils/ui-visibility";
 
 export const AutoArchiveToggleSchema = z.object({
   autoArchiveBookings: z
@@ -77,7 +78,9 @@ export function AutoArchiveSettings({
     <Card id={BOOKING_SETTINGS_ANCHORS.automation} className="my-0">
       <div className="mb-4 border-b pb-4">
         <CardTitle>{header.title}</CardTitle>
-        <p className="text-sm text-gray-600">{header.subHeading}</p>
+        {SHOW_DESCRIPTIVE_TEXT ? (
+          <p className="text-sm text-gray-600">{header.subHeading}</p>
+        ) : null}
       </div>
       <div>
         {/* Toggle form - auto-submits on change */}

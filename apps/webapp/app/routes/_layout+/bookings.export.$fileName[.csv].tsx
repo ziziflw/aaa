@@ -59,6 +59,7 @@ export const loader = async ({
       bookingsIds: bookingsIds.split(","),
       userId,
       canSeeAllBookings: access.bookings.seeAll,
+      canSeeAllDrafts: access.bookings.writeAll,
       canSeeAllCustody: access.custody.seeAll,
       organizationId,
       // The list a "全选" stands for. It only narrows: the export ANDs

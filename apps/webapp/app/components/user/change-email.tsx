@@ -6,6 +6,7 @@ import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useUserData } from "~/hooks/use-user-data";
 import type { action } from "~/routes/_layout+/account-details.general";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import Input from "../forms/input";
 import { PenIcon } from "../icons/library";
 import { Dialog, DialogPortal } from "../layout/dialog";
@@ -28,11 +29,11 @@ export const createChangeEmailSchema = (
             !ssoDomains?.length || !ssoDomains.includes(email.split("@")[1]),
           {
             message:
-              "The email's domain is not allowed for security reasons. For more information, please get in touch with support.",
+              "出于安全原因，不允许使用该邮箱域名。如需了解详情，请联系技术支持。",
           }
         )
         .refine((email) => email.toLowerCase() !== currentEmail.toLowerCase(), {
-          message: "New email must be different from your current email",
+          message: "新邮箱必须与当前邮箱不同",
         }),
       confirmEmail: z.string(),
     })
@@ -40,7 +41,7 @@ export const createChangeEmailSchema = (
       if (newEmail !== confirmEmail) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Emails do not match",
+          message: "两次输入的邮箱不一致",
           path: ["confirmEmail"],
         });
       }
@@ -51,8 +52,8 @@ const OTPVerificationSchema = z.object({
   type: z.literal("verifyEmailChange"),
   otp: z
     .string()
-    .min(6, "Code must be 6 digits")
-    .max(6, "Code must be 6 digits"),
+    .min(6, "验证码必须为 6 位数字")
+    .max(6, "验证码必须为 6 位数字"),
 });
 
 interface FormState {
@@ -115,6 +116,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
     : null;
 
   const isOtpInvalidError =
+    actionData?.error?.message === "验证码无效或已过期" ||
     actionData?.error?.message === "Invalid or expired verification code";
 
   useEffect(() => {
@@ -151,13 +153,13 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
             <div>
               <h4 className="font-medium">
                 {formState.isAwaitingOtp
-                  ? "Verify Email Change"
-                  : "Change Email Address"}
+                  ? "验证邮箱修改"
+                  : "修改邮箱地址"}
               </h4>
               <p className="text-sm text-gray-500">
                 {formState.isAwaitingOtp
-                  ? `Enter the verification code sent to ${formState.newEmail}`
-                  : `Current email: ${currentEmail}`}
+                  ? `请输入发送至 ${formState.newEmail} 的验证码`
+                  : `当前邮箱：${currentEmail}`}
               </p>
             </div>
           }
@@ -175,7 +177,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   placeholder=""
                   disabled={disabled}
                   className="w-full"
-                  label="New email address"
+                  label="新邮箱地址"
                   error={emailZo.errors.email()?.message}
                 />
 
@@ -186,7 +188,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   placeholder=""
                   disabled={disabled}
                   className="w-full"
-                  label="Confirm new email"
+                  label="确认新邮箱"
                   error={emailZo.errors.confirmEmail()?.message}
                 />
 
@@ -198,11 +200,13 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     actionData?.error?.additionalData?.validationErrors
                   ).map((error) => (
                     <div key={error.message} className="text-error-500">
-                      {error.message}
+                      {translateValidationMessage(error.message)}
                     </div>
                   ))
                 ) : serverError ? ( // Other server errors
-                  <div className="text-error-500">{serverError}</div>
+                  <div className="text-error-500">
+                    {translateValidationMessage(serverError)}
+                  </div>
                 ) : null}
 
                 <div className="flex justify-end gap-2">
@@ -212,7 +216,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     disabled={disabled}
                     variant="secondary"
                   >
-                    Cancel
+                    取消
                   </Button>
                   <Button
                     type="submit"
@@ -220,7 +224,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     name="intent"
                     value="initiateEmailChange"
                   >
-                    {disabled ? "Updating..." : "Update email"}
+                    {disabled ? "正在更新…" : "更新邮箱"}
                   </Button>
                 </div>
               </div>
@@ -239,10 +243,10 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                   ref={otpInputRef}
                   name={otpZo.fields.otp()}
                   type="text"
-                  placeholder="Enter 6-digit code"
+                  placeholder="请输入 6 位验证码"
                   disabled={disabled}
                   className="w-full"
-                  label="Verification code"
+                  label="验证码"
                   maxLength={6}
                   defaultValue=""
                   error={
@@ -258,7 +262,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     disabled={disabled}
                     variant="secondary"
                   >
-                    Cancel
+                    取消
                   </Button>
                   <Button
                     type="submit"
@@ -266,7 +270,7 @@ export const ChangeEmailForm = ({ currentEmail }: { currentEmail: string }) => {
                     name="intent"
                     value="verifyEmailChange"
                   >
-                    {disabled ? "Verifying..." : "Verify"}
+                    {disabled ? "正在验证…" : "验证"}
                   </Button>
                 </div>
               </div>
@@ -292,7 +296,7 @@ function ResendCodeForm({
     <div className="flex items-center justify-center gap-2">
       {/* @ts-expect-error */}
       {fetcher?.data?.success ? (
-        <div className="text-success-500">Code has been resent.</div>
+        <div className="text-success-500">验证码已重新发送。</div>
       ) : null}
       <Button
         variant="block-link-gray"
@@ -311,7 +315,7 @@ function ResendCodeForm({
           });
         }}
       >
-        {localDisabled ? "Sending code..." : "Resend code"}
+        {localDisabled ? "正在发送…" : "重新发送验证码"}
       </Button>
     </div>
   ) : null;

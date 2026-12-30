@@ -39,6 +39,8 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       canSeeAllCustody: access.custody.seeAll,
       request,
       organizationId,
+      // “我的设备”同时显示当前用户创建的和分配给当前用户的设备。
+      includeCreatedAssets: true,
     });
 
     return data(payload(loaderData), { headers });

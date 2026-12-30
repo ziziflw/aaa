@@ -296,7 +296,7 @@ describe("GenericItemRow failed lookups", () => {
 
     await waitFor(() => {
       expect(store.get(scannedItemsAtom)["qr-1"]).toEqual({
-        error: "Failed to fetch item",
+        error: "获取项目失败",
         pendingLookup: true,
         codeType: "barcode",
       });

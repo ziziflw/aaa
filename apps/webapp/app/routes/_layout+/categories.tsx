@@ -5,7 +5,13 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
-import { data, Link, Outlet, useLoaderData } from "react-router";
+import {
+  data,
+  Link,
+  Outlet,
+  useLoaderData,
+  useSearchParams,
+} from "react-router";
 import { z } from "zod";
 import { ErrorContent } from "~/components/errors";
 import type { HeaderData } from "~/components/layout/header/types";
@@ -226,8 +232,18 @@ const columns: ColumnDef<CategoryRow>[] = [
 ];
 
 export default function CategoriesPage() {
-  const { items, page, totalPages, totalItems, search } =
+  const { items, page, totalPages, totalItems, search, hasActiveFilters } =
     useLoaderData<typeof loader>();
+  const [params] = useSearchParams();
+  const searchTerm = search?.trim() ?? "";
+  const hasSearch = searchTerm.length > 0;
+  const clearSearchParams = new URLSearchParams(params);
+  clearSearchParams.delete("s");
+  clearSearchParams.delete("page");
+  const clearSearchQuery = clearSearchParams.toString();
+  const clearSearchHref = clearSearchQuery
+    ? `/categories?${clearSearchQuery}`
+    : "/categories";
 
   return (
     <div>
@@ -254,6 +270,18 @@ export default function CategoriesPage() {
       <div className="overflow-hidden rounded-xl border bg-white">
         {items.length > 0 ? (
           <DataTable columns={columns} data={items} showPagination={false} />
+        ) : hasSearch ? (
+          <EmptyState
+            title="没有找到匹配的设备分类"
+            description={`没有找到与“${searchTerm}”匹配的设备分类，请检查关键词后重试。`}
+            actionHref={clearSearchHref}
+            actionLabel="清除搜索"
+          />
+        ) : hasActiveFilters ? (
+          <EmptyState
+            title="当前筛选条件下没有设备分类"
+            description="请调整筛选条件后再试。"
+          />
         ) : (
           <EmptyState
             title="还没有设备分类"

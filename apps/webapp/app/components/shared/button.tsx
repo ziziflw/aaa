@@ -8,6 +8,7 @@ import type {
 import { ExternalLinkIcon } from "@radix-ui/react-icons";
 import { Link, type LinkProps } from "react-router";
 import { tw } from "~/utils/tw";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { DisabledReasonHoverCard } from "./disabled-reason-hover-card";
 import type { IconType } from "./icons-map";
 import {
@@ -418,7 +419,9 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(
           {buttonContent}
         </Component>
         {!hideErrorText && error && (
-          <div className="text-sm text-error-500">{error}</div>
+          <div className="text-sm text-error-500">
+            {translateValidationMessage(error)}
+          </div>
         )}
       </>
     );

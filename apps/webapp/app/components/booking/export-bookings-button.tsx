@@ -19,8 +19,8 @@ export function ExportBookingsButton() {
   const list = useBookingsList();
 
   const allSelected = isSelectingAllItems(selectedBookings);
-  const title = `Export selection ${
-    disabled ? "" : allSelected ? "(All)" : `(${selectedBookings.length})`
+  const title = `导出所选${
+    disabled ? "" : allSelected ? "（全部）" : `（${selectedBookings.length}）`
   }`;
 
   /** Get the bookingsIds from the atom and add them to bookingsIds search param */
@@ -77,7 +77,7 @@ export function ExportBookingsButton() {
       title={title}
       disabled={
         disabled
-          ? { reason: "You must select at least 1 booking to export" }
+          ? { reason: "请至少选择一条预约再导出" }
           : isDownloading
       }
     >

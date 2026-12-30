@@ -24,7 +24,7 @@ export const UserDetailsFormSchema = z.object({
     .transform((email) => email.toLowerCase()),
   username: z
     .string()
-    .min(4, { message: "Must be at least 4 characters long" }),
+    .min(2, { message: "用户名至少需要 2 个字符" }),
   firstName: z.string().optional(),
   lastName: z.string().optional(),
 });

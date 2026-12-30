@@ -160,7 +160,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
          * re-decide visibility before the row is read, where it can no longer
          * honour the workspace override.
          */
-        AND: [bookingDraftVisibilityClause(user.id)],
+        AND: [bookingDraftVisibilityClause(user.id, access.bookings.writeAll)],
       },
       select: {
         id: true,

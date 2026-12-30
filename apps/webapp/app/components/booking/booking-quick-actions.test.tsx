@@ -206,7 +206,7 @@ function buttonLabels(): string[] {
 }
 
 /** The ⋯ trigger's accessible name; it is not one of the icon actions. */
-const MORE_ACTIONS = "More actions";
+const MORE_ACTIONS = "更多操作";
 
 /** Opens the row's ⋯ menu (the desktop trigger is rendered first). */
 function openMenu() {
@@ -219,7 +219,7 @@ function menuEntries(): string[] {
     .queryAllByRole("button")
     .filter((button) => !button.hasAttribute("aria-label"))
     .map((button) => button.textContent ?? "")
-    .filter((text) => text !== "" && text !== "Close");
+    .filter((text) => text !== "" && text !== "关闭");
 }
 
 describe("BookingQuickActions: what the row renders", () => {

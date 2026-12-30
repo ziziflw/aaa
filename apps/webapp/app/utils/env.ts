@@ -6,6 +6,7 @@ declare global {
   interface Window {
     env: {
       NODE_ENV: "development" | "production" | "test";
+      SERVER_URL: string;
       SUPABASE_URL: string;
       SUPABASE_ANON_PUBLIC: string;
       MAPTILER_TOKEN: string;
@@ -638,6 +639,7 @@ export const CHROME_EXECUTABLE_PATH = getEnv("CHROME_EXECUTABLE_PATH", {
 export function getBrowserEnv() {
   return {
     NODE_ENV,
+    SERVER_URL,
     SUPABASE_URL,
     SUPABASE_ANON_PUBLIC,
     MAPTILER_TOKEN,

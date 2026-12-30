@@ -205,6 +205,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
         userId,
         canSeeAllBookings: access.bookings.seeAll,
         canSeeAllCustody: access.custody.seeAll,
+        canSeeAllDrafts: access.bookings.writeAll,
       }),
       getMemberCalendarFeedUrl({ organizationId, userId }),
     ]);
@@ -229,7 +230,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       userId,
       calendarFeedUrl,
       searchFieldTooltip: {
-        title: "Search your bookings",
+        title: "搜索预约",
         text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
       },
     });

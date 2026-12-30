@@ -344,7 +344,10 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
        * and nested in a single AND member so the search `OR` above cannot widen
        * it back open.
        */
-      where.AND = [...(where.AND ?? []), bookingDraftVisibilityClause(userId)];
+      where.AND = [
+        ...(where.AND ?? []),
+        bookingDraftVisibilityClause(userId, access.bookings.writeAll),
+      ];
 
       /**
        * Standard booking READ visibility: SELF_SERVICE / BASE users only see

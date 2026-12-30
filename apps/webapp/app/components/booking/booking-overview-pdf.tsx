@@ -74,9 +74,15 @@ export function bookingPdfTitle(
   templateName: string | null,
   bookingName: string
 ) {
+  const localizedTemplateName =
+    templateName === "Checklist"
+      ? "清单"
+      : templateName === "Check-out receipt"
+        ? "借出回执"
+        : templateName;
   return templateName === null
-    ? `Booking checklist for ${bookingName}`
-    : `${templateName} - ${bookingName}`;
+    ? `预约清单 - ${bookingName}`
+    : `${localizedTemplateName} - ${bookingName}`;
 }
 
 /**
@@ -236,7 +242,7 @@ export const BookingOverviewPDF = ({
                     <SelectTrigger
                       aria-labelledby={`template-picker-label-${booking.id}`}
                     >
-                      <SelectValue placeholder="Loading templates..." />
+                      <SelectValue placeholder="正在加载模板…" />
                     </SelectTrigger>
                     <SelectContent
                       position="popper"
@@ -278,7 +284,7 @@ export const BookingOverviewPDF = ({
             <div className="grow">
               {isLoading ? (
                 <div className="flex h-full flex-col items-center justify-center gap-2">
-                  <div>Generating PDF preview...</div>
+                  <div>正在生成 PDF 预览…</div>
                   <div>
                     <Spinner />
                   </div>
@@ -297,7 +303,7 @@ export const BookingOverviewPDF = ({
                       loadTemplate();
                     }}
                   >
-                    Try again
+                    重试
                   </Button>
                 </div>
               ) : (
@@ -316,7 +322,7 @@ export const BookingOverviewPDF = ({
                 variant="secondary"
                 onClick={handleCloseDialog}
               >
-                Cancel
+                取消
               </Button>
             </div>
           </div>
@@ -362,23 +368,23 @@ const COLUMN_CELLS: Record<
     td: "border-r border-gray-300 px-1 py-2.5 text-sm text-gray-600",
   },
   image: {
-    header: "Image",
+    header: "图片",
     th: th("px-1.5"),
     td: "border-r border-gray-300 px-1.5 py-2.5 text-sm text-gray-600",
   },
-  name: { header: "Name", th: th("px-2"), td: wrappingTd("px-2") },
+  name: { header: "名称", th: th("px-2"), td: wrappingTd("px-2") },
   quantity: {
-    header: "Qty",
+    header: "数量",
     th: th("px-1"),
     td: "break-words border-r border-gray-300 px-1 py-2.5 text-center text-sm text-gray-600",
   },
-  kit: { header: "Kit", th: th("px-2"), td: wrappingTd("px-2") },
-  category: { header: "Category", th: th("px-2"), td: wrappingTd("px-2") },
-  location: { header: "Location", th: th("px-2"), td: wrappingTd("px-2") },
+  kit: { header: "套装", th: th("px-2"), td: wrappingTd("px-2") },
+  category: { header: "分类", th: th("px-2"), td: wrappingTd("px-2") },
+  location: { header: "存放位置", th: th("px-2"), td: wrappingTd("px-2") },
   // Wide enough for the tick box and code line, and for an 11-character
   // Code 128 picture at 0.25mm per bar. The code text wraps on `break-all`.
   code: {
-    header: "Code",
+    header: "编码",
     th: "border-b border-r border-gray-300 p-2.5 text-left text-xs font-medium",
     td: "border-r border-gray-300 p-2.5 text-sm text-gray-600",
   },
@@ -515,7 +521,7 @@ export const BookingPDFPreview = ({
         return (
           <AssetPrintImage
             asset={asset}
-            alt={`Image of ${asset.title}`}
+            alt={`${asset.title} 的图片`}
             className="size-14"
           />
         );
@@ -538,7 +544,7 @@ export const BookingPDFPreview = ({
                 gone out. */}
             <When truthy={!!asset.isRemovedFromKit}>
               <span className="mt-1 block text-xs text-gray-500">
-                Removed from kit, kept as a record of what was booked
+                已从套装中移除，保留作为预约记录
               </span>
             </When>
           </>
@@ -560,14 +566,14 @@ export const BookingPDFPreview = ({
             <When truthy={!printsCodeOnLine}>
               <AssetCodePrintImage
                 image={codeImage}
-                alt={`Code of ${asset.title}`}
+                alt={`${asset.title} 的编码`}
                 squareClassName="size-14"
               />
             </When>
             <div className="flex items-center gap-3">
               <input
                 type="checkbox"
-                aria-label={`Mark ${asset.title} as picked`}
+                aria-label={`将 ${asset.title} 标记为已拣选`}
                 className="block size-5 border"
               />
               {/* Printed even when there is no picture: the code is the part
@@ -619,16 +625,16 @@ export const BookingPDFPreview = ({
           )}
         >
           <div className="flex border-b border-gray-300 p-2">
-            <span className="min-w-[150px] text-sm font-medium">Booking</span>
+            <span className="min-w-[150px] text-sm font-medium">预约</span>
             <span className="grow text-gray-600">{booking?.name}</span>
           </div>
           <div className="flex border-b border-gray-300 p-2">
-            <span className="min-w-[150px] text-sm font-medium">Custodian</span>
+            <span className="min-w-[150px] text-sm font-medium">保管人</span>
             <span className="grow text-gray-600">{custodianName}</span>
           </div>
           <div className="flex border-b border-gray-300 p-2">
             <span className="min-w-[150px] text-sm font-medium">
-              Booking period
+              预约期间
             </span>
             <span className="grow text-gray-600">
               {pdfMeta?.from && pdfMeta?.to
@@ -640,7 +646,7 @@ export const BookingPDFPreview = ({
           <When truthy={isPeriodDifferentFromOriginal}>
             <div className="flex border-b border-gray-300 p-2">
               <span className="min-w-[150px] text-sm font-medium">
-                Original period
+                原始期间
               </span>
               <span className="grow text-gray-600">{`${
                 isFromDifferentFromOriginal
@@ -655,7 +661,7 @@ export const BookingPDFPreview = ({
           <When truthy={hasDescription}>
             <div className="flex border-b border-gray-300 p-2">
               <span className="min-w-[150px] text-sm font-medium">
-                Description
+                描述
               </span>
               <span className="grow whitespace-pre-wrap text-gray-600">
                 {booking.description}
@@ -666,7 +672,7 @@ export const BookingPDFPreview = ({
           <When truthy={config.totalValue}>
             <div className="flex p-2">
               <span className="min-w-[150px] text-sm font-medium">
-                Total assets value
+                设备总价值
               </span>
               <span className="grow whitespace-pre-wrap text-gray-600">
                 {totalValue}
@@ -681,7 +687,7 @@ export const BookingPDFPreview = ({
                 !config.totalValue && "border-t-0"
               )}
             >
-              <span className="min-w-[150px] text-sm font-medium">Tags</span>
+              <span className="min-w-[150px] text-sm font-medium">标签</span>
 
               <div className="flex flex-wrap items-center gap-2">
                 {booking.tags.map((tag) => (
@@ -775,7 +781,7 @@ export const BookingPDFPreview = ({
                       <td colSpan={columns.length} className="p-2.5 text-left">
                         <AssetCodePrintImage
                           image={codeImage}
-                          alt={`Code of ${asset.title}`}
+                          alt={`${asset.title} 的编码`}
                           squareClassName="size-14"
                         />
                       </td>
@@ -788,7 +794,7 @@ export const BookingPDFPreview = ({
                         <When truthy={!!description}>
                           <div className="flex items-start gap-4 bg-gray-100 p-4">
                             <div className="w-20 text-xs">
-                              Asset Description
+                              设备描述
                             </div>
                             <div className="flex-1 text-sm">
                               {truncateText(
@@ -835,7 +841,7 @@ export const BookingPDFPreview = ({
         <When truthy={outstandingModelRequests.length > 0}>
           <section className="mt-5 border border-gray-300">
             <div className="border-b border-gray-300 bg-gray-50 p-2.5">
-              <h2 className="m-0 text-sm font-medium">Requested models</h2>
+              <h2 className="m-0 text-sm font-medium">指定型号需求</h2>
             </div>
             <ul className="m-0 list-none p-0">
               {outstandingModelRequests.map((req) => (
@@ -858,13 +864,13 @@ export const BookingPDFPreview = ({
             be written. */}
         <When truthy={config.signatureLines}>
           <section
-            aria-label="Signatures"
+            aria-label="签名"
             className="mt-12 grid grid-cols-2 gap-10 [break-inside:avoid]"
           >
             <div>
               <div className="h-12 border-b border-gray-500" />
               <div className="mt-1 text-xs text-gray-600">
-                Custodian signature · date
+                保管人签名 · 日期
               </div>
               <div className="text-sm text-gray-900">
                 {custodianSignatureName}
@@ -872,7 +878,7 @@ export const BookingPDFPreview = ({
             </div>
             <div>
               <div className="h-12 border-b border-gray-500" />
-              <div className="mt-1 text-xs text-gray-600">Issued by · date</div>
+              <div className="mt-1 text-xs text-gray-600">发放人 · 日期</div>
             </div>
           </section>
         </When>

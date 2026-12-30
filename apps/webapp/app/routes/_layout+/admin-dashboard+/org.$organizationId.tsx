@@ -32,6 +32,7 @@ import {
 } from "~/modules/organization/service.server";
 import { createDefaultWorkingHours } from "~/modules/working-hours/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 
 import { csvDataFromRequest } from "~/utils/csv.server";
 import { ShelfError, makeShelfError } from "~/utils/error";
@@ -359,7 +360,7 @@ export default function OrgPage() {
       {/* A refused save (for example SSO details with no group mapped) */}
       {actionData?.error?.message ? (
         <div role="alert" className="my-4 bg-red-100 p-4 text-red-700">
-          {actionData.error.message}
+          {translateValidationMessage(actionData.error.message)}
         </div>
       ) : null}
       <div className="my-5 flex gap-3">

@@ -50,10 +50,16 @@ import {
 } from "~/utils/custom-fields";
 import { isFormProcessing } from "~/utils/form";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import type { DataOrErrorResponse } from "~/utils/http.server";
 import { useBarcodePermissions } from "~/utils/permissions/use-barcode-permissions";
 import { scrollToFirstErrorOnNextFrame } from "~/utils/scroll-to-error";
 import { tw } from "~/utils/tw";
+import {
+  SHOW_ASSET_BARCODES,
+  SHOW_ASSET_CUSTOM_FIELDS,
+  SHOW_DESCRIPTIVE_TEXT,
+} from "~/utils/ui-visibility";
 import {
   optionalNumberFromString,
   requiredNumberFromString,
@@ -385,9 +391,13 @@ const AssetFormInner = ({
   >(barcodes ?? []);
 
   const loaderData = useLoaderData<typeof loader>();
-  const customFields = loaderData.customFields
-    .filter((cf) => cf.active)
-    .map(toCustomFieldZodSchema);
+  // 自定义字段区块隐藏时，不再把它们加入表单校验，避免必填字段
+  // 因没有可见输入而阻止保存。服务器端 action 使用同一开关。
+  const customFields = SHOW_ASSET_CUSTOM_FIELDS
+    ? loaderData.customFields
+        .filter((cf) => cf.active)
+        .map(toCustomFieldZodSchema)
+    : [];
   // When editing, what the asset stores now: a Link field accepts its stored
   // value unchanged, as the edit action does.
   const storedValues = useMemo(
@@ -876,11 +886,13 @@ const AssetFormInner = ({
             <h2 className="mb-1 text-[18px] font-semibold">
               {bulkMode ? "从型号批量创建设备" : "基本信息"}
             </h2>
-            <p>
-              {bulkMode
-                ? "从型号一次创建多台设备，下方通用字段会应用到每台设备。"
-                : "设备的基本信息。"}
-            </p>
+            {SHOW_DESCRIPTIVE_TEXT ? (
+              <p>
+                {bulkMode
+                  ? "从型号一次创建多台设备，下方通用字段会应用到每台设备。"
+                  : "设备的基本信息。"}
+              </p>
+            ) : null}
           </div>
           <div className="hidden flex-1 justify-end gap-2 md:flex">
             <Actions
@@ -1012,10 +1024,12 @@ const AssetFormInner = ({
             rowLabel={"跟踪方式"}
             className="border-b-0 pb-[10px]"
             subHeading={
-              <p>
-                {trackingMethodHint}{" "}
-                <TrackingMethodGuideLink isEditMode={isEditMode} />
-              </p>
+              SHOW_DESCRIPTIVE_TEXT ? (
+                <p>
+                  {trackingMethodHint}{" "}
+                  <TrackingMethodGuideLink isEditMode={isEditMode} />
+                </p>
+              ) : undefined
             }
             required={true}
           >
@@ -1029,10 +1043,12 @@ const AssetFormInner = ({
             {/* FormRow hides the label column below `lg`, so the hint and
                 guide link are repeated here for narrow viewports — same
                 pattern as the main-image row's format note. */}
-            <p className="mt-2 text-[13px] text-gray-600 lg:hidden">
-              {trackingMethodHint}{" "}
-              <TrackingMethodGuideLink isEditMode={isEditMode} />
-            </p>
+            {SHOW_DESCRIPTIVE_TEXT ? (
+              <p className="mt-2 text-[13px] text-gray-600 lg:hidden">
+                {trackingMethodHint}{" "}
+                <TrackingMethodGuideLink isEditMode={isEditMode} />
+              </p>
+            ) : null}
           </FormRow>
         </When>
 
@@ -1214,10 +1230,12 @@ const AssetFormInner = ({
             previewAlt="Asset main image"
             validateFileAtom={assetImageValidateFileAtom}
             hint={
-              <>
-                支持 PNG、JPG、JPEG、WebP（最大 8MB），上传后宽度调整为
-                1200px。
-              </>
+              SHOW_DESCRIPTIVE_TEXT ? (
+                <>
+                  支持 PNG、JPG、JPEG、WebP（最大 8MB），上传后宽度调整为
+                  1200px。
+                </>
+              ) : null
             }
             onFileChange={(file) => setHasPickedImage(Boolean(file))}
             aboveInput={
@@ -1228,10 +1246,12 @@ const AssetFormInner = ({
                     Boolean(inheritableAssetModelImage || hasOwnImage)
                   }
                 >
-                  <p className="mb-1 text-sm text-gray-600">
-                    The picked image becomes this asset's own image when you
-                    save.
-                  </p>
+                  {SHOW_DESCRIPTIVE_TEXT ? (
+                    <p className="mb-1 text-sm text-gray-600">
+                      The picked image becomes this asset's own image when you
+                      save.
+                    </p>
+                  ) : null}
                 </When>
                 <When
                   truthy={
@@ -1241,7 +1261,9 @@ const AssetFormInner = ({
                   <p className="mb-1 text-sm text-gray-600">
                     {showOwnImagePreview ? (
                       <>
-                        This asset uses its own image.{" "}
+                        {SHOW_DESCRIPTIVE_TEXT
+                          ? "This asset uses its own image. "
+                          : null}
                         <Button
                           type="button"
                           variant="link"
@@ -1253,11 +1275,15 @@ const AssetFormInner = ({
                       </>
                     ) : (
                       <>
-                        Using the image from{" "}
-                        <span className="font-medium text-gray-700">
-                          {selectedAssetModel?.name ?? "the selected model"}
-                        </span>
-                        . Upload one below to override it for this asset.
+                        {SHOW_DESCRIPTIVE_TEXT ? (
+                          <>
+                            Using the image from{" "}
+                            <span className="font-medium text-gray-700">
+                              {selectedAssetModel?.name ?? "the selected model"}
+                            </span>
+                            . Upload one below to override it for this asset.
+                          </>
+                        ) : null}
                         <When truthy={clearMainImage}>
                           {" "}
                           <Button
@@ -1382,7 +1408,7 @@ const AssetFormInner = ({
             allowClear={true}
             extraContent={({ onItemCreated, closePopover }) => (
               <InlineEntityCreationDialog
-                title="Create new category"
+                title="创建分类"
                 type="category"
                 buttonLabel="创建分类"
                 onCreated={(created) => {
@@ -1497,7 +1523,7 @@ const AssetFormInner = ({
               extraContent={({ onItemCreated, closePopover }) => (
                 <InlineEntityCreationDialog
                   type="location"
-                  title="Create new location"
+                  title="创建位置"
                   buttonLabel="创建位置"
                   onCreated={(created) => {
                     if (created?.type !== "location") return;
@@ -1562,51 +1588,55 @@ const AssetFormInner = ({
             per-asset inside createAsset (so each of the N rows still
             gets its own auto-allocated barcode when the workspace
             preference is enabled). */}
-        <When truthy={!bulkMode}>
-          {canUseBarcodes ? (
-            <>
-              <FormRow
-                rowLabel={"条码"}
-                className="border-b-0"
-                subHeading="为该设备添加额外条码（Code 128、Code 39 或 Data Matrix）。注意：每台设备都会自动生成一个默认的菠萝二维码用于追踪。"
-              >
-                <BarcodesInput
-                  ref={barcodesInputRef}
-                  barcodes={barcodes || []}
-                  typeName={(i) => `barcodes[${i}].type`}
-                  valueName={(i) => `barcodes[${i}].value`}
-                  idName={(i) => `barcodes[${i}].id`}
-                  disabled={disabled}
-                  onBarcodesChange={setLiveBarcodes}
+        {SHOW_ASSET_BARCODES ? (
+          <When truthy={!bulkMode}>
+            {canUseBarcodes ? (
+              <>
+                <FormRow
+                  rowLabel={"条码"}
+                  className="border-b-0"
+                  subHeading="为该设备添加额外条码（Code 128、Code 39 或 Data Matrix）。注意：每台设备都会自动生成一个默认二维码用于追踪。"
+                >
+                  <BarcodesInput
+                    ref={barcodesInputRef}
+                    barcodes={barcodes || []}
+                    typeName={(i) => `barcodes[${i}].type`}
+                    valueName={(i) => `barcodes[${i}].value`}
+                    idName={(i) => `barcodes[${i}].id`}
+                    disabled={disabled}
+                    onBarcodesChange={setLiveBarcodes}
+                  />
+                </FormRow>
+
+                {/* why: newly-added barcodes in this edit session have no id yet
+                    and cannot be referenced server-side until the asset is
+                    saved. Filtering keeps the selector in sync with persisted
+                    ids only; the selector's empty-state copy already explains
+                    this gap to the user. */}
+                <PreferredBarcodeFormRow
+                  barcodes={liveBarcodes.filter(
+                    (b): b is typeof b & { id: string } =>
+                      typeof b.id === "string" && b.id.length > 0
+                  )}
+                  defaultValue={preferredBarcodeId}
+                  workspacePreference={currentOrganization?.qrIdDisplayPreference}
                 />
+              </>
+            ) : (
+              <FormRow rowLabel={"条码"} className="border-b-0">
+                <UnlockBarcodesBanner />
               </FormRow>
+            )}
+          </When>
+        ) : null}
 
-              {/* why: newly-added barcodes in this edit session have no id yet
-                  and cannot be referenced server-side until the asset is
-                  saved. Filtering keeps the selector in sync with persisted
-                  ids only; the selector's empty-state copy already explains
-                  this gap to the user. */}
-              <PreferredBarcodeFormRow
-                barcodes={liveBarcodes.filter(
-                  (b): b is typeof b & { id: string } =>
-                    typeof b.id === "string" && b.id.length > 0
-                )}
-                defaultValue={preferredBarcodeId}
-                workspacePreference={currentOrganization?.qrIdDisplayPreference}
-              />
-            </>
-          ) : (
-            <FormRow rowLabel={"条码"} className="border-b-0">
-              <UnlockBarcodesBanner />
-            </FormRow>
-          )}
-        </When>
-
-        <AssetCustomFields
-          currency={currency}
-          fieldErrors={customFieldErrors}
-          modelPrefill={modelPrefill}
-        />
+        {SHOW_ASSET_CUSTOM_FIELDS ? (
+          <AssetCustomFields
+            currency={currency}
+            fieldErrors={customFieldErrors}
+            modelPrefill={modelPrefill}
+          />
+        ) : null}
 
         <FormRow className="border-y-0 pb-0 pt-5" rowLabel="">
           <div className="flex flex-1 justify-end gap-2">
@@ -1803,9 +1833,11 @@ function TrackingMethodCards({
               <span className="text-[14px] font-medium text-gray-900">
                 {option.title}
               </span>
-              <span className="text-[13px] text-gray-600">
-                {option.description}
-              </span>
+              {SHOW_DESCRIPTIVE_TEXT ? (
+                <span className="text-[13px] text-gray-600">
+                  {option.description}
+                </span>
+              ) : null}
             </div>
           </button>
         );
@@ -1955,7 +1987,11 @@ function ConsumptionTypeSelect({
           </PopoverContent>
         </PopoverPortal>
       </Popover>
-      {error ? <p className="mt-1 text-sm text-error-500">{error}</p> : null}
+      {error ? (
+        <p className="mt-1 text-sm text-error-500">
+          {translateValidationMessage(error)}
+        </p>
+      ) : null}
     </div>
   );
 }

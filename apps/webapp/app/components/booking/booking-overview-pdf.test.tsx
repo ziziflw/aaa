@@ -197,7 +197,7 @@ describe("booking checklist PDF — Code column", () => {
 
     const cell = codeCell();
     expect(cell).toHaveTextContent("qr-visible-id");
-    expect(cell).toHaveTextContent("QR Code ID");
+    expect(cell).toHaveTextContent("二维码 ID");
   });
 
   it("prints no caption when the code is the one the workspace asked for", () => {
@@ -261,7 +261,7 @@ describe("booking checklist PDF — Code column", () => {
       showQrCodesOnPdfs: false,
     });
 
-    expect(screen.queryByAltText("Code of Tripod")).not.toBeInTheDocument();
+    expect(screen.queryByAltText("Tripod 的编码")).not.toBeInTheDocument();
     expect(codeCell()).toHaveTextContent("SAM-0001");
   });
 
@@ -280,7 +280,7 @@ describe("booking checklist PDF — Code column", () => {
     });
 
     expect(
-      screen.getByRole("checkbox", { name: "Mark Tripod as picked" })
+      screen.getByRole("checkbox", { name: "将 Tripod 标记为已拣选" })
     ).toBeInTheDocument();
   });
 
@@ -298,7 +298,7 @@ describe("booking checklist PDF — Code column", () => {
     });
 
     const checkbox = screen.getByRole("checkbox", {
-      name: "Mark Tripod as picked",
+        name: "将 Tripod 标记为已拣选",
     });
 
     expect(codeCell()).toContainElement(checkbox);
@@ -390,7 +390,7 @@ describe("booking checklist PDF: the code picture", () => {
     });
 
     const assetRow = screen.getByText("Tripod").closest("tr")!;
-    const picture = screen.getByAltText("Code of Tripod");
+    const picture = screen.getByAltText("Tripod 的编码");
     const line = picture.closest("tr")!;
     const lineCell = picture.closest("td")!;
     const columnCount = container.querySelectorAll(
@@ -400,7 +400,7 @@ describe("booking checklist PDF: the code picture", () => {
     expect(codeCell().querySelector("img")).toBeNull();
     expect(codeCell()).toHaveTextContent("AB-12345678");
     expect(
-      screen.getByRole("checkbox", { name: "Mark Tripod as picked" })
+      screen.getByRole("checkbox", { name: "将 Tripod 标记为已拣选" })
     ).toBeInTheDocument();
     expect(assetRow.nextElementSibling).toBe(line);
     expect(line.parentElement).toBe(assetRow.parentElement);
@@ -416,7 +416,7 @@ describe("booking checklist PDF: the code picture", () => {
       asset: { description: "Carbon legs, 1.5 m" },
     });
 
-    const line = screen.getByAltText("Code of Tripod").closest("tr")!;
+    const line = screen.getByAltText("Tripod 的编码").closest("tr")!;
     const description = screen.getByText("Carbon legs, 1.5 m").closest("tr")!;
 
     expect(line.nextElementSibling).toBe(description);
@@ -429,7 +429,7 @@ describe("booking checklist PDF: the code picture", () => {
       showQrCodesOnPdfs: false,
     });
 
-    expect(screen.queryByAltText("Code of Tripod")).not.toBeInTheDocument();
+    expect(screen.queryByAltText("Tripod 的编码")).not.toBeInTheDocument();
     expect(
       screen.getByText("Tripod").closest("tbody")!.querySelectorAll("tr")
     ).toHaveLength(1);
@@ -459,7 +459,7 @@ describe("booking checklist PDF: photos", () => {
       },
     });
 
-    expect(screen.getByAltText("Image of Tripod")).toHaveAttribute(
+    expect(screen.getByAltText("Tripod 的图片")).toHaveAttribute(
       "src",
       "https://img/thumb.jpg"
     );
@@ -476,7 +476,7 @@ describe("booking checklist PDF: photos", () => {
       },
     });
 
-    expect(screen.getByAltText("Image of Tripod")).toHaveAttribute(
+    expect(screen.getByAltText("Tripod 的图片")).toHaveAttribute(
       "src",
       "https://img/model-thumb.jpg"
     );
@@ -489,7 +489,7 @@ describe("booking checklist PDF: photos", () => {
       asset: { mainImage: "https://img/expired.jpg", thumbnailImage: null },
     });
 
-    const photo = screen.getByAltText("Image of Tripod");
+    const photo = screen.getByAltText("Tripod 的图片");
     fireEvent.error(photo);
 
     expect(photo).toHaveAttribute("src", ASSET_IMAGE_PLACEHOLDER);
@@ -502,11 +502,11 @@ describe("booking checklist PDF: layout", () => {
       displayCode: CODE128_CODE,
       description: "   ",
     });
-    expect(screen.queryByText("Description")).not.toBeInTheDocument();
+    expect(screen.queryByText("描述")).not.toBeInTheDocument();
     unmount();
 
     renderPreview({ displayCode: CODE128_CODE, description: "Studio shoot" });
-    expect(screen.getByText("Description")).toBeInTheDocument();
+    expect(screen.getByText("描述")).toBeInTheDocument();
     expect(screen.getByText("Studio shoot")).toBeInTheDocument();
   });
 

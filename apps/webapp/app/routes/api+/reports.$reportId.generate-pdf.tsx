@@ -64,11 +64,11 @@ function formatReturnStatus(
   latenessMs: number | null
 ): string {
   if (isOnTime) {
-    return "On time";
+    return "准时";
   }
 
   if (latenessMs === null) {
-    return "Pending";
+    return "待确认";
   }
 
   const absMs = Math.abs(latenessMs);
@@ -79,16 +79,18 @@ function formatReturnStatus(
   let value: string;
   if (days > 0) {
     const remainingHours = hours % 24;
-    value = remainingHours > 0 ? `${days}d ${remainingHours}h` : `${days}d`;
+    value = remainingHours > 0 ? `${days}天 ${remainingHours}小时` : `${days}天`;
   } else if (hours > 0) {
     const remainingMinutes = minutes % 60;
     value =
-      remainingMinutes > 0 ? `${hours}h ${remainingMinutes}m` : `${hours}h`;
+      remainingMinutes > 0
+        ? `${hours}小时 ${remainingMinutes}分钟`
+        : `${hours}小时`;
   } else {
-    value = `${minutes}m`;
+    value = `${minutes}分钟`;
   }
 
-  return latenessMs > 0 ? `${value} late` : `${value} early`;
+  return latenessMs > 0 ? `延误 ${value}` : `提前 ${value}`;
 }
 
 /**
@@ -203,7 +205,7 @@ export const loader = async ({
       format: (date: Date) =>
         formatDate(date, prefs, {
           year: "numeric",
-          month: "short",
+          month: "numeric",
           day: "numeric",
         }),
     };

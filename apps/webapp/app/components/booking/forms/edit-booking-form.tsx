@@ -40,6 +40,7 @@ import { DATE_TIME_FORMAT } from "~/utils/constants";
 import { toIsoDateTimeToUserTimezone } from "~/utils/date-fns";
 import { isFormProcessing } from "~/utils/form";
 import { getValidationErrors } from "~/utils/http";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { userCanViewSpecificCustody } from "~/utils/permissions/custody-and-bookings-permissions.validator.client";
 import {
   PermissionAction,
@@ -807,7 +808,8 @@ function EditBookingFormInner({
                 />
                 {expiredCheckoutNewToError ? (
                   <p role="alert" className="mt-2 text-sm text-error-500">
-                    New end date for the check-out: {expiredCheckoutNewToError}
+                    新的借出结束日期：
+                    {translateValidationMessage(expiredCheckoutNewToError)}
                   </p>
                 ) : null}
               </div>

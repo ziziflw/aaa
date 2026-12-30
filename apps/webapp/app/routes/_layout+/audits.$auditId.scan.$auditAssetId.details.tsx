@@ -52,6 +52,7 @@ import {
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { getClientHint } from "~/utils/client-hints";
 import { makeShelfError, ShelfError } from "~/utils/error";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { error, getParams, payload } from "~/utils/http.server";
 import {
   PermissionAction,
@@ -1082,7 +1083,7 @@ export default function AuditAssetDetails() {
             closed, so the server's refusal is rendered here rather than lost. */}
         {actionData && "error" in actionData && actionData.error ? (
           <p className="mt-2 text-sm text-error-500" role="alert">
-            {actionData.error.message}
+            {translateValidationMessage(actionData.error.message)}
           </p>
         ) : null}
       </div>

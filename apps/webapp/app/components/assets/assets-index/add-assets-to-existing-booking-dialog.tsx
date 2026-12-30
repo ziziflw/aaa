@@ -23,6 +23,7 @@ import useApiQuery from "~/hooks/use-api-query";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { sortPickerBookings } from "~/utils/booking-picker-order";
 import { handleActivationKeyPress } from "~/utils/keyboard";
+import { translateValidationMessage } from "~/utils/translate-validation-message";
 import { tw } from "~/utils/tw";
 
 /**
@@ -225,7 +226,9 @@ function BookingSelect({
       </Popover>
 
       <When truthy={Boolean(errorMessage)}>
-        <p className="mt-2 text-sm text-error-500">{errorMessage}</p>
+        <p className="mt-2 text-sm text-error-500">
+          {translateValidationMessage(errorMessage)}
+        </p>
       </When>
     </div>
   );

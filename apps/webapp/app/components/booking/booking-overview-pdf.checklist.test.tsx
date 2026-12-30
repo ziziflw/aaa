@@ -89,13 +89,13 @@ describe("booking PDF: the Checklist template", () => {
   });
 
   it("prints the same page for a workspace's Checklist template, titled by the template", () => {
-    expect(before()).toContain("Booking checklist for Campaign Shoot");
+    expect(before()).toContain("预约清单 - Campaign Shoot");
     expect(
       printedMarkup({ name: "Checklist", config: BOOKING_CHECKLIST_CONFIG })
     ).toBe(
       before().replace(
-        "Booking checklist for Campaign Shoot",
-        "Checklist - Campaign Shoot"
+        "预约清单 - Campaign Shoot",
+        "清单 - Campaign Shoot"
       )
     );
   });
